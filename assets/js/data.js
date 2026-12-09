@@ -1,0 +1,105 @@
+// İçerik yükleme. Tüm yollar sayfaya göreli: statik sunucuda da,
+// çok dosyalı artifact içinde de aynı şekilde çalışır.
+
+const CONTENT = 'content/';
+
+/** @type {{categories: any[], terms: Map<string, any>, order: string[]}} */
+export const atlas = { categories: [], terms: new Map(), order: [] };
+
+async function getJSON(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res.json();
+}
+
+function isValidTerm(t) {
+  return t && typeof t.id === 'string' && typeof t.term === 'string' && typeof t.card === 'string';
+}
+
+export async function loadAtlas() {
+  const catalog = await getJSON(CONTENT + 'catalog.json');
+  atlas.categories = catalog.categories.map((c, i) => ({
+    id: c.id,
+    title: c.title,
+    desc: c.desc,
+    index: i + 1,
+    color: `var(--c${(i % 16) + 1})`,
+    termIds: c.terms.map((t) => t.id),
+    available: false,
+  }));
+
+  // Katalogdaki her terim bir iskelet olarak yer alır; içerik gelince doldurulur.
+  for (const cat of atlas.categories) {
+    const src = catalog.categories[cat.index - 1].terms;
+    src.forEach((t, j) => {
+      atlas.terms.set(t.id, { id: t.id, term: t.term, category: cat.id, pos: j + 1, ready: false });
+      atlas.order.push(t.id);
+    });
+  }
+
+  const results = await Promise.allSettled(
+    atlas.categories.map((c) => getJSON(`${CONTENT}${c.id}.json`))
+  );
+  results.forEach((r, i) => {
+    if (r.status !== 'fulfilled' || !r.value || !Array.isArray(r.value.terms)) return;
+    const merged = mergeTerms(r.value.terms);
+    if (merged > 0) atlas.categories[i].available = true;
+  });
+
+  // Yalnızca geliştirme: index.html?dev ile content/_sample.json da yüklenir.
+  if (/[?&]dev\b/.test(location.search)) {
+    try {
+      const sample = await getJSON(CONTENT + '_sample.json');
+      mergeTerms(sample.terms || [], true);
+    } catch { /* örnek dosya yok */ }
+  }
+
+  for (const cat of atlas.categories) {
+    cat.readyCount = cat.termIds.filter((id) => atlas.terms.get(id).ready).length;
+    cat.available = cat.readyCount > 0;
+  }
+  return atlas;
+}
+
+function mergeTerms(list, onlyMissing = false) {
+  let n = 0;
+  for (const t of list) {
+    if (!isValidTerm(t)) continue;
+    const base = atlas.terms.get(t.id);
+    if (!base) continue; // katalogda olmayan terim gösterilmez
+    if (onlyMissing && base.ready) continue;
+    Object.assign(base, normalize(t), { ready: true });
+    n++;
+  }
+  return n;
+}
+
+function isValidQuiz(x) {
+  return x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length === 4
+    && x.options.every((o) => typeof o === 'string' && o.trim())
+    && Number.isInteger(x.answer) && x.answer >= 0 && x.answer < 4;
+}
+
+function normalize(t) {
+  return {
+    term: t.term,
+    aka: Array.isArray(t.aka) ? t.aka.filter((x) => typeof x === 'string') : [],
+    level: ['temel', 'orta', 'ileri'].includes(t.level) ? t.level : 'temel',
+    card: t.card || '',
+    analogy: typeof t.analogy === 'string' ? t.analogy : '',
+    explain: typeof t.explain === 'string' ? t.explain : '',
+    technical: Array.isArray(t.technical) ? t.technical.filter((x) => typeof x === 'string') : [],
+    example: t.example && typeof t.example.code === 'string' ? t.example : null,
+    interview: typeof t.interview === 'string' ? t.interview : '',
+    questions: Array.isArray(t.questions) ? t.questions.filter((q) => q && q.q && q.a) : [],
+    quiz: Array.isArray(t.quiz) ? t.quiz.filter(isValidQuiz) : [],
+    related: Array.isArray(t.related) ? t.related.filter((x) => typeof x === 'string') : [],
+  };
+}
+
+export const getCategory = (id) => atlas.categories.find((c) => c.id === id);
+export const getTerm = (id) => atlas.terms.get(id);
+export const readyTerms = (catId) =>
+  (catId ? getCategory(catId)?.termIds || [] : atlas.order)
+    .map((id) => atlas.terms.get(id))
+    .filter((t) => t && t.ready);

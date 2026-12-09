@@ -1,0 +1,1104 @@
+{
+  "category": "web-temelleri",
+  "title": "Web temelleri",
+  "terms": [
+    {
+      "id": "i-nternet-ve-web-farki",
+      "term": "İnternet ve web farkı",
+      "aka": ["World Wide Web", "WWW"],
+      "level": "temel",
+      "card": "İnternet, cihazları birbirine bağlayan ağların ağıdır. Web ise bu ağ üzerinde HTTP ile çalışan sayfalar ve servislerdir. Web internetin bir parçasıdır, tamamı değildir.",
+      "analogy": "İnternet bir şehrin yol ağı gibidir: yollar, köprüler, kavşaklar. Web ise o yollarda taşınan mektuplar ya da o yollardan ulaşılan dükkânlar gibidir. Dükkâna gitmek için yol gerekir, ama yolların hepsi dükkâna çıkmaz; e-posta, oyun ve sesli görüşme de aynı yolları kullanır.",
+      "explain": "İnternet, dünyadaki milyonlarca cihazı birbirine bağlayan ağların ağıdır. Cihazlar bu ağ üzerinden küçük veri paketleri gönderir ve alır. Bu iletişimin kuralları TCP/IP protokol ailesiyle belirlenir.\n\nWeb ise bu altyapının üstünde çalışan bir hizmettir. Sayfalar, resimler ve API verileri HTTP protokolüyle istenir ve HTML, JSON gibi formatlarla sunulur. Tarayıcıda açtığınız siteler web'e aittir.\n\nKısacası internet yol, web o yolda taşınan bir uygulamadır. E-posta, dosya paylaşımı, çevrim içi oyunlar ve sesli görüşmeler internet üzerinden çalışır ama bunların hiçbiri web değildir.",
+      "technical": [
+        "İnternet, IP adresiyle adreslenen cihazları ve ağları birbirine bağlar. Veri paketler halinde taşınır; bu yapıya paket anahtarlamalı ağ denir.",
+        "TCP/IP katmanlı bir protokol yığınıdır. IP paketi adresler ve yönlendirir, TCP güvenilir iletim sağlar, uygulama katmanında HTTP, SMTP, DNS gibi protokoller çalışır.",
+        "Web, internetin üstünde çalışan uygulama katmanı servisidir. Kaynaklar URL ile tanımlanır, HTTP ile istenir ve genellikle HTML ile sunulur.",
+        "Web dışı uygulamalar da yaygındır: SMTP/IMAP ile e-posta, FTP ile dosya aktarımı, oyun sunucuları ve görüntülü görüşme.",
+        "Sık hata: 'internet bağlantım var, o zaman site de açılır' düşüncesi. Ağ bağlantısı çalışsa bile DNS, sunucu ya da HTTP katmanında sorun olabilir.",
+        "Ayrım pratikte önemlidir: ağ sorununu ping ile, web sorununu tarayıcı geliştirici araçlarındaki ağ sekmesiyle (durum kodları, yanıt süreleri) araştırırsınız."
+      ],
+      "example": null,
+      "interview": "Ben bunu iki katmanla anlatırım. İnternet, IP adresi olan cihazların TCP/IP ile birbirine bağlandığı ağlar ağıdır; işi veriyi taşımaktır. Web ise bu ağın üstünde çalışan, URL ile adreslenen kaynakların HTTP ile istendiği bir uygulamadır. Bir sayfa açıldığında internet paketleri taşır, web ise sayfanın ne olduğunu tanımlar. Bu ayrımı bilmek, bir sorunu doğru katmanda aramayı kolaylaştırır. Eksi tarafı, günlük dilde iki kelimenin sık karıştırılması ve bu yüzden yanlış yerde hata aranmasıdır.",
+      "questions": [
+        { "q": "İnternet ile web arasındaki fark nedir?", "a": "İnternet, cihazları IP ve TCP/IP ile birbirine bağlayan ağlar ağıdır. Web, bu ağ üzerinde HTTP ile çalışan ve URL ile adreslenen kaynakların bütünüdür. Web internetin bir uygulamasıdır." },
+        { "q": "E-posta internet mi, web mi?", "a": "E-posta internet üzerinde çalışır ama web değildir. SMTP ve IMAP gibi kendi protokolleri kullanır. Web mail arayüzleri ise tarayıcıda HTTP ile çalışır, bu yüzden kullanıcı için web gibi görünür." }
+      ],
+      "related": ["i-stemci-sunucu-modeli", "http", "dns", "tcp-ve-udp"],
+      "quiz": [
+        { "q": "Aşağıdakilerden hangisi web'in tanımına en uygundur?", "options": ["İnternet üzerinde HTTP ile çalışan sayfa ve servisler", "Ağ üzerinden paket taşıyan TCP/IP protokol yığını", "Cihazları birbirine bağlayan fiziksel kablo ağı", "Alan adlarını IP adreslerine çeviren sistem"], "answer": 0, "why": "Web, internetin üstünde çalışan bir uygulamadır; sayfaları ve servisleri HTTP ile sunar. Altyapının kendisi değildir." },
+        { "q": "TCP/IP yığınında paketleri adresleyip yönlendirmekten hangisi sorumludur?", "options": ["TCP: güvenilir iletimi sağlar", "IP: paketleri adresleyip yönlendirir", "HTTP: sayfa isteğini ve yanıtını taşır", "DNS: alan adını IP adresine çevirir"], "answer": 1, "why": "IP katmanı paketlere adres verir ve hedefe yönlendirir. TCP güvenilir iletimden, HTTP ve DNS ise uygulama katmanındaki işlerden sorumludur." },
+        { "q": "Kullanıcı 'İnternet çalışıyor, o zaman site de açılır' diyor ama site açılmıyor. Hangisi en makul ilk adımdır?", "options": ["Ağ bağlantısı çalıştığı için sorunun kesin olarak tarayıcı önbelleğinde olduğunu varsaymak", "Ağ bağlantısı çalıştığı için yalnızca modem ayarlarını değiştirmek", "Sitenin alan adının çözülüp çözülmediğini ve HTTP yanıt durumunu kontrol etmek", "E-posta uygulaması çalıştığına göre internetin tamamen kapalı olduğuna karar vermek"], "answer": 2, "why": "Ağ bağlantısının çalışması DNS ya da HTTP katmanında bir sorun olmadığını göstermez. Sorunu doğru katmanda aramak için alan adı çözümü ve HTTP yanıtı kontrol edilmelidir." }
+      ]
+    },
+    {
+      "id": "i-stemci-sunucu-modeli",
+      "term": "İstemci-sunucu modeli",
+      "aka": ["Client-server model"],
+      "level": "temel",
+      "card": "İstemci isteği başlatan taraftır (tarayıcı, mobil uygulama). Sunucu isteği karşılayıp yanıt veren taraftır. Web'deki neredeyse tüm etkileşimler bu modele dayanır.",
+      "analogy": "Restoranda müşteri sipariş verir, mutfak hazırlar ve servis eder. Müşteri sipariş vermeden mutfak kendiliğinden yemek göndermez. İstemci müşteri, sunucu mutfaktır.",
+      "explain": "Web'de bir tarafın sürekli istediği, diğer tarafın ise bu isteklere cevap verdiği bir düzen vardır. İsteği yapan tarafa istemci, cevabı üreten tarafa sunucu denir. Tarayıcınız bir istemcidir; bir sayfayı görmek için sunucudan HTML ister.\n\nBu model iki tarafın birbirinden bağımsız çalışmasını sağlar. Sunucu tek bir yerde durabilir ve aynı anda birçok istemciye hizmet verebilir. İstemcilerin birbirinden haberi olmaz; her biri ayrı ayrı istek gönderir.\n\nDikkat edilmesi gereken nokta, sunucunun istemciye kendiliğinden veri gönderemediğidir. Sunucudan bir şey öğrenmek için istemcinin istek göndermesi gerekir. Anlık bildirim gibi durumlar için WebSocket ya da SSE gibi ek yöntemler kullanılır.",
+      "technical": [
+        "İstek-yanıt (request-response) akışı: istemci bağlantıyı ve isteği başlatır, sunucu işleyip yanıt döner.",
+        "Sunucu bir makine olabilir, ama asıl sunucu, belirli bir IP ve port üzerinde dinleyen bir süreçtir (ör. Node.js ile çalışan bir HTTP sunucusu).",
+        "Güvenlik kuralı: istemci tarafındaki doğrulama kullanıcı deneyimi içindir. Yetki ve veri doğrulaması mutlaka sunucuda yapılmalıdır, çünkü istemcideki kod değiştirilebilir.",
+        "Çok katmanlı yapı: tarayıcı (istemci), API sunucusu, veritabanı. Her biri kendi sorumluluğunu taşır.",
+        "Sunucu her isteği bağımsız değerlendirir; oturum bilgisi (cookie, token) istemci tarafından her istekte gönderilir.",
+        "Sık hata: yetki kontrolünü sadece arayüzde butonu gizleyerek yapmak. Doğrudan API çağrısı yapan biri bu kontrolü atlar."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// İstemci tarafında: sunucudan kullanıcı listesi iste\nasync function kullanicilariGetir() {\n  const yanit = await fetch('https://api.example.com/users');\n  if (!yanit.ok) {\n    throw new Error('Sunucu hata döndürdü: ' + yanit.status);\n  }\n  const kullanicilar = await yanit.json();\n  console.log(kullanicilar.length);\n}\n\nkullanicilariGetir();",
+        "note": "İstemci bir istek başlatır, sunucunun durum koduna bakıp yanıtı işler."
+      },
+      "interview": "Ben istemci-sunucu modelini bir restoran benzetmesiyle anlatırım: müşteri, yani istemci, siparişi verir; mutfak, yani sunucu, hazırlar. Web'de tarayıcı ya da mobil uygulama istemcidir, API sunucusu ve veritabanı arka tarafı oluşturur. Bu modelin güzelliği, sunucunun tek bir yerde durup çok sayıda istemciye hizmet verebilmesidir. Eksisi ise sunucunun kendiliğinden veri gönderememesidir, bu yüzden anlık güncellemeler için WebSocket ya da SSE gerekir. Ayrıca güvenlik kontrollerinin istemcide değil sunucuda yapılması gerektiğini her zaman vurgularım.",
+      "questions": [
+        { "q": "Sunucu neden istemciye kendiliğinden veri gönderemez?", "a": "HTTP istek-yanıt modeline dayanır; bağlantıyı ve ilk mesajı istemci başlatır. Sunucu yalnızca bir isteğe cevap verir. Sürekli veri akışı gerekiyorsa WebSocket ya da Server-Sent Events gibi ek mekanizmalar kullanılır." },
+        { "q": "Doğrulamayı neden hem istemcide hem sunucuda yaparız?", "a": "İstemcideki doğrulama kullanıcıya anında geri bildirim verir ve gereksiz istekleri azaltır. Ancak istemci kodu değiştirilebileceği için asıl güvenlik ve veri bütünlüğü kontrolü sunucuda yapılmalıdır." }
+      ],
+      "related": ["request-response-dongusu", "http", "api", "backend"],
+      "quiz": [
+        { "q": "İstemci-sunucu modelinde isteği başlatan taraf hangisidir?", "options": ["Yönlendirici, paketi ileten ağ cihazı", "Sunucu, gelen bağlantıları dinleyen taraf", "Veritabanı, veriyi uzun süre saklayan taraf", "İstemci, isteği başlatan taraf (ör. tarayıcı)"], "answer": 3, "why": "Modelde istemci bağlantıyı ve isteği başlatır, sunucu isteği işleyip yanıt döner. Veritabanı ve yönlendirici sistemin parçası olabilir, ama istek başlatan taraf değildir." },
+        { "q": "Bir API çağrısında yetki kontrolü nerede yapılmalıdır?", "options": ["Sunucuda, çünkü istemcideki kod değiştirilebilir", "Yalnızca tarayıcıdaki JavaScript kodunda", "Yalnızca HTML formundaki doğrulama alanlarında", "Yalnızca istemci tarafında, butonu gizleyerek"], "answer": 0, "why": "İstemci kodu kullanıcının elindedir ve değiştirilebilir. Yetki ve veri doğrulaması sunucuda yapılmazsa doğrudan API çağrısıyla atlanabilir." },
+        { "q": "Bir sohbet uygulamasında 'Yönetici' butonu arayüzde gizlenmiş, ama bir kullanıcı doğrudan API'ye istek atabiliyor. Ne yapılmalı?", "options": ["Butonun CSS'ini daha iyi gizlemek", "Sunucuda her istekte yetki kontrolünü yapmak", "Yönetici butonunu JavaScript ile devre dışı bırakmak", "Yetki bilgisini istemciden gizli bir değişkenle göndermek"], "answer": 1, "why": "Arayüzdeki gizleme kullanıcı deneyimi içindir, güvenlik sağlamaz. Asıl kontrol her isteği değerlendiren sunucuda yapılmalıdır." }
+      ]
+    },
+    {
+      "id": "ip-adresi",
+      "term": "IP adresi",
+      "aka": ["Internet Protocol adresi"],
+      "level": "temel",
+      "card": "Ağdaki her cihazın IP protokolüne göre adresidir. IPv4 32 bittir (ör. 192.168.1.10), IPv6 128 bittir. Paketlerin hedefe yönlendirilmesini sağlar.",
+      "analogy": "Ev adresiniz gibidir: mektubun doğru kapıya gitmesi için gereklidir. Ama aynı kişi farklı bir eve taşınabilir; IP adresi de cihazın bağlandığı ağa göre değişebilir.",
+      "explain": "Bir cihazın internete ya da yerel ağa bağlanabilmesi için bir adrese ihtiyacı vardır. IP adresi, veri paketlerinin nereye gideceğini belirleyen bu adrestir. Paket, gönderen IP'den hedef IP'ye ağ cihazları (router'lar) tarafından adım adım yönlendirilir.\n\nIPv4 adresleri 32 bittir ve noktalarla ayrılmış dört sayıdan oluşur. Bu yapı yaklaşık 4,3 milyar adres verir; bu sayı bugünkü cihaz sayısına yetmediği için IPv6 geliştirildi. IPv6 adresleri 128 bittir ve iki nokta üst üste ile ayrılmış onaltılı gruplardan oluşur.\n\nEv ağınızdaki cihazlar genellikle özel adres aralıklarından (ör. 192.168.x.x) bir IP alır. Router ise dış dünyaya tek bir genel IP ile çıkar. Bu tekniğe NAT denir ve bir web sitesi, sizin cihazınızı genel IP'nizle görür.",
+      "technical": [
+        "IPv4: 32 bit, dört oktet, noktalı onluk gösterim (192.168.1.10). Toplam 2^32 (yaklaşık 4,3 milyar) adres vardır.",
+        "IPv6: 128 bit, onaltılı gruplar (2001:db8::1). Adres tükenmesini çözmek için tasarlanmıştır.",
+        "Özel (private) aralıklar: 10.0.0.0/8, 172.16.0.0/12 ve 192.168.0.0/16. Bu adresler yerel ağlarda kullanılır, internette yönlendirilmez.",
+        "127.0.0.1 (localhost) cihazın kendisine işaret eder. Sunucuyu 127.0.0.1'e bağlamak onu dış ağdan erişilemez yapar; dışarıdan erişim için 0.0.0.0 dinlenir.",
+        "IP adresi bir port ile birlikte kullanılır (192.168.1.10:3000). Port, aynı cihazda çalışan hangi servise gidileceğini belirler.",
+        "Sınır: IP adresi kişiyi tam olarak tanımlamaz. NAT arkasında yüzlerce cihaz aynı genel IP'yi paylaşabilir, IP'ler de dinamik olarak değişebilir (DHCP).",
+        "Sık hata: Docker ya da sanal makinede servisi 127.0.0.1'e bağlayıp dışarıdan erişmeye çalışmak."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const net = require('net');\n\nconsole.log(net.isIP('192.168.1.10')); // 4\nconsole.log(net.isIP('2001:db8::1')); // 6\nconsole.log(net.isIP('merhaba')); // 0",
+        "note": "Node.js net.isIP, bir metnin IPv4 (4), IPv6 (6) ya da geçersiz (0) olduğunu döndürür."
+      },
+      "interview": "Ben IP adresini, paketlerin hedefini bulmasını sağlayan ağ katmanı kimliği olarak anlatırım. IPv4 32 bittir ve yaklaşık 4,3 milyar adres içerir, bu yüzden adres tükenmesi IPv6'yı gerekli kıldı. Ev ağlarında özel adresler kullanılır ve NAT ile dış dünyaya tek bir genel IP üzerinden çıkılır. Pratikte port ile birlikte düşünürüm, çünkü bir cihazda birden çok servis çalışır. Eksi tarafı, IP'nin kullanıcıyı tek başına tanımlamaması ve dinamik olarak değişebilmesidir, bu yüzden kimlik doğrulama için tek başına IP'ye güvenilmez.",
+      "questions": [
+        { "q": "127.0.0.1 ile 0.0.0.0 arasındaki fark nedir?", "a": "127.0.0.1 yalnızca cihazın kendisinden gelen bağlantıları kabul eden loopback adresidir. 0.0.0.0 ise makinedeki tüm arayüzleri dinlemek anlamına gelir, yani dış ağdan gelen bağlantılar da kabul edilir." },
+        { "q": "Özel IP adresi nedir ve neden kullanılır?", "a": "10.x.x.x, 172.16-31.x.x ve 192.168.x.x aralıkları yerel ağlar için ayrılmıştır ve internette yönlendirilmez. Ev ve kurum ağlarında IPv4 adreslerini tasarruf etmek ve iç ağı dış dünyadan ayırmak için kullanılır." }
+      ],
+      "related": ["dns", "tcp-ve-udp", "domain-ve-dns-kayitlari", "http"],
+      "quiz": [
+        { "q": "IPv4 adresi kaç bit uzunluğundadır?", "options": ["128 bit", "16 bit", "32 bit", "64 bit"], "answer": 2, "why": "IPv4 32 bittir ve yaklaşık 4,3 milyar adres sunar. 128 bit uzunluğu IPv6 adreslerine aittir." },
+        { "q": "127.0.0.1 adresi ne anlama gelir ve sunucuyu bu adrese bağlamanın etkisi nedir?", "options": ["Yerel ağın ağ geçidi; sunucu aynı ağdaki tüm cihazlardan erişilir olur", "Genel internet adresi; sunucu doğrudan dünyaya açılır ve korunmaz", "Yayın (broadcast) adresi; sunucu ağdaki herkese otomatik açılır", "Cihazın kendisi (localhost); sunucu yalnızca o cihazdan erişilebilir olur"], "answer": 3, "why": "127.0.0.1 loopback adresidir; bu adrese bağlanan servis dış ağdan görünmez. Dışarıdan erişim için 0.0.0.0 dinlenir." },
+        { "q": "Sunucu içeride çalışıyor ama dışarıdan erişilemiyor. Sunucunun dinleme adresi için hangisi doğru adımdır?", "options": ["0.0.0.0 üzerinde dinlemek (tüm arayüzler)", "::1 (IPv6 localhost) üzerinde dinlemek", "Porta bağlı kalmadan yalnızca DNS kaydı eklemek", "127.0.0.1 üzerinde dinlemek"], "answer": 0, "why": "127.0.0.1 ve ::1 yalnızca cihazın kendisine açıktır. 0.0.0.0 tüm arayüzlerde dinler; DNS kaydı ise porta bağlanan bir servisi çalıştırmaz." }
+      ]
+    },
+    {
+      "id": "dns",
+      "term": "DNS",
+      "aka": ["Domain Name System", "Alan adı sistemi"],
+      "level": "temel",
+      "card": "Alan adlarını (ör. example.com) IP adreslerine çeviren dağıtık isim sistemidir. Telefon rehberi gibi çalışır; sorgular genellikle UDP 53 üzerinden yapılır.",
+      "analogy": "Bir arkadaşınızın adını bilir ama numarasını ezberlemezsiniz; rehbere bakarsınız. DNS de alan adını IP adresine çevirir. Rehberdeki bir numara değişirse eski kayıt bir süre önbellekte kalabilir; bu da TTL'nin mantığıdır.",
+      "explain": "İnsanlar sitelerin adını hatırlar, bilgisayarlar ise IP adresiyle çalışır. DNS, bu iki dünya arasında çevirmen görevi görür. Tarayıcıya example.com yazdığınızda önce bu adın hangi IP'ye ait olduğu sorulur, sonra bağlantı o IP'ye kurulur.\n\nDNS tek bir bilgisayarda değil, dünyaya yayılmış bir hiyerarşide çalışır. Önce yerel önbelleğe bakılır. Bulunamazsa çözümleyici (resolver) sırasıyla kök sunuculara, .com gibi üst düzey alan sunucularına ve en sonunda alanın yetkili sunucusuna sorar. Her cevap bir süre önbelleğe alınır, bu da sonraki aramaları hızlandırır.\n\nAlan adınızın hangi kayıtlara sahip olduğu DNS yönetim panelinde tanımlanır. Web sitesi için A kaydı, e-posta için MX kaydı gibi farklı kayıt türleri vardır.",
+      "technical": [
+        "Çözümleme zinciri: tarayıcı önbelleği, işletim sistemi önbelleği, özyinelemeli (recursive) çözümleyici, kök sunucular, TLD (.com) sunucuları, yetkili (authoritative) sunucu.",
+        "Önemli kayıt türleri: A (IPv4), AAAA (IPv6), CNAME (takma ad), MX (e-posta sunucusu), TXT (doğrulama ve politika bilgileri), NS (alanın yetkili sunucuları).",
+        "TTL (saniye cinsinden), bir kaydın önbellekte ne kadar tutulacağını belirtir. Değişiklik yaptıktan sonra eski kayıt TTL süresi boyunca bazı yerlerde kalabilir.",
+        "Varsayılan port 53. Sorgular çoğunlukla UDP ile yapılır; yanıt büyük olduğunda ya da bölge aktarımında TCP kullanılır.",
+        "CNAME kayıtları alan adının kökünde (ör. example.com) kullanılamaz; kökte A ya da AAAA kaydı kullanılır.",
+        "Gizlilik ve bütünlük: klasik DNS sorguları şifresiz gider. DNSSEC kayıtların değiştirilmediğini doğrular; DoH (DNS over HTTPS) ve DoT (DNS over TLS) sorguları şifreler.",
+        "Sık hata: DNS kaydını değiştirip hemen test etmek. Eski önbellek kayıtları yüzünden bir süre farklı sonuçlar görülebilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const dns = require('dns').promises;\n\nasync function alanAdiniCoz(alanAdi) {\n  const adresler = await dns.resolve4(alanAdi);\n  console.log(alanAdi, '->', adresler);\n}\n\nalanAdiniCoz('example.com');",
+        "note": "resolve4 bir alan adının A kayıtlarını (IPv4 adresleri) dizi olarak döndürür; gerçek adresler zamanla değişebilir."
+      },
+      "interview": "Ben DNS'i alan adını IP adresine çeviren dağıtık bir isim sistemi olarak anlatırım. Bir istek atılmadan önce tarayıcı ve işletim sistemi önbelleğine, sonra çözümleyiciye, oradan da kök, TLD ve yetkili sunuculara sorulur. Her yanıt TTL kadar önbelleğe alındığı için sistem hızlı çalışır. Pratikte en sık karşılaştığım sorun, DNS değişikliğinden sonra eski kaydın hâlâ görünmesidir, bunu TTL ile açıklarım. Eksi tarafı, klasik DNS'in şifresiz olması ve bu yüzden DoH ya da DNSSEC gibi ek katmanların gerekmesidir.",
+      "questions": [
+        { "q": "Bir alan adı yazıldığında DNS çözümlemesi hangi sırayla yapılır?", "a": "Önce tarayıcı ve işletim sistemi önbelleğine bakılır. Bulunamazsa özyinelemeli çözümleyici kök sunuculara, sonra .com gibi TLD sunucularına ve en sonunda alanın yetkili sunucusuna sorar. Cevap TTL süresince önbelleğe alınır." },
+        { "q": "CNAME ile A kaydı arasındaki fark nedir?", "a": "A kaydı alan adını doğrudan bir IPv4 adresine bağlar. CNAME ise bir alan adını başka bir alan adının takma adı yapar ve çözümleme o hedef üzerinden sürer. CNAME alan adının kökünde kullanılamaz, bu yüzden kökte A ya da AAAA kullanılır." }
+      ],
+      "related": ["ip-adresi", "domain-ve-dns-kayitlari", "tcp-ve-udp", "tarayici-nasil-sayfa-cizer"],
+      "quiz": [
+        { "q": "DNS'in temel işi nedir?", "options": ["Veriyi uçtan uca şifrelemek", "Alan adını IP adresine çevirmek", "IP paketlerini hedefe yönlendirmek", "Sayfa içeriğini HTTP ile taşımak"], "answer": 1, "why": "DNS, example.com gibi okunabilir adları IP adreslerine çevirir. Yönlendirme IP'nin, içerik taşıma HTTP'nin, şifreleme TLS'in işidir." },
+        { "q": "Bir alan adının e-posta sunucusunu belirten kayıt türü hangisidir?", "options": ["A", "CNAME", "MX", "NS"], "answer": 2, "why": "MX kaydı, alan adına gelen e-postanın hangi sunucuya teslim edileceğini belirtir. A bir IPv4 adresi verir, NS ise alanın yetkili DNS sunucularını gösterir." },
+        { "q": "Bir DNS kaydında IP adresini değiştirdiniz, ama bazı kullanıcılar hâlâ eski sunucuya gidiyor. En olası neden hangisidir?", "options": ["Tarayıcının HTTPS sertifikasını yeniden üretememesi", "Kök sunucuların alan adını geçici olarak silmesi", "Yeni kaydın IPv6 (AAAA) olarak yazılmış olması", "Önbellekteki eski kaydın TTL süresinin dolmamış olması"], "answer": 3, "why": "TTL, bir kaydın önbellekte ne kadar tutulacağını belirtir. Değişiklik sonrası eski kayıt bu süre boyunca bazı yerlerde kalabilir." }
+      ]
+    },
+    {
+      "id": "tcp-ve-udp",
+      "term": "TCP ve UDP",
+      "aka": ["Transmission Control Protocol", "User Datagram Protocol"],
+      "level": "orta",
+      "card": "TCP bağlantı kurar ve verinin sırayla, eksiksiz ulaşmasını garanti eder. UDP bağlantısızdır ve hızlıdır, ama kayıp ya da sıra garantisi vermez.",
+      "analogy": "TCP telefon görüşmesi gibidir: aranır, açılır, karşılıklı onaylanır, kopan cümle tekrarlanır. UDP posta kartı gibidir: gönderirsiniz, ulaşıp ulaşmadığını bilmezsiniz, ama hızlı ve hafiftir.",
+      "explain": "Ağ üzerinden gönderilen veri, ayrıca bir taşıma protokolü tarafından taşınır. Bu iş için iki temel seçenek vardır: TCP ve UDP. Web sayfası, API çağrısı, e-posta ve veritabanı bağlantısı gibi işlerde verinin tam ve sırayla gelmesi gerekir; bu yüzden TCP kullanılır.\n\nTCP, veri göndermeden önce bağlantı kurar. Bu bağlantıda her paket numaralandırılır, karşı taraf aldığını onaylar ve kaybolan paket yeniden gönderilir. Bunun bedeli, ek kontrol trafiği ve bekleme süresidir.\n\nUDP ise bu güvenceleri vermez. Paketler gönderilir ve unutulur. Ama bu hafiflik, gecikmenin önemli olduğu video akışı, oyunlar ve DNS sorguları için çok değerlidir. Güvenilirlik gerekiyorsa uygulama bunu kendisi ekleyebilir; HTTP/3'ün temelindeki QUIC bunu UDP üzerinde yapar.",
+      "technical": [
+        "TCP üç yönlü el sıkışma (three-way handshake) ile bağlantı kurar: SYN, SYN-ACK, ACK. Bundan sonra veri akışı başlar.",
+        "TCP güvenilirlik için sıra numarası, onay (ACK), kayıp paketin yeniden iletimi, akış kontrolü ve tıkanıklık kontrolü kullanır.",
+        "TCP başlığı en az 20 bayttır. UDP başlığı 8 bayttır ve sadece kaynak/hedef port, uzunluk ve sağlama toplamı içerir.",
+        "Kullanım alanları: TCP ile HTTP/1.1, HTTP/2, e-posta ve veritabanı bağlantıları; UDP ile DNS sorguları, canlı ses/video, çevrim içi oyunlar ve HTTP/3 (QUIC).",
+        "Head-of-line blocking: TCP'de bir paket kaybolursa, sonraki paketler sırayı beklediği için teslim gecikir. Bu, HTTP/2 üzerinde bir sınırdır.",
+        "Bağlantı maliyeti: TCP bağlantısı kurmak en az bir gidiş-dönüş (RTT) süresi alır. HTTPS eklenince TLS el sıkışması da gerekir.",
+        "Sık hata: UDP'nin 'hiç kayıp olmaz' sanılması. UDP kayıp, sıra bozulması ve kopya paket üretebilir; uygulama bunu hesaba katmalıdır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const dgram = require('dgram');\n\nconst socket = dgram.createSocket('udp4');\nconst mesaj = Buffer.from('merhaba');\n\nsocket.send(mesaj, 41234, '127.0.0.1', (err) => {\n  if (err) console.error('Gönderilemedi:', err.message);\n  socket.close();\n});",
+        "note": "UDP'de gönderim bir 'ulaştı' onayı vermez; karşı taraftan yanıt beklenecekse uygulamanın kendisi bunu yönetmelidir."
+      },
+      "interview": "Ben TCP ile UDP'yi güvenilirlik ve hız arasındaki bir takas olarak anlatırım. TCP, üç yönlü el sıkışmayla bağlantı kurar, sıra numarası ve onayla verinin eksiksiz ve sıralı ulaşmasını sağlar. UDP ise bağlantısızdır ve datagram'ları gönderir, geri kalanını uygulamaya bırakır. Web'in büyük kısmı TCP üzerinde çalışır, DNS sorguları ve HTTP/3'ün temeli olan QUIC ise UDP kullanır. TCP'nin eksisi, bir paket kaybolduğunda sonraki paketlerin beklemesi ve bağlantı kurma gecikmesidir. UDP'nin eksisi ise güvenceyi uygulamanın kendisinin sağlamak zorunda olmasıdır.",
+      "questions": [
+        { "q": "TCP'nin üç yönlü el sıkışması nasıl çalışır?", "a": "İstemci SYN gönderir, sunucu SYN-ACK ile yanıt verir, istemci ACK ile onaylar. Bu adımlardan sonra bağlantı kurulmuş olur ve veri akışı başlayabilir. Her iki yönün sıra numaraları da bu aşamada senkronize edilir." },
+        { "q": "Neden bazı uygulamalar TCP yerine UDP kullanır?", "a": "Canlı ses ve video gibi uygulamalarda eski bir paketin sonradan gelmesi işe yaramaz; yeni veri öncelikli olduğundan gecikme kritiktir. TCP'nin yeniden iletimi ve sıralama beklemesi bu tür uygulamalarda gecikme yaratır. UDP bu yüzden tercih edilir ve gerekli güvenilirlik uygulama katmanında eklenir." }
+      ],
+      "related": ["ip-adresi", "http", "http-2-ve-http-3", "https-ve-tls"],
+      "quiz": [
+        { "q": "TCP ile UDP arasındaki temel fark nedir?", "options": ["TCP bağlantılıdır ve teslimi garanti eder; UDP garanti vermez", "TCP yalnızca şifreli veri taşır; UDP de şifresiz veri taşır", "TCP yalnızca web için, UDP yalnızca e-posta için kullanılır", "TCP IP adreslerini çevirir; UDP ise portları yönetir"], "answer": 0, "why": "TCP el sıkışmayla bağlantı kurar, sıra numarası ve yeniden iletimle veriyi eksiksiz taşır. UDP bu garantileri vermez, bu yüzden daha hafif ve hızlıdır." },
+        { "q": "TCP bağlantısı kurulurken gönderilen üç adımın doğru sırası hangisidir?", "options": ["SYN-ACK, SYN, ACK", "SYN, SYN-ACK, ACK", "ACK, SYN, SYN-ACK", "SYN, ACK, FIN"], "answer": 1, "why": "Üç yönlü el sıkışma, istemcinin SYN, sunucunun SYN-ACK ve istemcinin son ACK göndermesiyle tamamlanır. FIN bağlantıyı kapatmak için kullanılır." },
+        { "q": "Canlı video görüşmesinde bir paket kaybolursa gecikmenin düşük kalmasını istiyorsunuz. Hangi taşıma protokolü daha uygundur?", "options": ["UDP; paket sırası her zaman garanti olduğu için", "TCP; el sıkışma olmadığı için gecikme azalır", "UDP; kayıp paketi beklemez, gecikmeyi düşük tutar", "TCP; her paketin yeniden iletilmesini sağlar, bu yüzden gecikmez"], "answer": 2, "why": "Canlı akışta eski bir paketi beklemek gecikmeyi artırır. UDP kayıp paketi beklemediği için bu senaryoya uygundur; TCP yeniden iletim nedeniyle gecikmeyi artırabilir." }
+      ]
+    },
+    {
+      "id": "http",
+      "term": "HTTP",
+      "aka": ["HyperText Transfer Protocol"],
+      "level": "temel",
+      "card": "Tarayıcı ile sunucu arasında istek-yanıt (request-response) üzerinden veri alışverişi yapan uygulama katmanı protokolüdür. Varsayılan port 80'dir ve her istek bağımsızdır (stateless).",
+      "analogy": "Restoranda garsonla konuşmak gibidir: siz bir sipariş (istek) verirsiniz, mutfak bir yanıt (yemek ya da 'bu ürün kalmadı' mesajı) döner. Garson bir önceki siparişinizi hatırlamak zorunda değildir; her sipariş kendi başına anlaşılabilmelidir.",
+      "explain": "HTTP, web'in dilidir. Tarayıcıya bir adres yazdığınızda ya da bir bağlantıya tıkladığınızda arka planda bir HTTP isteği gider. Sunucu isteği işler ve bir HTTP yanıtı döndürür. Yanıt genellikle bir HTML sayfası, bir JSON verisi ya da bir resimdir.\n\nHer istek üç ana parçadan oluşur: bir metot (GET, POST gibi), hedef adres (URL) ve header'lar. Yanıt ise bir durum kodu (200, 404 gibi), header'lar ve isteğe bağlı bir gövde (body) içerir.\n\nHTTP'nin en önemli özelliklerinden biri stateless olmasıdır: sunucu iki isteği birbirine kendiliğinden bağlamaz. Kullanıcının giriş yaptığını hatırlamak için cookie ya da token gibi ek mekanizmalar kullanılır.",
+      "technical": [
+        "Varsayılan portlar: HTTP için 80, HTTPS için 443. Portu yazmadığınızda tarayıcı bu varsayılanı kullanır.",
+        "HTTP/1.1 metin tabanlıdır; istek satırı ve header'lar okunabilir metindir. HTTP/2 ve HTTP/3 ise ikili (binary) çerçeveleme kullanır.",
+        "İstek satırı örneği: GET /urunler?sayfa=2 HTTP/1.1. Ardından header satırları, boş bir satır ve (varsa) gövde gelir.",
+        "HTTP/1.1 varsayılan olarak kalıcı bağlantı (keep-alive) kullanır; her istek için yeni TCP bağlantısı açılmasını azaltır.",
+        "Stateless: sunucu oturum bilgisini istekler arasında kendiliğinden tutmaz. Durum istemcide (cookie, token) ya da sunucu tarafında ayrı bir depoda tutulur.",
+        "Güvensizlik: HTTP trafiği şifrelenmez ve ağ üzerinde okunabilir. Bu yüzden gerçek kullanımda HTTPS tercih edilir.",
+        "Gövdenin formatı Content-Type header'ı ile belirtilir (ör. application/json).",
+        "Sık hata: API'nin her sonucu 200 OK ile döndürmesi. İstemci hatayı durum koduna göre ayıramaz, önbellekler de yanlış davranabilir."
+      ],
+      "example": {
+        "lang": "http",
+        "code": "GET /api/kullanicilar/42 HTTP/1.1\nHost: api.example.com\nAccept: application/json",
+        "note": "Ham bir HTTP isteği: ilk satır metot, hedef ve sürüm; sonraki satırlar header'lar."
+      },
+      "interview": "Ben HTTP'yi tarayıcı ile sunucu arasındaki istek-yanıt protokolü olarak anlatırım. İstemci bir metot, bir URL ve header'lar içeren bir istek gönderir; sunucu bir durum kodu, header'lar ve gövdeyle yanıt verir. Varsayılan olarak 80 numaralı portu kullanır ve metin tabanlıdır. En önemli özelliği stateless olmasıdır; her istek bağımsızdır, bu da sunucuların yatay ölçeklenmesini kolaylaştırır. Oturum bilgisini cookie ya da token ile taşırız. Eksi tarafı ise varsayılan olarak şifresiz olmasıdır, bu yüzden üretimde HTTPS kullanılır.",
+      "questions": [
+        { "q": "HTTP neden stateless tasarlandı ve bunun sonuçları nelerdir?", "a": "Her isteğin bağımsız olması, sunucunun istemci durumunu tutmasını gerektirmez. Bu da isteklerin herhangi bir sunucu kopyasına yönlendirilebilmesi, yani yatay ölçeklemenin kolaylaşması demektir. Sonuç olarak kimlik bilgisi her istekte cookie ya da token ile taşınmalıdır." },
+        { "q": "Bir adres yazıp Enter'a bastığınızda ne olur?", "a": "Tarayıcı önce alan adını DNS ile çözer, ardından TCP (ve HTTPS ise TLS) bağlantısını kurar ve bir GET isteği gönderir. Sunucu HTML döner; tarayıcı bunu çözümleyip sayfayı çizer. CSS, JavaScript ve resimler için ayrı istekler yapılır." }
+      ],
+      "related": ["url-yapisi", "http-metotlari", "http-durum-kodlari", "https-ve-tls"],
+      "quiz": [
+        { "q": "HTTP'nin 'stateless' olması ne anlama gelir?", "options": ["Veri istemci ile sunucu arasında şifrelenmez", "Her istek aynı TCP bağlantısını zorunlu olarak kullanır", "Sunucu hiçbir isteğe yanıt vermez", "Sunucu, istekler arasında durumu kendiliğinden tutmaz"], "answer": 3, "why": "Her istek bağımsız değerlendirilir. Oturum bilgisi cookie ya da token gibi yollarla her istekte gönderilir veya sunucuda ayrı bir depoda tutulur." },
+        { "q": "GET /urunler?sayfa=2 HTTP/1.1 satırında 'GET' neyi belirtir?", "options": ["İşlemin metodunu (istenen kaynak üzerinde)", "Sunucunun döndüreceği durum kodunu, ör. 200", "İsteğin gövdesinin formatını, ör. JSON", "Kullanılacak varsayılan port numarasını"], "answer": 0, "why": "İstek satırı metot, yol ve HTTP sürümünden oluşur. Durum kodu yanıtta, gövde formatı ise Content-Type header'ında gelir." },
+        { "q": "Bir API tüm hataları 200 OK ile döndürüyor. Bu tasarımın en büyük sorunu nedir?", "options": ["Sunucu HTTP/1.1 yerine HTTP/3 kullanmak zorunda kalır", "İstemci hatayı ayıramaz; önbellek ve araçlar yanlış davranır", "Hata yanıtları için 443 yerine 80 portu kullanılmış olur", "Yanıt boyutu artar, sayfa yüklenme süresi uzar"], "answer": 1, "why": "Durum kodları hatanın türünü taşır. Hepsi 200 döndüğünde istemci, önbellekler ve izleme araçları başarılı ve başarısız isteği ayıramaz." }
+      ]
+    },
+    {
+      "id": "https-ve-tls",
+      "term": "HTTPS ve TLS",
+      "aka": ["HTTP Secure", "Transport Layer Security"],
+      "level": "orta",
+      "card": "HTTPS, HTTP trafiğinin TLS ile şifrelenmiş halidir. TLS veriyi dinleyicilerden korur, sunucunun kimliğini sertifikayla doğrular ve verinin değiştirilmediğini garanti eder.",
+      "analogy": "HTTP açık bir kartpostal gibidir, herkes okuyabilir. HTTPS ise mühürlü bir zarfa benzer: yalnızca alıcı açabilir, zarfın sahte olmadığı da güvenilir bir kurum tarafından onaylanmıştır.",
+      "explain": "HTTP ile gönderilen her şey ağ üzerinden açık metin olarak gider. Aynı Wi-Fi ağındaki biri ya da ağ sağlayıcısı paketleri okuyabilir. HTTPS, HTTP'yi TLS katmanının içinden göndererek bu riski ortadan kaldırır.\n\nTLS iki iş yapar. Birincisi gizliliktir: iki taraf bağlantının başında ortak bir anahtar üzerinde anlaşır, sonrasında veri bu anahtarla şifrelenir. İkincisi kimliktir: sunucu bir sertifika sunar ve tarayıcı bu sertifikanın güvenilir bir sertifika otoritesi (CA) tarafından imzalandığını ve alan adıyla eşleştiğini doğrular.\n\nTarayıcıdaki kilit simgesi, bağlantının şifreli ve sunucunun doğrulanmış olduğunu gösterir. Parola ve kart bilgisi gibi hassas verilerde bu koruma zorunludur.",
+      "technical": [
+        "HTTPS varsayılan olarak 443 numaralı portu kullanır. HTTP protokolünün kendisi değişmez; TLS ile sarılmış halidir.",
+        "Sıra: önce TCP bağlantısı kurulur, ardından TLS el sıkışması yapılır. TLS 1.3'te el sıkışma tek gidiş-dönüşte (1-RTT) tamamlanabilir; TLS 1.2 genelde iki gidiş-dönüş gerektirir.",
+        "Anahtar değişimi asimetrik yöntemle yapılır (ör. ECDHE). Veri akışı ise hız için simetrik şifreleme ile korunur.",
+        "Sertifika X.509 formatındadır; alan adını, açık anahtarı ve CA imzasını içerir. Zincir, güvenilen bir kök CA'ya kadar doğrulanır.",
+        "Sertifika süresi dolmuşsa, alan adı eşleşmiyorsa ya da güvenilmeyen bir CA imzalamışsa tarayıcı uyarı verir.",
+        "HSTS (Strict-Transport-Security header'ı) tarayıcıya belirli bir süre yalnızca HTTPS kullanmasını söyler; HTTP üzerinden yapılan ilk istek riskini azaltır.",
+        "Sınır: HTTPS içeriği gizler, ama hedef alan adı klasik TLS'te (SNI alanında) görünür kalır. Bu da ağ sağlayıcısının hangi siteye gidildiğini görebileceği anlamına gelir.",
+        "Sık hata: sertifika doğrulamasını kapatmak (ör. 'güvenlik uyarısını yok say' ya da verify: false). Bu, ortadaki adam (MITM) saldırısına kapı açar."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "async function guvenliIstek() {\n  // https:// ile başlayan adres TLS üzerinden gider.\n  // Sertifika geçersizse istek hata ile reddedilir.\n  const yanit = await fetch('https://example.com/');\n  console.log(yanit.status);\n}\n\nguvenliIstek();",
+        "note": "Adres şemasının https olması yeterlidir; sertifika doğrulaması çalışma zamanı tarafından otomatik yapılır."
+      },
+      "interview": "Ben HTTPS'yi HTTP'nin TLS ile şifrelenmiş hali olarak anlatırım. TCP bağlantısı kurulduktan sonra TLS el sıkışması yapılır; sunucu bir sertifika sunar, istemci bunu güvenilir bir CA'ya kadar doğrular ve ortak bir anahtar üzerinde anlaşılır. Sonrasında veri simetrik şifreleme ile korunur. Önemli olan şifrelemenin yanında sunucunun kimliğinin de doğrulanmasıdır; yoksa bir saldırgan trafiği çözebilir. Eksi tarafı sertifika yönetimi ve el sıkışmanın getirdiği gecikmedir, ama TLS 1.3 bu gecikmeyi azaltır.",
+      "questions": [
+        { "q": "Şifreleme tek başına neden yeterli değil, sertifika neden gerekli?", "a": "Şifreleme gizliliği sağlar ama karşı tarafın kim olduğunu kanıtlamaz. Bağlandığınız sunucu bir saldırgan olabilir. Sertifika, sunucunun kimliğini güvenilen bir CA'nın imzasıyla doğrular ve şifreli bağlantının doğru sunucuya kurulduğunu garanti eder." },
+        { "q": "HSTS ne işe yarar?", "a": "Sunucu, HSTS header'ı ile tarayıcıya belirli bir süre yalnızca HTTPS kullanmasını söyler. Böylece kullanıcı adres çubuğuna http yazsa bile tarayıcı isteği HTTPS'e çevirir. Bu, ilk HTTP isteği üzerinden yapılabilecek saldırıların önüne geçer." }
+      ],
+      "related": ["http", "tcp-ve-udp", "https-zorunlulugu-ve-hsts", "content-security-policy"],
+      "quiz": [
+        { "q": "HTTPS'in HTTP'den temel farkı nedir?", "options": ["Yalnızca UDP üzerinden çalışıp TCP el sıkışmasını atlaması", "HTTP'nin farklı bir metot setini, ayrı bir port üzerinden kullanması", "HTTP trafiğinin TLS ile şifrelenmesi ve sunucunun doğrulanması", "Veriyi sıkıştırarak daha hızlı göndermesi ve önbelleği atlaması"], "answer": 2, "why": "HTTPS, HTTP'nin kendisini değiştirmez; TLS katmanı ile sarar. TLS gizlilik, bütünlük ve sunucu kimliği sağlar." },
+        { "q": "TLS 1.3'te tam el sıkışma normalde kaç gidiş-dönüşte tamamlanır?", "options": ["Üç gidiş-dönüş, her zaman", "Her veri paketinde ayrı el sıkışma", "Hiç gerekmez; sertifika tek başına yeterlidir", "Bir gidiş-dönüş (1-RTT)"], "answer": 3, "why": "TLS 1.3 el sıkışmayı tek gidiş-dönüşte tamamlar; TLS 1.2 ise genellikle iki gidiş-dönüş gerektirir. Sertifika doğrulaması yine yapılır." },
+        { "q": "Bir site giriş formunu HTTP üzerinden sunuyor. Doğrudan ortaya çıkan risk hangisidir?", "options": ["Parola gibi veriler ağ üzerinde okunabilir", "Sunucu otomatik olarak 443 portuna geçer", "Tarayıcı sertifika zincirini kontrol eder", "Sayfanın yüklenme süresi kısalır"], "answer": 0, "why": "HTTP trafiği şifrelenmez; aynı ağdaki biri gönderilen parolayı okuyabilir. Sertifika doğrulaması ve 443 portu yalnızca HTTPS ile ilgilidir." }
+      ]
+    },
+    {
+      "id": "http-metotlari",
+      "term": "HTTP metotları",
+      "aka": ["HTTP methods", "HTTP fiilleri"],
+      "level": "temel",
+      "card": "GET okur, POST yeni kaynak oluşturur, PUT tam güncelleme, PATCH kısmi güncelleme, DELETE siler. GET, PUT ve DELETE idempotent'tir; POST ise değildir.",
+      "analogy": "Bir kütüphane kaydı gibidir: GET kitabın bilgisini okumak, POST yeni bir kitap eklenmesi için form vermek, PUT kaydın tamamını baştan yazdırmak, PATCH sadece birkaç alanı düzelttirmek, DELETE ise kitabı raftan kaldırtmaktır.",
+      "explain": "HTTP metotları, istemcinin sunucudan ne yapmasını istediğini belirten fiillerdir. En yaygınları GET (veri okumak), POST (yeni kaynak oluşturmak), PUT ve PATCH (güncellemek) ve DELETE (silmek) metotlarıdır. Bu fiiller REST tasarımının temelidir: adres kaynağı, metot ise işlemi belirtir.\n\nDoğru metodu seçmek sadece düzen için değil, güvenlik ve güvenilirlik için de önemlidir. Tarayıcılar, önbellekler ve ağ cihazları bazı metotların güvenli olduğunu varsayarak davranır. Bu yüzden yan etkisi olan bir işlemi GET ile yapmak ciddi sorunlara yol açabilir.\n\nBir diğer kavram idempotent olmaktır: aynı isteğin tekrarlanması sunucudaki sonucu değiştirmez. Ağ hatasında istemci yanıtı alamazsa isteği tekrar gönderebilir; idempotent metotlarda bu güvenlidir.",
+      "technical": [
+        "Güvenli (safe) metotlar: GET, HEAD, OPTIONS. Sunucudaki durumu değiştirmemesi beklenir.",
+        "İdempotent metotlar: GET, HEAD, PUT, DELETE, OPTIONS. POST idempotent değildir. PATCH'in idempotent olması gerekmez.",
+        "PUT, kaynağın tamamını gönderilen gövdeyle değiştirir (kaynak yoksa oluşturabilir). PATCH ise yalnızca belirtilen alanları günceller.",
+        "POST genellikle yeni kaynak oluşturur; başarılı olduğunda 201 Created ve yeni kaynağın adresini içeren Location header'ı döner.",
+        "DELETE başarılı olduğunda çoğunlukla 204 No Content (gövdesiz) döner.",
+        "HEAD, GET ile aynıdır ama gövde dönmez; yalnızca header'lar gelir. Kaynağın varlığını ya da boyutunu kontrol etmek için kullanılır.",
+        "OPTIONS, hedefin hangi metotları desteklediğini sorgular. Tarayıcılar CORS ön kontrolünde (preflight) bunu kendileri gönderir.",
+        "Sık hata: GET ile veri silmek ya da değiştirmek (ör. /sil?id=5). Önbellek, link önizleme botları ya da yanlışlıkla tekrar açılan bir sekme aynı işlemi tekrarlayabilir.",
+        "Sunucu bir metodu desteklemiyorsa 405 Method Not Allowed döner."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Yeni kullanıcı oluştur: sunucuda yeni bir kayıt açılır\nawait fetch('https://api.example.com/users', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ ad: 'Ayşe' }),\n});\n\n// Kullanıcıyı sil: aynı istek tekrarlansa da sunucudaki durum değişmez\nawait fetch('https://api.example.com/users/42', { method: 'DELETE' });",
+        "note": "POST yeni kayıt oluşturur, DELETE ise var olan kaydı siler; metot seçimi isteğin anlamını belirler."
+      },
+      "interview": "Ben HTTP metotlarını sunucuya verilen fiiller olarak anlatırım: GET okur, POST oluşturur, PUT ve PATCH günceller, DELETE siler. REST tasarımında adres kaynağı, metot ise işlemi belirtir. Önemli bir kavram idempotency'dir: GET, PUT ve DELETE tekrarlandığında sonuç değişmez, POST ise değişebilir. Bu ayrım, ağ hatalarında yeniden denemeyi güvenli kılar. Pratikte ödeme gibi işlemlerde POST'un tekrarını önlemek için Idempotency-Key kullanılır. Eksi tarafı, yanlış metot seçimi (ör. GET ile silme) hem güvenlik hem önbellekleme sorunlarına yol açar.",
+      "questions": [
+        { "q": "Idempotent ne demektir ve neden önemlidir?", "a": "Bir isteğin bir ya da birden çok kez gönderilmesinin sunucudaki sonucu değiştirmemesi demektir. Ağ hatasında istemci yanıt alamazsa isteği güvenle tekrarlayabilir. POST için bu garanti yoktur, bu yüzden ödeme gibi işlemlerde ayrı bir anahtar kullanılır." },
+        { "q": "PUT ile PATCH arasındaki fark nedir?", "a": "PUT kaynağın tam temsilini gönderir ve kaynağın tamamını değiştirir; gönderilmeyen alanlar sıfırlanabilir. PATCH yalnızca değişecek alanları taşır. Kısmi güncellemelerde genellikle PATCH tercih edilir." },
+        { "q": "Neden GET ile silme işlemi yapılmamalı?", "a": "GET güvenli kabul edilir; tarayıcılar, önbellekler ve link önizleme botları GET isteklerini kendiliğinden tekrarlayabilir. Silme gibi yan etkisi olan işlemler bu yüzden yanlışlıkla tetiklenebilir. Silme işlemi DELETE ile yapılmalıdır." }
+      ],
+      "related": ["rest", "i-dempotency", "http-durum-kodlari", "http"],
+      "quiz": [
+        { "q": "Hangi HTTP metodu kaynağı gönderilen gövdeyle tamamen değiştirir ve kaynak yoksa oluşturabilir?", "options": ["PATCH", "PUT", "POST", "GET"], "answer": 1, "why": "PUT tam değiştirme yapar. PATCH yalnızca belirtilen alanları günceller, POST ise genellikle yeni kaynak oluşturur." },
+        { "q": "POST metodunun idempotent olmamasının pratik sonucu nedir?", "options": ["POST yalnızca 204 No Content yanıtı döner", "POST isteği yalnızca güvenli bağlantıda gönderilebilir", "Aynı POST iki kez gönderilirse iki kayıt oluşabilir", "Sunucu POST isteğini önbelleğe alır ve tekrar işlemez"], "answer": 2, "why": "İdempotent metotta aynı isteğin tekrarı sonucu değiştirmez. POST için bu garanti yoktur, bu yüzden tekrar gönderimde çift kayıt riski vardır." },
+        { "q": "Bir sipariş oluşturma isteği zaman aşımına uğradı ve yanıt alınamadı. İstemci isteği tekrar göndermek istiyor. Hangisi doğrudur?", "options": ["POST güvenli olduğu için tekrar göndermek sorun yaratmaz", "Tekrar gönderimde HTTP sunucusu eski isteği kendiliğinden siler", "Zaman aşımı olduğu için yeniden gönderim HTTP'de yasaktır", "POST idempotent olmadığından tekrar göndermek iki sipariş açabilir"], "answer": 3, "why": "Yanıt alınamadığında sunucunun isteği işleyip işlemediği belli değildir. Idempotency anahtarı gibi bir mekanizma olmadan POST'u tekrarlamak çift kayda yol açabilir." }
+      ]
+    },
+    {
+      "id": "http-durum-kodlari",
+      "term": "HTTP durum kodları",
+      "aka": ["HTTP status codes"],
+      "level": "temel",
+      "card": "Sunucunun yanıtın sonucunu özetleyen üç haneli koddur: 2xx başarı, 3xx yönlendirme, 4xx istemci hatası, 5xx sunucu hatası. Örn. 200, 201, 301, 404, 500.",
+      "analogy": "Trafik levhaları gibidir: yeşil (2xx) geçebilirsiniz, yön tabelası (3xx) başka yola gitmeniz gerektiğini söyler, yasak levhası (4xx) sizin hatanızdır, arıza uyarısı (5xx) yolun kendi tarafındaki sorunu gösterir.",
+      "explain": "Her HTTP yanıtı üç haneli bir durum kodu ile başlar. Bu kod, isteğin ne olduğunu kısaca anlatır. Tarayıcılar, istemci kütüphaneleri ve önbellekler bu koda bakarak kendi davranışını belirler. Bu yüzden doğru kodu seçmek, hem geliştirici hem de kullanıcı için önemlidir.\n\nKodun ilk rakamı sınıfı belirtir. 2xx işlemin başarılı olduğunu, 3xx kaynağın başka bir yerde olduğunu, 4xx isteği gönderenin bir hata yaptığını, 5xx ise sunucunun hata verdiğini gösterir. Kodun geri kalanı bu sınıf içinde daha ayrıntılı bir anlam taşır.\n\nÖrneğin 401 ile 403 karıştırılmamalıdır: 401 kimliğinizin doğrulanmadığını, 403 ise kimliğinizin bilindiğini ama yetkinizin olmadığını söyler. Bu ayrım, istemcinin giriş ekranına mı yoksa 'erişim yok' mesajına mı yönleneceğini belirler.",
+      "technical": [
+        "2xx başarı: 200 OK, 201 Created (yeni kayıt), 204 No Content (gövde yok).",
+        "3xx yönlendirme: 301 kalıcı yönlendirme, 302 ve 307 geçici yönlendirme, 304 Not Modified (önbellekteki kopya geçerli).",
+        "4xx istemci hatası: 400 Bad Request, 401 Unauthorized (kimlik doğrulanmamış), 403 Forbidden (yetki yok), 404 Not Found, 409 Conflict, 422 (işlenemeyen içerik), 429 Too Many Requests (hız sınırı aşıldı).",
+        "5xx sunucu hatası: 500 Internal Server Error, 502 Bad Gateway (arkadaki servisten geçersiz yanıt), 503 Service Unavailable (geçici kullanılamazlık), 504 Gateway Timeout (arkadaki servis zamanında yanıt vermedi).",
+        "401 ile 403 farkı: 401 'kim olduğun belli değil' demektir ve genelde kimlik bilgisi istenir; 403 'kim olduğunu biliyoruz, bu işe yetkin yok' demektir.",
+        "Durum kodu gövdeden bağımsızdır; gövdede hata açıklaması da bulunabilir, ama kod asıl sinyaldir.",
+        "Sık hata: her sonucu 200 ile döndürüp hatayı gövdeye yazmak. Önbellekler, istemci kütüphaneleri ve izleme araçları bu durumda hatayı göremez.",
+        "Sık hata: sunucu hatasını 4xx ile, istemci hatasını 5xx ile döndürmek. Bu, sorumluluğu yanlış tarafa yükler."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const express = require('express');\nconst app = express();\n\napp.get('/urunler/:id', (req, res) => {\n  const urun = null; // veritabanında bulunamadı varsayalım\n  if (!urun) {\n    return res.status(404).json({ hata: 'Ürün bulunamadı' });\n  }\n  res.status(200).json(urun);\n});\n\napp.listen(3000);",
+        "note": "Kayıt bulunamazsa 404, bulunursa 200 döndüren küçük bir Express rotası."
+      },
+      "interview": "Ben durum kodunu, sunucunun isteğin sonucunu üç haneli bir sayıyla özetlemesi olarak anlatırım. 2xx başarı, 3xx yönlendirme, 4xx istemci hatası, 5xx sunucu hatası demektir. Doğru kod seçmek, istemcinin ne yapacağını belirler: 401 ile giriş istenir, 429 ile bekleyip yeniden denenir. Pratikte en sık 200, 201, 400, 401, 403, 404 ve 500 ile çalışırım. Önemli bir ayrım 401 ile 403 arasındaki farktır. Eksi tarafı, her hatayı 200 ile dönmenin hem istemciyi hem de izleme araçlarını yanıltmasıdır.",
+      "questions": [
+        { "q": "401 ile 403 arasındaki fark nedir?", "a": "401 Unauthorized, isteğin kimlik doğrulamasının yapılmadığını ya da geçersiz olduğunu belirtir. 403 Forbidden ise kimliğin tanındığını ama o kaynağa erişim yetkisi olmadığını belirtir. Yani biri kimlik sorunu, diğeri yetki sorunudur." },
+        { "q": "301 ile 302 arasındaki fark nedir?", "a": "301 kalıcı yönlendirmedir; tarayıcılar ve arama motorları yeni adresi kalıcı kabul eder ve önbelleğe alabilir. 302 geçici yönlendirmedir, eski adres geçerliliğini korur. Kalıcı bir taşıma için 301, geçici bakım ya da test yönlendirmesi için 302 kullanılır." },
+        { "q": "502 ve 504 ne anlama gelir?", "a": "Her ikisi de bir gateway ya da ters vekil (reverse proxy) ile arkadaki uygulama arasında sorun olduğunu gösterir. 502 arkadaki servisten geçersiz yanıt alındığını, 504 ise servisin zamanında yanıt vermediğini belirtir. Loglarda bu ayrım sorunun hangi katmanda olduğunu gösterir." }
+      ],
+      "related": ["http", "http-metotlari", "reverse-proxy", "rate-limiting"],
+      "quiz": [
+        { "q": "401 Unauthorized ile 403 Forbidden arasındaki temel fark nedir?", "options": ["401 kimliğin doğrulanmadığını, 403 yetkinin olmadığını gösterir", "401 sunucu tarafında bir hatadır, 403 ise istemci tarafında bir hatadır", "401 kaynağın silindiğini, 403 kaynağın bulunamadığını gösterir", "İkisi aynı anlama gelir; sadece farklı sunucular döndürür"], "answer": 0, "why": "401 kimlik bilgisinin eksik ya da geçersiz olduğunu, 403 ise kimliğin tanındığını ama erişim izninin bulunmadığını belirtir." },
+        { "q": "502 Bad Gateway ve 504 Gateway Timeout hangi durumu anlatır?", "options": ["Her ikisi de istemcinin hatalı istek gönderdiğini gösterir", "502 arkadaki servisten geçersiz yanıt, 504 zaman aşımını gösterir", "502 kalıcı yönlendirmeyi, 504 geçici yönlendirmeyi gösterir", "502 kimlik doğrulama hatası, 504 hız sınırı aşımını gösterir"], "answer": 1, "why": "Her ikisi de bir ara katmanın (proxy, yük dengeleyici) arkasındaki servisle ilgilidir. 502 geçersiz yanıtı, 504 ise yanıtın zamanında gelmediğini gösterir." },
+        { "q": "Bir API çok fazla istek alınca '429 Too Many Requests' dönüyor. İstemci ne yapmalı?", "options": ["Kimlik bilgilerini değiştirip hemen aynı isteği tekrar denemek", "İsteği hemen aynı hızda, beklemeden tekrar göndermek", "Bekleyip istek hızını azaltmak, varsa Retry-After değerine uymak", "Bunu 500 Internal Server Error sayıp sunucu onarımını beklemek"], "answer": 2, "why": "429 hız sınırının aşıldığını söyler. İstemci bekleyip istek hızını düşürmeli; sunucu Retry-After ile ne kadar bekleneceğini belirtebilir." }
+      ]
+    },
+    {
+      "id": "http-header-lari",
+      "term": "HTTP header'ları",
+      "aka": ["HTTP headers", "HTTP başlıkları"],
+      "level": "temel",
+      "card": "İstek ve yanıtın meta verisini taşıyan anahtar-değer çiftleridir. Content-Type gövdenin türünü, Authorization kimliği, Cache-Control önbellek kuralını belirtir.",
+      "analogy": "Bir kargo paketinin dış etiketine benzer: içinde ne olduğu (Content-Type), kime ait olduğu (Host), hangi yetkiyle gönderildiği (Authorization) ve ne kadar saklanabileceği (Cache-Control) etikette yazar. Paketi açmadan bunları okursunuz.",
+      "explain": "Bir HTTP mesajı iki kısımdan oluşur: header'lar ve gövde (body). Header'lar, gövdenin ne olduğunu, kimin gönderdiğini, nasıl işlenmesi gerektiğini anlatan kısa bilgilerdir. Gövde veriyi taşırken header'lar o verinin nasıl okunacağını söyler.\n\nHeader'lar hem istekte hem yanıtta bulunur. İstekte tarayıcı Accept ile hangi formatları kabul ettiğini, Cookie ile oturum bilgisini bildirir. Yanıtta sunucu Content-Type ile formatı, Set-Cookie ile yeni bir cookie'yi, Cache-Control ile önbellek davranışını belirtir.\n\nHeader'lar büyük-küçük harf duyarsızdır ve birçoğunu tarayıcı kendisi yönetir. Ancak yazılım geliştirirken her header'ın ne işe yaradığını bilmek, hataları ayıklamayı çok kolaylaştırır.",
+      "technical": [
+        "Biçim: 'Ad: değer' satırları. Ad kısmı büyük-küçük harf duyarsızdır; HTTP/2 ve HTTP/3'te adlar küçük harfle gönderilir.",
+        "İstek header'ları: Host (hangi sitenin istendiği; HTTP/1.1'de zorunlu), Accept, User-Agent, Authorization, Cookie, Content-Type.",
+        "Yanıt header'ları: Content-Type, Set-Cookie, Cache-Control, Location (yönlendirmede hedef adres), ETag (kaynak sürümü).",
+        "Authorization, 'Bearer <token>' ya da 'Basic <base64>' biçiminde gelir. Basic, base64 kodlamasıdır; şifreleme değildir, bu yüzden HTTPS şarttır.",
+        "Content-Type, gövdenin formatını belirtir (application/json, text/html; charset=utf-8). Sunucu gelen gövdeyi bu değere göre ayrıştırır.",
+        "Cache-Control, max-age (süre), no-store (hiç saklama) ve no-cache (kullanmadan önce yeniden doğrula) gibi direktiflerle önbelleği yönetir.",
+        "Özel header'lar için eskiden X- önek kullanılırdı; bu uygulama artık önerilmez (RFC 6648). Ad seçimi açık ve anlamlı olmalıdır.",
+        "Sınır: sunucular ve proxy'ler toplam header boyutuna limit koyar. Büyük veri header'a değil gövdeye konmalıdır.",
+        "Sık hata: Authorization ya da Cookie gibi hassas header'ları loglara yazmak."
+      ],
+      "example": {
+        "lang": "http",
+        "code": "POST /api/siparisler HTTP/1.1\nHost: api.example.com\nContent-Type: application/json\nAuthorization: Bearer eyJhbGciOi...\nAccept: application/json\n\n{\"urunId\": 7, \"adet\": 2}",
+        "note": "Header'lar gövdeden boş bir satırla ayrılır; Content-Type gövdenin JSON olduğunu, Authorization kimliği taşır."
+      },
+      "interview": "Ben HTTP header'larını, isteğin ve yanıtın meta verisini taşıyan anahtar-değer çiftleri olarak anlatırım. Gövdeden ayrı gider ve işlemin nasıl yorumlanacağını belirler. Content-Type gövdenin formatını, Authorization kimliği, Cache-Control önbellek davranışını anlatır. Header adları büyük-küçük harf duyarsızdır ve birçoğunu tarayıcı yönetir. Dikkat edilmesi gereken nokta, Authorization gibi hassas header'ların loglanmamasıdır. Eksi tarafı, boyut sınırları olduğu için büyük veriyi header'a koymanın uygun olmamasıdır.",
+      "questions": [
+        { "q": "Content-Type ile Accept arasındaki fark nedir?", "a": "Content-Type gönderilen gövdenin formatını anlatır. Accept ise istemcinin kabul edeceği yanıt formatlarını belirtir. Örneğin istemci Accept: application/json gönderirse sunucu JSON döndürmeyi tercih eder." },
+        { "q": "Authorization header'ı neden HTTPS ile birlikte kullanılmalı?", "a": "Bearer token ya da Basic kimlik bilgisi header'da gider. Basic, base64 kodlamasıdır ve şifreleme değildir. HTTP üzerinden gönderilirse ağda dinleyen biri bu bilgiyi okuyabilir. HTTPS, header'ları da TLS ile şifreleyerek bunu önler." },
+        { "q": "Cache-Control ne işe yarar?", "a": "Tarayıcı ve ara önbelleklerin bir yanıtı ne kadar ve nasıl saklayacağını belirler. max-age ile süre verilir, no-store ile hiç saklanmaz, no-cache ise her kullanımdan önce yeniden doğrulama ister. Doğru ayar gereksiz istekleri azaltır." }
+      ],
+      "related": ["cookie", "https-ve-tls", "tarayici-onbellegi-ve-cache-control", "jwt"],
+      "quiz": [
+        { "q": "Hangi header gövdenin türünü (ör. application/json) belirtir?", "options": ["Host", "Cache-Control", "Authorization", "Content-Type"], "answer": 3, "why": "Content-Type gövdenin formatını taşır. Authorization kimliği, Host hedef siteyi, Cache-Control ise önbellek kuralını belirtir." },
+        { "q": "Basic kimlik doğrulamada Authorization değeri hakkında hangisi doğrudur?", "options": ["Base64 yalnızca kodlamadır, şifreleme değildir; bu yüzden HTTPS şarttır", "Bearer token ile aynı biçimdedir ve sunucuya yalnızca hash gider", "Yalnızca sunucunun yanıt header'ında gelir ve istekte kullanılmaz", "Parola şifrelenmiş olduğu için HTTP üzerinde de güvenle taşınır"], "answer": 0, "why": "Base64 okunabilir değeri kodlar ama korumaz. Bu yüzden Basic kimlik bilgisi ancak HTTPS üzerinden güvenle taşınır." },
+        { "q": "Bir statik dosyanın tarayıcıda bir gün boyunca önbellekte tutulmasını istiyorsunuz. Hangi yanıt header'ı bunu doğrudan belirtir?", "options": ["Authorization: Bearer abc (kimlik doğrulama için)", "Cache-Control: max-age=86400", "Host: ornek.com (hedef sunucu adı)", "Accept-Language: tr (tercih edilen dil)"], "answer": 1, "why": "Cache-Control, önbellek kuralını taşır; max-age saniye cinsinden süreyi verir. 86400 saniye bir gündür." }
+      ]
+    },
+    {
+      "id": "url-yapisi",
+      "term": "URL yapısı",
+      "aka": ["Uniform Resource Locator"],
+      "level": "temel",
+      "card": "URL, bir kaynağın adresidir: şema://host:port/yol?sorgu#parça. Sunucuya sadece şema, host, port, yol ve sorgu gider; parça (#) tarayıcıda kalır.",
+      "analogy": "Bir ev adresi gibidir: ülke ve şehir (host), mahalle ve sokak (yol), daire içindeki oda ya da not (sorgu ve parça). Adresin her parçası, mektubun doğru yere ulaşması için ayrı bir anlam taşır.",
+      "explain": "Her web kaynağının bir adresi vardır ve buna URL denir. Adres tarayıcı çubuğunda göründüğü gibi bir sırayla yazılır: önce hangi protokolün kullanılacağı (https), sonra sunucunun adı (host), varsa port, kaynağın yolu, ardından sorgu parametreleri ve son olarak parça (fragment) gelir.\n\nAdresin her bölümü farklı bir amaca hizmet eder. Host ve port sunucuyu bulmaya, yol hangi kaynağın istendiğini belirtmeye yarar. Sorgu (?renk=mavi) filtre ya da arama gibi ek bilgileri taşır. Parça (#yorumlar) ise sayfa içinde bir bölüme gitmek için kullanılır ve sunucuya hiç gönderilmez.\n\nBir sayfanın adresi, sadece bir yazı değil, o sayfanın kimliğidir. Bu yüzden paylaşılabilir, yer imine eklenebilir ve REST API'lerde kaynak tanımlamak için kullanılır.",
+      "technical": [
+        "Genel biçim: şema://[kullanıcı[:parola]@]host[:port][/yol][?sorgu][#parça]",
+        "Şema (scheme): https, http, mailto gibi protokolü belirtir. Büyük-küçük harf duyarsızdır; tarayıcılar genelde küçük harfe çevirir.",
+        "Varsayılan portlar: https için 443, http için 80. Bu portlar yazılmazsa tarayıcı varsayılanı kullanır.",
+        "Parça (fragment, #) sunucuya gönderilmez; sadece tarayıcı sayfa içinde kaydırma yapmak için kullanır.",
+        "Sorgu (query) anahtar=değer çiftleriyle yazılır ve birden çok parametre & ile ayrılır. Sorgu içinde özel karakterler yüzde kodlaması (percent-encoding) ile yazılır (ör. boşluk %20).",
+        "Yol (path) büyük-küçük harfe duyarlıdır: /Urunler ile /urunler farklı kaynaklar olabilir. Host kısmı ise büyük-küçük harf duyarsızdır.",
+        "Sık hata: parola ya da token'ı URL'e koymak. URL'ler tarayıcı geçmişine, sunucu loglarına ve proxy kayıtlarına yazılabilir.",
+        "Göreli adresler (ör. /login ya da ../resim.png) temel adrese göre çözümlenir; istemci ve sunucu tarafında bu çözümleme sık kullanılır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const url = new URL('https://shop.example.com:443/urunler/42?renk=mavi&beden=M#yorumlar');\n\nconsole.log(url.protocol); // 'https:'\nconsole.log(url.hostname); // 'shop.example.com'\nconsole.log(url.port); // '' (https için 443 varsayılan olduğu için boş)\nconsole.log(url.pathname); // '/urunler/42'\nconsole.log(url.searchParams.get('renk')); // 'mavi'\nconsole.log(url.hash); // '#yorumlar'",
+        "note": "URL sınıfı adresi parçalara ayırır; sorgu parametrelerini searchParams ile okumak güvenli bir yoldur."
+      },
+      "interview": "Ben URL'yi şema, host, port, yol, sorgu ve parça olmak üzere bileşenlere ayırarak anlatırım. Tarayıcı bu bileşenlerden sunucuya sadece şemayı, hostu, portu, yolu ve sorguyu gönderir; parça istemcide kalır. Host ve port DNS ve TCP bağlantısını, yol ise REST'te kaynağı belirler. Sorgu parametreleri filtreleme ve sayfalama için kullanılır, ama hassas veriler buraya konmaz çünkü loglarda görünebilir. Eksi tarafı, uzun ve karmaşık sorguların okunmasının ve önbelleklenmesinin zorlaşmasıdır.",
+      "questions": [
+        { "q": "URL'de parça (#) kısmı neden sunucuya gönderilmez?", "a": "Parça, sayfa içindeki bir bölümü işaret eder ve tarayıcının kendi kaydırma davranışı için kullanılır. Sunucunun bilmesi gereken bir şey değildir. Bu yüzden istek satırına eklenmez ve sunucu loglarında görünmez." },
+        { "q": "Sorgu parametrelerinde hassas bilgi neden taşınmamalı?", "a": "URL tarayıcı geçmişinde, yer imlerinde, proxy ve sunucu loglarında kayıt altına alınabilir. Parola ya da token gibi bilgiler bu kayıtlarda açığa çıkar. Bu tür veriler gövdede ya da header'da taşınmalıdır." }
+      ],
+      "related": ["http", "dns", "rest", "kaynak-ve-endpoint-tasarimi"],
+      "quiz": [
+        { "q": "https://ornek.com/urunler?sayfa=2#yorumlar adresinde '#yorumlar' kısmı neyi temsil eder?", "options": ["Bağlantının kullanacağı port numarasını ve güvenlik düzeyini", "Sunucuya gönderilen bir sorgu parametresini, ör. sayfa numarasını", "Sayfa içinde bir bölüme işaret eden, sunucuya gitmeyen parça", "Alan adına bağlı bir alt domaini, ör. blog kısmını"], "answer": 2, "why": "Bu kısım fragment (parça) bölümüdür. Tarayıcı bu bölüme kaydırır, ama sunucuya gönderilmez." },
+        { "q": "Bir URL'nin hangi bileşeni sunucuya gönderilmez?", "options": ["Host (alan adı)", "Yol (path, /urun)", "Sorgu (query, ?q=)", "Parça (fragment, #)"], "answer": 3, "why": "Tarayıcı fragment kısmını sunucuya iletmez. Yol, sorgu ve host ise istek satırında ve header'larda sunucuya gider." },
+        { "q": "Bir arama sayfasında '?q=' parametresi kullanıcı girdisini doğrudan taşıyor. Hangisi doğru yaklaşımdır?", "options": ["Sunucuda doğrulamak, URL için kodlamak ve gerekirse sınırlamak", "Parametreyi parça (#) içine taşıyarak sunucudan gizlemek ve tarayıcıya bırakmak", "Parametre adını büyük harfle yazarak güvenli hale getirmek", "Parametreyi sunucuda doğrulamadan olduğu gibi kullanmak"], "answer": 0, "why": "URL'den gelen her girdi kötü niyetli olabilir. Sunucuda doğrulama ve uygun kodlama, enjeksiyon riskini azaltır; fragment ise güvenlik sağlamaz." }
+      ]
+    },
+    {
+      "id": "cookie",
+      "term": "Cookie",
+      "aka": ["HTTP cookie", "Çerez"],
+      "level": "orta",
+      "card": "Sunucunun Set-Cookie header'ıyla tarayıcıya bıraktığı küçük veri parçasıdır. Tarayıcı, eşleşen sonraki isteklerde bunu Cookie header'ında otomatik geri gönderir.",
+      "analogy": "Bir eğlence parkındaki kol bandına benzer: girişte bir kez takılır, her girişinizde görevli bandı görüp sizi tanır. Bandın kendisi size ait bilgi taşımaz, sadece sizi tanımlayan bir kimlik taşır.",
+      "explain": "HTTP stateless olduğu için sunucu bir sonraki isteğin kimden geldiğini kendiliğinden bilmez. Cookie, bu soruna pratik bir çözümdür: sunucu bir yanıtta Set-Cookie header'ı ile küçük bir veri gönderir, tarayıcı bunu saklar ve sonraki isteklerde Cookie header'ında geri yollar.\n\nCookie'lerin bir ömrü ve kapsamı vardır. Expires ya da Max-Age ile ne kadar süre saklanacağı, Domain ve Path ile hangi isteklerde gönderileceği belirlenir. Güvenlik için HttpOnly (JavaScript erişimini engeller), Secure (sadece HTTPS) ve SameSite (çapraz site isteklerde gönderimi sınırlar) gibi özellikler kullanılır.\n\nOturum açma sistemlerinde genellikle cookie içinde kullanıcının kendisi değil, sunucuda tutulan oturumun rastgele bir kimliği bulunur. Cookie'nin güvenliği bu nedenle çok önemlidir.",
+      "technical": [
+        "Yazma: sunucu 'Set-Cookie: oturum=abc123; HttpOnly; Secure; SameSite=Lax; Path=/' gibi bir header gönderir. Okuma: tarayıcı 'Cookie: oturum=abc123' header'ı ile geri yollar.",
+        "Max-Age (saniye) ve Expires, kalıcılık süresini belirler. İkisi de yoksa cookie oturum (session) cookie'sidir ve tarayıcı kapanınca silinir.",
+        "HttpOnly, cookie'nin JavaScript (document.cookie) ile okunmasını engeller. XSS saldırısında çalınma riskini azaltır.",
+        "Secure, cookie'nin sadece HTTPS üzerinden gönderilmesini sağlar.",
+        "SameSite (Strict, Lax, None) çapraz site isteklerde gönderimi sınırlar ve CSRF riskini azaltır. None kullanılıyorsa Secure da gerekir.",
+        "Domain ve Path kapsamı belirler. Domain belirtilmezse cookie yalnızca o host için geçerlidir.",
+        "Tarayıcılar cookie boyutuna sınır koyar; genellikle cookie başına yaklaşık 4 KB civarında bir limit uygulanır. Büyük veri cookie'ye değil sunucuda tutulmalıdır.",
+        "Sık hata: hassas bilgiyi (parola, kart numarası) cookie'de tutmak. Cookie kullanıcıda ve ağda taşınır; sunucu tarafındaki oturum kimliği yeterlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const express = require('express');\nconst app = express();\n\napp.post('/giris', (req, res) => {\n  // Kullanıcı doğrulandıktan sonra oturum kimliği cookie olarak gönderilir\n  res.cookie('oturum', 'rastgele-oturum-kimligi', {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'lax',\n    maxAge: 60 * 60 * 1000,\n  });\n  res.status(200).json({ ok: true });\n});\n\napp.listen(3000);",
+        "note": "Express'te res.cookie ile güvenlik bayraklı bir cookie gönderilir; maxAge milisaniye cinsindendir."
+      },
+      "interview": "Ben cookie'yi, HTTP'nin stateless yapısına karşı sunucunun tarayıcıya bıraktığı küçük bir bilgi olarak anlatırım. Sunucu Set-Cookie ile gönderir, tarayıcı eşleşen isteklerde Cookie header'ı ile geri yollar. Güvenlik için HttpOnly, Secure ve SameSite bayraklarını birlikte kullanırım. Oturum cookie'sinde genellikle kullanıcı verisi değil, sunucudaki oturumun kimliği tutulur. Eksi tarafı, cookie'nin her istekle gönderilmesi ve CSRF gibi riskler taşımasıdır; bu yüzden SameSite önemlidir.",
+      "questions": [
+        { "q": "HttpOnly ve Secure bayrakları ne işe yarar?", "a": "HttpOnly cookie'nin JavaScript tarafından okunmasını engeller, böylece XSS ile çalınma riski azalır. Secure ise cookie'nin yalnızca HTTPS üzerinden gönderilmesini sağlar, ağda düz metin olarak sızmasını önler." },
+        { "q": "SameSite ne işe yarar?", "a": "SameSite, tarayıcının cookie'yi çapraz site isteklerinde ne zaman göndereceğini belirler. Lax ve Strict, başka sitelerden gelen otomatik isteklerde cookie'yi sınırlayarak CSRF saldırılarını zorlaştırır. None ise her durumda göndermek demektir ve Secure ile birlikte kullanılmalıdır." }
+      ],
+      "related": ["session-tabanli-auth", "csrf", "xss", "http-header-lari"],
+      "quiz": [
+        { "q": "Sunucu bir cookie'yi tarayıcıya hangi header ile bırakır?", "options": ["Cookie (istek başlığı)", "Set-Cookie (yanıt başlığı)", "Host (istenen alan adı)", "Location (yönlendirme adresi)"], "answer": 1, "why": "Set-Cookie yanıt header'ı tarayıcıya cookie bırakır. Cookie ise tarayıcının sonraki isteklerde sunucuya geri gönderdiği header'dır." },
+        { "q": "HttpOnly özelliği neyi engeller?", "options": ["Cookie'nin farklı bir alan adına gönderilmesini", "Cookie'nin yalnızca HTTP üzerinden gönderilmesini", "Cookie'nin JavaScript ile okunmasını (document.cookie)", "Cookie’nin süresinin otomatik olarak uzamasını"], "answer": 2, "why": "HttpOnly, cookie'nin document.cookie ile okunmasını engeller ve XSS saldırısında çalınma riskini azaltır. HTTP ile gönderimi Secure özelliği belirler." },
+        { "q": "Oturum cookie'sinin tarayıcı kapanınca silinmesini istiyorsunuz. Hangi ayar bunu sağlar?", "options": ["Secure bayrağının eklenmesi, yalnızca HTTPS’te gönderilmesi", "HttpOnly bayrağının eklenmesi, JavaScript’in okumasını engellemesi", "Path=/ değerinin verilmesi, tüm sitede geçerli olması", "Max-Age ve Expires verilmemesi"], "answer": 3, "why": "Max-Age ve Expires yoksa cookie oturum cookie'si olur ve tarayıcı kapanınca silinir. Diğer bayraklar kalıcılık süresini değiştirmez." }
+      ]
+    },
+    {
+      "id": "tarayici-nasil-sayfa-cizer",
+      "term": "Tarayıcı nasıl sayfa çizer",
+      "aka": ["Critical rendering path", "Kritik render yolu"],
+      "level": "orta",
+      "card": "Tarayıcı HTML'den DOM, CSS'ten CSSOM üretir; ikisini birleştirip layout (yerleşim), paint (boyama) ve composite (katmanları birleştirme) adımlarıyla ekrana çizer.",
+      "analogy": "Bir ev inşası gibidir: önce planı (HTML) okunur, sonra boya ve dekor kurallarıyla (CSS) birlikte her odanın yeri hesaplanır, ardından duvarlar boyanır ve parçalar birleştirilir. Plan değişirse adımların bazıları baştan yapılır.",
+      "explain": "Tarayıcı bir sayfayı aldığında, bunu tek seferde değil parça parça işler. HTML, baştan sona okunur ve her etiket bir düğüm olarak DOM ağacına eklenir. CSS dosyaları ayrı bir ağaca, CSSOM'a dönüşür. Bu iki ağaç birleşince yalnızca görünür olan öğeleri içeren render ağacı oluşur.\n\nSonraki adımda her öğenin ekranda nerede ve ne boyutta olacağı hesaplanır; buna layout (yerleşim) denir. Ardından pikseller boyanır (paint) ve farklı katmanlar GPU tarafından birleştirilip ekrana gönderilir (composite).\n\nJavaScript bu süreci değiştirebilir. Sayfa yüklenirken çalışan bir script, HTML ayrıştırmasını durdurabilir ve CSS'in beklenmesi gerekebilir. Bu yüzden script yükleme stratejisi performansı doğrudan etkiler.",
+      "technical": [
+        "Sıra: HTML baytları, karakterler, token'lar, DOM. CSS ayrıca CSSOM olur. DOM + CSSOM = render ağacı (yalnızca görünen öğeler).",
+        "Layout: her öğenin koordinatı ve boyutu hesaplanır. Bir değişiklik geometriyi etkiliyorsa layout (reflow) yeniden yapılır ve pahalıdır.",
+        "Paint: öğeler piksellere dönüştürülür. Sadece renk gibi görsel değişiklikler yalnızca repaint gerektirir; layout'tan daha ucuzdur.",
+        "Composite: katmanlar GPU'da birleştirilir. transform ve opacity değişiklikleri çoğu zaman layout ve paint'i atlayıp yalnızca composite gerektirir.",
+        "Varsayılan olarak <script> etiketi HTML ayrıştırmasını durdurur. defer, scriptin HTML bittikten sonra sırayla çalışmasını; async ise indirilir indirilmez çalışmasını sağlar.",
+        "CSS, render engelleyicidir: CSSOM hazır olmadan tarayıcı çizim yapmaz. Bu yüzden kritik CSS erken yüklenmelidir.",
+        "Ön tarayıcı (preload scanner) HTML'de ileride gerekecek kaynakları önceden indirmeye başlar.",
+        "Sık hata: layout'u tetikleyen okuma-yazma döngüleri (layout thrashing) yazmak; her yazmadan sonra boyut okunduğunda tarayıcı layout'u tekrar tekrar hesaplar."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <h1>Merhaba</h1>\n</body>\n</html>",
+        "note": "CSS render'ı engeller ama erken yüklenir; defer ile yüklenen script HTML ayrıştırmasını durdurmaz ve DOM hazır olduktan sonra çalışır."
+      },
+      "interview": "Ben tarayıcının sayfayı çizme sürecini, HTML'den DOM, CSS'ten CSSOM üretmek ve ikisini birleştirerek render ağacı oluşturmak olarak anlatırım. Ardından layout ile öğelerin yerini hesaplar, paint ile piksellere dönüştürür ve composite ile GPU'da katmanları birleştiririm. Bu zincirde CSS render'ı engeller, script ise varsayılan olarak HTML ayrıştırmasını durdurur. Bu yüzden defer ve async kullanırım. Performans açısından layout tetikleyen işlemleri ve yeniden çizimleri azaltmak önemlidir. Eksi tarafı, bu sürecin karmaşıklığının sayfa büyüdükçe gecikmelere yol açabilmesidir.",
+      "questions": [
+        { "q": "Layout, paint ve composite arasındaki fark nedir?", "a": "Layout öğelerin ekrandaki konumunu ve boyutunu hesaplar. Paint bu öğelerin piksellerini çizer. Composite ise çizilmiş katmanları GPU'da birleştirip ekrana verir. Pahalılık sırası genelde layout, paint, composite şeklindedir; transform ve opacity değişiklikleri çoğu zaman sadece composite gerektirir." },
+        { "q": "defer ile async arasındaki fark nedir?", "a": "İkisi de scriptin HTML ayrıştırmasını durdurmadan indirilmesini sağlar. async indirilir indirilmez çalıştırılır ve sıra garantisi yoktur. defer ise HTML ayrıştırması bittikten sonra, belgedeki sırasına göre çalıştırılır. Bağımlılığı olan scriptlerde genelde defer tercih edilir." }
+      ],
+      "related": ["dom", "css", "html", "lazy-loading"],
+      "quiz": [
+        { "q": "HTML'den üretilen DOM ile CSS'ten üretilen CSSOM birleştiğinde hangi yapı oluşur?", "options": ["Render ağacı (yalnızca görünen öğeler)", "Sunucu tarafında üretilmiş şablon önbelleği", "Ağ paketi (TCP segmenti) ve taşıdığı veri", "Alan adı çözümleme tablosu (DNS önbelleği)"], "answer": 0, "why": "DOM ve CSSOM birleşince render ağacı oluşur. Bu ağaçta yalnızca görünen öğeler bulunur ve layout, paint adımları bu ağaca göre yapılır." },
+        { "q": "Hangi değişiklik genellikle layout'u atlayıp yalnızca composite aşamasını tetikler?", "options": ["width değerinin değiştirilmesi", "transform değerinin değiştirilmesi", "Bir öğenin DOM'a eklenmesi", "font-size değerinin değiştirilmesi"], "answer": 1, "why": "transform geometriyi değiştirmeden katmanın GPU'da yeniden birleştirilmesini sağlar. Geometriyi değiştiren değişiklikler ise layout'u yeniden tetikler." },
+        { "q": "Bir animasyonda öğenin konumu her karede 'left' ile değiştiriliyor ve takılma oluyor. Daha az maliyetli yaklaşım hangisidir?", "options": ["Animasyonu her karede yeni bir öğe oluşturarak yapmak", "left yerine margin-top kullanmak", "left yerine transform: translateX kullanmak", "left değerini her karede DOM'dan okuyup yazmak"], "answer": 2, "why": "transform, layout'u tetiklemeden composite aşamasında çalışır. left ve margin-top geometriyi değiştirdiği için her karede layout maliyeti doğurur." }
+      ]
+    },
+    {
+      "id": "cdn",
+      "term": "CDN",
+      "aka": ["Content Delivery Network", "İçerik dağıtım ağı"],
+      "level": "orta",
+      "card": "Statik içeriği (resim, CSS, JS) dünyaya dağılmış edge sunucularında önbelleğe alıp kullanıcıya en yakın noktadan sunan dağıtık ağdır. Yükü ve gecikmeyi azaltır.",
+      "analogy": "Bir markanın her büyük şehirde deposu olması gibidir. Ürün tek bir merkez depodan gönderilmek yerine, sipariş en yakın şubeden çıkar. Merkezde yoksa şube önce merkezden ister ve sonraki siparişler için saklar.",
+      "explain": "Bir web sitesinin sunucusu tek bir yerde olabilir. İstanbul'daki bir kullanıcı ile Amerika'daki bir sunucu arasındaki mesafe, her istekte gecikme yaratır. CDN, içeriğin kopyalarını dünyaya dağılmış sunuculara (edge) koyarak bu mesafeyi kısaltır.\n\nKullanıcı bir resme ya da CSS dosyasına istek attığında, DNS ve yönlendirme onu en yakın edge sunucusuna yönlendirir. Edge sunucuda içerik varsa hemen döner (cache hit). Yoksa edge, orijin (asıl) sunucudan alır, saklar ve kullanıcıya gönderir (cache miss).\n\nCDN sadece hız için değil, yük dağıtımı ve saldırı koruması için de kullanılır. Trafiğin büyük kısmını edge'de karşılayarak asıl sunucuya gelen yük azalır.",
+      "technical": [
+        "Edge sunucu: kullanıcıya coğrafi olarak yakın, içerik kopyası tutan ara sunucu. Orijin ise içeriğin asıl kaynağıdır.",
+        "Cache hit: içerik edge'de vardır, orijine gidilmez. Cache miss: edge orijinden alır, belirli süre saklar.",
+        "Önbellek davranışı Cache-Control header'ı ile yönetilir. s-maxage paylaşımlı önbellekler (CDN) için süreyi belirler; max-age ise tarayıcı için geçerlidir.",
+        "Dinamik ve kişisel içerik (ör. oturum açmış kullanıcının sepeti) genelde önbelleğe alınmaz, ya da dikkatle ayarlanır; aksi halde kullanıcılar birbirinin verisini görebilir.",
+        "Önbellek temizleme (purge/invalidation) ile güncellenmiş bir dosya eski kopyanın yerine hemen sunulabilir; ama her yerde anında yayılma garantisi çoğu zaman yoktur.",
+        "Dosya adına içerik özeti (hash) eklemek (ör. app.3f9a.js) güncellemeyi kolaylaştırır: yeni içerik yeni bir adres alır, eski önbellek sorun olmaz.",
+        "Ek özellikler: TLS sonlandırma, DDoS koruması, sıkıştırma ve HTTP/2 ya da HTTP/3 desteği genelde CDN üzerinden sağlanır.",
+        "Sık hata: giriş yapmış kullanıcının kişisel sayfasını genel bir önbellekte tutmak. Bu veri sızıntısına yol açar."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const express = require('express');\nconst path = require('path');\nconst app = express();\n\napp.get('/logo.png', (req, res) => {\n  // CDN ve tarayıcı bu dosyayı bir gün boyunca saklayabilir\n  res.set('Cache-Control', 'public, max-age=86400, s-maxage=86400');\n  res.sendFile(path.join(__dirname, 'public', 'logo.png'));\n});\n\napp.listen(3000);",
+        "note": "public ifadesi paylaşımlı önbelleğe izin verir; s-maxage CDN için, max-age tarayıcı için süreyi belirler."
+      },
+      "interview": "Ben CDN'i, statik içeriğin dünyadaki edge sunucularında önbelleğe alınarak kullanıcıya en yakın yerden sunulması olarak anlatırım. İstek önce edge'e gider; içerik varsa cache hit ile hemen döner, yoksa orijinden alınıp saklanır. Önbellek davranışını Cache-Control ve s-maxage ile yönetirim. Dosya adlarına hash eklediğimde güncellemeler için ayrıca önbellek temizlemeye ihtiyaç kalmaz. Eksi tarafı, kişisel içeriğin yanlışlıkla önbelleğe alınması riski ve önbellek tutarsızlığıdır; bu yüzden dinamik içerikte dikkatli olurum.",
+      "questions": [
+        { "q": "Cache hit ve cache miss ne demektir?", "a": "Cache hit, istenen içeriğin edge sunucuda bulunup doğrudan kullanıcıya sunulmasıdır; orijin sunucuya gidilmez. Cache miss, içeriğin edge'de olmamasıdır; edge içeriği orijinden alır, saklar ve kullanıcıya gönderir." },
+        { "q": "CDN'de kişisel içerik neden dikkatle önbelleğe alınmalı?", "a": "CDN, aynı URL'e gelen istekleri kullanıcılar arasında paylaştırabilir. Oturum açmış bir kullanıcıya ait sayfa önbelleğe alınırsa başka bir kullanıcıya yanlışlıkla sunulabilir. Bu yüzden kişisel yanıtlar için no-store ya da private gibi direktifler kullanılır." }
+      ],
+      "related": ["tarayici-onbellegi-ve-cache-control", "onbellekleme", "yuk-dengeleme", "http-2-ve-http-3"],
+      "quiz": [
+        { "q": "CDN'in temel amacı nedir?", "options": ["Veritabanındaki kayıtları düzenli olarak yedeklemek ve arşivlemek için", "Alan adını doğrudan IP adresine çevirmek", "Kullanıcıların parolalarını şifrelemek", "Statik içeriği yakın edge sunucularından sunarak gecikmeyi azaltmak"], "answer": 3, "why": "CDN içeriği kullanıcıya yakın edge sunucularında tutar. Böylece istekler çoğu zaman orijine ulaşmadan yanıtlanır." },
+        { "q": "Cache-Control içinde hangi yönerge yalnızca paylaşımlı önbellekler (CDN) için süreyi belirler?", "options": ["s-maxage", "no-store", "public", "max-age"], "answer": 0, "why": "s-maxage paylaşımlı önbellekler için süreyi belirler. max-age ise hem tarayıcı hem paylaşımlı önbellekler için geçerlidir." },
+        { "q": "Oturum açmış kullanıcının sepet sayfası CDN'de herkes için önbelleğe alınırsa ne olabilir?", "options": ["Sayfa yalnızca 404 hatası verir", "Kullanıcılar birbirinin sepet verisini görebilir", "Sayfa daha yavaş açılır, çünkü orijin her zaman atlanır", "CDN sepet verisini otomatik olarak siler"], "answer": 1, "why": "Kişisel içerik, paylaşımlı bir önbellekte aynı adresi isteyen herkese sunulabilir. Bu yüzden kişisel sayfalar ya önbelleğe alınmaz ya da dikkatle ayarlanır." }
+      ]
+    },
+    {
+      "id": "http-2-ve-http-3",
+      "term": "HTTP/2 ve HTTP/3",
+      "aka": ["HTTP/2", "HTTP/3", "QUIC"],
+      "level": "ileri",
+      "card": "HTTP/2 tek TCP bağlantısında birden çok isteği paralel taşır ve header'ları sıkıştırır. HTTP/3 aynı mantığı UDP üzerinde çalışan QUIC ile yapar; paket kaybı diğer akışları bloke etmez.",
+      "analogy": "HTTP/1.1 tek şeritli bir köprüde her araç sırayla geçen trafik gibidir. HTTP/2 aynı köprüde birden çok şerit açmak gibidir, ama tek bir kaza tüm şeritleri durdurabilir. HTTP/3 her şeridi bağımsız yapar: bir şeritteki kaza diğerlerini durdurmaz.",
+      "explain": "HTTP/1.1'de her bağlantı aynı anda tek bir isteği işleyebilir. Tarayıcılar bu yüzden birden çok bağlantı açar, ama bu da kaynak israfı demektir. HTTP/2, aynı bağlantı üzerinde birçok isteği paralel taşıyabilen bir mimari getirdi. İstekler ve yanıtlar küçük çerçevelere (frame) bölünür ve akışlar (stream) halinde karıştırılarak gönderilir.\n\nHTTP/2 ayrıca header'ları HPACK ile sıkıştırır; tekrar eden header'lar bir kez gönderilir. Ancak HTTP/2 hâlâ TCP üzerinde çalıştığı için bir paket kaybolursa, TCP sıralama nedeniyle tüm akışlar bekler. Buna TCP düzeyinde head-of-line blocking denir.\n\nHTTP/3, bu sorunu QUIC ile çözer. QUIC, UDP üzerinde çalışır ve akış düzeyinde güvenilirlik sağlar; böylece bir akıştaki kayıp yalnızca o akışı etkiler. QUIC ayrıca TLS 1.3'ü kendi içinde taşır ve bağlantı kurulumunu hızlandırır.",
+      "technical": [
+        "HTTP/1.1 metin tabanlıdır ve kalıcı bağlantıda istekler sırayla işlenir (pipelining pratikte kullanılmaz). HTTP/2 ikili (binary) çerçeveleme ve çoklama (multiplexing) kullanır.",
+        "HTTP/2 header'ları HPACK ile sıkıştırır; dinamik tablo, tekrar eden header'ları kısaltır. Header adları küçük harfle gönderilir.",
+        "HTTP/2 öncelik (priority) ve akış kontrolü sunar. Server push tasarlandı ama pratikte kullanımı azaldı ve tarayıcıların çoğu desteğini bıraktı.",
+        "HTTP/2 tarayıcılarda genellikle TLS üzerinden kullanılır; h2 ALPN ile anlaşılır. Port 443.",
+        "HTTP/3 QUIC üzerinden çalışır (UDP, varsayılan 443). TLS 1.3 QUIC'in içine gömülüdür; bağlantı kurulumu daha az gidiş-dönüş gerektirir.",
+        "QUIC'te akışlar bağımsızdır: bir akıştaki paket kaybı diğer akışları bloke etmez. Bağlantı kimliği IP değiştiğinde de devam edebilir (connection migration).",
+        "Sunucu HTTP/3 desteğini Alt-Svc header'ı ile ilan eder; tarayıcı bu bilgiyle sonraki bağlantılarda QUIC'i dener.",
+        "Sınır: bazı ağlar UDP trafiğini kısıtlayabilir; bu durumda tarayıcı HTTP/2'ye geri döner. Ara cihazların (middlebox) UDP desteği de değişkendir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const http2 = require('http2');\nconst fs = require('fs');\n\n// Sertifika ve anahtar dosyaları yerel olarak hazır olmalı\nconst server = http2.createSecureServer({\n  key: fs.readFileSync('anahtar.pem'),\n  cert: fs.readFileSync('sertifika.pem'),\n});\n\nserver.on('stream', (stream, headers) => {\n  stream.respond({ ':status': 200, 'content-type': 'text/plain; charset=utf-8' });\n  stream.end('HTTP/2 üzerinden merhaba');\n});\n\nserver.listen(8443);",
+        "note": "Node.js http2 modülü TLS üzerinde HTTP/2 sunucusu kurar; her istek bir stream olarak gelir ve aynı bağlantıda çoklanır."
+      },
+      "interview": "Ben HTTP/2'yi, tek TCP bağlantısında istekleri çoklayan (multiplexing) ve header'ları HPACK ile sıkıştıran sürüm olarak anlatırım. HTTP/1.1'deki bağlantı başına sıralı işleme ve birden çok TCP bağlantısı açma ihtiyacını ortadan kaldırır. Ancak TCP seviyesindeki head-of-line blocking hâlâ vardır: bir paket kaybolursa tüm akışlar bekler. HTTP/3, QUIC ile bunu çözer; akışlar bağımsızdır ve TLS 1.3 bağlantı kurulumunu hızlandırır. Eksi tarafı, UDP'nin bazı ağlarda kısıtlanabilmesi ve geri dönüş (fallback) mekanizmasının gerekmesidir.",
+      "questions": [
+        { "q": "HTTP/2 multiplexing neyi çözdü, neyi çözemedi?", "a": "Tek bağlantı üzerinde birden çok isteğin paralel gönderilmesini sağladı; böylece HTTP/1.1'deki sıralı işleme ve çoklu bağlantı ihtiyacı azaldı. Ancak HTTP/2 TCP üzerinde çalıştığı için TCP seviyesinde head-of-line blocking devam eder; bir paket kaybı tüm akışları bekletebilir." },
+        { "q": "HTTP/3 neden UDP üzerinde çalışır?", "a": "TCP'nin sıralama ve yeniden iletim mekanizması tüm bağlantıyı etkiler. UDP üzerinde çalışan QUIC, güvenilirliği akış bazında kendisi sağlar; böylece bir akıştaki kayıp diğerlerini bloke etmez. UDP ayrıca QUIC'in kendi TLS entegrasyonunu ve hızlı bağlantı kurulumunu mümkün kılar." }
+      ],
+      "related": ["tcp-ve-udp", "https-ve-tls", "http", "sikistirma"],
+      "quiz": [
+        { "q": "HTTP/2'nin HTTP/1.1'e göre temel avantajı nedir?", "options": ["Verinin şifrelenmeden, düz metin olarak gönderilmesi", "Yalnızca metin tabanlı biçim kullanılması, ikili çerçeveleme yapılmaması", "Tek TCP bağlantısında birden çok isteğin paralel taşınması", "Her istekte yeni bir UDP bağlantısı açılması"], "answer": 2, "why": "HTTP/2 çoklama sayesinde birden çok akışı tek bağlantıda taşır. Bu, HTTP/1.1'deki bağlantı sınırlarına bağımlılığı azaltır." },
+        { "q": "HTTP/3'ü HTTP/2'den ayıran ana değişiklik nedir?", "options": ["Yalnızca 80 numaralı portun kullanılması", "TLS'in tamamen kaldırılması", "Header'ların hiç sıkıştırılmaması", "UDP üzerinde çalışan QUIC kullanılması"], "answer": 3, "why": "HTTP/3 taşıma katmanında TCP yerine UDP üzerinde çalışan QUIC kullanır. QUIC, TLS 1.3 ile şifrelemeyi kendi içinde taşır." },
+        { "q": "Bir sayfada birden çok resim paralel istenirken tek bir paket kaybolursa HTTP/3'ün avantajı hangisidir?", "options": ["Kayıp paket yalnızca etkilediği akışı bekletir, diğer akışlar ilerler", "Kayıp paket bağlantıdaki tüm akışları durdurur, bu HTTP/3'te de aynıdır", "HTTP/3 paket kaybını hiç yaşamaz", "Kayıp paket tarayıcıya otomatik hata sayfası döndürür"], "answer": 0, "why": "QUIC akışları birbirinden bağımsız taşır. TCP'deki head-of-line blocking sorunu bu yüzden HTTP/3'te büyük ölçüde azalır." }
+      ]
+    },
+    {
+      "id": "dns-cozumleme-sureci",
+      "term": "DNS çözümleme süreci",
+      "aka": [
+        "DNS resolution",
+        "DNS lookup",
+        "Alan adı çözümleme"
+      ],
+      "level": "orta",
+      "card": "Tarayıcının ornek.com gibi bir alan adını IP adresine çevirdiği zincir. Önce yerel önbellekler taranır; bulunamazsa özyinelemeli çözümleyici kök, TLD ve yetkili sunucuları sırayla sorar.",
+      "analogy": "Bir yabancıya yol sormaya benzer: önce kendi hafızanıza bakarsınız, bilmiyorsanız rehbere sorarsınız. Rehber sizi bir sonraki bilgi verene yönlendirir. Öğrendiğiniz adresi bir süre not defterinize yazıp tekrar sormazsınız.",
+      "explain": "Bir web sitesine ornek.com yazdığınızda tarayıcının sunucuyla konuşabilmesi için önce bu adın bir IP adresine karşılık geldiğini bilmesi gerekir. Bu dönüşümü **DNS** (Domain Name System) yapar. Kullanıcının hiç görmediği ama her bağlantının başında yaşanan bir adımdır.\n\nÇözümleme önce yerelde aranır: tarayıcı önbelleği, işletim sistemi önbelleği ve hosts dosyası. Bulunamazsa cihazın kullandığı özyinelemeli çözümleyiciye sorulur; bu genellikle internet sağlayıcının sunucusu ya da 8.8.8.8 gibi genel bir çözümleyicidir. Çözümleyici gerekirse kökten başlayıp .com sunucusuna, oradan alan adının yetkili sunucusuna kadar soruyu kendisi takip eder ve sonucu geri döndürür.\n\nHer yanıt bir TTL (yaşam süresi) ile gelir ve bu süre boyunca sonuç önbellekte tutulur. Bu yüzden bir DNS kaydını değiştirdiğinizde yeni IP adresinin her yerde görünmesi zaman alabilir.",
+      "technical": [
+        "Stub resolver, işletim sistemindeki basit istemcidir; sorguyu yapılandırılmış özyinelemeli çözümleyiciye iletir. Zinciri çözümleyici takip eder.",
+        "Zincir sırası: kök sunucular (.), sonra TLD sunucuları (.com), sonra alanın yetkili sunucusu. Her adım bir sonraki sunucunun adresini yanıt olarak verir.",
+        "Başlıca kayıt tipleri: A (IPv4), AAAA (IPv6), CNAME (takma ad), MX (e-posta). CNAME bir alan adını başka bir alan adına yönlendirir.",
+        "Sorgular klasik olarak UDP 53 üzerinden gider; yanıt büyükse (ör. DNSSEC ile) TCP 53 kullanılır.",
+        "TTL, önbellekte kalma süresini saniye cinsinden belirtir. Düşük TTL değişikliğe hızlı yanıt verir ama sorgu sayısını artırır.",
+        "NXDOMAIN alan adının hiç var olmadığını, NOERROR ama boş yanıt ise o kayıt tipinin bulunmadığını söyler.",
+        "DNS sorguları klasik haliyle şifresizdir; DoH ya da DoT ile şifrelenebilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { resolve4 } from 'node:dns/promises';\n\nasync function ipBul(alanAdi) {\n  const adresler = await resolve4(alanAdi); // yalnızca A kayıtları (IPv4)\n  return adresler;\n}\n\nipBul('example.com').then(console.log);",
+        "note": "resolve4 yalnızca A kaydını sorgular; dns.lookup ise işletim sisteminin çözümleyicisini (hosts dosyası dahil) kullanır."
+      },
+      "interview": "DNS çözümleme, ornek.com gibi bir alan adını sunucunun IP adresine çeviren süreçtir. Tarayıcı önce kendi önbelleğine ve hosts dosyasına bakar, bulamazsa yapılandırılmış özyinelemeli çözümleyiciye sorar. Çözümleyici kök, TLD ve yetkili sunucuları sırayla takip ederek cevabı bulur ve her cevap bir TTL ile önbelleğe alınır. Bunu bilmek önemli, çünkü bir kayıt değiştiğinde eski IP’ye bir süre gidilebilir; geçiş planında TTL’yi önceden düşürürüm. Hiyerarşik yapısı ölçeklenebilirliğin nedenidir; eksisi ise cevabın önbelleğe bağlı olması ve klasik sorguların şifresiz olmasıdır, bunun için DoH ya da DoT kullanırım.",
+      "questions": [
+        {
+          "q": "Bir alan adının IP adresi değiştiğinde yeni adres neden hemen görünmeyebilir?",
+          "a": "Sonuçlar TTL süresince tarayıcıda, işletim sisteminde ve özyinelemeli çözümleyicide önbellekte kalır; eski kayıt kullanılmaya devam edebilir. Geçişten önce TTL değerini düşürmek ve eski TTL süresinin dolmasını beklemek bu etkiyi azaltır."
+        },
+        {
+          "q": "A kaydı ile CNAME kaydı arasındaki fark nedir?",
+          "a": "A kaydı alan adını doğrudan bir IPv4 adresine bağlar. CNAME ise bir alan adını başka bir alan adına yönlendirir ve çözümleyici yeni adı ayrıca çözer. Kök alan adında (apex) CNAME kullanılamaz; bu yüzden orada genelde A ya da AAAA kullanılır."
+        }
+      ],
+      "related": [
+        "dns",
+        "ip-adresi",
+        "tcp-ve-udp",
+        "port-ve-soket"
+      ],
+      "quiz": [
+        { "q": "Tarayıcı bir alan adını çözerken ilk olarak nereye bakar?", "options": ["Doğrudan kök (root) sunuculara sorgu gönderir", "Yerel önbelleklere (tarayıcı ve işletim sistemi)", "Alanın yetkili sunucusuna sorgu gönderir", "TLD (.com) sunucusuna sorgu gönderir ve bekler"], "answer": 1, "why": "Çözümleme önce yerel önbelleklerden başlar. Bulunamazsa özyinelemeli çözümleyici kök, TLD ve yetkili sunucuları sırayla sorar." },
+        { "q": "Kök sunuculardan sonra zincirde hangi sunucu sorgulanır?", "options": ["Tarayıcının kendi IP adresi", "Yetkili (authoritative) sunucu", "TLD sunucusu (ör. .com)", "Stub resolver"], "answer": 2, "why": "Kök sunucu .com için TLD sunucusunun adresini verir. TLD sunucusu da alanın yetkili sunucusunu gösterir; yetkili sunucu en son sorgulanır." },
+        { "q": "Bir alan adının kökünde (ör. example.com) CNAME kaydı kullanmak neden sorun olabilir?", "options": ["CNAME yalnızca IPv6 adresi verdiği için tarayıcı bunu desteklemez", "CNAME yalnızca 53 numaralı TCP portunda çalışır", "CNAME kayıtları yalnızca e-posta için kullanılabilir", "CNAME, aynı adda NS ve SOA gibi kayıtlarla birlikte bulunamaz"], "answer": 3, "why": "Kökte NS ve SOA gibi zorunlu kayıtlar bulunur. CNAME bu adla birlikte var olamadığı için kökte A ya da AAAA kaydı tercih edilir." }
+      ]
+    },
+    {
+      "id": "tls-el-sikismasi",
+      "term": "TLS el sıkışması",
+      "aka": [
+        "TLS handshake",
+        "SSL handshake",
+        "TLS el sıkışma"
+      ],
+      "level": "ileri",
+      "card": "İstemci ve sunucunun şifreleme parametrelerinde anlaşıp sunucunun sertifikasını doğruladığı, ardından ortak anahtarı türettiği kurulum adımı. Veri akmadan önce yapılır.",
+      "analogy": "İki kişinin ortak bir kod kelimesi üzerinde anlaşması ve karşıdakinin kimliğini noter onaylı bir belgeyle doğrulaması gibi. Kimlik kontrol edilir, ortak gizli bilgi üretilir ve sonrasındaki konuşma o gizli bilgiyle yapılır.",
+      "explain": "HTTPS bağlantısı açılır açılmaz uygulama verisi gönderilmez; önce bir **TLS el sıkışması** yapılır. Bu adımda taraflar hangi şifreleme yöntemini kullanacaklarını seçer, sunucu kendini bir sertifikayla tanıtır ve ortak bir anahtar üretmek için gereken bilgiler değiş tokuş edilir.\n\nSertifika doğrulaması, sunucunun gerçekten ornek.com olduğunu kontrol eder. Tarayıcı sertifikanın alan adına uyup uymadığına, süresinin dolmadığına ve güvendiği bir sertifika otoritesine (CA) zincirle bağlanıp bağlanmadığına bakar. Bir sorun varsa bağlantı kurulmaz ve kullanıcı uyarı görür.\n\nEl sıkışma tamamlanınca iki taraf aynı anahtarı bağımsız olarak türetmiş olur ve bundan sonra gönderilen veri şifrelenir. TLS 1.3 bu süreci kısaltır ve daha önce kurulmuş oturumlarda yeniden bağlantıyı hızlandırır.",
+      "technical": [
+        "ClientHello: istemci desteklediği TLS sürümlerini, cipher suite listesini, rastgele bir değeri ve SNI (bağlanılmak istenen alan adı) bilgisini gönderir.",
+        "ServerHello: sunucu seçtiği sürümü ve cipher suite'i döner. TLS 1.3'te anahtar paylaşımı (key share) da bu aşamada yapılır.",
+        "Sunucu sertifika zincirini gönderir; istemci alan adı eşleşmesini (SAN), geçerlilik tarihini ve güvenilir kök CA zincirini doğrular.",
+        "Anahtar değişimi genellikle ECDHE ile yapılır. Bu, **ileri gizlilik** (forward secrecy) sağlar: sunucunun özel anahtarı sonradan sızsa bile geçmiş trafik çözülemez.",
+        "Simetrik şifreleme anahtarı iki tarafta bağımsız türetilir; anahtar ağ üzerinden açık metin olarak gönderilmez.",
+        "TLS 1.3 tipik olarak 1 gidiş-dönüş (1-RTT), TLS 1.2 ise tipik olarak 2 gidiş-dönüş sürer.",
+        "0-RTT ile daha önce kurulmuş oturumda şifreli veri el sıkışmanın hemen ardından gönderilebilir; tekrar oynatma (replay) riski nedeniyle yalnızca idempotent isteklerde kullanılmalıdır.",
+        "Sık hatalar: süresi dolmuş sertifika, alan adı uyuşmazlığı, eksik ara sertifika ve sistem saatinin yanlış olması."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import tls from 'node:tls';\n\nconst soket = tls.connect({ host: 'example.com', port: 443, servername: 'example.com' }, () => {\n  console.log(soket.getProtocol());    // ör. \"TLSv1.3\"\n  console.log(soket.getCipher().name); // seçilen cipher suite\n  console.log(soket.authorized);       // sertifika doğrulandı mı?\n  soket.end();\n});",
+        "note": "Node.js tls modülü el sıkışmayı yapar; sonucu TLSSocket üzerinden okuruz."
+      },
+      "interview": "TLS el sıkışması, HTTPS bağlantısında veri gönderilmeden önce yapılan kurulum adımıdır. İstemci desteklediği sürümleri ve SNI bilgisini gönderir, sunucu bir seçim yapıp sertifikasını sunar. İstemci sertifikanın alan adına uyduğunu ve güvenilir bir CA zincirinden geldiğini doğrular, ardından ECDHE ile ortak anahtar türetilir. Bunu bilmek önemli, çünkü sertifika hatalarının çoğu tam bu aşamada çıkar. Artısı ileri gizlilik sağlayan güçlü anahtar değişimi ve TLS 1.3 ile daha az gidiş-dönüş; eksisi ise her yeni bağlantının ek gecikme getirmesidir, bu yüzden oturum yeniden kullanımını ve keep-alive’ı önemserim.",
+      "questions": [
+        {
+          "q": "TLS 1.3 el sıkışması neden TLS 1.2'ye göre daha hızlıdır?",
+          "a": "TLS 1.3 anahtar paylaşımını ilk mesajlarda yapar, bu yüzden tipik bağlantıda 1 gidiş-dönüş yeterlidir. TLS 1.2'de ayrı bir pazarlık turu gerekir ve tipik olarak 2 gidiş-dönüş sürer. TLS 1.3 ayrıca eski ve zayıf cipher'ları kaldırdığı için müzakere de sadeleşir."
+        },
+        {
+          "q": "Sertifika doğrulaması neyi garanti eder, neyi garanti etmez?",
+          "a": "Karşıdaki sunucunun o alan adı için CA tarafından verilmiş geçerli bir sertifikaya sahip olduğunu ve trafiğin bu sunucuyla şifreli aktığını garanti eder. Sunucunun güvenilir ya da iyi niyetli olduğunu garanti etmez; yalnızca kimliğini doğrular."
+        }
+      ],
+      "related": [
+        "https-ve-tls",
+        "tcp-ve-udp",
+        "http-2-ve-http-3",
+        "dns-cozumleme-sureci"
+      ],
+      "quiz": [
+        { "q": "TLS el sıkışmasının amacı nedir?", "options": ["Şifreleme parametrelerinde anlaşmak ve sunucuyu doğrulamak", "Alan adını IP adresine çevirmek ve önbelleği güncellemek", "Sayfanın DOM ağacını oluşturmak ve CSS kurallarını uygulamak", "Sıkıştırılmış header’ları göndermek ve bağlantıyı yeniden kullanmak"], "answer": 0, "why": "El sıkışma, veri akmadan önce bağlantının güvenli hale gelmesini sağlar. Sertifika doğrulaması ve anahtar türetme bu adımların parçasıdır." },
+        { "q": "ClientHello mesajında istemci hangi bilgiyi gönderir ve sunucu bununla hangi sertifikayı seçebilir?", "options": ["Sayfanın HTML içeriğini", "Bağlanmak istediği alan adını (SNI)", "Kullanıcının parolasını ve oturum kimliğini", "Sunucunun özel anahtarını"], "answer": 1, "why": "SNI, istemcinin hangi alan adına bağlanmak istediğini bildirir. Sunucu aynı IP üzerinde birden çok site barındırıyorsa doğru sertifikayı bu bilgiyle seçer." },
+        { "q": "Sunucunun özel anahtarı ileride sızarsa, ECDHE ile yapılmış geçmiş oturumların trafiği çözülebilir mi?", "options": ["Evet; sertifika sızıntısı tüm trafiği çözer, ECDHE bunu engellemez", "Evet; TLS el sıkışması hiç şifreleme kullanmaz", "Hayır; ileri gizlilik için her oturum geçici anahtar kullanır", "Evet; özel anahtar her oturumun şifresini doğrudan içerir"], "answer": 2, "why": "ECDHE her oturum için geçici anahtar üretir, bu anahtarlar sunucunun uzun ömürlü özel anahtarından türetilmez. Bu yüzden geçmiş trafik sonradan çözülemez." }
+      ]
+    },
+    {
+      "id": "http-keep-alive",
+      "term": "HTTP keep-alive",
+      "aka": [
+        "Keep-alive",
+        "Kalıcı bağlantı",
+        "Persistent connection"
+      ],
+      "level": "orta",
+      "card": "Bir TCP (ve TLS) bağlantısını istek bittikten sonra kapatmayıp sonraki isteklerde yeniden kullanma. Her istek için yeniden bağlantı kurma maliyetini ortadan kaldırır.",
+      "analogy": "Bir dükkânda her ürün için kasadan çıkıp yeniden sıraya girmek yerine, tezgâh başında kalıp sıradaki siparişi aynı görevliyle halletmek gibi. Yeniden sıraya girme zahmeti yoktur.",
+      "explain": "Her HTTP isteği için yeni bir TCP bağlantısı açmak, üç yollu el sıkışma ve HTTPS’te ek bir TLS el sıkışması demektir. Küçük bir dosya için bile bu gecikme fark yaratır. **Keep-alive**, cevap tamamlandıktan sonra bağlantının açık bırakılıp sonraki istekte kullanılmasıdır.\n\nHTTP/1.1’de bu davranış varsayılandır: bağlantı açık kalır, yalnızca istemci ya da sunucu Connection: close başlığı gönderirse kapanır. HTTP/1.0’da ise bağlantıyı açık tutmak için Connection: keep-alive başlığı gerekirdi.\n\nBağlantı sonsuza kadar açık kalmaz. Sunucu boşta bekleyen bağlantıyı belirli bir süre sonra kapatır; istemci bu kapanmaya hazırlıklı olmalıdır.",
+      "technical": [
+        "Bir TCP bağlantısı için üç yollu el sıkışma (SYN, SYN-ACK, ACK), HTTPS’te de TLS el sıkışması yalnızca bir kez yapılır; keep-alive bu maliyeti sonraki isteklerde tekrarlamaz.",
+        "HTTP/1.1’de bir bağlantıda aynı anda tek istek-yanıt akışı vardır; paralellik için birden çok bağlantı açılır. Tarayıcılar host başına sınırlı sayıda (yaklaşık altı) bağlantı kullanır.",
+        "Sunucu tarafında boşta kalma zaman aşımı vardır. Node.js HTTP sunucusunda varsayılan keepAliveTimeout 5 saniyedir; istemci bu süreden sonra aynı bağlantıyı kullanmaya çalışırsa soket kapanmış olabilir.",
+        "Kapanmış bir soket üzerinden istek gönderilirse ECONNRESET ya da \"socket hang up\" hatası alınabilir. Bu yüzden idempotent olmayan isteklerin otomatik yeniden denenmesi dikkatli yapılmalıdır.",
+        "Yanıt gövdesi tam okunmadan ya da kapatılmadan bağlantı yeniden kullanılamaz. Gövdeyi tüketmemek, istemci kütüphanelerinde sık yapılan bir hatadır.",
+        "HTTP/2 tek bağlantıda birçok isteği paralel taşır; HTTP/1.1’deki uygulama katmanı sıra bekleme sorunu azalır, ama TCP düzeyindeki paket kaybı hâlâ tüm akışları etkiler.",
+        "Node.js’te keep-alive, http.Agent ya da https.Agent üzerinden keepAlive ayarıyla açılır; maxSockets ile bağlantı sayısı sınırlanır.",
+        "Çok fazla boşta bağlantı hem istemci hem sunucu tarafında bellek ve dosya tanımlayıcısı tüketir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import https from 'node:https';\n\n// Bu agent ile yapılan istekler boşta kalan bağlantıları yeniden kullanır\nconst agent = new https.Agent({ keepAlive: true, maxSockets: 6 });\n\nfunction getir(yol) {\n  return new Promise((resolve, reject) => {\n    https.get({ host: 'example.com', path: yol, agent }, (res) => {\n      res.resume(); // gövdeyi tüket ki soket boşa çıksın\n      res.on('end', () => resolve(res.statusCode));\n    }).on('error', reject);\n  });\n}\n\nasync function main() {\n  console.log('1.', await getir('/')); // yeni bağlantı açılır\n  console.log('2.', await getir('/')); // önceki soket boşa çıktıysa yeniden kullanılır\n}\nmain();",
+        "note": "Sıralı iki istek; ikincisi birincinin soketini yeniden kullanabilir. Eşzamanlı istekler ayrı soketler açar."
+      },
+      "interview": "Keep-alive, bir TCP bağlantısının istek bittikten sonra da açık tutulup sonraki isteklerde kullanılması demektir. Her istekte TCP ve TLS el sıkışması yapmak gecikme ve işlemci maliyeti getirir; keep-alive bunu büyük ölçüde ortadan kaldırır. HTTP/1.1’de bu varsayılandır ve bağlantı başına aynı anda tek istek işlendiği için tarayıcılar birkaç paralel bağlantı açar. Sunucuda boşta kalma zaman aşımını doğru ayarlamak ve istemcinin kapanmış bir soketle karşılaşmasına hazırlıklı olmak gerekir. Bunu HTTP istemcisinde agent ayarıyla yönetirim; artısı gecikmenin düşmesi, eksisi ise boşta bağlantıların kaynak tüketmesidir.",
+      "questions": [
+        {
+          "q": "HTTP/1.1 ile HTTP/1.0 arasında keep-alive açısından ne fark vardır?",
+          "a": "HTTP/1.1'de bağlantılar varsayılan olarak kalıcıdır ve Connection: close ile kapatılır. HTTP/1.0'da varsayılan davranış kapanmaktır; açık tutmak için Connection: keep-alive gerekir. Sunucu da destekliyorsa bağlantı açık kalır."
+        },
+        {
+          "q": "Keep-alive bağlantısı neden bazen ECONNRESET hatası verir?",
+          "a": "Sunucu boşta kalma süresi dolduğunda bağlantıyı kapatmış olabilir, istemci ise hâlâ açık sanıyordur. Bu yarış durumunda istek kapanmış soket üzerinden gider. Çözüm olarak sunucunun keep-alive süresini istemcinin boşta kalma süresinden uzun tutmak ve güvenli (idempotent) isteklerde yeniden denemek yaygındır."
+        }
+      ],
+      "related": [
+        "http",
+        "tcp-ve-udp",
+        "http-2-ve-http-3",
+        "https-ve-tls"
+      ],
+      "quiz": [
+        { "q": "HTTP keep-alive'ın temel amacı nedir?", "options": ["Sunucunun her isteği şifrelemesini zorunlu kılmak ve HTTP/2’ye geçmek", "Tarayıcının cookie'lerini kalıcı hale getirmek ve oturumu uzatmak", "Sunucuyu her istekte yeniden başlatarak önbelleği temizlemek", "Bağlantıyı kapatmadan yeniden kullanıp kurulum maliyetini azaltmak"], "answer": 3, "why": "Keep-alive bağlantıyı açık tutar, böylece sonraki isteklerde üç yollu el sıkışma ve TLS el sıkışması tekrarlanmaz." },
+        { "q": "HTTP/1.1'de tarayıcılar paralel istekler için genellikle ne yapar?", "options": ["Host başına sınırlı sayıda (yaklaşık altı) bağlantı açar", "Her istekte TLS el sıkışmasını baştan yeniden yapar", "Sunucuya yalnızca bir istek gönderip yanıtını bekler", "Tek bağlantıda birden çok isteği eşzamanlı gönderir"], "answer": 0, "why": "HTTP/1.1'de bir bağlantıda aynı anda tek istek-yanıt akışı vardır. Paralellik için birden çok bağlantı açılır ve bu sayı sınırlıdır." },
+        { "q": "Node.js sunucusunun keepAliveTimeout süresi dolunca bağlantıyı kapatır. İstemci bu kapalı bağlantıyı kullanmaya çalışırsa ne olabilir?", "options": ["Tarayıcı DNS çözümlemesini atlar ve hata vermez", "ECONNRESET ya da 'socket hang up' hatası alınabilir", "Sunucu isteği otomatik olarak HTTP/2'ye çevirir", "İstek her zaman 200 OK ile döner ve gövde boş kalır"], "answer": 1, "why": "Kapanmış soket üzerinden gönderilen istek hataya düşebilir. Bu yüzden idempotent olmayan istekleri otomatik yeniden denemek dikkat gerektirir." }
+      ]
+    },
+    {
+      "id": "cors-preflight-istegi",
+      "term": "CORS preflight isteği",
+      "aka": [
+        "Preflight request",
+        "CORS ön kontrol isteği",
+        "Preflight"
+      ],
+      "level": "orta",
+      "card": "Tarayıcının, farklı origin'e gönderilecek basit olmayan bir isteği asıl göndermeden önce OPTIONS ile sunucunun izin verip vermediğini sorduğu ön kontrol isteği.",
+      "analogy": "Ağır bir yük taşınacak kapıya gitmeden önce bekçiyi arayıp \"bu yükü içeri alır mısınız?\" diye sormak gibi. Bekçi onaylarsa teslimat yapılır; reddederse yük yola hiç çıkmaz.",
+      "explain": "Tarayıcı, sayfanın bulunduğu adresten (origin) farklı bir adrese istek gönderdiğinde **CORS** kurallarını uygular. Basit GET ya da form gönderimi gibi istekler doğrudan gider. Ama PUT, DELETE, özel bir Authorization başlığı ya da application/json gövdesi içeren istekler önce bir **preflight** (ön kontrol) isteğine tabi tutulur.\n\nPreflight, OPTIONS metoduyla gönderilir ve Origin, Access-Control-Request-Method, Access-Control-Request-Headers başlıklarını taşır. Sunucu uygun Access-Control-Allow-* başlıklarıyla yanıt verirse tarayıcı asıl isteği gönderir; vermezse asıl istek hiç gönderilmez ve konsolda CORS hatası görülür.\n\nBu kontrolü tarayıcı yapar, sunucu kodunuz değil. Sunucunun yapması gereken, OPTIONS isteğine doğru başlıklarla ve başarılı (2xx) bir yanıtla dönmesidir.",
+      "technical": [
+        "Preflight tetikleyen durumlar: GET, HEAD ve POST dışındaki metodlar; application/json gibi basit olmayan Content-Type değerleri; Authorization gibi özel başlıklar.",
+        "Preflight yanıtında Access-Control-Allow-Origin (izin verilen origin), Access-Control-Allow-Methods ve Access-Control-Allow-Headers bulunmalıdır.",
+        "Access-Control-Max-Age, preflight sonucunun önbellekte kalma süresini saniye olarak belirtir. Tarayıcılar bu değere kendi üst sınırlarını uygulayabilir.",
+        "Kimlik bilgisi (cookie, Authorization) içeren isteklerde Access-Control-Allow-Origin: * kullanılamaz; açık bir origin yazılmalı ve Access-Control-Allow-Credentials: true eklenmelidir.",
+        "Preflight OPTIONS isteğinde gövde yoktur ve tarayıcı preflight'a kimlik bilgisi eklemez. Kimlik doğrulama middleware'i OPTIONS'ı 401 ile reddederse preflight başarısız olur.",
+        "Sunucu preflight'a 404 ya da 405 dönerse hata yalnızca konsolda görünür; tanı için tarayıcının ağ sekmesinde OPTIONS satırına bakılır.",
+        "Basit istekler preflight olmadan gönderildiği için sunucu isteği işleyebilir; CORS yalnızca yanıtın JavaScript tarafından okunmasını engeller. CORS bir güvenlik duvarı değildir, sunucu yetkilendirmesinin yerini tutmaz."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import http from 'node:http';\n\nhttp.createServer((req, res) => {\n  res.setHeader('Access-Control-Allow-Origin', 'https://uygulama.ornek.com');\n  res.setHeader('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS');\n  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n  res.setHeader('Access-Control-Max-Age', '600');\n\n  if (req.method === 'OPTIONS') {\n    res.writeHead(204); // preflight: gövde gerekmez\n    res.end();\n    return;\n  }\n\n  res.writeHead(200, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ ok: true }));\n}).listen(3000);",
+        "note": "Preflight'a 204 ile yanıt veren ve izin verilen origin, metot ve başlıkları bildiren minimal bir sunucu."
+      },
+      "interview": "CORS preflight, tarayıcının farklı origin'e yapılan ve basit olmayan bir isteği göndermeden önce sunucuya OPTIONS ile sorduğu ön kontroldür. PUT, DELETE, JSON gövde ya da Authorization başlığı içeren istekler bu kapıdan geçer. Sunucu Access-Control-Allow-* başlıklarıyla izin verirse asıl istek gönderilir, vermezse istek hiç çıkmaz. Bunu bilmek önemli, çünkü CORS hatalarının çoğu sunucunun OPTIONS isteğine yanlış cevap vermesinden kaynaklanır. Bunu genelde middleware ile merkezi yönetir, kimlik doğrulamanın OPTIONS isteğini reddetmemesine dikkat ederim. Eksisi her karmaşık isteğe ek bir gidiş-dönüş eklemesidir; Max-Age ile bunu azaltırım.",
+      "questions": [
+        {
+          "q": "Preflight neden OPTIONS metodunu kullanır?",
+          "a": "OPTIONS, bir kaynağın hangi metotları ve başlıkları kabul ettiğini sorgulamak için tanımlanmış bir HTTP metodudur ve yan etkisi yoktur. Asıl isteği çalıştırmadan izin sorulmasını sağlar. Bu yüzden sunucunun OPTIONS isteğine doğru cevap vermesi gerekir."
+        },
+        {
+          "q": "CORS hatası alınan bir istek sunucuda yine de çalışmış olabilir mi?",
+          "a": "Evet. Basit bir istekte tarayıcı isteği gönderir, yalnızca yanıtı JavaScript'e vermez; sunucuda veri değişmiş olabilir. Bu yüzden CORS'u yetkilendirme sanmamak ve yan etkili uçlarda kimlik doğrulamayı sunucuda zorunlu tutmak gerekir."
+        }
+      ],
+      "related": [
+        "same-origin-policy",
+        "http-metotlari",
+        "http-header-lari",
+        "http-durum-kodlari"
+      ],
+      "quiz": [
+        { "q": "CORS preflight isteği neden gönderilir?", "options": ["Alan adını IP adresine çevirmek için ve DNS önbelleğini tazelemek üzere", "Tarayıcıdaki cookie'leri silmek için ve oturumu sonlandırmak üzere", "Basit olmayan cross-origin isteğin izinli olup olmadığını sormak için", "Sayfanın DOM ağacını önceden oluşturmak için ve kaynakları yüklemek üzere"], "answer": 2, "why": "Tarayıcı, asıl isteği göndermeden OPTIONS ile izin ister. Sunucu uygun Access-Control-Allow-* başlıklarıyla yanıt vermezse istek engellenir." },
+        { "q": "Hangi istekler preflight tetikler?", "options": ["HEAD metodu ile yapılan, yalnızca başlık isteyen istekler", "POST ile düz metin (text/plain) gönderen basit istekler", "GET ile yapılan basit sayfa istekleri, örneğin bir görsel yüklemesi sırasında", "Authorization gibi özel başlık ya da application/json içeren istekler"], "answer": 3, "why": "Basit olmayan başlıklar ve GET, HEAD, POST dışındaki metodlar preflight gerektirir. Basit GET, HEAD ve düz metin POST istekleri doğrudan gönderilir." },
+        { "q": "Kullanıcı cookie ile giriş yapmış ve farklı origin'deki API'ye istek atıyor. Tarayıcı CORS hatası veriyor, sunucu yanıtı Access-Control-Allow-Origin: * dönüyor. Sorun ne?", "options": ["Kimlikli istekte '*' olamaz; açık origin ve Allow-Credentials gerekir", "Preflight OPTIONS isteğinin GET ile yapılması ve gövdesinin boş olması gerekir", "Sunucunun HTTP/1.1 yerine HTTP/2 kullanması ve sıkıştırmayı kapatması gerekir", "Access-Control-Max-Age değerinin çok küçük olması, bu yüzden hatanın oluştuğu"], "answer": 0, "why": "Kimlik bilgili isteklerde tarayıcı '*' değerini kabul etmez. Sunucu açık bir origin yazmalı ve Access-Control-Allow-Credentials: true döndürmelidir." }
+      ]
+    },
+    {
+      "id": "same-origin-policy",
+      "term": "Same-origin policy",
+      "aka": [
+        "Aynı kaynak politikası",
+        "SOP"
+      ],
+      "level": "orta",
+      "card": "Tarayıcının bir sayfadaki scriptin, başka origin'den (şema, host ve port) gelen yanıtı okumasını varsayılan olarak engelleyen güvenlik kuralı. Origin farklıysa yanıt okunamaz.",
+      "analogy": "Apartmandaki bir dairenin kapısına gelen kuryenin, komşunun zarfını açıp içini okuyamaması gibi. Kurye kapıya bırakabilir, ama içindekine erişim yalnızca zarfın sahibinindir.",
+      "explain": "Bir sayfa, başka bir siteden veri istediğinde tarayıcı bu isteği göndermekle birlikte yanıtı JavaScript'e vermeyebilir. Kural, **origin** üzerinden çalışır: şema, host ve port üçlüsü birebir aynı olmalıdır. https://ornek.com ile http://ornek.com ya da https://api.ornek.com farklı origin'dir.\n\nPolitika, bir sitenin kullanıcının verisini başka bir sitenin scripti aracılığıyla okumasını engeller. Ancak her şeyi kapatmaz: img, script, link ve iframe gibi etiketlerle farklı origin'den kaynak yüklenebilir. Form gönderimi de farklı origin'e yapılabilir. Yani yasak olan çoğunlukla yanıtın okunmasıdır.\n\nBu kuralı kontrollü biçimde gevşetmenin yolu CORS başlıklarıdır. Sunucu hangi origin'lerin okumasına izin verdiğini başlıklarla açıkça bildirir. postMessage gibi mekanizmalar da iki origin arasında kontrollü iletişim sağlar.",
+      "technical": [
+        "Origin = şema + host + port. Port farkı bile origin'i değiştirir; http://ornek.com:80 ile http://ornek.com aynıdır, ama https://ornek.com:8443 farklıdır.",
+        "SOP okuma kısıtıdır: cross-origin isteklerin çoğu gönderilir (ör. form POST), yalnızca yanıt JavaScript tarafından okunamaz. Bu yüzden CSRF saldırıları SOP ile tek başına önlenmez.",
+        "Cookie kuralları SOP'tan ayrıdır: cookie alan adı (domain) ve yol (path) ile kapsanır, port ve şemayı tek başına ayırt etmez. Bu, alt alan adları arasında cookie paylaşımına yol açabilir.",
+        "Cross-origin iframe içeriğinin DOM'una erişim engellenir; iki sayfa arasında iletişim için postMessage kullanılır ve gönderen origin'in alıcı tarafında kontrol edilmesi gerekir.",
+        "fetch ile mode: 'no-cors' kullanıldığında yanıt \"opaque\" döner: durum kodu ve gövde okunamaz.",
+        "document.domain ile iki alt alanın origin'ini eşitlemek eski bir yöntemdir ve modern tarayıcılarda kullanımdan kaldırılmış durumdadır.",
+        "SOP, sunucu tarafı yetkilendirmenin yerini tutmaz; kötü niyetli bir istemci doğrudan sunucuya istek atabilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Sayfa https://uygulama.ornek.com üzerinde açık\ntry {\n  const yanit = await fetch('https://api.baska.com/veri');\n  console.log(await yanit.json());\n} catch (hata) {\n  // Sunucu CORS başlığı göndermediyse yanıt okunamaz; istek basitse sunucuya yine ulaşmış olabilir\n  console.error('Engellendi:', hata.message);\n}",
+        "note": "Farklı origin'e yapılan fetch, izin başlığı yoksa yanıt okunamaz ve hata ile sonuçlanır."
+      },
+      "interview": "Same-origin policy, tarayıcının bir origin'deki scriptin başka bir origin'den gelen yanıtı okumasını engelleyen temel güvenlik kuralıdır. Origin şema, host ve port üçlüsüdür; bunlardan biri farklıysa aynı origin sayılmaz. Bu kuralı bilmek önemli, çünkü CORS hatalarının kaynağı tam olarak budur ve yanlış çözüm olarak sık sık sunucuya gereksiz açıklık eklenir. Ben CORS başlıklarını yalnızca gerçekten ihtiyaç duyulan origin'lere açarım, asla gelişigüzel '*' yazmam. Artısı kullanıcının verisini koruması, eksisi ise bilinçli paylaşım için ek yapılandırma gerektirmesidir.",
+      "questions": [
+        {
+          "q": "Same-origin policy bir CSRF saldırısını engeller mi?",
+          "a": "Tek başına hayır. SOP cross-origin isteklerin gönderilmesini çoğunlukla engellemez, yalnızca yanıtın okunmasını kısıtlar. CSRF için token, SameSite cookie ayarı ve Origin kontrolü gibi ek önlemler gerekir."
+        },
+        {
+          "q": "Origin ile site (site) kavramı arasındaki fark nedir?",
+          "a": "Origin şema, host ve porttan oluşur; site ise genelde eTLD+1 düzeyinde (ör. ornek.com) tanımlanır ve şemayı ya da portu dikkate almaz. Alt alan adları aynı siteye ait olabilir ama farklı origin'lerdir."
+        }
+      ],
+      "related": [
+        "cors-preflight-istegi",
+        "cookie",
+        "http-header-lari"
+      ],
+      "quiz": [
+        { "q": "Same-origin policy'nin temel kuralı nedir?", "options": ["Yalnızca HTTPS isteklerine izin vermek, HTTP’yi tamamen kapatmak", "Farklı origin'den gelen yanıtı JS'in okumasını engellemek", "Farklı origin'e hiçbir isteğin gönderilmesini engellemek", "Her origin için ayrı bir DNS kaydı ve sertifika zorunlu kılmak"], "answer": 1, "why": "SOP bir okuma kısıtıdır. Cross-origin istekler çoğu zaman gönderilir, ama yanıtı script okuyamaz." },
+        { "q": "Tarayıcıda bir origin'i oluşturan bileşenler hangisidir?", "options": ["Yalnızca alan adı (host)", "Yalnızca şema (https gibi)", "Şema, host ve port", "Yalnızca yol (path) bileşeni"], "answer": 2, "why": "Origin şema, host ve porttan oluşur. Port farkı bile origin'i değiştirir; yol ise origin'in parçası değildir." },
+        { "q": "Başka bir sitedeki kötü niyetli form, kullanıcının tarayıcısı üzerinden sunucuya POST isteği gönderebiliyor. SOP bunu tek başına neden engellemez?", "options": ["SOP cookie'leri HTTPS olmayan istekler için siler", "SOP form gönderimlerini tamamen yasaklar", "SOP yalnızca aynı port üzerindeki iframe’lerin yüklenmesini engeller", "SOP yalnızca yanıtın okunmasını engeller, isteği engellemez"], "answer": 3, "why": "SOP istek gönderimini değil okumayı kısıtlar. Bu yüzden CSRF gibi saldırılar için ayrıca CSRF token ya da SameSite cookie ayarı gerekir." }
+      ]
+    },
+    {
+      "id": "proxy-ve-forward-proxy",
+      "term": "Proxy ve forward proxy",
+      "aka": [
+        "Vekil sunucu",
+        "Forward proxy",
+        "Proxy sunucu"
+      ],
+      "level": "temel",
+      "card": "İstemci adına istek yapan ara sunucu. Forward proxy istemcilerin önünde durur; hedef sunucu asıl istemciyi değil proxy'yi görür.",
+      "analogy": "Bir şirketin dış yazışmalarını tek bir evrak masasından geçirmesi gibi. Her mektup masadan gönderilir, alıcı mektubu masanın adına görür; masa kimin ne gönderdiğini de kaydedebilir.",
+      "explain": "Forward proxy, bir ağdaki cihazların dış dünyaya çıkarken kullandığı ara sunucudur. İstemci isteğini proxy'ye verir, proxy hedefe kendi adına gider ve yanıtı istemciye iletir. Hedef sunucu, asıl istemcinin IP adresini değil proxy'nin adresini görür.\n\nBu yapı filtreleme, erişim denetimi, kayıt (log) tutma ve önbellekleme için kullanılır. Kurumsal ağlarda ya da belirli bölgelerdeki erişim kısıtlamalarında sık rastlanır.\n\nReverse proxy ise tersini yapar: sunucuların önünde durur ve dış istemcilerden gelen istekleri arka uçtaki sunuculara dağıtır. Nginx, HAProxy ve benzeri araçlar genelde reverse proxy olarak kullanılır.",
+      "technical": [
+        "HTTP proxy isteğinde istek satırında mutlak URL bulunur: GET http://ornek.com/ HTTP/1.1. Proxy hedefi bu URL'den okur.",
+        "HTTPS için istemci CONNECT metodunu kullanır: CONNECT ornek.com:443 ile proxy bir TCP tüneli açar ve TLS trafiği bu tünelden geçer. Proxy şifreli içeriği göremez, yalnızca hedef host ve port'u görür.",
+        "Ortam değişkenleri HTTP_PROXY ve HTTPS_PROXY çoğu araç ve kütüphane tarafından okunur. Node.js'in yerleşik fetch'i bu değişkenleri sürüme ve ayara göre kullanmayabilir; bu yüzden proxy üzerinden istek atılırken davranış kontrol edilmelidir.",
+        "Proxy kimlik doğrulaması Proxy-Authorization başlığıyla yapılır; yetkisiz istekte proxy 407 Proxy Authentication Required döner.",
+        "Transparent (şeffaf) proxy istemci ayarı olmadan trafiği yakalar; istemci genelde bunu fark etmez.",
+        "Proxy, TLS sonlandırıyorsa (MITM) güvenilir bir kök sertifika cihaza kurulmalıdır; aksi halde sertifika hataları alınır. Bu, kurumsal ağlarda yaygın bir kurulumdur.",
+        "Proxy başlıkları (ör. X-Forwarded-For) ile orijinal istemci bilgisi taşınabilir; ama bu başlıklara güvenmek için yalnızca güvenilen proxy'lerden gelen değerler kabul edilmelidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import http from 'node:http';\n\nconst istek = http.request({\n  host: 'proxy.ornek.local',\n  port: 8080,\n  method: 'GET',\n  path: 'http://example.com/', // mutlak URL: proxy hedefi buradan okur\n  headers: { Host: 'example.com' },\n}, (res) => {\n  console.log(res.statusCode);\n  res.resume();\n});\nistek.end();",
+        "note": "İstek, hedef sunucuya değil proxy'ye gider; istek satırındaki mutlak URL hedefi belirler."
+      },
+      "interview": "Forward proxy, istemciler ile internet arasında duran ve istekleri istemci adına yapan ara sunucudur. Hedef sunucu asıl istemciyi değil proxy'yi görür, bu da filtreleme, kayıt tutma ve önbellekleme için kullanılmasını sağlar. HTTP'de istek satırındaki mutlak URL ile, HTTPS'te ise CONNECT ile tünel açılarak çalışır. Bunu bilmek önemli, çünkü kurumsal ağlarda bağlantı sorunlarının önemli bir kısmı proxy ayarlarından kaynaklanabilir. Reverse proxy ile karıştırmamaya dikkat ederim: o sunucuların önünde durur. Artısı denetim ve önbellek sağlaması, eksisi ise ek bir arıza noktası olmasıdır.",
+      "questions": [
+        {
+          "q": "Forward proxy ile reverse proxy arasındaki fark nedir?",
+          "a": "Forward proxy istemcilerin önünde durur ve istemcileri dış dünyaya bağlar; hedef sunucu proxy'yi görür. Reverse proxy sunucuların önünde durur, dış istemcilerden gelen istekleri arka uçtaki sunuculara dağıtır ve istemci genelde bunun farkında değildir."
+        },
+        {
+          "q": "HTTPS trafiği proxy üzerinden geçerken proxy içeriği görebilir mi?",
+          "a": "CONNECT ile açılan tünelde TLS şifreleme uçtan uca yapılır; proxy yalnızca hedef host ve portu görür. İçeriği görmesi için TLS'i sonlandırması ve cihaza kurulu özel bir kök sertifika kullanması gerekir."
+        }
+      ],
+      "related": [
+        "cdn",
+        "nat",
+        "http-header-lari"
+      ],
+      "quiz": [
+        { "q": "Forward proxy'nin temel özelliği nedir?", "options": ["İstemci adına istek yapar; sunucu proxy'yi görür", "Sunucu adına gelen istekleri karşılar ve yük dağıtır", "Alan adlarını IP adreslerine çevirir", "Sertifikaları sunucuya otomatik olarak yükler"], "answer": 0, "why": "Forward proxy istemcilerin önünde durur ve onların yerine istek yapar. Sunucu adına istekleri karşılayan yapı ise reverse proxy'dir." },
+        { "q": "HTTPS trafiği için istemci proxy'den bir tünel istemek üzere hangi metodu kullanır?", "options": ["GET", "CONNECT", "TRACE", "OPTIONS"], "answer": 1, "why": "CONNECT ile proxy hedef host ve port için TCP tüneli açar. Tünelin içindeki TLS trafiği proxy tarafından okunamaz." },
+        { "q": "Bir proxy üzerinden HTTPS sitesi açılıyor. Proxy, sayfadaki içeriği (ör. parola alanlarını) görebilir mi?", "options": ["Evet; proxy 443 portunu gördüğü için içeriği otomatik çözer", "Evet; proxy her zaman sertifikayı kendisi üretip içeriği çözer", "Hayır; proxy yalnızca host ve port görür, içerik TLS ile şifreli", "Evet; CONNECT isteği tüm sayfayı açık metin olarak taşır"], "answer": 2, "why": "CONNECT sonrası trafik şifrelidir ve proxy içeriği göremez. Yalnızca özel bir kurulumla (ör. kurumsal sertifika) içerik çözülebilir." }
+      ]
+    },
+    {
+      "id": "websocket-yukseltme-upgrade",
+      "term": "WebSocket yükseltme (Upgrade)",
+      "aka": [
+        "WebSocket handshake",
+        "HTTP Upgrade",
+        "WebSocket el sıkışması"
+      ],
+      "level": "orta",
+      "card": "Normal bir HTTP isteğinin 101 Switching Protocols yanıtıyla WebSocket'e dönüşmesi. Bundan sonra iki taraf da bağlantı boyunca çift yönlü mesaj gönderebilir.",
+      "analogy": "Bir telefon görüşmesinin, arayanın \"şimdi konuşmaya başlayalım\" demesiyle mesaj bırakma kanalından canlı konuşmaya geçmesi gibi. Bağlantı aynı, ama artık iki taraf da istediği zaman konuşabilir.",
+      "explain": "Normal HTTP'de sunucu yalnızca istek geldiğinde yanıt verir. WebSocket ise sohbet, canlı skor ve işbirlikçi düzenleme gibi durumlar için iki yönlü ve kalıcı bir kanal sağlar. Bu kanal bir HTTP isteğiyle başlar ve **Upgrade** başlığı ile protokol değiştirir.\n\nİstemci Connection: Upgrade, Upgrade: websocket ve rastgele üretilmiş bir Sec-WebSocket-Key gönderir. Sunucu bu anahtardan hesaplanmış bir Sec-WebSocket-Accept değeriyle 101 Switching Protocols döner. Bu noktadan sonra aynı TCP bağlantısı üzerinde WebSocket çerçeveleri (frame) akar.\n\nBağlantı kurulduktan sonra HTTP istek-yanıt döngüsü yoktur. Mesajlar iki yönden de istenmeden gelebilir, bu yüzden uygulama tarafında mesaj tipi ve sıra yönetimi gerekir.",
+      "technical": [
+        "Sec-WebSocket-Accept, Sec-WebSocket-Key değerinin sonuna sabit GUID 258EAFA5-E914-47DA-95CA-C5AB0DC85B11 eklenip SHA-1 ile özetlenmesi ve base64 kodlanmasıyla üretilir. Bu, sunucunun gerçekten WebSocket desteklediğini gösterir.",
+        "Sec-WebSocket-Version: 13 WebSocket protokolünün güncel sürümüdür; sunucu desteklemiyorsa uygun bir hata ile yanıt verir.",
+        "Adres şeması ws:// (şifresiz) ya da wss:// (TLS üzerinden) olur. Üretimde wss:// kullanılır.",
+        "Ters proxy ve yük dengeleyiciler Upgrade başlığını iletecek şekilde ayarlanmalıdır; aksi halde bağlantı 101 yerine normal HTTP yanıtı alır.",
+        "Boşta kalan bağlantılar ara cihazlarca zaman aşımına uğratılabilir; bu yüzden ping/pong çerçeveleriyle canlılık kontrolü yapılır.",
+        "WebSocket için SOP ve CORS uygulanmaz; bu yüzden sunucu, Origin başlığını kontrol etmezse sayfadaki yabancı bir site bağlantı açabilir (Cross-Site WebSocket Hijacking).",
+        "Çerçeve (frame) başına ek yük küçüktür; ama her mesajın kendi JSON zarfını taşıması ve yeniden bağlanma mantığının yazılması gerekir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const soket = new WebSocket('wss://ornek.com/canli');\n\nsoket.addEventListener('open', () => {\n  soket.send(JSON.stringify({ tip: 'abone-ol', kanal: 'haberler' }));\n});\n\nsoket.addEventListener('message', (olay) => {\n  console.log('Gelen:', olay.data);\n});",
+        "note": "Tarayıcının yerleşik WebSocket nesnesi el sıkışmayı kendisi yapar; open olayı 101 yanıtından sonra tetiklenir."
+      },
+      "interview": "WebSocket yükseltmesi, bir HTTP isteğinin Upgrade başlığıyla 101 Switching Protocols yanıtı alıp aynı TCP bağlantısında çift yönlü çerçeve akışına geçmesidir. İstemci Sec-WebSocket-Key gönderir, sunucu bunun hesaplanmış karşılığını döner ve el sıkışma tamamlanır. Bunu bilmek önemli, çünkü yük dengeleyici ve ters proxy yapılandırmalarında Upgrade başlığının iletilmemesi, istemcinin 101 yerine normal bir HTTP yanıtı almasına ve bağlantının kurulamamasına yol açar. Güvenlik tarafında Origin kontrolünü atlamamak gerekir. Artısı düşük gecikmeli iki yönlü iletişim, eksisi ise bağlantı durumunu sunucuda tutmanın ölçeklenme maliyetidir.",
+      "questions": [
+        {
+          "q": "Sunucu 101 yerine neden 200 dönerse WebSocket kurulmaz?",
+          "a": "Protokol değişikliği yalnızca 101 Switching Protocols ile onaylanır. 200 gibi bir yanıt, HTTP isteğinin normal bir cevap olarak tamamlandığı anlamına gelir; istemci bağlantıyı WebSocket'e yükseltemez ve bağlantı başarısız olur."
+        },
+        {
+          "q": "WebSocket bağlantısı için CORS neden gerekmez, güvenlik açısından ne anlama gelir?",
+          "a": "WebSocket el sıkışması SOP ve CORS kurallarına tabi değildir. Bu nedenle sunucu, bağlantı kurulurken Origin başlığını kendisi kontrol etmek ve kimlik doğrulamayı bağlantı düzeyinde yapmak zorundadır; aksi halde başka bir sitedeki sayfa kullanıcının oturumuyla bağlantı açabilir."
+        }
+      ],
+      "related": [
+        "http",
+        "https-ve-tls",
+        "port-ve-soket"
+      ],
+      "quiz": [
+        { "q": "WebSocket bağlantısı kurulurken sunucu hangi HTTP durum koduyla yanıt verir?", "options": ["301 Moved Permanently (kalıcı yönlendirme)", "204 No Content (gövde yok)", "200 OK (başarılı yanıt)", "101 Switching Protocols"], "answer": 3, "why": "101 yanıtı protokol değişimini onaylar. Bundan sonra aynı TCP bağlantısı WebSocket olarak çift yönlü veri taşır." },
+        { "q": "Sec-WebSocket-Accept değeri nasıl üretilir?", "options": ["Sec-WebSocket-Key'e sabit GUID eklenip SHA-1 özetinin base64'ü alınır", "Sunucu rastgele bir sayı üretip istemciye gönderir ve doğrulamayı atlar", "Cookie değerinin MD5 özeti alınıp Sec-WebSocket-Key’e eklenir", "İstemcinin IP adresi base64 ile kodlanıp başlık olarak yazılır"], "answer": 0, "why": "Bu hesap sunucunun gerçekten WebSocket desteklediğini kanıtlar. Rastgele değer ya da cookie ile üretilmez." },
+        { "q": "Ters proxy arkasında WebSocket bağlantısı kurulamıyor ve istemci normal bir HTTP yanıtı alıyor. Hangi ayar en olası düzeltmedir?", "options": ["İstemci tarafında ws:// yerine http:// kullanmak", "Upgrade başlığının proxy'den iletilmesini sağlamak", "Sunucuyu 80 portundan 443 portuna taşımak yeterlidir", "Sec-WebSocket-Version değerini 1 yapmak"], "answer": 1, "why": "Proxy Upgrade başlığını iletmezse sunucu protokol değişimini göremez ve 101 yerine normal yanıt döner. Üretimde proxy ayarı bu yüzden kontrol edilir." }
+      ]
+    },
+    {
+      "id": "port-ve-soket",
+      "term": "Port ve soket",
+      "aka": [
+        "Port",
+        "Socket",
+        "Soket"
+      ],
+      "level": "temel",
+      "card": "Port, bir cihazdaki hangi uygulamaya gidileceğini belirten 0-65535 aralığında numara. Soket ise protokol, IP ve port bilgilerinin birleşimiyle tanımlanan bağlantı uç noktasıdır.",
+      "analogy": "IP adresi bir apartman binasının adresi, port ise o binadaki daire numarası gibidir. Posta binaya ulaşır ama hangi daireye teslim edileceğini numara belirler.",
+      "explain": "Bir cihazın IP adresi onu ağda bulur; port ise o cihazdaki hangi uygulamanın isteği alacağını belirler. Web sunucusu genelde 443 (HTTPS) ya da 80 (HTTP) portunu dinler; veritabanı ve SSH gibi servislerin de kendi portları vardır.\n\nBir bağlantının kimliği tek bir numara değil, bir bütündür: protokol, kaynak IP ve port, hedef IP ve port. Bu beşli **soket** olarak adlandırılır. Aynı sunucunun 443 portuna aynı anda binlerce istemci bağlanabilir, çünkü her bağlantının istemci tarafı farklıdır.\n\nİstemci tarafındaki port genelde işletim sistemi tarafından geçici olarak atanır (ephemeral port). Sunucu tarafında ise port sabittir ve servisin bulunabileceği adres olarak bilinir.",
+      "technical": [
+        "Port numaraları 16 bit olduğu için 0-65535 aralığındadır. 0-1023 arası iyi bilinen (well-known) portlardır ve genelde yönetici yetkisi gerektirir.",
+        "Yaygın portlar: 22 (SSH), 80 (HTTP), 443 (HTTPS), 3306 (MySQL), 5432 (PostgreSQL), 6379 (Redis).",
+        "TCP bağlantısı 4 değerle tanımlanır: kaynak IP ve port, hedef IP ve port. Protokol de dahil edildiğinde bu, soket beşlisi olur.",
+        "Sunucu bir portu dinlemeye başlayınca (listen) aynı port ve adres çiftini başka bir süreç kullanamaz; \"EADDRINUSE\" hatası bunun belirtisidir.",
+        "Sunucu 127.0.0.1 üzerine bağlanırsa yalnızca yerel makineden erişilir; 0.0.0.0 ise tüm arayüzleri dinler. Bu fark, yanlış açık bırakılan servislerde sık güvenlik sorunu yaratır.",
+        "İstemci tarafındaki geçici port aralığı işletim sistemine göre değişir; Linux'ta genelde 32768-60999, Windows'ta varsayılan olarak 49152-65535 aralığı kullanılır.",
+        "UDP de port kullanır ama bağlantı durumu tutmaz; DNS (53) ve QUIC (genelde 443 üzerinden UDP) bu yapıyı kullanır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import net from 'node:net';\n\nconst sunucu = net.createServer((soket) => {\n  console.log('Bağlantı:', soket.remoteAddress, soket.remotePort);\n  soket.end('merhaba\\n');\n});\n\nsunucu.listen(3000, '127.0.0.1', () => {\n  console.log('Dinleniyor, port:', sunucu.address().port);\n});",
+        "note": "remotePort istemcinin geçici portudur; sunucunun 3000 portu sabittir ve yalnızca 127.0.0.1 üzerinden erişilir."
+      },
+      "interview": "Port, bir cihazdaki hangi servisin isteği alacağını belirleyen numaradır; soket ise protokol, IP ve port bilgilerinden oluşan bağlantı uç noktasıdır. Bir TCP bağlantısı kaynak ve hedef IP-port çiftiyle tanımlanır, bu yüzden aynı 443 portuna çok sayıda istemci bağlanabilir. Bunu bilmek önemli, çünkü \"adres zaten kullanımda\" hatalarını ve bir servisin neden yalnızca localhost'tan erişilebildiğini bu bilgiyle çözerim. Sunucuyu 0.0.0.0 yerine ihtiyaç kadar dar bir arayüze bağlamayı tercih ederim. Artısı, tek IP üzerinde birçok servisi ayırabilmesi; eksisi ise açık portların her biri için bir saldırı yüzeyi oluşturmasıdır.",
+      "questions": [
+        {
+          "q": "Aynı sunucunun 443 portuna binlerce istemci nasıl aynı anda bağlanabilir?",
+          "a": "Bağlantı beşlisi kaynak IP ve port ile hedef IP ve porttan oluşur. İstemciler farklı kaynak IP'ye veya farklı geçici porta sahip olduğu için her bağlantı benzersizdir. Sunucu tek bir dinleme soketiyle hepsini ayrı bağlantılar olarak kabul eder."
+        },
+        {
+          "q": "Bir servis neden \"adres zaten kullanımda\" hatası verir?",
+          "a": "Aynı IP ve port çiftini dinleyen başka bir süreç varsa yeni süreç bağlanamaz (EADDRINUSE). Çözüm, çakışan süreci durdurmak ya da servisi farklı bir port ile başlatmaktır. Windows'ta netstat -ano ile portu kimin kullandığı görülebilir."
+        }
+      ],
+      "related": [
+        "ip-adresi",
+        "tcp-ve-udp",
+        "nat"
+      ],
+      "quiz": [
+        { "q": "Port numarası neyi belirtir?", "options": ["Alan adının IP karşılığını, yani DNS kaydının değerini", "Paketin şifreleme anahtarını, yani TLS oturum anahtarını", "Hangi uygulamaya (sürece) gidileceğini", "Ağ kartının fiziksel MAC adresini ve üretici kodunu"], "answer": 2, "why": "Port, aynı IP adresindeki farklı servisleri ayırır. MAC adresi yerel ağ katmanına, DNS ise alan adı çözümlemesine aittir." },
+        { "q": "Hangi port numarası PostgreSQL ile ilişkilidir?", "options": ["6379", "22", "3306", "5432"], "answer": 3, "why": "PostgreSQL varsayılan olarak 5432 portunu kullanır. 3306 MySQL, 6379 Redis, 22 ise SSH için yaygın varsayılan porttur." },
+        { "q": "Bir geliştirici aynı makinede iki sunucuyu da 3000 portunda başlatmaya çalışıyor ve 'EADDRINUSE' hatası alıyor. Bu hata ne anlama gelir?", "options": ["Aynı IP ve port çiftini başka bir süreç zaten dinliyor", "Sunucu IPv6 adresine bağlanmaya çalışıyor, IPv4’ü dinlemiyor", "Tarayıcı 3000 portunu engelliyor", "Port numarası 65535 sınırını aşmış"], "answer": 0, "why": "Bir port ve adres çifti tek bir süreç tarafından dinlenebilir. Çakışan süreci bulup kapatmak ya da farklı bir port seçmek gerekir." }
+      ]
+    },
+    {
+      "id": "nat",
+      "term": "NAT",
+      "aka": [
+        "Network Address Translation",
+        "Ağ adresi çevirme",
+        "NAPT"
+      ],
+      "level": "orta",
+      "card": "Bir ağdaki özel IP adreslerini, ağ geçidindeki tek (ya da az sayıda) genel IP adresine çeviren yöntem. İç ağdaki cihazların internete çıkmasını sağlar.",
+      "analogy": "Bir şirket santralinin tek numarası olması ve dahili hatların bu numara üzerinden dış dünyayla konuşması gibi. Dışarıdan bakan biri dahili numaraları göremez, sadece santralin numarasını görür.",
+      "explain": "Ev ya da kurumsal ağınızdaki cihazlar genelde 192.168.x.x, 10.x.x.x gibi özel IP adresleri kullanır. Bu adresler internette yönlendirilemez. Yine de cihazlarınız internete çıkabilir, çünkü ağ geçidi (router) **NAT** ile çalışır.\n\nBir cihaz dışarıya istek gönderdiğinde router, kaynak adresi kendi genel IP adresiyle değiştirir ve bir çeviri tablosu tutar. Yanıt geldiğinde tabloya bakıp paketi doğru iç cihaza iletir. Ev ağlarında bu genelde **PAT** (port adresi çevirme) ile yapılır: aynı genel IP birçok iç cihaza, farklı port numaraları üzerinden hizmet verir.\n\nBu yapı dışarıdan içeri doğrudan bağlantıyı zorlaştırır. Bir sunucuyu internete açmak için port yönlendirme (port forwarding) gerekir; P2P uygulamalar ise bağlantı kurmak için ek teknikler kullanır.",
+      "technical": [
+        "RFC 1918 özel aralıkları: 10.0.0.0/8, 172.16.0.0/12 ve 192.168.0.0/16. Bu adresler internette yönlendirilmez.",
+        "Çeviri tablosu, iç IP ve port ile dış IP ve port arasındaki eşleşmeyi tutar; her giden bağlantı için bir giriş oluşturur.",
+        "Giriş, boşta kaldığında zaman aşımıyla silinir. UDP tabanlı uygulamalarda bu süre kısa olabilir; bu yüzden uygulamalar düzenli keep-alive paketleri gönderir.",
+        "NAT, dışarıdan başlatılan bağlantıları varsayılan olarak engeller; bu bir güvenlik yan etkisidir ama NAT asıl güvenlik duvarı değildir.",
+        "Operatörler yetersiz IPv4 adresi nedeniyle CGNAT (RFC 6598, 100.64.0.0/10) kullanabilir; bu durumda kullanıcının router'ının arkasında ikinci bir NAT katmanı oluşur.",
+        "Port yönlendirme, router üzerinde belirli bir dış portu belirli bir iç IP ve porta bağlar. Dinamik IP alan cihazlarda iç IP değiştiğinde kural bozulabilir.",
+        "Bazı ağlarda aynı NAT'ın iç istemcisi kendi genel adresine bağlanmak isterse \"hairpin NAT\" (NAT loopback) desteği gerekir; desteklenmiyorsa bağlantı kurulamaz.",
+        "IPv6 ile adres kıtlığı kalktığı için NAT çoğu durumda gerekmez; ancak güvenlik duvarı kuralları yine uygulanır."
+      ],
+      "example": null,
+      "interview": "NAT, ağ geçidindeki çeviri mekanizmasıdır: iç ağdaki özel IP ve portları, dış dünyaya tek bir genel IP ve farklı portlarla çıkarır. Giden bağlantılar için bir çeviri tablosu tutulur ve gelen yanıtlar bu tabloya göre doğru cihaza yönlendirilir. Bunu bilmek önemli, çünkü dışarıdan bir sunucuya neden erişilemediğini ya da WebRTC bağlantılarının neden STUN ve TURN gerektirdiğini bu bilgiyle açıklarım. Port yönlendirme ve dinamik IP sorunlarını da bu çerçevede çözerim. Artısı IPv4 adreslerini tasarruflu kullanması ve iç ağı dışarıdan bir ölçüde gizlemesi; eksisi ise uçtan uca bağlantıyı zorlaştırması ve ek gecikme ile hata noktası eklemesidir.",
+      "questions": [
+        {
+          "q": "NAT güvenlik duvarı mıdır?",
+          "a": "Hayır. NAT adres çevirme yapar; dışarıdan başlatılan bağlantıların varsayılan olarak girmesini zorlaştırır, ama bu bir güvenlik politikası değildir. Gerçek koruma için güvenlik duvarı kuralları, kimlik doğrulama ve servislerin yalnızca gerekli portlarda dinlemesi gerekir."
+        },
+        {
+          "q": "WebRTC neden NAT arkasındaki cihazlar için STUN ve TURN kullanır?",
+          "a": "Doğrudan eşler arası bağlantı için her cihazın dış adresinin bilinmesi gerekir. STUN, cihazın NAT'ın dış tarafında gördüğü adresi öğrenmesini sağlar. Doğrudan bağlantı kurulamazsa TURN, trafiği bir sunucu üzerinden röle eder."
+        }
+      ],
+      "related": [
+        "ip-adresi",
+        "port-ve-soket",
+        "tcp-ve-udp"
+      ],
+      "quiz": [
+        { "q": "NAT'in temel işi nedir?", "options": ["Porta göre dosya paylaşım erişimini ve kullanıcı yetkilerini yönetmek", "Özel IP'leri genel IP'ye çevirip iç ağı internete çıkarmak", "Alan adlarını IP adreslerine çevirmek ve önbelleğe almak", "Paketleri uçtan uca şifreleyerek güvenli biçimde taşımak ve yönlendirmek"], "answer": 1, "why": "NAT, iç ağdaki cihazların ortak bir genel adres üzerinden internete çıkmasını sağlar. Alan adı çözümü DNS'in, şifreleme ise TLS'in işidir." },
+        { "q": "NAT çeviri tablosundaki bir giriş neyi eşleştirir?", "options": ["MAC adresi ile IPv6 adresi arasındaki eşleşmeyi", "Cookie değeri ile oturum süresi arasındaki eşleşmeyi", "İç IP ve port ile dış IP ve port arasındaki eşleşmeyi", "Alan adı ile sertifika arasındaki eşleşmeyi"], "answer": 2, "why": "Her giden bağlantı için tablo bir giriş tutar. Dönen trafik bu giriş sayesinde doğru iç cihaza iletilir." },
+        { "q": "Ev ağındaki bir cihaza dışarıdan doğrudan bağlanmak istiyorsunuz, ama cihaz NAT arkasında. Hangi yaklaşım doğrudan işe yarar?", "options": ["Cihazın IP adresini 127.0.0.1 olarak değiştirmek", "Tarayıcıda HTTP yerine yalnızca UDP kullanmak", "Cihazın özel IP adresini internette yayınlanan bir DNS kaydına yazmak", "Dışarıdan erişim için port yönlendirmesi (port forwarding) tanımlamak"], "answer": 3, "why": "NAT dışarıdan başlatılan bağlantıları varsayılan olarak engeller. Port yönlendirmesi belirli bir portu iç cihaza açar; özel IP'yi DNS'e yazmak internetten erişilebilir yapmaz." }
+      ]
+    },
+    {
+      "id": "http-onbellek-dogrulama-etag",
+      "term": "HTTP önbellek doğrulama (ETag)",
+      "aka": [
+        "ETag",
+        "Entity tag",
+        "Koşullu istek",
+        "Conditional request"
+      ],
+      "level": "orta",
+      "card": "Bir kaynağın sürüm kimliği olan ETag ile istemcinin önbellekteki kopyasını sunucuya doğrulatıp değişmediyse 304 Not Modified alması. Gövde tekrar indirilmez.",
+      "analogy": "Bir kütüphane kitabının sürümünü hatırlayıp kütüphaneciye \"bu baskı hâlâ güncel mi?\" diye sormak gibi. Güncelse yeni kitap verilmez, sadece \"evet\" denir.",
+      "explain": "Bir kaynağı önbellekten kullanmak hızlıdır ama kopya eskimiş olabilir. **Önbellek doğrulama**, kopyanın hâlâ geçerli olup olmadığını sunucuya sormaktır. Bunun için sunucu her yanıtta bir **ETag** (varlık etiketi) gönderir; genelde içeriğin özetinden ya da bir sürüm numarasından üretilir.\n\nÖnbellek süresi dolduğunda istemci isteğe If-None-Match başlığıyla eski ETag'i ekler. Sunucu kaynak değişmediyse 304 Not Modified ile gövde olmadan yanıt verir ve istemci kendi önbellek kopyasını kullanmaya devam eder. Değiştiyse yeni içeriği ve yeni ETag'i gönderir.\n\nAynı mantık yazma işlemlerinde de kullanılır. If-Match ile gönderilen ETag, sunucudaki sürümle eşleşmezse 412 Precondition Failed döner; böylece iki kişinin birbirinin değişikliğinin üstüne yazması engellenir.",
+      "technical": [
+        "Cache-Control: max-age=N kaynağın N saniye boyunca taze kabul edileceğini söyler; bu süre dolunca doğrulama gerekir.",
+        "Cache-Control: no-cache kopyayı saklamaya izin verir ama her kullanımdan önce doğrulama ister; no-store ise hiç saklamayı yasaklar.",
+        "Güçlü (strong) ETag, baytı baytına aynı içerik için üretilir: \"abc123\". Zayıf (weak) ETag, anlamsal eşitliği belirtir ve W/ öneki taşır.",
+        "If-None-Match, GET ve HEAD için koşullu isteklerde kullanılır; eşleşirse 304 döner. If-Match ise PUT ve PATCH gibi değiştiren isteklerde eşzamanlılık kontrolü için kullanılır.",
+        "Last-Modified ve If-Modified-Since, ETag'e alternatif bir doğrulama yoludur; ama saniye hassasiyetindedir, bu yüzden ETag daha kesindir.",
+        "Vary başlığı, önbelleğin hangi istek başlıklarına göre ayrı kopya tutacağını belirler. Yanlış Vary, kullanıcılar arasında yanlış içerik sızmasına yol açabilir.",
+        "ETag, sunucu tarafında içerik özetinden üretilirse yük ve hesaplama maliyeti vardır; sürüm numarası kullanmak bu maliyeti azaltır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import http from 'node:http';\nimport { createHash } from 'node:crypto';\n\nconst icerik = JSON.stringify({ urun: 'Kahve', fiyat: 120 });\nconst etag = '\"' + createHash('sha256').update(icerik).digest('hex').slice(0, 16) + '\"';\n\nhttp.createServer((req, res) => {\n  if (req.headers['if-none-match'] === etag) {\n    res.writeHead(304, { ETag: etag });\n    res.end();\n    return;\n  }\n  res.writeHead(200, {\n    'Content-Type': 'application/json',\n    ETag: etag,\n    'Cache-Control': 'no-cache',\n  });\n  res.end(icerik);\n}).listen(3000);",
+        "note": "İçerik değişmediyse istemci If-None-Match ile gelir ve gövde yerine 304 alır."
+      },
+      "interview": "ETag, bir kaynağın sürümünü temsil eden bir etikettir ve önbellek doğrulamasının temelidir. Önbellekteki kopya süresi dolduğunda istemci If-None-Match ile bu etiketi gönderir; sunucu değişiklik yoksa gövdesiz bir 304 döner. Bu, değişmemiş büyük yanıtlar için bant genişliğini ve gecikmeyi ciddi biçimde azaltır. Aynı etiket If-Match ile yazma işlemlerinde eşzamanlı güncellemeleri de yakalar. Bunu bilmek önemli, çünkü \"neden güncelleme yansımıyor\" ya da \"neden 412 aldım\" sorularının kökü çoğu zaman bu başlıklardadır. Artısı trafik tasarrufu, eksisi ise doğru Cache-Control ve Vary ayarı olmadan yanlış önbellek davranışı yaşanabilmesidir.",
+      "questions": [
+        {
+          "q": "Cache-Control: no-cache ile no-store arasındaki fark nedir?",
+          "a": "no-cache, yanıtın saklanabileceğini ama her kullanımdan önce sunucuda doğrulanması gerektiğini söyler. no-store ise yanıtın hiçbir önbellekte saklanmamasını ister. Hassas verilerde no-store, sürümü sık değişen ama saklanabilir içerikte no-cache kullanılır."
+        },
+        {
+          "q": "If-Match ile 412 Precondition Failed neden önemlidir?",
+          "a": "İstemci kaynağı okuduğu ETag ile güncellemek isterse, bu arada başkası kaynağı değiştirmişse ETag eşleşmez ve sunucu 412 döner. Bu, kayıp güncelleme (lost update) sorununu iyimser eşzamanlılık kontrolüyle önler."
+        }
+      ],
+      "related": [
+        "http-durum-kodlari",
+        "http-header-lari",
+        "cdn"
+      ],
+      "quiz": [
+        { "q": "ETag header'ının temel amacı nedir?", "options": ["Sürüm kimliğiyle önbellekteki kopyanın değişip değişmediğini anlamak", "Kaynağın dilini ve karakter kodlamasını belirtmek", "Cookie'nin geçerlilik süresini uzatıp oturumu yenilemek", "İstemciye yeni bir yönlendirme adresi vermek ve kopyayı hemen silmesini istemek"], "answer": 0, "why": "ETag bir sürüm kimliğidir. İstemci bunu If-None-Match ile gönderir; sunucu değişiklik yoksa gövdeyi tekrar göndermez." },
+        { "q": "Cache-Control: no-cache ile no-store arasındaki fark nedir?", "options": ["İkisi de max-age süresini sıfırlar ve aynı davranır", "no-cache: saklar ama kullanmadan önce doğrulatır; no-store: hiç saklamaz", "İkisi de yalnızca paylaşılan CDN önbelleklerinde geçerlidir ve tarayıcıyı etkilemez", "İkisi de yalnızca CDN için geçerlidir"], "answer": 1, "why": "no-cache kopyanın saklanmasına izin verir, ama her kullanımdan önce sunucuda doğrulatılmasını ister. no-store ise hiçbir kopyanın saklanmamasını ister." },
+        { "q": "İstemci sunucudan aldığı ETag değerini If-None-Match ile gönderdi ve kaynak değişmemiş. Sunucu ne döner?", "options": ["409 Conflict; sürüm çakıştı", "412 Precondition Failed; kaynak silinir", "304 Not Modified; gövde indirilmez", "200 OK; tüm gövde yeniden indirilir"], "answer": 2, "why": "Eşleşen ETag, önbellekteki kopyanın hâlâ geçerli olduğunu gösterir. 304 ile istemci kendi kopyasını kullanır ve bant genişliği tasarruf edilir." }
+      ]
+    },
+    {
+      "id": "content-negotiation",
+      "term": "Content negotiation",
+      "aka": [
+        "İçerik pazarlığı",
+        "İçerik müzakeresi"
+      ],
+      "level": "orta",
+      "card": "İstemcinin Accept, Accept-Language ve Accept-Encoding başlıklarıyla tercih ettiği format, dil ve sıkıştırmaya göre sunucunun aynı kaynağın uygun temsilini seçmesi.",
+      "analogy": "Restoranda garsona \"İngilizce menü olabilir mi, vejetaryen seçenekler de var mı?\" diye sormak gibi. Aynı yemek listesi, sorulan tercihe göre farklı biçimde sunulur.",
+      "explain": "Bir adres (URL) bir kaynağı temsil eder, ama o kaynağın birden çok biçimi olabilir: JSON ya da HTML, Türkçe ya da İngilizce, sıkıştırılmış ya da sıkıştırılmamış. **İçerik pazarlığı**, istemcinin tercihlerini başlıklarla bildirmesi ve sunucunun bu tercihlere en uygun temsili seçmesidir.\n\nİstemci Accept ile hangi medya tiplerini kabul ettiğini, Accept-Language ile dilini, Accept-Encoding ile sıkıştırma yöntemini bildirir. Bu değerlerin yanında q (kalite) katsayısı da olabilir; örneğin tr;q=0.9 gibi. Sunucu uygun temsili seçer ve Content-Type, Content-Language, Content-Encoding başlıklarıyla ne gönderdiğini belirtir.\n\nBu seçim bir ara önbellek için de geçerlidir. Aynı URL farklı tercihlerle farklı yanıt döndürdüğü için sunucu Vary başlığıyla hangi istek başlığına göre ayrım yapıldığını önbelleğe bildirmelidir.",
+      "technical": [
+        "Sunucu odaklı (server-driven) pazarlık en doğrudan yöntemdir: sunucu başlıklara bakıp tek bir temsil seçer.",
+        "Ajan odaklı (agent-driven) pazarlıkta sunucu birden çok seçenek sunar ve istemci seçer; bu, 300 Multiple Choices yanıtıyla yapılabilir ama pratikte az kullanılır.",
+        "Hiçbir temsil kabul edilebilir değilse sunucu 406 Not Acceptable döner. Bazı sunucular bunun yerine varsayılan bir temsil döner.",
+        "Vary: Accept-Encoding gibi başlıklar, önbelleğin aynı URL için her tercih kombinasyonunu ayrı saklamasını sağlar. Vary eksikse yanlış sıkıştırılmış ya da yanlış dilde içerik önbellekten dönebilir.",
+        "Accept-Encoding ile gzip, br (Brotli) gibi sıkıştırmalar pazarlığa girer; sunucu uygun olanı seçip Content-Encoding ile belirtir.",
+        "Dil seçimi için alternatif olarak URL ile ayrım yapılabilir (/tr/, /en/). Bu yöntem önbellek ve paylaşım açısından daha basittir, ama aynı içerik için birden çok URL oluşturur.",
+        "Accept-Charset başlığı günümüzde büyük ölçüde kullanılmaz; karakter kodlaması çoğunlukla Content-Type içindeki charset ile belirtilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import http from 'node:http';\n\nconst mesajlar = { tr: 'Merhaba', en: 'Hello' };\n\nhttp.createServer((req, res) => {\n  const tercihler = (req.headers['accept-language'] || '')\n    .split(',')\n    .map((p) => p.split(';')[0].trim().slice(0, 2));\n  const dil = tercihler.find((d) => Object.hasOwn(mesajlar, d)) || 'tr';\n\n  res.writeHead(200, {\n    'Content-Type': 'text/plain; charset=utf-8',\n    'Content-Language': dil,\n    Vary: 'Accept-Language',\n  });\n  res.end(mesajlar[dil]);\n}).listen(3000);",
+        "note": "Basitleştirilmiş bir örnek: q değerlerini sıralamaz, başlıktaki ilk desteklenen dili seçer. Vary ile önbelleğe bu başlığa göre ayrım yapılacağı bildirilir."
+      },
+      "interview": "İçerik pazarlığı, aynı kaynağın istemcinin tercihlerine en uygun temsilinin seçilmesidir. İstemci Accept, Accept-Language ve Accept-Encoding ile tercihini bildirir, sunucu uygun biçimi seçip Content-Type ve Content-Encoding ile belirtir. Bunu bilmek önemli, çünkü aynı URL'nin farklı yanıtlar döndürdüğü durumlarda önbellek hatalarının kaynağı genelde Vary başlığının eksik olmasıdır. Ben çok dilli sitelerde dili URL ile ayırmayı tercih ederim, çünkü paylaşımı ve önbelleği basitleştirir. API tarafında ise Accept başlığına göre sürüm ve format seçimi yaparım. Artısı esnek ve tek URL ile çok biçimli kaynak sunması, eksisi ise doğru Vary ayarı yapılmadığında beklenmeyen önbellek davranışıdır.",
+      "questions": [
+        {
+          "q": "Vary başlığı olmadan dil pazarlığı yapılan bir sayfa önbellekte nasıl bozulur?",
+          "a": "Önbellek URL'yi anahtar kabul eder. İlk kullanıcı Türkçe isteyip önbelleğe alınan yanıt, Accept-Language farklı olan sonraki kullanıcılara da aynen verilebilir. Vary: Accept-Language ile önbelleğe bu başlığa göre ayrı kopya tutması söylenir."
+        },
+        {
+          "q": "Sunucu 406 Not Acceptable döndürmeli midir?",
+          "a": "Katı API'lerde evet: istemcinin kabul edebileceği hiçbir temsil yoksa 406 doğru yanıttır. Ancak web sayfalarında, kullanıcıyı boş bir sayfayla karşılamak yerine varsayılan bir temsil sunmak genelde daha kullanışlıdır."
+        }
+      ],
+      "related": [
+        "http-header-lari",
+        "http-durum-kodlari",
+        "http-onbellek-dogrulama-etag"
+      ],
+      "quiz": [
+        { "q": "İstemci tercih ettiği sıkıştırma yöntemini (ör. gzip, br) hangi başlıkla bildirir?", "options": ["Accept", "Content-Encoding", "Accept-Language", "Accept-Encoding"], "answer": 3, "why": "Accept-Encoding istemcinin desteklediği sıkıştırma yöntemlerini bildirir. Content-Encoding ise sunucunun yanıtta kullandığı sıkıştırmayı gösterir." },
+        { "q": "Sunucu, istemcinin istediği hiçbir temsili sunamıyorsa hangi kodu döner?", "options": ["406 Not Acceptable", "415 Unsupported Media Type", "400 Bad Request", "404 Not Found"], "answer": 0, "why": "406 Not Acceptable, sunucunun Accept başlıklarına uygun bir temsil üretemediğini gösterir. Bazı sunucular yine de varsayılan bir temsil döner." },
+        { "q": "Aynı URL için bazı kullanıcılara gzip, bazılarına düz metin giden bir sayfa önbellekten yanlış biçimde dönüyor. Eksik olan yanıt başlığı hangisidir?", "options": ["Retry-After (ne zaman tekrar deneneceği)", "Vary: Accept-Encoding", "Location (yönlendirme adresi)", "Set-Cookie (oturum bilgisi)"], "answer": 1, "why": "Vary başlığı, önbelleğin hangi istek başlıklarına bakarak ayrı kopya tutacağını belirtir. Eksikse önbellek farklı tercihler için tek kopya saklar." }
+      ]
+    },
+    {
+      "id": "redirect-301-302-307-308",
+      "term": "Redirect (301, 302, 307, 308)",
+      "aka": [
+        "HTTP yönlendirme",
+        "3xx yönlendirme",
+        "Yönlendirme"
+      ],
+      "level": "temel",
+      "card": "Sunucunun 3xx durum kodu ve Location başlığıyla istemciyi başka bir adrese göndermesi. 301 ve 308 kalıcı, 302 ve 307 geçicidir; 307 ve 308 metodu korur.",
+      "analogy": "Eski adresinizi taşıdığınızda posta idaresinin zarflarınızı yeni adrese yönlendirmesi gibi. Kalıcı taşınmada kalıcı kayıt, geçici izinde geçici kayıt tutulur; zarfın türü de değişmeden gider.",
+      "explain": "Bir adres taşındığında ya da bir sayfa başka bir adrese bağlandığında sunucu istemciye **yönlendirme** yapar. Cevap 3xx ile başlar ve Location başlığı yeni adresi verir. Tarayıcı bu adrese otomatik olarak yeni bir istek gönderir.\n\nKalıcı yönlendirme (301 ve 308) arama motorlarına ve önbelleklere eski adresin artık kullanılmayacağını söyler. Geçici yönlendirme (302 ve 307) ise adresin ileride tekrar eski hâline dönebileceğini bildirir.\n\nAralarındaki asıl fark HTTP metodunun korunup korunmadığıdır. 301 ve 302, tarihsel olarak tarayıcıların POST isteğini GET'e çevirmesine yol açmıştır. 307 ve 308 ise metodu ve gövdeyi aynen korur.",
+      "technical": [
+        "301 Moved Permanently: kalıcı yönlendirme. Tarayıcılar çoğunlukla POST'u GET'e çevirir.",
+        "302 Found: geçici yönlendirme. Metod değişimi 301 ile aynıdır; tarihsel uyumluluk nedeniyle bu davranış devam eder.",
+        "307 Temporary Redirect: geçici yönlendirme ve metodu korur; POST gövdesi yeni adrese aynen gider.",
+        "308 Permanent Redirect: kalıcı yönlendirme ve metodu korur. 301'in metod koruyan karşılığıdır.",
+        "303 See Other: genelde POST sonrası sonuç sayfasına gitmek için kullanılır (Post/Redirect/Get deseni); istek GET'e çevrilir.",
+        "Location değeri mutlak URL olabileceği gibi göreli bir yol da olabilir; tarayıcı göreli yolu mevcut URL'ye göre çözer.",
+        "Yönlendirme zinciri uzarsa ya da döngü oluşursa tarayıcı pes eder (ör. ERR_TOO_MANY_REDIRECTS). Bu nedenle zincir tek adımda kalmalıdır: eski adresten doğrudan yeni adrese.",
+        "301 ve 308 varsayılan olarak önbelleğe alınabilir tanımlıdır; yanlış kalıcı yönlendirme yayınlanınca tarayıcıda temizlenmesi zordur, bu yüzden önce 302 ya da 307 ile denemek güvenlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import http from 'node:http';\n\nhttp.createServer((req, res) => {\n  if (req.url === '/eski-sayfa') {\n    res.writeHead(301, { Location: '/yeni-sayfa' });\n    res.end();\n    return;\n  }\n  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });\n  res.end('Yeni sayfa');\n}).listen(3000);",
+        "note": "Eski adrese gelen istek 301 ile yeni adrese yönlendirilir; istemci Location'daki adrese yeni bir GET gönderir."
+      },
+      "interview": "Yönlendirme, sunucunun 3xx durum kodu ve Location başlığıyla istemciyi başka bir adrese göndermesidir. Kalıcı olanlar 301 ve 308, geçici olanlar 302 ve 307'dir; aradaki asıl fark ise HTTP metodunun korunup korunmadığıdır. Bunu bilmek önemli, çünkü bir form POST'unun yönlendirme sonrası GET olarak gitmesi ya da yanlış kalıcı yönlendirmenin tarayıcıda takılı kalması gerçek hatalara yol açar. Adres değişikliklerinde önce geçici kodla test eder, kalıcılığa ancak emin olunca geçerim. Artısı eski bağlantıları kırmadan taşıma yapabilmesi, eksisi ise her yönlendirmenin ek bir gidiş-dönüş eklemesidir.",
+      "questions": [
+        {
+          "q": "301 ile 308 arasındaki fark nedir?",
+          "a": "İkisi de kalıcı yönlendirmedir. Fark, 301'de tarihsel olarak POST'un GET'e çevrilebilmesi, 308'de ise metodun ve gövdenin korunmasıdır. POST içeren bir uç noktayı taşırken 308 daha güvenli bir seçimdir."
+        },
+        {
+          "q": "Yönlendirme ile birlikte neden gereksiz bir gidiş-dönüş ve SEO maliyeti oluşur?",
+          "a": "Her yönlendirme istemciye ek bir istek-yanıt turu getirir ve zincirler gecikmeyi büyütür. Arama motorları da eski adresin sinyallerini yeni adrese aktarmak için yönlendirmeye güvenir; zincirleme ya da döngüsel yönlendirmeler bu aktarımı zayıflatır."
+        }
+      ],
+      "related": [
+        "http-durum-kodlari",
+        "http-metotlari",
+        "url-yapisi"
+      ],
+      "quiz": [
+        { "q": "301 ile 302 arasındaki temel fark nedir?", "options": ["İkisi de yalnızca sunucu hataları için kullanılır", "301 metodu korur, 302 metodu her zaman GET'e çevrilir", "301 kalıcı, 302 geçici yönlendirmedir", "301 geçici, 302 kalıcı yönlendirmedir"], "answer": 2, "why": "301 adresin kalıcı olarak taşındığını, 302 ise geçici olarak başka adrese bakılmasını söyler. Metod davranışı ise 307 ve 308 ile ayrılır." },
+        { "q": "Bir POST isteği 308 Permanent Redirect ile yönlendirilirse tarayıcı ne yapar?", "options": ["POST metodunu GET'e çevirir", "İsteği iptal eder ve 404 döner", "Yönlendirme yalnızca GET için çalıştığı için yanıtsız kalır", "POST metodunu koruyarak yeni adrese POST gönderir"], "answer": 3, "why": "308 kalıcı yönlendirmede metodu korur. Gövde de yeni adrese aynen gider; 301 ise tarayıcılarda çoğu zaman POST'u GET'e çevirir." },
+        { "q": "Bir form /siparis adresine POST ile gönderiliyor ve adres kalıcı olarak /siparisler'e taşındı. Hem kalıcı yönlendirme hem metodun korunması isteniyor. Hangi kod uygundur?", "options": ["308 Permanent Redirect", "301 Moved Permanently", "302 Found", "307 Temporary Redirect"], "answer": 0, "why": "308 hem kalıcı yönlendirir hem de metodu korur. 301 kalıcıdır ama tarayıcılar POST'u GET'e çevirebilir; 307 metodu korur ama geçicidir." }
+      ]
+    }
+  ]
+}

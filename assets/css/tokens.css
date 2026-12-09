@@ -1,0 +1,113 @@
+/* Fullstack Atlas: tasarım belirteçleri
+   Fikir: teknik saha rehberi / atlas. Lacivert mürekkep, soğuk gri kâğıt,
+   kalın cetvel çizgileri, kategori başına bir sekme rengi (thumb index). */
+
+:root {
+  /* Yazı aileleri: yalnızca sistem fontları */
+  --font-display: "Bahnschrift Condensed", "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, system-ui, sans-serif;
+  --font-body: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style", Cambria, "Noto Serif", Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, "Roboto Mono", monospace;
+
+  /* Tip ölçeği (1.25 oranı, 17px gövde) */
+  --fs-body: 1.0625rem;   /* 17px */
+  --fs-small: 0.875rem;
+  --fs-xs: 0.8125rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: 1.5625rem;
+  --fs-h1: clamp(2.6rem, 9vw, 4.6rem);
+  --fs-hero: clamp(3.4rem, 15vw, 8.5rem);
+  --lh-body: 1.62;
+  --measure: 68ch;
+
+  /* Boşluk */
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem;
+
+  /* Çizgiler ve gölge */
+  --rule-thick: 4px;
+  --rule: 2px;
+  --hair: 1px;
+  --shadow-offset: 5px;
+  --tap: 44px;
+
+  /* Açık tema */
+  --paper: #f1f3f2;
+  --surface: #ffffff;
+  --sunken: #e3e7e8;
+  --ink: #172033;
+  --ink-2: #485266;
+  --ink-3: #6b7486;
+  --line: #c3c9d1;
+  --mark: #ffe24d;
+  --mark-ink: #172033;
+  --ok: #1f7a4a;
+  --warn: #a6430f;
+  --focus: #1d4ed8;
+  --code-bg: #172033;
+  --code-ink: #e6e9ef;
+  --code-comment: #8d97ab;
+  --code-string: #b9e28c;
+  --code-keyword: #ffb86b;
+  --code-number: #8fc8ff;
+  --shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+
+  /* 16 kategori rengi. Hepsi açık-orta ton: koyu mürekkeple metin taşır,
+     iki temada da dolgu olarak kullanılır. Metin rengi olarak kullanılmaz. */
+  --tab-ink: #141922;
+  --c1: #7fb2ff;  /* web temelleri */
+  --c2: #ff8a65;  /* html css */
+  --c3: #ffd54a;  /* javascript */
+  --c4: #8fb8ff;  /* typescript (ayrım için koyu kenar) */
+  --c5: #6fd6e8;  /* react */
+  --c6: #c9a27a;  /* build */
+  --c7: #8bd17c;  /* backend */
+  --c8: #c59bff;  /* api */
+  --c9: #f6ae2d;  /* veritabanı */
+  --c10: #ff7b7b; /* güvenlik */
+  --c11: #ff9ec7; /* gerçek zamanlı */
+  --c12: #b8d85a; /* test */
+  --c13: #4fd1b5; /* devops */
+  --c14: #a0a8ff; /* mimari */
+  --c15: #ffb38a; /* performans */
+  --c16: #b7c3d0; /* prensipler */
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #12161f;
+  --surface: #1a202b;
+  --sunken: #0d1017;
+  --ink: #e7e9ee;
+  --ink-2: #b2b9c6;
+  --ink-3: #8b93a3;
+  --line: #333c4c;
+  --mark: #ffe24d;
+  --mark-ink: #141922;
+  --ok: #6fd69a;
+  --warn: #ffab7a;
+  --focus: #8fb4ff;
+  --code-bg: #0b0e14;
+  --shadow: var(--shadow-offset) var(--shadow-offset) 0 #000;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161f;
+    --surface: #1a202b;
+    --sunken: #0d1017;
+    --ink: #e7e9ee;
+    --ink-2: #b2b9c6;
+    --ink-3: #8b93a3;
+    --line: #333c4c;
+    --mark: #ffe24d;
+    --mark-ink: #141922;
+    --ok: #6fd69a;
+    --warn: #ffab7a;
+    --focus: #8fb4ff;
+    --code-bg: #0b0e14;
+    --shadow: var(--shadow-offset) var(--shadow-offset) 0 #000;
+    color-scheme: dark;
+  }
+}

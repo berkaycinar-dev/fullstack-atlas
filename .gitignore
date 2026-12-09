@@ -1,0 +1,15 @@
+# Yalnızca geliştirme: sentetik örnek terimler (index.html?dev ile yüklenir)
+content/_sample.json
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

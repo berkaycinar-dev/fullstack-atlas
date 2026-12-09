@@ -1,0 +1,1713 @@
+{
+  "category": "test",
+  "title": "Test",
+  "terms": [
+    {
+      "id": "yazilim-testi",
+      "term": "Yazılım testi",
+      "aka": [],
+      "level": "temel",
+      "card": "Yazılım testi, kodun beklenen davranışı yaptığını doğrulamak ve hataları kullanıcıya ulaşmadan yakalamak için yapılan sistemli kontroldür.",
+      "analogy": "Bir araba satışa çıkmadan önce fren, far ve motor kontrol edilir. Yazılım testi de kod canlıya çıkmadan aynı türden kontrolleri yapar; test edilmeyen bir ürünün hataları müşteri tarafından bulunur.",
+      "explain": "Yazılım testi, programın yazılan gereksinimlere uygun çalıştığını kanıtlamaya çalışan işlemdir. Basit bir örnek verelim: bir online mağazada sepet toplamını hesaplayan bir fonksiyon yazdın. Bunun doğru çalıştığını anlamanın en güvenilir yolu, bilinen girdilerle beklenen çıktıyı karşılaştırmaktır.\n\nTestler elle de yapılabilir, ama her değişiklikte aynı kontrolleri tekrar elle yapmak yavaş ve unutkan bir iştir. Bu yüzden tekrar eden kontroller otomatik testlere dönüştürülür. Böylece bir değişiklik eski bir özelliği bozduysa bunu dakikalar içinde fark edersin.\n\nUnutulmaması gereken nokta şu: test, hataların varlığını gösterebilir ama yokluğunu kanıtlayamaz. Edsger Dijkstra'nın meşhur sözü tam bunu anlatır. Yani iyi bir test seti, yazdığın senaryolarda güven verir; ama yazılmamış senaryolarda hata olmadığını garanti etmez.",
+      "technical": [
+        "Bir test; belirli bir girdi için beklenen çıktıyı tanımlar, gerçekleşen sonucu bununla karşılaştırır ve geçti/kaldı kararı verir.",
+        "Fonksiyonel testler \"ne yapmalı\" sorusunu, fonksiyonel olmayan testler (performans, güvenlik, erişilebilirlik) \"ne kadar iyi yapmalı\" sorusunu sorar.",
+        "Regresyon, daha önce çalışan bir özelliğin yeni bir değişiklikle bozulmasıdır; regresyon testleri bunu yakalamak için vardır.",
+        "Manuel test keşif ve kullanılabilirlik değerlendirmesi için değerlidir; tekrar eden kontroller otomasyona bırakılır.",
+        "Testler birbirinden bağımsız olmalı ve sıraları değişince sonuç değişmemelidir. Aksi halde hatalar tutarsız biçimde görünür.",
+        "Test ortamı canlı ortama mümkün olduğunca benzer olmalıdır; \"bende çalışıyordu\" sorununun önemli bir nedeni ortam farklarıdır.",
+        "Kabul kriteri ölçülebilir olmalıdır. \"Sistem hızlı olsun\" yerine \"giriş sonrası ana sayfa 2 saniye içinde açılsın\" gibi bir ifade test edilebilir.",
+        "Test sayısı tek başına kalite göstergesi değildir; önemli olan kritik davranışların ve kenar durumlarının kapsanmasıdır."
+      ],
+      "example": null,
+      "interview": "Yazılım testini, kodun beklenen davranışı yaptığını kanıtlamak için yapılan sistemli kontrol olarak tanımlarım. Önce gereksinimden test senaryoları çıkarılır, girdi ve beklenen çıktı belirlenir, sonra testler otomatik ya da manuel olarak çalıştırılır. Önemi, hatanın ne kadar erken yakalandığıyla doğrudan ilgilidir; üretimde bulunan bir hatanın düzeltme maliyeti çok daha yüksektir. Artısı, değişikliklerde güven ve regresyon güvencesi sağlamasıdır. Eksisi ise yanlış yazılmış testlerin yanlış güven vermesi ve bakım maliyetidir. Bu yüzden test sayısından çok, kritik davranışı anlamlı biçimde kapsayan test kalitesine bakarım.",
+      "questions": [
+        {
+          "q": "Neden test yazmalıyız?",
+          "a": "Kod değiştikçe eski davranışların bozulmadığını hızlıca doğrulamak için. Manuel kontrol yavaş ve unutkandır; otomatik testler her değişiklikte aynı kontrolü dakikalar içinde tekrar eder."
+        },
+        {
+          "q": "Testler geçiyorsa kodda hata yok demek midir?",
+          "a": "Hayır. Test yalnızca yazılan senaryolardaki hataları gösterebilir. Bu yüzden kenar durumlarını ve kritik akışları da kapsayan senaryolar yazmak gerekir."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "entegrasyon-testi",
+        "uctan-uca-test",
+        "test-piramidi",
+        "kod-kapsami"
+      ],
+      "quiz": [
+        {
+          "q": "Yazılım testinin temel amacı nedir?",
+          "options": [
+            "Kodun beklenen davranışı yaptığını doğrulamak ve hataları kullanıcıya ulaşmadan yakalamak.",
+            "Kodun çalışma hızını her sürümde mümkün olan en yüksek seviyeye taşımak.",
+            "Kaynak kodun yazım stilini ve girinti kurallarını otomatik olarak düzeltmek.",
+            "Programın derlenip derlenmediğini yalnızca yayın anında bir kez kontrol etmek."
+          ],
+          "answer": 0,
+          "why": "Test, gereksinimlere uygunluğu kanıtlamak ve hataları erken yakalamak için yapılır. Hız, stil ve derleme kontrolleri testin asıl amacı değildir."
+        },
+        {
+          "q": "Bir test çalıştığında sonucunu hangi mantıkla değerlendirir?",
+          "options": [
+            "Kodu satır satır okuyup yazım hatalarını bulur, bulduğu sorunlar için düzeltme önerileri üretir ve kod stilini de bu raporun içinde kendiliğinden yeniden biçimlendirir.",
+            "Belirli bir girdi için beklenen çıktıyı tanımlar, gerçekleşen sonucu onunla karşılaştırır ve geçti ya da kaldı kararı verir.",
+            "Programın bellek kullanımını ölçer ve belirli bir eşiği aşarsa uyarı üretir.",
+            "Çalışan fonksiyonları otomatik olarak yeniden yazar ve yeni sonucu kaydeder."
+          ],
+          "answer": 1,
+          "why": "Testin temel mekaniği beklenen ile gerçekleşen sonucun karşılaştırılmasıdır. Diğer seçenekler linter, profilleme ya da kod üretimi gibi farklı araçların işidir."
+        },
+        {
+          "q": "Bir ekip her sürümde aynı üç kritik akışı elle deniyor ve yine de bazı hatalar kaçıyor. En uygun yaklaşım hangisidir?",
+          "options": [
+            "Elle test sürecini kaldırıp yalnızca kullanıcı geri bildirimlerine güvenmek.",
+            "Test sayısını artırmak için her fonksiyona kontrolsüz rastgele girdiler vermek.",
+            "Tekrar eden bu kontrolleri otomatik testlere dönüştürüp her değişiklikte çalıştırmak.",
+            "Sürüm yayınlanmadan bir gün önce tüm uygulamayı baştan sona bir kez denemek."
+          ],
+          "answer": 2,
+          "why": "Tekrarlayan kontroller unutkanlık ve yorgunlukla atlanabilir; otomasyon bunları her değişiklikte aynı biçimde çalıştırır. Diğer seçenekler hataları erken yakalamayı sağlamaz."
+        }
+      ]
+    },
+    {
+      "id": "unit-test",
+      "term": "Unit test",
+      "aka": [
+        "Birim testi"
+      ],
+      "level": "temel",
+      "card": "Unit test, bir fonksiyonu ya da sınıfı dış bağımlılıklardan izole edip tek başına doğru çalıştığını doğrulayan küçük ve hızlı bir testtir.",
+      "analogy": "Bir otomobil fabrikasında fren balatası ya da far ampulü montajdan önce tek tek kontrol edilir. Sorun çıkarsa motorun değil, o parçanın aranması yeterlidir.",
+      "explain": "Unit test, programın en küçük birimini ayrı ayrı test eder. Birim genelde bir fonksiyon ya da bir sınıftır. Amaç, hata olduğunda sorunun tam olarak nerede olduğunu hızla bulmaktır.\n\nİyi bir unit test üç adımdan oluşur. Önce gerekli veriler hazırlanır, sonra fonksiyon çağrılır, en son sonucun beklenen değer olup olmadığı kontrol edilir. Bu yapıya AAA (Arrange, Act, Assert) denir.\n\nUnit testlerin en büyük avantajı hızlarıdır. Binlerce unit test saniyeler içinde çalışır, bu yüzden geliştirici her küçük değişiklikten sonra testleri çalıştırabilir. Veritabanı ya da ağ gibi yavaş kaynaklara bağlanmadıkları için de bu hız mümkün olur.",
+      "technical": [
+        "Testler genellikle Arrange (hazırla), Act (çalıştır) ve Assert (doğrula) yapısıyla yazılır.",
+        "Her test tek bir davranışı doğrulamalıdır. Başarısız bir testin adı ve hata mesajı, sorunun yerini net göstermelidir.",
+        "Dış bağımlılıklar (veritabanı, ağ, sistem saati) sahte nesnelerle (mock, stub) değiştirilerek test izole edilir.",
+        "Testler deterministik olmalıdır: aynı kodla her çalıştırmada aynı sonuç çıkmalıdır. Rastgele değerler ve tarih gibi kaynaklar kontrol altına alınmalıdır.",
+        "Kenar durumları ayrı testlerle kontrol edilir: boş dizi, null, sınır değerler, hatalı girdi.",
+        "Sık hata: davranışı değil iç implementasyonu test etmek. Bu tür testler, dış davranış değişmeden yapılan refactor'da gereksiz yere kırılır.",
+        "Sınır: unit test, birimler birlikte çalıştığında oluşan sorunları garanti etmez. Örneğin bir SQL sorgusunun doğruluğu için entegrasyon testi gerekir.",
+        "Hız için kural: unit testler disk ve ağ erişimi yapmamalı; bu sayede test paketi her commit'te çalıştırılabilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nfunction toplam(urunler) {\n  return urunler.reduce((acc, u) => acc + u.fiyat * u.adet, 0);\n}\n\ntest(\"fiyat ve adedi çarparak toplar\", () => {\n  const sepet = [\n    { fiyat: 10, adet: 2 },\n    { fiyat: 5, adet: 1 },\n  ];\n  assert.equal(toplam(sepet), 25);\n});\n\ntest(\"boş sepetin toplamı 0 olur\", () => {\n  assert.equal(toplam([]), 0);\n});",
+        "note": "Tek bir fonksiyonun iki farklı durumda beklenen sonucu verdiği, Node'un yerleşik test modülüyle yazılmış unit testler."
+      },
+      "interview": "Unit testi, bir fonksiyonun ya da sınıfın davranışını dış bağımlılıklardan izole ederek doğrulayan küçük bir test olarak anlatırım. Üç adımlı yapıyla yazılır: veriyi hazırla, fonksiyonu çağır, sonucu beklenenle karşılaştır. Önemi, hatanın tam yerini hızla göstermesi ve refactor sırasında güven vermesidir. Hızlı olduğu için geliştirici her değişiklikten sonra çalıştırabilir. Eksisi, birimler arası bağlantıyı garanti edememesidir; bunun için entegrasyon testi gerekir. Ayrıca iç implementasyonu test ederse refactor'u zorlaştırır, bu yüzden davranışı test etmeye özen gösteririm.",
+      "questions": [
+        {
+          "q": "Unit testte neden dış bağımlılıkları taklit ederiz?",
+          "a": "Testin hızlı, tekrarlanabilir ve yalnızca test edilen birime odaklı olması için. Gerçek veritabanı ya da ağ çağrısı testi yavaşlatır ve başarısızlık nedenini belirsizleştirir."
+        },
+        {
+          "q": "İyi bir unit test nasıl olmalı?",
+          "a": "Tek bir davranışı doğrulamalı, hızlı çalışmalı ve her çalıştırmada aynı sonucu vermelidir. Adı, neyi test ettiğini ve beklentiyi açıkça söylemelidir."
+        }
+      ],
+      "related": [
+        "yazilim-testi",
+        "mock-stub-spy",
+        "tdd",
+        "entegrasyon-testi",
+        "test-piramidi"
+      ],
+      "quiz": [
+        {
+          "q": "Unit test neyi doğrular?",
+          "options": [
+            "Uygulamanın tüm katmanlarının gerçek veritabanı ve ağ üzerinden birlikte çalıştığını; üretim benzeri bir ortamda her bileşenin sıkı biçimde birbirine bağlı olduğunu.",
+            "Kullanıcının tarayıcıda yaptığı bir akışın baştan sona sorunsuz tamamlandığını.",
+            "Sunucunun yoğun istek altında kabul edilebilir yanıt süresi verdiğini.",
+            "Bir fonksiyonu ya da sınıfı dış bağımlılıklarından izole edip tek başına doğru çalıştığını."
+          ],
+          "answer": 3,
+          "why": "Unit test küçük birimi izole eder. Birlikte çalışmayı entegrasyon testi, tarayıcı akışını E2E testi, yük altındaki davranışı ise yük testi doğrular."
+        },
+        {
+          "q": "Bir unit testte veritabanı gibi dış bağımlılık neden sahte nesneyle değiştirilir?",
+          "options": [
+            "Test izole kalsın, hızlı ve tekrarlanabilir olsun, sonuç yalnızca test edilen birimin davranışına bağlı olsun diye.",
+            "Testin kapsam yüzdesi kesin olarak yüze çıksın ve kod kapsamı raporu tam dolsun diye.",
+            "Veritabanı şemasının hatasız olduğu bir kez daha kontrol edilmiş olsun diye.",
+            "Gerçek veritabanı bağlantısı yalnızca üretim derlemesinde çalıştığı için test ortamında kullanılamasın diye; üretim derlemesinde bağlantı zaten açık olduğundan test ortamında ikinci bir bağlantı açılmasın ve iki ortam karışmasın diye."
+          ],
+          "answer": 0,
+          "why": "Dış bağımlılık gerçek çalışırsa test yavaşlar ve ağ ya da veri durumuna bağlı olarak kararsızlaşır. Sahte nesneyle yalnızca birimin mantığı sınanır."
+        },
+        {
+          "q": "Bir fiyat fonksiyonunun testi bazen geçiyor, bazen kalıyor. Fonksiyon içinde o anki tarihe göre indirim uygulanıyor. En doğru çözüm hangisidir?",
+          "options": [
+            "Testi yalnızca hafta içi günlerinde çalıştırmak ve hafta sonu sonuçlarını raporun dışında bırakmak.",
+            "Tarihi testte sabitleyip dışarıdan enjekte edilebilir hale getirerek her çalıştırmada aynı sonucu almak.",
+            "Fonksiyondaki indirim mantığını tamamen silip testi yalnızca sabit bir sayıyla geçirmek; böylece tarih bağımlılığı kalkar ama fiyat kuralı artık hiç test edilmez.",
+            "Testi üç kez tekrar çalıştırıp en az bir kez geçerse başarılı kabul etmek."
+          ],
+          "answer": 1,
+          "why": "Testler deterministik olmalıdır; zamana bağlı kaynak kontrol altına alınınca sonuç tutarlı olur. Diğer seçenekler sorunu gizler ya da işlevi bozar."
+        }
+      ]
+    },
+    {
+      "id": "entegrasyon-testi",
+      "term": "Entegrasyon testi",
+      "aka": [
+        "Integration test"
+      ],
+      "level": "orta",
+      "card": "Entegrasyon testi, iki ya da daha fazla bileşenin (ör. servis ile veritabanı) birlikte doğru çalıştığını gerçek bağlantılarla doğrulayan testtir.",
+      "analogy": "Motorun da şanzımanın da tek tek sağlam olması, arabanın birlikte çalışacağını garanti etmez. Entegrasyon testi, vites takıldığında gerçekten hareket edildiğini kontrol etmek gibidir.",
+      "explain": "Unit testler bir parçayı izole eder ve o parçanın kendi içinde doğru olduğunu gösterir. Ama gerçek sorunlar çoğu zaman parçaların birleştiği yerde çıkar: bir fonksiyon veritabanına yanlış alan adıyla yazıyor olabilir, ya da bir API farklı bir biçimde cevap veriyor olabilir.\n\nEntegrasyon testi bu bağlantı noktalarını gerçek haliyle kontrol eder. Örneğin bir kayıt endpoint'ine HTTP isteği gönderirsin ve kaydın gerçekten veritabanına yazıldığını doğrularsın. Bu test, birbirine dair varsayımların doğru olduğunu gösterir.\n\nBu testlerin bedeli, daha yavaş olmaları ve ortam kurulumu gerektirmeleridir. Bu yüzden sayıca az, ama kritik sınırlarda yoğun yazılırlar.",
+      "technical": [
+        "Unit testten farkı: bileşenler arasındaki sınırları (veritabanı, dış API, mesaj kuyruğu, dosya sistemi) mocklamadan, gerçek ya da gerçeğe yakın haliyle test etmesidir.",
+        "Tipik örnek: bir Express endpoint'ine HTTP isteği gönderip, veritabanına kaydın gerçekten yazıldığını ve yanıt kodunun doğru olduğunu kontrol etmek.",
+        "Gerçek veritabanı kullanılır. Yaygın yöntem, Docker ile geçici bir veritabanı başlatıp testten sonra kapatmaktır.",
+        "Her test kendi verisini oluşturmalı ya da her testten önce veri temizlenmelidir. Aksi halde testler birbirini etkiler ve sonuçlar sıraya bağlı olur.",
+        "Dış servisler (ödeme sağlayıcı gibi) için gerçek çağrı yerine sahte sunucu (ör. MSW, WireMock) ya da sağlayıcının test ortamı kullanılır.",
+        "Sık hata: testin yerelde geçmesi, CI'da kalması. Sebep genelde veritabanı sürümü, zaman dilimi ve ortam değişkenlerindeki farklardır.",
+        "Yavaştırlar; bu yüzden test piramidinde unit testlerden az, uçtan uca testlerden fazla olacak şekilde planlanırlar.",
+        "Hangi bileşenin gerçek, hangisinin sahte olacağına karar vermek testin hızını, kapsamını ve güvenilirliğini belirler."
+      ],
+      "example": null,
+      "interview": "Entegrasyon testini, birden fazla bileşenin gerçek sınırlarda birlikte doğru çalıştığını doğrulayan test olarak anlatırım. Unit testler parçayı izole eder; entegrasyon testi ise örneğin bir API endpoint'inin isteği alıp veritabanına doğru yazdığını uçtan kontrol eder. Önemi, mock'larla yazılmış unit testlerin göremeyeceği şema, sorgu ve yetki gibi varsayım hatalarını yakalamasıdır. Eksisi, yavaş olmaları ve veritabanı gibi ortamları kurma maliyetidir. Bu yüzden onları kritik sınırlarda yoğun, iç mantığı ise unit testlerle kapsayacak şekilde dengelerim.",
+      "questions": [
+        {
+          "q": "Unit test ile entegrasyon testi arasındaki fark nedir?",
+          "a": "Unit test tek bir parçayı dış bağımlılıklardan izole ederek test eder ve hızlıdır. Entegrasyon testi parçaların birleştiği noktayı gerçek bağlantılarla kontrol eder; daha yavaş ama daha gerçekçi bir güvence verir."
+        },
+        {
+          "q": "Entegrasyon testlerinde veritabanını nasıl yönetirsin?",
+          "a": "Genelde test için ayrı bir veritabanı kullanır, Docker ile geçici bir örnek ayağa kaldırırım. Her testten önce veriyi temizler ya da her test için benzersiz veri üretirim; böylece testler birbirinden bağımsız ve tekrarlanabilir olur."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "uctan-uca-test",
+        "test-piramidi",
+        "mock-stub-spy",
+        "docker"
+      ],
+      "quiz": [
+        {
+          "q": "Entegrasyon testi, unit testten nasıl ayrılır?",
+          "options": [
+            "Tek bir fonksiyonun girdi ve çıktısını dış bağımlılık olmadan, izole biçimde kontrol eder.",
+            "Kullanıcı arayüzünün farklı tarayıcılarda ve farklı ekran boyutlarında aynı görünümü verdiğini, yani görsel tutarlılığı kanıtlar; iş mantığına hiç dokunmaz.",
+            "İki ya da daha fazla bileşenin, örneğin servis ile veritabanının, gerçek bağlantılarla birlikte doğru çalıştığını doğrular.",
+            "Kod tabanındaki her satırın en az bir kez çalıştırıldığını ölçer."
+          ],
+          "answer": 2,
+          "why": "Entegrasyon testi sınırları (veritabanı, API, kuyruk) gerçek ya da gerçeğe yakın haliyle kullanır. Diğer seçenekler unit test, çapraz tarayıcı testi ve kapsam ölçümüdür."
+        },
+        {
+          "q": "Entegrasyon testinde veritabanı testler arasında nasıl temizlenmeli?",
+          "options": [
+            "Veritabanı tek bir kez kurulup tüm testler bitene kadar hiç sıfırlanmamalı; veriler birikmeli ki önceki testlerin çıktıları sonraki testlerde de kullanılabilsin ve kurulum süresi tekrarlanmasın.",
+            "Test verileri kod içine sabit yazılmalı ve veritabanı testlerden sonra açık bırakılmalı.",
+            "Testler aynı anda çalıştığı için temizlik gerekmez, veri çakışması da olmaz.",
+            "Her test kendi verisini oluşturmalı ya da her testten önce ilgili tablolar temizlenerek testler birbirinden bağımsız kalmalı."
+          ],
+          "answer": 3,
+          "why": "Ortak veri testler arasında bağımlılık yaratır ve sonuç çalışma sırasına göre değişir. Her testin kendi verisini hazırlaması ya da temizlemesi bu sorunu önler."
+        },
+        {
+          "q": "Bir Express endpoint'i için entegrasyon testi yazılıyor. Hangi kontrol bu testin asıl değerini ortaya koyar?",
+          "options": [
+            "İstek atıldığında yanıt kodunun doğru olması ve kaydın gerçekten veritabanına yazılmış olması.",
+            "Endpoint fonksiyonunun içindeki yardımcı değişkenlerin adlarının kurallara uyması.",
+            "Veritabanı katmanının tüm metotlarının sahte nesnelerle değiştirilmiş olması.",
+            "Endpoint'in yanıt süresinin milisaniye cinsinden tek bir sayı olarak raporlanması."
+          ],
+          "answer": 0,
+          "why": "Entegrasyon testi katmanlar arası akışın gerçekten çalıştığını gösterir. Değişken adı, sahte nesne ya da tek sayılık süre bu sınır kontrolünü sağlamaz."
+        }
+      ]
+    },
+    {
+      "id": "uctan-uca-test",
+      "term": "Uçtan uca (E2E) test",
+      "aka": [
+        "End-to-end test",
+        "E2E test"
+      ],
+      "level": "orta",
+      "card": "Uçtan uca test, kullanıcının gerçek tarayıcıda yaptığı bir akışı (giriş, sepete ekleme, ödeme) baştan sona otomatik olarak çalıştırıp doğrular.",
+      "analogy": "Bir restoranı denetlemek gibidir. Mutfaktaki her ekipmanı tek tek kontrol etmek yetmez; bir müşteri gibi sipariş verip yemeğin masaya doğru geldiğini ve hesabın doğru çıktığını baştan sona izlemek gerekir.",
+      "explain": "Uçtan uca test, sistemi bir kullanıcının göreceği gibi test eder. Tarayıcı açılır, sayfaya gidilir, forma bilgiler yazılır, butona tıklanır ve sonucun ekranda doğru göründüğü kontrol edilir. Arka planda çalışan API, veritabanı ve diğer servisler de bu akışın parçasıdır.\n\nBu testler sistemin en gerçekçi güvencesini verir. Çünkü unit ve entegrasyon testlerin kaçırabileceği bağlantı hatalarını, örneğin bir butonun yanlış isteği göndermesini, görebilirler.\n\nAncak bu gerçekçilik bir bedel getirir: testler yavaştır ve küçük bir arayüz değişikliğinde bile kırılabilirler. Bu nedenle az sayıda, en kritik kullanıcı akışları için yazılırlar.",
+      "technical": [
+        "Gerçek bir tarayıcıda ya da arka planda çalışan (headless) tarayıcıda koşar. Playwright, Cypress ve Selenium yaygın araçlardır.",
+        "Tüm sistemi (arayüz, backend, veritabanı, mümkünse üçüncü taraf servisler) bir arada test eder. Bu yüzden en yavaş ve en kırılgan test türüdür.",
+        "Seçiciler kararlı olmalıdır. CSS sınıf adı yerine data-testid gibi teste özel bir öznitelik kullanmak, stil değişikliklerinde testin kırılmasını önler.",
+        "Sabit bekleme süreleri (sleep) yerine koşula bağlı bekleme kullanılmalıdır: element görünene ya da ağ isteği tamamlanana kadar beklemek.",
+        "Test verisi ve oturum durumu her çalıştırmada temiz başlamalıdır. Paylaşılan veri testleri birbirine bağlar.",
+        "Flaky (bazen geçip bazen kalan) testler en büyük sorundur; CI'da rastgele başarısızlıklar ekibin teste olan güvenini azaltır.",
+        "Test piramidinin tepesinde yer alır; sayıca az tutulup kayıt, giriş ve ödeme gibi kritik akışlara odaklanılır.",
+        "Hata ayıklamada ekran görüntüsü ve tarayıcı kaydı (trace) çoğu araçta otomatik alınabilir; bu, başarısız adımı bulmayı kolaylaştırır."
+      ],
+      "example": null,
+      "interview": "Uçtan uca testi, kullanıcının bir işi baştan sona tamamlayabildiğini gerçek tarayıcıda doğrulayan otomatik test olarak anlatırım. Örneğin giriş yapmak, ürünü sepete eklemek ve ödemeyi tamamlamak gibi bir akışı Playwright ile çalıştırır, arayüzden veritabanına kadar her katmanın birlikte çalıştığını görürüm. Önemi, unit ve entegrasyon testlerinin kaçırdığı bağlantı hatalarını yakalamasıdır. Eksisi, yavaş olmaları ve kırılgan olabilmeleridir; özellikle zamanlamaya bağlı flaky testler ekibi yorar. Bu yüzden sayıyı az tutar, yalnızca kritik akışlara odaklanırım.",
+      "questions": [
+        {
+          "q": "Hangi durumda E2E test yazmalısın?",
+          "a": "Para, kimlik ya da veri kaybına yol açabilecek kritik akışlarda, örneğin kayıt, giriş ve ödeme. Her küçük arayüz ayrıntısını E2E ile test etmek yerine, bu akışların uçtan uca çalıştığını doğrulamak en yüksek değeri verir."
+        },
+        {
+          "q": "E2E testler neden flaky olur?",
+          "a": "Genelde asenkron bir işlem tamamlanmadan bir sonraki adıma geçildiğinde ya da sabit bekleme süresi yetersiz kaldığında. Çözüm, koşula bağlı bekleme kullanmak ve her testi temiz bir veriyle başlatmaktır."
+        }
+      ],
+      "related": [
+        "test-piramidi",
+        "entegrasyon-testi",
+        "smoke-test",
+        "unit-test",
+        "ci-cd"
+      ],
+      "quiz": [
+        {
+          "q": "Uçtan uca (E2E) test neyi doğrular?",
+          "options": [
+            "Tek bir fonksiyonun tüm olası girdi kombinasyonlarında hatasız döndüğünü kanıtlar; bunun için sınır değerleri, boş girdiler ve hata durumları gibi her ihtimal ayrı ayrı denenir.",
+            "Kullanıcının gerçek tarayıcıda yaptığı bir akışı, örneğin giriş ve ödemeyi, baştan sona otomatik olarak çalıştırıp sonucunu kontrol eder.",
+            "Sunucunun aynı anda binlerce isteğe verdiği yanıt süresini ve hata oranını ölçer.",
+            "Bağımlılıkların güncel sürümlerinin birbiriyle uyumlu olduğunu denetler."
+          ],
+          "answer": 1,
+          "why": "E2E testi tüm sistemi kullanıcı gözünden test eder. Diğer seçenekler unit testin, yük testinin ve bağımlılık denetiminin işidir."
+        },
+        {
+          "q": "E2E testlerde sabit bekleme süreleri (sleep) yerine neden koşula bağlı bekleme kullanılır?",
+          "options": [
+            "Sabit süre her zaman tarayıcının daha hızlı çalışmasını garanti ettiği için testleri kısaltır.",
+            "Sabit süre test sırasında ağ trafiğini kapatarak yanıtların önbellekten gelmesini sağlar.",
+            "Element görünene ya da ağ isteği bitene kadar beklemek, yavaş ve hızlı ortamlarda da kararlı sonuç verir.",
+            "Koşula bağlı bekleme, testin hata raporu üretmeden kendiliğinden tamamlanmasını sağlar."
+          ],
+          "answer": 2,
+          "why": "Sabit süre ya gereksiz yavaşlatır ya da yetmez ve kırılgan testlere yol açar. Koşula bağlı bekleme, element ya da yanıt hazır olduğunda devam eder."
+        },
+        {
+          "q": "Bir E2E testi CSS sınıf adı değişince bozuluyor. Hangi seçici yaklaşımı bu kırılganlığı azaltır?",
+          "options": [
+            "Butonları konumuna göre, yani sayfadaki sırası ve piksel koordinatları üzerinden bulmak.",
+            "Sınıf adını daha uzun ve ayrıntılı yazarak benzersiz olmasını sağlamak.",
+            "Elementleri iç HTML yapısındaki tam hiyerarşi yoluyla, her kapsayıcının sırasını takip ederek bulmak.",
+            "Teste özel bir data-testid özniteliği ya da erişilebilir rol ve metin kullanmak."
+          ],
+          "answer": 3,
+          "why": "Stil ve yapı değişiklikleri CSS sınıfını ve konumu sık değiştirir. Teste özel öznitelik ya da kullanıcının gördüğü rol ve metin, görünüm değişse de kararlı kalır."
+        }
+      ]
+    },
+    {
+      "id": "test-piramidi",
+      "term": "Test piramidi",
+      "aka": [
+        "Test pyramid"
+      ],
+      "level": "temel",
+      "card": "Test piramidi, çok sayıda hızlı unit testi tabanda, daha az entegrasyon testini ortada ve en az uçtan uca testi tepede tutan test dağılımı modelidir.",
+      "analogy": "Bir binanın temeli geniş, tepesi dardır. Sağlam bir taban olmadan kat çıkılmaz; aynı şekilde en hızlı ve ucuz testler geniş tabanda, en yavaş ve pahalı testler az sayıda tepede olmalıdır.",
+      "explain": "Test piramidi, bir projede hangi türden kaç test yazılması gerektiğini düşünmek için kullanılan bir modeldir. Üç katmanı vardır. Tabanda unit testler bulunur: hızlı, ucuz ve çok sayıdadır. Ortada entegrasyon testleri vardır: daha yavaş ve daha az sayıdadır. Tepede uçtan uca testler vardır: en gerçekçi ama en yavaş ve en az sayıdadır.\n\nBu düzenin nedeni geri bildirim hızıdır. Bir unit test başarısız olduğunda hatanın yeri bellidir ve düzeltmesi kolaydır. Bir E2E test başarısız olduğunda ise sorunun arayüzde, API'de, veritabanında ya da ağda olabileceğini ayıklamak zaman alır.\n\nPiramit bir kural değil, bir yönelimdir. Her projede oranlar farklı olabilir; önemli olan her katmanın kendi sorumluluğunu taşımasıdır.",
+      "technical": [
+        "Taban: unit testler (çok sayıda, milisaniyeler içinde biter). Orta: entegrasyon testleri (orta sayıda). Tepe: E2E testler (az sayıda, kritik akışlar).",
+        "Her katmanın sorumluluğu nettir: iş kuralları unit testle, bileşen sınırları entegrasyon testiyle, kritik kullanıcı akışları E2E ile kontrol edilir.",
+        "Üst katman testleri yavaş, kırılgan ve hatanın yerini bulmayı zorlaştırır; alt katman testleri ise hızlı ve hatayı tam yerinde gösterir.",
+        "Ters piramit (çok E2E, az unit test), \"dondurma külahı\" olarak da anılır. CI süresini uzatır ve geliştirme hızını düşürür.",
+        "Model bir kural değil yönelimdir. Çok sayıda servis içeren sistemlerde entegrasyon testlerinin ağırlığı artabilir.",
+        "Test kapsamı yüzdesi ile piramit karıştırılmamalıdır. Yüksek yüzde tek başına doğruluk garantisi vermez.",
+        "Geri bildirim döngüsü önemlidir: unit testler saniyeler içinde biterse geliştirici her değişiklikten sonra çalıştırabilir.",
+        "Piramit, CI hattında da yansıtılır: hızlı testler önce, yavaş testler sonra çalışır ve başarısızlık erken durdurur."
+      ],
+      "example": null,
+      "interview": "Test piramidini, testleri hız ve maliyetlerine göre katmanlara ayıran bir model olarak anlatırım. Tabanda çok sayıda hızlı unit test, ortada daha az entegrasyon testi, tepede az sayıda E2E test bulunur. Nedeni, alt katman testlerinin saniyeler içinde çalışıp hatayı tam yerinde göstermesi, üst katman testlerinin ise yavaş ve kırılgan olmasıdır. Pratikte iş mantığını unit testlerle, bileşen sınırlarını entegrasyon testleriyle, kritik akışları E2E ile kapsarım. Dikkat edilmesi gereken, yalnızca E2E testlerle dolu ters piramidin CI'ı yavaşlatmasıdır.",
+      "questions": [
+        {
+          "q": "Test piramidinde neden E2E testler az olmalı?",
+          "a": "Yavaş, pahalı ve kırılgan oldukları için. Bir E2E test başarısız olduğunda hatanın hangi katmanda olduğunu bulmak zordur. Az sayıda ve kritik akışa odaklı E2E testlerle, geri kalan kontrolü hızlı testlere bırakmak daha verimlidir."
+        },
+        {
+          "q": "Yüksek test kapsamı yeterli mi?",
+          "a": "Hayır. Kapsam yüzdesi kodun çalıştırıldığını gösterir, doğru davrandığını göstermez. Assert'i zayıf testler de yüksek kapsam üretebilir; bu yüzden kapsam, anlamlı davranış testleriyle birlikte okunmalıdır."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "entegrasyon-testi",
+        "uctan-uca-test",
+        "kod-kapsami",
+        "ci-cd"
+      ],
+      "quiz": [
+        {
+          "q": "Test piramidinde en geniş taban hangi test türünden oluşur ve neden?",
+          "options": [
+            "Unit testlerden; hızlı, ucuz ve hatayı tam yerinde gösterdikleri için çok sayıda yazılırlar.",
+            "Uçtan uca testlerden; kullanıcı akışlarını en gerçekçi biçimde doğruladıkları için çok sayıda yazılırlar.",
+            "Entegrasyon testlerinden; birden çok bileşeni aynı anda sınadıkları için en çok sayıda yazılırlar.",
+            "Yük testlerinden; her sürümde kapasiteyi ölçmek gerektiği için en geniş tabanı oluştururlar."
+          ],
+          "answer": 0,
+          "why": "Piramidin tabanı hızlı ve izole testlerdir. Üst katmanlar daha az ve seçici yazılır, çünkü yavaş ve kırılgandır."
+        },
+        {
+          "q": "Üst katman testlerinin sayısı fazla olursa neden sorun olur?",
+          "options": [
+            "Test sayısı arttıkça kod kapsamı otomatik olarak düşer ve raporlar yanıltıcı görünür.",
+            "Testler yavaşlar, kırılgan hale gelir ve başarısız olduğunda hatanın tam yerini bulmak zorlaşır.",
+            "Uçtan uca testler birim testlerin yerini aldığı için birim testlere ihtiyaç kalmaz ve bakım azalır.",
+            "Üst katman testler sahte nesne kullandığı için gerçek hata yerine hep geçici sonuç verir."
+          ],
+          "answer": 1,
+          "why": "Üst katman testlerin maliyeti yüksektir: yavaş çalışır, ortam değişikliklerinden etkilenir ve CI süresini uzatır."
+        },
+        {
+          "q": "Bir ekipte yeni özellik için çoğunlukla uçtan uca testler yazılıyor, birim testler az. CI her değişiklikte 40 dakika sürüyor. Piramit açısından en uygun düzeltme hangisidir?",
+          "options": [
+            "Mevcut uçtan uca testleri tamamen kaldırıp yalnızca manuel kontrole geçmek.",
+            "Birim testlerin sayısını azaltıp entegrasyon testlerine ağırlık vermek.",
+            "İş kurallarını unit testlerle kapsamak ve yalnızca birkaç kritik akışı uçtan uca bırakmak.",
+            "Her değişikliği yalnızca yayın öncesi bir gece koşusunda test etmek."
+          ],
+          "answer": 2,
+          "why": "Piramit, hızlı katmanın geniş olmasını ister. İş kuralları unit testle, yalnızca kritik akışlar E2E ile kontrol edilince CI süresi kısalır ve geri bildirim hızlanır."
+        }
+      ]
+    },
+    {
+      "id": "mock-stub-spy",
+      "term": "Mock, stub, spy",
+      "aka": [
+        "Test double"
+      ],
+      "level": "orta",
+      "card": "Mock, stub ve spy, testte gerçek bağımlılığın yerine geçen sahte nesnelerdir: stub sabit cevap döner, spy çağrıları kaydeder, mock beklenen çağrıyı doğrular.",
+      "analogy": "Bir sahne provası yapılırken gerçek oyuncu yerine kukla kullanılması gibidir. Kukla her zaman aynı repliği söyler (stub), kimin ne zaman konuştuğu kayda geçirilir (spy) ve sahnede beklenen hareketin yapılıp yapılmadığı denetlenir (mock).",
+      "explain": "Bir fonksiyon çoğu zaman başka bir şeye bağlıdır: bir e-posta servisine, bir ödeme sağlayıcısına, sistem saatine. Testte bu gerçek bağımlılıkları kullanmak yavaş, pahalı ya da tekrarlanamaz olabilir. Çözüm, yerine geçen sahte bir nesne koymaktır.\n\nBu sahte nesnelerin üç ana kullanımı vardır. Stub, bağımlılığın hazır bir cevap döndürmesini sağlar. Spy, çağrının nasıl yapıldığını kaydeder ve sonradan sorgulamana izin verir. Mock ise en baştan bir beklenti tanımlar ve testin sonunda bu beklentinin tutup tutmadığını doğrular.\n\nBu terimler günlük konuşmada sık karışır. Pratikte önemli olan, testin ihtiyacına göre doğru aracı seçmektir: sonucu kontrol etmek için stub, çağrıyı kontrol etmek için spy ya da mock.",
+      "technical": [
+        "Stub: bağımlılığın önceden tanımlanmış sabit değeri döndürmesidir. Testin girdisini kontrol etmek için kullanılır.",
+        "Spy: çağrıların kaç kez ve hangi argümanlarla yapıldığını kaydeder. Gerçek bir fonksiyonu sararak ya da sahte bir fonksiyon üzerinden çalışabilir.",
+        "Mock: testin başında beklenti tanımlanır (ör. \"gonder bir kez, 'onay' argümanıyla çağrılmalı\") ve sonunda doğrulanır.",
+        "Fake: gerçek davranışı basitleştirilmiş çalışan bir uygulamadır (ör. veritabanı yerine bellekte tutulan dizi). Bu da test double ailesindendir.",
+        "Kullanım alanları: dış servisler, zaman, rastgele sayı ve ücretli ya da yavaş kaynaklar.",
+        "Sık hata: her şeyi mock'lamak. Testler gerçek davranış yerine iç implementasyona bağlanır ve refactor'da kırılır.",
+        "Sık hata: mock'un gerçek servisten sapması. Dış API'nin sözleşmesi değişirse testler yeşil kalır ama üretim bozulur. Bu yüzden entegrasyon testleriyle dengelenmelidir.",
+        "Jest, Sinon ve Mockito gibi kütüphaneler bu araçları hazır sunar."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test, mock } from \"node:test\";\nimport assert from \"node:assert/strict\";\n\nfunction siparisOlustur(urun, mailServisi) {\n  mailServisi.gonder(\"onay\", urun);\n  return { durum: \"olustu\", urun };\n}\n\ntest(\"e-posta servisine doğru çağrı yapılır\", () => {\n  const sahteMail = { gonder: mock.fn() };\n  const sonuc = siparisOlustur(\"kalem\", sahteMail);\n\n  assert.equal(sonuc.durum, \"olustu\");\n  assert.equal(sahteMail.gonder.mock.callCount(), 1);\n  assert.deepEqual(sahteMail.gonder.mock.calls[0].arguments, [\"onay\", \"kalem\"]);\n});",
+        "note": "Gerçek e-posta göndermeden, sahte bir servisin çağrısının kaydedilip doğrulanmasını gösterir."
+      },
+      "interview": "Mock, stub ve spy, testte gerçek bir bağımlılığın yerine geçen test double'larıdır ve amaçlarına göre ayrılır. Stub testin ihtiyaç duyduğu sabit cevabı döndürür, spy çağrıları kaydeder, mock ise beklenen çağrının gerçekleştiğini doğrular. Örneğin testte gerçek bir e-posta gitmesin ya da ödeme alınmasın diye bunları kullanırım. Artısı, testleri hızlı, tekrarlanabilir ve dış sistemden bağımsız kılmalarıdır. Eksisi ise aşırı mock'un testleri implementasyona bağlaması ve sahte davranışın gerçekten sapabilmesidir. Bu yüzden yalnızca dış sınırda kullanır, iç mantığı mümkün olduğunca gerçek haliyle test ederim.",
+      "questions": [
+        {
+          "q": "Stub ile mock arasındaki fark nedir?",
+          "a": "Stub, testin girdisini sağlamak için sabit bir değer döndürür; doğrulama sonucun kendisi üzerinden yapılır. Mock ise bir çağrının beklendiği gibi yapılıp yapılmadığını doğrular. Kısaca stub 'ne döner' sorusunu, mock 'ne çağrıldı' sorusunu cevaplar."
+        },
+        {
+          "q": "Her bağımlılığı mock'lamak doğru mudur?",
+          "a": "Hayır. Aşırı mock, testin gerçek davranış yerine iç implementasyonu doğrulamasına yol açar ve refactor'da testler gereksiz yere kırılır. Mock'u yalnızca yavaş, ücretli ya da dış sistem gibi gerçek kullanımı zor bağımlılıklar için kullanmak daha sağlıklıdır."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "dependency-injection",
+        "tdd",
+        "entegrasyon-testi"
+      ],
+      "quiz": [
+        {
+          "q": "Stub, mock ve spy arasındaki temel fark nedir?",
+          "options": [
+            "Stub yalnızca hatalı durumlarda çalışır, spy yalnızca başarılı çağrılarda, mock ise ikisini birlikte yapar.",
+            "Üçü de gerçek veritabanını kopyalar; aralarındaki fark yalnızca isimlendirmededir.",
+            "Stub asenkron kodu, spy senkron kodu, mock ise zamanlayıcıları test etmek için kullanılır.",
+            "Stub sabit cevap döner, spy çağrıları kaydeder, mock ise testin başında tanımlanan beklenen çağrıyı sonunda doğrular."
+          ],
+          "answer": 3,
+          "why": "Stub girdiyi kontrol eder, spy çağrıyı kaydeder, mock beklentiyi doğrular. Yanlış seçenekler bu rollerin karıştırılmasıdır."
+        },
+        {
+          "q": "Bir fonksiyonun bağımlılığa 'onay' argümanıyla tam bir kez çağrıldığını, beklentiyi testin başında tanımlayıp sonunda doğrulamak istiyorsun. Hangi test double bu iş için tasarlanmıştır?",
+          "options": [
+            "Mock: beklenti testin başında tanımlanır ve sonunda çağrı doğrulanır.",
+            "Stub: önceden tanımlı sabit değeri döndürür, çağrıyı doğrulamaz.",
+            "Fake: veritabanı gibi bağımlılığın basitleştirilmiş, çalışan bir hâlini sağlar.",
+            "Dummy: imza gereği verilen ama testte hiç kullanılmayan nesnedir."
+          ],
+          "answer": 0,
+          "why": "Çağrının sayısını ve argümanını sonunda doğrulamak mock'un tanımıdır. Stub yalnızca girdi sağlar, fake gerçek davranışa benzer bir uygulama sunar, dummy ise hiç kullanılmaz."
+        },
+        {
+          "q": "Bir servis testinde e-posta gönderme bağımlılığı gerçek e-posta göndermemeli; testin yalnızca gönderme fonksiyonunun çağrıldığını bilmesi yeterli. Hangi yaklaşım uygundur?",
+          "options": [
+            "Gerçek e-posta sunucusuna test hesabıyla bağlanıp gelen kutusunu her testten sonra kontrol etmek.",
+            "Gönderme bağımlılığını spy ya da mock ile değiştirip çağrı kaydını kontrol etmek.",
+            "Gönderme fonksiyonunu tamamen silip testin hata fırlatmadığını beklemek.",
+            "Testi, e-posta gönderme kodunu bilerek atlayan bir koşulla çalıştırmak."
+          ],
+          "answer": 1,
+          "why": "Gerçek dış servis testi yavaşlatır ve yan etki yaratır. Spy ya da mock, dış sistemi çağırmadan çağrının yapıldığını güvenle doğrular."
+        }
+      ]
+    },
+    {
+      "id": "tdd",
+      "term": "TDD",
+      "aka": [
+        "Test-driven development",
+        "Test odaklı geliştirme"
+      ],
+      "level": "orta",
+      "card": "TDD, önce başarısız olacak bir test yazıp sonra o testi geçirecek en küçük kodu yazan, ardından kodu temizleyen geliştirme döngüsüdür.",
+      "analogy": "Bir yol inşa etmeden önce nereye varılması gerektiğini ve kabul kriterlerini yazmak gibidir. Hedef işaretlendikten sonra yalnızca o noktaya ulaştıran yol döşenir, sonra düzgünleştirilir.",
+      "explain": "TDD'de kod yazmadan önce ne beklendiği bir test olarak yazılır. Test, henüz uygulama yokken ya da uygulama yanlışken başarısız olur. Bu ilk başarısızlık, testin gerçekten bir şeyi kontrol ettiğini gösterir.\n\nSonra bu testi geçirecek en basit kod yazılır. Amaç mükemmel kod değil, yalnızca o davranışı sağlayan koddur. Son adımda kod temizlenir, yani tekrarlar ayıklanır ve isimler düzeltilir. Bu sırada testler yeşil kalmalıdır, böylece değişikliklerin davranışı bozmadığı güvence altındadır.\n\nBu döngü küçük adımlarla tekrarlanır. Sonuçta hem davranışı açıklayan bir test seti, hem de yalnızca gereken kadar kod elde edilir.",
+      "technical": [
+        "Döngü üç adımdan oluşur: kırmızı (başarısız test), yeşil (testi geçiren en basit kod), refactor (testler yeşil kalırken yapıyı iyileştirmek).",
+        "Test önce yazıldığı için tasarımı zorlar: bir fonksiyonu test etmek zorsa, bu genellikle sıkı bağlı (coupled) bir tasarımın işaretidir.",
+        "Adımlar küçük tutulur ve her seferinde tek bir davranış eklenir.",
+        "TDD bir tasarım ve geri bildirim tekniğidir; her satırı test altına almak için değil, davranışı netleştirmek için kullanılır.",
+        "Sık hata: testi kodun ardından yazmak. Uygulamaya bakarak yazılan test, mevcut davranışı onaylar; TDD'nin tasarım faydası kaybolur.",
+        "Sık hata: refactor adımını atlamak. Kod yeşil kalır ama okunmaz hâle gelir.",
+        "Sınır: gereksinimi henüz belirsiz olan keşif çalışmalarında ve görsel arayüz detaylarında yavaşlatabilir.",
+        "Davranış odaklı geliştirme (BDD) ile birlikte anılır; ikisi de beklentiyi önce ifade etmeyi vurgular."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test } from \"node:test\";\nimport assert from \"node:assert/strict\";\n\n// 1. Önce beklentiyi yazan test (uygulama yanlışsa başarısız olur)\ntest(\"asal sayıları doğru bulur\", () => {\n  assert.equal(asalMi(2), true);\n  assert.equal(asalMi(9), false);\n});\n\n// 2. Testi geçiren en küçük kod\nfunction asalMi(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}",
+        "note": "Önce beklenti testi yazılır, sonra onu geçiren en basit uygulama eklenir."
+      },
+      "interview": "TDD'yi, kodu yazmadan önce beklentiyi test olarak yazıp döngüyle geliştirme olarak anlatırım: önce başarısız bir test (kırmızı), sonra onu geçiren en basit kod (yeşil), en son da testler eşliğinde refactor. Bu döngü gereksinimi netleştirmeye ve gereksiz kod yazmamaya yardımcı olur. Test önce yazıldığı için bağımlılığı zor test edilen tasarımları erken fark ettirir, bu da daha esnek bir mimari sağlar. Eksisi, keşif gerektiren ve gereksinimi belirsiz işlerde yavaşlatabilmesi ve disiplin istemesidir. Bu yüzden net beklentisi olan iş kuralı ağırlıklı kodda TDD'yi, arayüz keşfinde daha esnek bir yaklaşımı tercih ederim.",
+      "questions": [
+        {
+          "q": "TDD'nin en büyük faydası nedir?",
+          "a": "Gereksinimi kod yazmadan önce somutlaştırması ve gereksiz kodu engellemesi. Ayrıca her değişikliğin ardından çalışan bir test seti olduğu için refactor'ı güvenli hâle getirir."
+        },
+        {
+          "q": "TDD ile sonradan yazılan test arasındaki fark nedir?",
+          "a": "TDD testi beklenen davranışa göre yazar ve önce başarısız görür. Sonradan yazılan test ise mevcut koda bakılarak yazıldığı için çoğu zaman yalnızca mevcut davranışı onaylar. Önce başarısız görmek, testin gerçekten bir şeyi doğruladığını gösterir."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "yazilim-testi",
+        "refactoring",
+        "clean-code"
+      ],
+      "quiz": [
+        {
+          "q": "TDD döngüsü hangi sırayla ilerler?",
+          "options": [
+            "Önce kod yazılır, sonra o kodu doğrulayan testler eklenir ve kapsam yüzde yüze ulaşana kadar devam edilir.",
+            "Önce tüm modüller tasarlanır, ardından testler toplu yazılır ve en son tek seferde çalıştırılır.",
+            "Önce başarısız bir test yazılır, sonra o testi geçirecek en küçük kod yazılır, ardından kod testler yeşilken iyileştirilir.",
+            "Önce testler çalıştırılır, başarılı olanlar silinir, kalan kodlar üzerinde yeni tasarım yapılır."
+          ],
+          "answer": 2,
+          "why": "TDD kırmızı, yeşil ve refactor adımlarından oluşan bir döngüdür; test kodu yönlendirir. Diğer sıralar test öncelikli geliştirmenin temel fikrini tersine çevirir."
+        },
+        {
+          "q": "TDD'de bir fonksiyonu test etmek zorlaşıyorsa bu neyin işaretidir?",
+          "options": [
+            "Test araçlarının o dili desteklemediğinin ve farklı bir kütüphanenin gerektiğinin.",
+            "Fonksiyonun yeterince hızlı çalışmadığının ve bir performans sorunu olduğunun.",
+            "Testin yanlış yazıldığının ve kodun gözden geçirilmesine gerek olmadığının.",
+            "Genellikle bileşenlerin birbirine sıkı bağlı olduğunun ve tasarımın iyileştirilmesi gerektiğinin."
+          ],
+          "answer": 3,
+          "why": "TDD, test edilebilirlik üzerinden tasarıma geri bildirim verir. Zor test, çoğu zaman sıkı bağlı (coupled) tasarımın işaretidir."
+        },
+        {
+          "q": "Bir geliştirici TDD ile çalışıyor. Kırmızı aşamada yazdığı test beklenmedik biçimde zaten geçiyor. Ne yapmalı?",
+          "options": [
+            "Testin gerçekten yeni davranışı sınadığını kontrol edip yanlış ya da gereksiz bir beklentiyse düzeltmek, sonra yeni bir kırmızı adım başlatmak.",
+            "Testi hemen silip başka bir test yazmak, çünkü geçen test zaten gereksizdir; yeşil bir test her zaman iş tamamlandığının kanıtıdır ve o davranış için ayrıca bir doğrulama gerekmez.",
+            "Kodu biraz daha karmaşıklaştırıp testi bilerek kırmızıya döndürmek ve sonra refactor etmek.",
+            "Testi olduğu gibi bırakıp refactor adımına geçmek, çünkü yeşil olan test ilerlemenin kanıtıdır."
+          ],
+          "answer": 0,
+          "why": "Kırmızı görülmeden geçen test bir şey kanıtlamaz. Testin gerçekten yeni davranışı sınadığından emin olmak TDD disiplininin temelidir."
+        }
+      ]
+    },
+    {
+      "id": "kod-kapsami",
+      "term": "Kod kapsamı (coverage)",
+      "aka": [
+        "Code coverage"
+      ],
+      "level": "orta",
+      "card": "Kod kapsamı, testlerin çalıştırdığı kodun toplam koda oranıdır. Satır, dal ve fonksiyon gibi ölçülerle raporlanır; doğruluğu değil, test edilip edilmediğini gösterir.",
+      "analogy": "Bir sınav kitapçığındaki soruların kaçının çözüldüğünü saymak gibidir. Hepsi çözülmüş olabilir ama cevaplar yanlış olabilir; kapsam, ne kadarına dokunulduğunu gösterir, ne kadar doğru olduğunu değil.",
+      "explain": "Kod kapsamı, test çalıştırıldığında kodun hangi bölümlerinin çalıştığını ölçer. Bir projede yüzde 80 kapsam, kodun yaklaşık yüzde 80'inin testler sırasında çalıştığı anlamına gelir.\n\nBu ölçü bir keşif aracıdır. Hiç çalışmayan kısımları gösterir ve \"bu kritik kod hiç test edilmemiş\" gibi soruları görünür kılar. Ancak yüksek bir yüzde, testlerin doğru şeyi kontrol ettiği anlamına gelmez. Kodu çalıştırıp hiçbir şeyi doğrulamayan testler de yüksek kapsam üretebilir.\n\nBu yüzden kapsamı bir hedef olarak değil, bir ayna gibi düşünmek daha sağlıklıdır. Asıl soru, hangi davranışların güvence altında olduğudur.",
+      "technical": [
+        "Yaygın ölçüler: satır (line), ifade (statement), fonksiyon ve dal (branch) kapsamı.",
+        "Dal kapsamı satır kapsamından daha değerlidir. Tüm satırlar çalışsa bile bir if'in yalnızca bir tarafı test edilmiş olabilir.",
+        "Yüksek kapsam doğru davranış anlamına gelmez; assert içermeyen testler de yüksek yüzde üretebilir.",
+        "Her proje için yüzde 100 hedeflemek çoğu zaman verimsiz ve yanıltıcıdır. Kritik iş mantığı için daha yüksek, görsel ya da yapılandırma kodu için daha düşük hedefler konabilir.",
+        "Kapsam raporu, hiç test edilmeyen dosyaları ve dalları bulmak için kullanılır; \"neyi test etmedim\" sorusunu cevaplar.",
+        "Araçlar: JavaScript tarafında c8 ve Istanbul (nyc) yaygındır; Jest da --coverage bayrağıyla raporlama yapar.",
+        "Sık hata: kapsamı oyunlamak. Sadece kodu çalıştıran ama sonucu doğrulamayan testler yazmak, metriği şişirir ama güven vermez.",
+        "Sınır: test edilmemiş dosyalar raporda yanlış biçimde düşük ya da hiç görünmeyebilir. Ölçüm kapsamı (hangi dosyalar dahil) da kontrol edilmelidir."
+      ],
+      "example": null,
+      "interview": "Kod kapsamını, testlerin kodun ne kadarını çalıştırdığını gösteren bir metrik olarak anlatırım. Satır, dal ve fonksiyon bazında ölçülebilir; özellikle dal kapsamı, if gibi koşulların iki yolunun da test edilip edilmediğini gösterdiği için değerlidir. Önemi, hiç test edilmemiş kritik yolları bulmaya yardımcı olmasıdır. Ancak yüksek yüzde doğruluk garantisi vermez; assert içermeyen testler de yüksek kapsam üretebilir. Bu yüzden kapsamı bir hedef olarak değil, bir keşif aracı olarak kullanır, yüzde yerine anlamlı davranış testlerine odaklanırım.",
+      "questions": [
+        {
+          "q": "İyi bir kapsam oranı kaç olmalı?",
+          "a": "Evrensel bir sayı yoktur, bağlama göre değişir. Önemli olan kritik iş mantığının iyi kapsanmasıdır. Her yerde yüzde 100 hedeflemek değer üretmeyen testlere ve gereksiz maliyete yol açabilir."
+        },
+        {
+          "q": "Satır kapsamı yeterli midir?",
+          "a": "Genelde yetersizdir. Bir if bloğunun yalnızca doğru tarafı çalışmış olabilir ve satır kapsamı yine de yüksek görünür. Dal kapsamı, koşulların iki yolunun da test edildiğini daha iyi gösterir."
+        }
+      ],
+      "related": [
+        "yazilim-testi",
+        "test-piramidi",
+        "unit-test",
+        "tdd"
+      ],
+      "quiz": [
+        {
+          "q": "Kod kapsamı neyi ölçer?",
+          "options": [
+            "Kodun ne kadar doğru çalıştığını ve hatasız olduğunu kanıtlayan garantili bir yüzdeyi; testler geçtikçe bu oran hatasızlığın kesin ölçüsü olarak yükselir.",
+            "Testlerin çalıştırdığı kodun toplam koda oranını; yani kodun test edilip edilmediğini gösterir.",
+            "Kodun okunabilirliğini ve bakım kolaylığını puanlayan bir kalite skorunu.",
+            "Uygulamanın yük altında saniyede kaç istek karşılayabildiğini gösteren bir sayıyı."
+          ],
+          "answer": 1,
+          "why": "Kapsam yalnızca çalıştırılan kodu gösterir, doğruluğu değil. Okunabilirlik, doğruluk garantisi ve performans farklı ölçümlerdir."
+        },
+        {
+          "q": "Satır kapsamı %100 görünürken hangi durum hâlâ test edilmemiş bir davranışı gizleyebilir?",
+          "options": [
+            "Fonksiyonların isimlerinin açıklayıcı olmaması ve yorum satırlarının eksik kalması.",
+            "Test dosyasının proje dışında bir klasörde tutulup raporlanmaması.",
+            "Bir if koşulunun yalnızca bir tarafının, yani dal kapsamının test edilmemiş olması.",
+            "Kodun birden fazla dilde yazılmış olması ve her dilin ayrı raporlanmaması."
+          ],
+          "answer": 2,
+          "why": "Satır kapsamı, tüm satırlar çalışsa bile koşulun tek dalını kaçırabilir. Dal kapsamı bu boşluğu görünür kılar."
+        },
+        {
+          "q": "Bir ekip kapsamı %100'e çıkarmak için assert içermeyen testler yazıyor. Kapsam yükseldi ama hatalar kaçıyor. Doğru yorum hangisidir?",
+          "options": [
+            "Kapsam artınca hatalar kaçmaz, çünkü %100 kapsam üretim hatalarının da kapandığını gösterir.",
+            "Assert eksikliği sorun değildir, çünkü test başarısız olacaksa çalışma zamanı bunu otomatik bildirir.",
+            "Yalnızca kapsam sayısı önemlidir; bu yüzden assert yazmak zaman kaybıdır ve gereksizdir.",
+            "Kapsam yalnızca kodun çalıştığını gösterir; her satırı çalıştırıp hiçbir şeyi doğrulamayan testler kaliteyi artırmaz."
+          ],
+          "answer": 3,
+          "why": "Hata yakalama, beklenen sonucun assert ile kontrol edilmesine bağlıdır. Doğrulama yoksa yüksek yüzde yanıltıcı bir güven verir."
+        }
+      ]
+    },
+    {
+      "id": "smoke-test",
+      "term": "Smoke test",
+      "aka": [
+        "Duman testi"
+      ],
+      "level": "temel",
+      "card": "Smoke test, yeni bir sürümün ya da dağıtımın en temel işlevlerinin çalıştığını hızla kontrol eden kısa bir testtir. Amacı ayrıntılı doğrulama değil, sistemin ayakta olduğunu anlamaktır.",
+      "analogy": "Yeni alınan bir cihazı prize takıp açmak gibidir. Ekran yanıyor mu, fan dönüyor mu diye bakılır; ayrıntılı ayar yapılmaz, yalnızca cihazın temelde çalışıp çalışmadığına bakılır.",
+      "explain": "Smoke test adını donanımdan alır. Yeni bir devre açıldığında duman çıkıyorsa temel bir sorun vardır demektir. Yazılımda da benzer bir mantıkla, sürüm yayınlandıktan hemen sonra en önemli işlevlerin çalışıp çalışmadığına bakılır.\n\nBu testler dardır ve hızlıdır. Uygulama açılıyor mu, ana sayfa yanıt veriyor mu, veritabanı bağlantısı kurulabiliyor mu gibi sorular sorulur. Amaç her hatayı bulmak değil, ciddi bir bozulma olup olmadığını dakikalar içinde anlamaktır.\n\nSmoke test geçtiyse bu, sistemin tamamen çalışır olduğu anlamına gelmez. Sadece en kritik yolların ayakta olduğunu söyler. Derin kontroller için regresyon ve uçtan uca testler gerekir.",
+      "technical": [
+        "Dağıtımdan (deploy) hemen sonra otomatik çalıştırılması yaygındır. Başarısızsa yeni sürüm trafiğe açılmaz ya da önceki sürüme dönülür (rollback).",
+        "Kapsamı kısa tutulur: genelde birkaç istek ya da kritik sayfa kontrol edilir ve süresi dakikaları geçmemelidir.",
+        "Sağlık kontrolü (health check) endpoint'i smoke testin en basit biçimidir: örneğin GET /health isteğine 200 dönmesi servisin canlı olduğunu gösterir.",
+        "Veritabanı bağlantısı, kimlik doğrulama servisi ve ana sayfa gibi kritik bağımlılıklar ayrıca kontrol edilebilir.",
+        "Regresyon testinin yerine geçmez; yalnızca \"tamamen bozuk mu\" sorusunu yanıtlar.",
+        "Sık hata: smoke testi uzun ve kapsamlı yazmak. Amacı hızlı geri bildirim olduğu için uzadıkça işlevini kaybeder.",
+        "Sınır: geçmesi, derin hataların olmadığını göstermez. Örneğin bir hesaplama hatası ana sayfa açılırken fark edilmeyebilir.",
+        "CI/CD hattında, deploy adımından sonra ve trafik açılmadan önce çalıştırıldığında en çok değer üretir."
+      ],
+      "example": null,
+      "interview": "Smoke testi, bir sürümün ya da dağıtımın en temel işlevlerinin çalıştığını hızlıca doğrulayan kısa bir test olarak anlatırım. Deploy sonrası ana sayfanın açılması, sağlık kontrolü endpoint'inin 200 dönmesi ve veritabanı bağlantısının kurulması gibi kontroller yaparım. Önemi, ciddi bir bozulmayı dakikalar içinde yakalayıp gerekirse sürümü geri almamıza imkân vermesidir. Artısı hızlı ve basit olmasıdır; eksisi ise derin hataları yakalayamamasıdır. Bu yüzden onu regresyon testlerinin yerine değil, CI/CD hattındaki ilk güvenlik kapısı olarak konumlandırırım.",
+      "questions": [
+        {
+          "q": "Smoke test ile regresyon testi arasındaki fark nedir?",
+          "a": "Smoke test, sistemin temel olarak ayakta olduğunu hızla kontrol eder. Regresyon testi ise daha önce çalışan davranışların bozulmadığını ayrıntılı biçimde doğrular. Smoke test kısa ve geniş, regresyon testi ise derin ve kapsamlıdır."
+        },
+        {
+          "q": "Smoke test başarısız olursa ne yaparsın?",
+          "a": "Dağıtımı durdururum, trafiği yeni sürüme vermem ya da önceki sürüme geri dönerim (rollback). Ardından logları ve son değişiklikleri inceleyerek kök nedeni bulurum."
+        }
+      ],
+      "related": [
+        "uctan-uca-test",
+        "ci-cd",
+        "ortamlar-dev-staging-prod",
+        "gozlemlenebilirlik"
+      ],
+      "quiz": [
+        {
+          "q": "Smoke test ne amaçla yapılır?",
+          "options": [
+            "Yeni sürümün ya da dağıtımın temel işlevlerinin çalıştığını ve sistemin ayakta olduğunu hızla kontrol etmek.",
+            "Uygulamanın tüm özelliklerini, her uç durumu ve her hata senaryosunu ayrıntılı biçimde doğrulayıp tam bir regresyon kapsamı oluşturmak.",
+            "Kodun performans sınırını bulmak için kapasitenin üzerine kademeli yük bindirmek.",
+            "Kullanıcı arayüzünün farklı ekran boyutlarında doğru görünüp görünmediğini incelemek."
+          ],
+          "answer": 0,
+          "why": "Smoke test kısa ve geniş bir ön kontroldür; ayrıntılı doğrulama değildir. Diğer seçenekler regresyon, yük ve görsel testlerin amaçlarıdır."
+        },
+        {
+          "q": "Bir servis için en basit smoke test biçimi hangisidir?",
+          "options": [
+            "Servisin tüm veritabanı tablolarını tek tek okuyup her satırın değerini doğrulamak.",
+            "GET /health gibi bir sağlık kontrolü endpoint'ine istek atıp 200 yanıtı beklemek.",
+            "Servisi üretim trafiğinin on katıyla beş saat boyunca çalıştırıp hata sayısını izlemek.",
+            "Servis kodunu baştan derleyip her modülün test kapsamını yüzde yüze çıkarmak."
+          ],
+          "answer": 1,
+          "why": "Sağlık kontrolü, servisin canlı olduğunu hızlıca gösteren en basit smoke testtir. Diğer seçenekler uzun, ayrıntılı ya da yük testi niteliğindedir."
+        },
+        {
+          "q": "Yeni bir sürüm dağıtıldı ve smoke test başarısız oldu. Doğru adım hangisidir?",
+          "options": [
+            "Testin yanlış olduğunu varsayıp başarısız adımı atlayarak sürümü tüm kullanıcılara açmak.",
+            "Hata ayrıntılı çözülene kadar testleri devre dışı bırakıp bir sonraki haftaya ertelemek.",
+            "Yeni sürümü trafiğe açmamak ya da önceki sürüme geri dönmek (rollback).",
+            "Yalnızca başarısız testi silmek ve sürümü olduğu gibi yayında tutmak."
+          ],
+          "answer": 2,
+          "why": "Smoke test sistemin temel olarak çalışmadığını gösterir. Sürümü açmamak ya da geri almak kullanıcıyı korur; testi atlamak ise sorunu gizler."
+        }
+      ]
+    },
+    {
+      "id": "yuk-testi",
+      "term": "Yük testi",
+      "aka": [
+        "Load test"
+      ],
+      "level": "orta",
+      "card": "Yük testi, sistemi beklenen ve üzerindeki kullanıcı yükü altında çalıştırarak yanıt süresini, hata oranını ve kapasitesini ölçen bir performans testidir.",
+      "analogy": "Bir köprünün üzerine kademeli olarak araç yükü bindirilip ne kadar taşıyabildiğinin ölçülmesi gibidir. Köprü boş bir günde sağlam olabilir; asıl soru yoğun saatte ne olduğudur.",
+      "explain": "Bir uygulama tek kullanıcıyla sorunsuz çalışabilir, ama yüz kişi aynı anda girdiğinde yavaşlayabilir ya da çökebilir. Yük testi, bu durumu gerçek yayına çıkmadan simüle etmek için yapılır.\n\nTest sırasında sanal kullanıcılar sisteme istek gönderir ve sonuçlar izlenir. Yanıt süresi, saniyedeki istek sayısı, hata oranı ve sunucu kaynakları (CPU, bellek) ölçülür. Hangi noktada yavaşlama başladığını görmek, kapasite planlamasının temelidir.\n\nBu test, performansın nerede tıkandığını gösterir. Çoğu zaman sorun uygulama kodunda değil; veritabanı bağlantı sayısında, önbellekte ya da dış servis çağrılarında çıkar.",
+      "technical": [
+        "Ortalama yanıt süresi yerine yüzdelik değerlere (p95, p99) bakılır. Ortalama, az sayıda çok yavaş isteği gizleyebilir.",
+        "Yük türleri: yük testi (beklenen yük), stres testi (kapasitenin üstüne çıkıp kırılma noktasını bulmak), dayanıklılık (soak) testi (uzun süre yük altında kalıp bellek sızıntısı aramak), ani artış (spike) testi.",
+        "Ölçülen temel metrikler: yanıt süresi, throughput (saniyedeki istek sayısı), hata oranı, CPU ve bellek kullanımı.",
+        "Yaygın araçlar: k6, JMeter, Artillery ve Gatling.",
+        "Test ortamı canlıya mümkün olduğunca benzer olmalıdır. Küçük bir ortamdan elde edilen sonuç, büyük ortama doğrudan taşınamaz.",
+        "Test verisi gerçekçi olmalıdır. Tek bir kayıtla ya da önbelleğe alınmış cevaplarla yapılan test, sistemi olduğundan iyi gösterir.",
+        "Sık görülen darboğazlar: veritabanı bağlantı havuzu, yavaş sorgular ve senkron dış servis çağrıları.",
+        "Canlı sistemde habersiz yük testi gerçek kullanıcıları etkileyebilir. Kontrollü ortam ve önceden bilgilendirme gerekir."
+      ],
+      "example": null,
+      "interview": "Yük testini, sistemin beklenen ve yoğun trafik altında nasıl davrandığını ölçen bir performans testi olarak anlatırım. k6 ya da JMeter ile eşzamanlı kullanıcı senaryosu kurar, yanıt süresinin p95 ve p99 değerlerini, hata oranını ve throughput'u izlerim. Önemi, lansman ya da kampanya öncesinde darboğazı, örneğin veritabanı bağlantı havuzunu, canlıya çıkmadan görmek ve kapasiteyi bilinçli planlamaktır. Eksisi, gerçekçi bir test ortamı ve veri kurmanın zaman ve maliyet istemesidir. Bu yüzden sonuçları ortalama yerine yüzdelik değerlerle okur, farklı yük türlerini birlikte değerlendiririm.",
+      "questions": [
+        {
+          "q": "Neden ortalama yanıt süresi yerine p95 ya da p99 bakılır?",
+          "a": "Ortalama, az sayıdaki çok yavaş isteği gizler. p95 ve p99, isteklerin en yavaş yüzde 5 ve yüzde 1'lik kısmını gösterir. Bu kısım, en çok şikâyet eden kullanıcı deneyimini temsil eder."
+        },
+        {
+          "q": "Yük testi ile stres testi arasındaki fark nedir?",
+          "a": "Yük testi beklenen yük altında performansı ölçer. Stres testi ise kapasitenin üstüne çıkarak sistemin nerede ve nasıl kırıldığını, kırıldıktan sonra toparlanıp toparlanmadığını görmek için yapılır."
+        }
+      ],
+      "related": [
+        "yatay-ve-dikey-olcekleme",
+        "onbellekleme",
+        "baglanti-havuzu",
+        "gozlemlenebilirlik"
+      ],
+      "quiz": [
+        {
+          "q": "Yük testi neyi ölçer?",
+          "options": [
+            "Kodun her fonksiyonunun beklenen girdilerle doğru çıktı verdiğini; yük, bellek ve ağ koşullarının bu sonucu etkilemediğini bu testte ayrıca kontrol ettiğini.",
+            "Kullanıcının arayüzde yaptığı adımların sırayla başarıyla tamamlandığını.",
+            "Bağımlılıkların bilinen güvenlik açıklarının olup olmadığını.",
+            "Sistemin beklenen ve üzerindeki kullanıcı yükü altında yanıt süresini, hata oranını ve kapasitesini."
+          ],
+          "answer": 3,
+          "why": "Yük testi performans ve kapasiteye bakar. Fonksiyonel doğruluk unit testin, akış doğrulaması E2E testinin, güvenlik ise ayrı denetimlerin işidir."
+        },
+        {
+          "q": "Yük testi raporunda ortalama yanıt süresi yerine neden p95 ya da p99 değerlerine bakılır?",
+          "options": [
+            "Ortalama, az sayıda çok yavaş isteği gizleyebilir; yüzdelik değerler kullanıcıların yaşadığı kötü deneyimi yansıtır.",
+            "Yüzdelik değerler her zaman ortalamadan küçük çıktığı için sistem olduğundan daha iyi görünür.",
+            "Ortalama yalnızca başarılı istekleri saydığı için yüzdelik değerler hataları ayrıca gösterir.",
+            "p95 ve p99 yalnızca veritabanı sorgularını ölçtüğü için ağ gecikmesini, istemci tarafındaki bekleme süresini ve kuyruk gecikmelerini hesaba katmaz."
+          ],
+          "answer": 0,
+          "why": "Birkaç çok yavaş istek ortalamayı düşük gösterebilir. Yüzdelik değerler, isteklerin büyük çoğunluğunun ve en kötü dilimin nasıl olduğunu gösterir."
+        },
+        {
+          "q": "Uzun süre (saatlerce) yük altında çalışan bir servisin bellek kullanımı yavaş yavaş artıyor. Bunu aramak için hangi yük türü uygundur?",
+          "options": [
+            "Ani artış (spike) testi: kısa süreli ani yük artışlarında sistemin nasıl davrandığını görmek.",
+            "Dayanıklılık (soak) testi: uzun süre yük altında kalıp bellek sızıntısı ve kaynak birikimini aramak.",
+            "Stres testi: kapasitenin üstüne çıkıp sistemin kırılma noktasını bulmak.",
+            "Smoke testi: dağıtımdan hemen sonra sistemin ayakta olup olmadığını kontrol etmek."
+          ],
+          "answer": 1,
+          "why": "Bellek sızıntısı genellikle kısa testlerde görünmez; uzun süreli yük altında birikir. Spike ve stres testleri farklı sorulara cevap arar."
+        }
+      ]
+    },
+    {
+      "id": "test-double-turleri",
+      "term": "Test double türleri",
+      "aka": [
+        "Test double",
+        "Test doubles"
+      ],
+      "level": "orta",
+      "card": "Test double, testte gerçek bağımlılığın yerine geçen sahte nesnelerin genel adıdır. Dummy, stub, spy, mock ve fake olmak üzere beş ana türü vardır; her biri farklı bir ihtiyaca cevap verir.",
+      "analogy": "Uçuş simülatörü gibi düşün. Pilot adayı gerçek uçağa binmeden, kontrollü ama gerçeğe yakın bir ortamda eğitilir. Her simülatör parçası gerçeğin yalnızca ihtiyaç duyulan yönünü taklit eder: bazısı sadece gösterge paneli, bazısı tam hareket sistemi.",
+      "explain": "Bir fonksiyonu test ederken onun çağırdığı şeyler (veritabanı, e-posta servisi, sistem saati, HTTP istemcisi) çoğu zaman test ortamında gerçek haliyle kullanılmak istenmez. Bunların yerine geçen nesnelere genel olarak test double denir. Film dünyasındaki dublör benzetmesi buradan gelir: sahneyi taklit eder ama gerçek oyuncu değildir.\n\nBeş ana tür vardır. Dummy, yalnızca parametre listesini doldurmak için verilen ve hiç kullanılmayan nesnedir. Stub önceden belirlenmiş cevap döner. Spy çağrıları kaydeder. Mock beklentiyi tanımlar ve doğrular. Fake ise gerçek davranışı basitleştirilmiş biçimde çalıştırır; örneğin bellekteki bir veritabanı gibi.\n\nPratik kural şudur: sonucu doğrulamak istiyorsan stub ya da fake, çağrının yapılıp yapılmadığını doğrulamak istiyorsan spy ya da mock kullan. Bir parametre yalnızca imza gereği geçiliyorsa dummy yeter.",
+      "technical": [
+        "Dummy: imza gereği geçilmesi gereken ama testte kullanılmayan nesnedir (ör. boş bir logger).",
+        "Stub: bağımlılığın önceden tanımlanmış değerleri döndürmesidir. Testin girdisini kontrol eder, çağrıyı doğrulamaz.",
+        "Spy: gerçek ya da sahte bir fonksiyonu sararak çağrı sayısını ve argümanlarını kaydeder.",
+        "Mock: beklenen çağrı ve argümanlar testin başında tanımlanır, sonunda doğrulanır. Beklenti tutmazsa test başarısız olur.",
+        "Fake: çalışan ama basitleştirilmiş bir implementasyondur (ör. Map üzerinde tutulan bir repository). Gerçek davranışa en yakın double'dır, fakat bakımı da kod gerektirir.",
+        "Kütüphaneler bu ayrımı her zaman açık yapmaz: Jest'in jest.fn() fonksiyonu tek API ile hem stub hem spy gibi çalışabilir. Asıl ayrım nesnenin kullanım amacındadır.",
+        "Sık hata: double'ın gerçek bağımlılıktan sapması. Sahte servis yeni bir alan döndürür ya da hata biçimini değiştirirse testler yeşil kalır, canlıda hata oluşur. Contract testi bu riski azaltır.",
+        "Kural: double'ları dış sınırda (ağ, disk, zaman, üçüncü parti servis) kullan; kendi iç modüllerini mümkün olduğunca gerçek haliyle test et."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Bağımlılık: kullanıcıyı id ile bulan repository\nfunction kullaniciAdi(id, repo) {\n  const k = repo.bul(id);\n  return k ? k.ad : 'Misafir';\n}\n\n// Stub: bul() her zaman sabit bir kayıt döner\nconst stub = { bul: () => ({ ad: 'Ece' }) };\nconsole.log(kullaniciAdi(1, stub)); // 'Ece'\n\n// Fake: bellekte tutulan basit bir repository\nconst kayitlar = new Map([[2, { ad: 'Mert' }]]);\nconst fake = { bul: (id) => kayitlar.get(id) };\nconsole.log(kullaniciAdi(2, fake)); // 'Mert'\nconsole.log(kullaniciAdi(9, fake)); // 'Misafir'",
+        "note": "Aynı fonksiyon, bağımlılık stub ya da fake olarak verildiğinde test edilebilir; fonksiyonun kendisi değişmez."
+      },
+      "interview": "Test double'ı, testte gerçek bir bağımlılığın yerine geçen sahte nesnelerin genel adı olarak tanımlarım ve beş ana türü olduğunu söylerim: dummy, stub, spy, mock ve fake. Amaç, testin ne doğruladığına göre doğru türü seçmektir. Sonucu kontrol ediyorsam stub ya da fake, çağrının yapılıp yapılmadığını kontrol ediyorsam spy ya da mock kullanırım. Bu ayrımı bilmek, testlerimi gereksiz yere implementasyona bağlamamı sağlıyor. Eksi tarafı, double'ın gerçek servisten sapabilmesi; bu yüzden onu yalnızca dış sınırda kullanır ve bir contract testiyle desteklerim.",
+      "questions": [
+        {
+          "q": "Stub ile fake arasındaki fark nedir?",
+          "a": "Stub önceden belirlenmiş sabit bir cevap döner ve iç mantığı yoktur. Fake ise gerçek davranışı basitleştirilmiş biçimde uygular; örneğin ekleme, silme ve arama yapabilen bellek içi bir repository gibi. Fake daha gerçekçi senaryolar sunar ama bakımı daha fazla çaba ister."
+        },
+        {
+          "q": "Dummy nesneyi ne zaman kullanırsın?",
+          "a": "Bir fonksiyon imzası gereği bir parametre bekliyor ama test o parametreyi hiç kullanmıyorsa dummy geçilir. Örneğin testin ilgilendiği yol loglama yapmıyorsa boş bir logger verilebilir. Dummy'nin hiçbir davranışı yoktur; gerçekten kullanılmadığından emin olunmalıdır, yoksa beklenmedik hatalar gizlenir."
+        }
+      ],
+      "related": [
+        "mock-stub-spy",
+        "unit-test",
+        "dependency-injection",
+        "entegrasyon-testi"
+      ],
+      "quiz": [
+        {
+          "q": "Test double kavramı neyi ifade eder?",
+          "options": [
+            "Testin iki kez çalıştırıldığında aynı sonucu vermesini sağlayan, her çalıştırmadan önce otomatik olarak geri yüklenen veritabanı yedeğini ve bu yedeğin sürüm kontrolünü.",
+            "Birden fazla test dosyasının aynı anda paralel çalışması için kullanılan yapılandırmayı.",
+            "Testte gerçek bağımlılığın yerine geçen sahte nesnelerin genel adını; dummy, stub, spy, mock ve fake gibi türleri kapsar.",
+            "Kod kapsamı raporunda test edilmemiş satırları renkle işaretleyen görsel bileşeni."
+          ],
+          "answer": 2,
+          "why": "Test double şemsiye bir terimdir ve her türü farklı bir ihtiyaca cevap verir. Diğer seçenekler yedekleme, paralel koşu ve raporlama kavramlarıdır."
+        },
+        {
+          "q": "Dummy ile stub arasındaki fark nedir?",
+          "options": [
+            "Dummy çağrıldığında hemen hata fırlatır ve testin sonucunu bozar; stub ise hiç çağrılmadan, testin başında tanımlanmış bir sonuç üretir.",
+            "Dummy yalnızca asenkron işlemlerde, stub ise yalnızca senkron işlemlerde kullanılır.",
+            "Dummy veriyi kalıcı olarak kaydeder, stub ise kaydı yalnızca bellekte tutar.",
+            "Dummy testte hiç kullanılmayan, yalnızca imza gereği geçilen nesnedir; stub ise çağrıldığında önceden tanımlı değer döndürür."
+          ],
+          "answer": 3,
+          "why": "Dummy yalnızca yer tutar, stub ise testin girdisini kontrol eder. Diğer seçenekler bu iki rolü karıştırır."
+        },
+        {
+          "q": "Bir testte bildirim servisinin 'gonder' metodunun tam bir kez çağrıldığı doğrulanacak ve bu servis hiçbir zaman gerçekten çalışmayacak. Hangi tür uygundur?",
+          "options": [
+            "Mock: beklenen çağrı testin başında tanımlanır ve sonunda doğrulanır.",
+            "Dummy: imza gereği geçilir ama hiç kullanılmadığı için çağrı sayısı izlenemez.",
+            "Fake: gerçek davranışı basit bir biçimde taklit eder, ancak çağrıları doğrulamak için tasarlanmamıştır.",
+            "Stub: çağrıldığında sabit bir değer döner, çağrının yapılıp yapılmadığını doğrulamaz."
+          ],
+          "answer": 0,
+          "why": "Çağrının yapıldığını ve argümanlarını doğrulamak mock'un işidir. Dummy kullanılmaz, fake davranışı taklit eder, stub ise çağrıyı doğrulamaz."
+        }
+      ]
+    },
+    {
+      "id": "arrange-act-assert",
+      "term": "Arrange-Act-Assert",
+      "aka": [
+        "AAA",
+        "Given-When-Then"
+      ],
+      "level": "temel",
+      "card": "Her test üç bölüme ayrılır: hazırlık (Arrange), eylem (Act) ve doğrulama (Assert). Bu yapı testin okunmasını ve bir hatanın nerede olduğunu bulmayı kolaylaştırır.",
+      "analogy": "Bir yemek tarifi gibi: önce malzemeleri hazırlarsın, sonra pişirirsin, en sonda tadına bakarak sonucu kontrol edersin. Bu sıra bozulursa neyin yanlış gittiğini anlamak zorlaşır.",
+      "explain": "Bir test yazarken genellikle üç şey yaparsın: testin ihtiyaç duyduğu veriyi ve nesneleri hazırlarsın, test edeceğin fonksiyonu çağırırsın, sonra sonucun beklediğin gibi olup olmadığını kontrol edersin. Arrange-Act-Assert (AAA) bu üç adımı açıkça ayıran bir desendir.\n\nYapının faydası, bir test kırıldığında hatanın yerini hızla bulmaktır. Act bölümü tek bir eylemden oluşuyorsa, başarısızlığın sebebi büyük olasılıkla o eylemin sonucudur. Assert bölümü de kontrol edilen davranışı açıkça gösterir; testi okuyan biri neyin beklendiğini hemen görür.\n\nPratikte her bölümü boş satırla ayırmak yeterlidir. Act ile Assert'in iç içe geçtiği ya da bölümler arasında gidip gelen testler okunmayı zorlaştırır.",
+      "technical": [
+        "Arrange: girdi verileri, nesneler ve gerekirse test double'ları hazırlanır.",
+        "Act: test edilen tek bir davranış çağrılır. Bir testte birden fazla Act varsa bu genellikle birden fazla testin birleşmesidir.",
+        "Assert: sonuç ya da yan etki (çağrı, durum değişikliği) kontrol edilir. Her test genellikle tek bir davranışı doğrulamalıdır.",
+        "Test adı uygulama detayını değil, beklenen davranışı anlatmalıdır (ör. 'boş sepetin toplamı 0 döner').",
+        "Arrange kısmı çok uzunsa, bu veriyi yardımcı fonksiyona ya da fixture'a taşıma zamanının geldiğinin işaretidir.",
+        "Birden fazla Assert kullanılabilir; ancak hepsi aynı davranışın farklı yönlerini kontrol etmelidir. Aksi halde test iki ayrı şeyi birden doğrulamaya çalışır.",
+        "Sık hata: Act ile Assert'in karıştırılması. Eylem ile kontrol aynı satırda yapıldığında okunabilirlik ve hata ayıklama zorlaşır.",
+        "Sık hata: Arrange içinde gereksiz veri hazırlamak. Testin asıl konusu bu verinin arasında kaybolur.",
+        "Given-When-Then ile AAA aynı yapıdır; yalnızca isimlendirme farklıdır. Given-When-Then, BDD dilinde daha yaygındır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\n\nfunction sepetToplami(urunler) {\n  return urunler.reduce((toplam, u) => toplam + u.fiyat * u.adet, 0);\n}\n\ntest('birden fazla ürünün toplamı doğru hesaplanır', () => {\n  // Arrange\n  const sepet = [\n    { fiyat: 100, adet: 2 },\n    { fiyat: 25, adet: 1 },\n  ];\n\n  // Act\n  const toplam = sepetToplami(sepet);\n\n  // Assert\n  assert.equal(toplam, 225);\n});",
+        "note": "Üç aşama yorum satırlarıyla ayrılmıştır; Act tek bir çağrıdan oluşur ve Assert tek bir beklentiyi kontrol eder."
+      },
+      "interview": "Her testi Arrange, Act ve Assert olarak üç bölüme ayırırım; buna AAA deseni diyoruz. Önce hazırlığı yapar, sonra tek bir eylemi çağırır, en sonda sonucu doğrularım. Bu düzenin asıl faydası, test kırıldığında hatanın hangi aşamada olduğunu hemen görmemdir: Arrange'de veri yanlışsa girdi sorunudur, Act'te çağrı hatalıysa davranış sorunudur. Artısı okunabilir ve sürdürülebilir testler yazmak; eksisi ise Arrange bloklarının şişmesi, bu durumda yardımcı fonksiyona ya da fixture'a taşırım. Testin adını davranış üzerinden yazarım ki Assert'in neyi doğruladığı açık olsun.",
+      "questions": [
+        {
+          "q": "Bir testte birden fazla Act olması neden sorun?",
+          "a": "Birden fazla eylem, testin birden fazla davranışı aynı anda sınadığı anlamına gelir. Başarısızlık olduğunda hangi eylemin sorunu çıkardığı belli olmaz. Bu durumda testi ikiye bölmek genellikle daha iyi bir çözümdür."
+        },
+        {
+          "q": "AAA ile Given-When-Then arasında fark var mı?",
+          "a": "Yapı aynıdır: Given hazırlığa, When eyleme, Then doğrulamaya karşılık gelir. Fark isimlendirmededir; Given-When-Then, davranış odaklı geliştirme (BDD) dilinde daha yaygın olup doğal dile daha yakın okunur."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "tdd",
+        "test-fixture-ve-veri-hazirlama",
+        "bdd"
+      ],
+      "quiz": [
+        {
+          "q": "Arrange-Act-Assert yapısında Act bölümü ne yapar?",
+          "options": [
+            "Test verisini, nesneleri ve gerekli test double'larını hazırlar.",
+            "Test edilen tek bir davranışı çağırır.",
+            "Sonucu beklenen değerle karşılaştırıp geçti ya da kaldı kararı verir.",
+            "Testin bitiminde kullanılan kaynakları kapatır ve veritabanını temizler."
+          ],
+          "answer": 1,
+          "why": "Act, tek bir davranışın tetiklendiği adımdır. Hazırlık Arrange, karşılaştırma Assert, temizlik ise ayrı bir aşamadır."
+        },
+        {
+          "q": "Bir testte birden fazla Act adımı varsa bu neyin işaretidir?",
+          "options": [
+            "Testin daha güçlü olduğunun, çünkü daha fazla adım daha fazla hata yakalar ve bu yüzden tek bir test çok sayıda davranışı birlikte kontrol edebilir.",
+            "Hazırlık bölümünün eksik kaldığının ve testin baştan yazılması gerektiğinin.",
+            "Genellikle testin birden fazla davranışı kontrol ettiğinin, yani birden fazla teste bölünmesi gerektiğinin.",
+            "Testin asenkron çalıştığının ve bu yüzden her adımın ayrı bekletilmesi gerektiğinin."
+          ],
+          "answer": 2,
+          "why": "Her test tek bir davranışı doğrulamalıdır. Birden fazla Act, hatanın hangi adımdan kaynaklandığını belirsizleştirir."
+        },
+        {
+          "q": "Bir test adı 'setDurum fonksiyonu state değişkenini true yapar' gibi uygulama detayını anlatıyor. Daha iyi bir ad hangisidir?",
+          "options": [
+            "logout fonksiyonu session değişkenini null yapar gibi kodun iç yapısını anlatan bir ad.",
+            "Test 14. satırdaki değişkeni doğrular gibi konumu gösteren bir ad.",
+            "testLogout2 gibi sıra numarası taşıyan bir ad.",
+            "Çıkış yapan kullanıcının oturumu silinir gibi beklenen davranışı anlatan bir ad."
+          ],
+          "answer": 3,
+          "why": "Test adı davranışı anlatmalı ki bir hata olduğunda neyin bozulduğu hemen anlaşılsın. Uygulama detayına ya da satır numarasına bağlı adlar değişince anlamını yitirir."
+        }
+      ]
+    },
+    {
+      "id": "bdd",
+      "term": "BDD (Behavior-Driven Development)",
+      "aka": [
+        "Davranış odaklı geliştirme",
+        "Behavior-Driven Development"
+      ],
+      "level": "orta",
+      "card": "BDD, yazılımın davranışını iş diliyle, ortak bir örnek üzerinden tanımlayıp bu örneği otomatik teste dönüştürme yaklaşımıdır. Gherkin'deki Given-When-Then yapısı bunun en bilinen biçimidir.",
+      "analogy": "Bir restoranda garson siparişi mutfağa 'Bir sos, az tuzlu' diye iletir. Herkes aynı cümleyi okur ve neyin beklendiğini bilir. BDD senaryoları da iş birimi, geliştirici ve test uzmanının aynı cümle üzerinde anlaşmasını sağlar.",
+      "explain": "Yazılımda en sık yaşanan sorunlardan biri, istenen davranışın herkes için farklı anlaşılmasıdır. İş birimi bir şey söyler, geliştirici başka bir şey anlar, test başka bir senaryo yazar. BDD bu boşluğu, davranışı ortak bir dilde tanımlayarak kapatmaya çalışır.\n\nBunun pratik karşılığı somut senaryolardır. Örneğin: 'Sepette 200 TL tutarında ürün varken YAZ10 kuponu uygulanırsa toplam 180 TL olur.' Bu cümle hem iş birimi için okunabilir hem de otomatik teste çevrilebilir. Gherkin dili senaryoları Given (önkoşul), When (eylem) ve Then (beklenen sonuç) yapısında yazar.\n\nBDD'nin değeri yalnızca test otomasyonunda değil, konuşmada ortaya çıkar. Senaryoyu birlikte yazmak, gereksinimdeki belirsizlikleri kodlamadan önce görünür kılar. Yine de her şeyi BDD ile yazmak gerekmez; iş kuralı içeren ve kullanıcı açısından anlamlı davranışlarda değer üretir.",
+      "technical": [
+        "Üç ana kavram: Feature (özellik), Scenario (senaryo) ve adımlar. Given, When, Then; And ve But ile genişletilebilir.",
+        "Gherkin, senaryoları yazmak için kullanılan yapılandırılmış metin formatıdır (.feature dosyaları). Cucumber, Behave ve SpecFlow gibi araçlar bu dosyaları çalıştırır.",
+        "Adım tanımları (step definitions), Gherkin cümlesini gerçek koda bağlayan fonksiyonlardır. Her adım bir ifade ya da düzenli ifadeyle eşleştirilir.",
+        "Senaryolar uygulama ayrıntısını değil davranışı anlatmalıdır. 'Butona tıklanınca modal açılır' yerine 'Kullanıcı ödeme ekranını açar' yazılır.",
+        "BDD'nin asıl değeri çoğu zaman üç taraflı (three amigos) toplantıdadır: iş, geliştirici ve test birlikte senaryoyu yazar ve belirsizlikleri konuşur.",
+        "Uçtan uca çalışan senaryolar yavaştır. Bu yüzden BDD çoğunlukla kabul testi katmanında kullanılır; birim testlerin yerini almaz.",
+        "Sık hata: senaryoyu CSS seçici ya da buton metni gibi UI ayrıntısına bağlamak. Senaryo kırılgan olur ve iş dili kaybolur.",
+        "Sık hata: her birimi BDD ile yazmaya çalışmak. Teknik iç işlevler için birim testi çok daha uygundur."
+      ],
+      "example": {
+        "lang": "gherkin",
+        "code": "Feature: Sepet kuponu\n\n  Scenario: Geçerli kupon toplamı düşürür\n    Given sepette toplam 200 TL tutarında ürün var\n    When 'YAZ10' kuponu uygulanır\n    Then sepet toplamı 180 TL olur",
+        "note": "Senaryo, iş birimi ile geliştiricinin ortak dilde anlaştığı davranışı tek bakışta gösterir; her adım otomasyonla bağlanabilir."
+      },
+      "interview": "BDD'yi, yazılım davranışını iş dilinde ortak bir örnekle tanımlayıp bu örneği otomatik teste dönüştürme yaklaşımı olarak anlatırım. Gherkin'deki Given-When-Then yapısıyla senaryo yazılır, Cucumber gibi bir araç bu senaryoyu çalıştırır. Bence asıl değeri test otomasyonundan çok, iş birimi, geliştirici ve test uzmanının senaryoyu birlikte yazdığı konuşmada ortaya çıkıyor; gereksinim belirsizlikleri kodlamadan önce görünür oluyor. Eksisi ise bakım maliyeti ve senaryoların UI ayrıntısına bağlanıp kırılgan hale gelmesi. Bu yüzden BDD'yi iş kuralı olan kabul testlerinde kullanır, birim testlerini doğrudan kod seviyesinde yazarım.",
+      "questions": [
+        {
+          "q": "BDD ile TDD arasındaki fark nedir?",
+          "a": "TDD, geliştiricinin kendi koduna yönelik birim testlerini önce yazmasıdır ve tasarımı yönlendirir. BDD ise davranışı iş diliyle tanımlayan senaryolarla ilgilenir ve ekipler arası ortak anlayışı hedefler. İkisi birbirini tamamlar: TDD iç kaliteyi, BDD dış davranışı güvence altına alır."
+        },
+        {
+          "q": "Her gereksinim için Gherkin senaryosu yazmak gerekir mi?",
+          "a": "Hayır. Senaryonun maliyeti yüksek olduğu için yalnızca iş kuralı içeren ve kullanıcı açısından anlamlı davranışlar senaryoya dönüştürülmelidir. Basit yardımcı fonksiyonlar birim testle daha ucuz ve hızlı doğrulanır."
+        }
+      ],
+      "related": [
+        "arrange-act-assert",
+        "uctan-uca-test",
+        "tdd",
+        "test-piramidi"
+      ],
+      "quiz": [
+        {
+          "q": "BDD'nin temel fikri nedir?",
+          "options": [
+            "Yazılım davranışını iş diliyle, ortak bir örnek üzerinden tanımlayıp bu örneği otomatik teste dönüştürmek.",
+            "Kodun her fonksiyonunu test etmeden önce tasarım belgesini bir kez okumak ve onaylamak; belgede yazılan her gereksinim için ayrı bir birim test dosyası hazırlamak.",
+            "Testleri geliştiriciler yerine yalnızca test uzmanlarının yazması ve kod ile ayrı tutması.",
+            "Uygulamanın hata oranını sürüm başına ölçüp kabul edilebilir eşiğin üstünü raporlamak."
+          ],
+          "answer": 0,
+          "why": "BDD ortak dili ve örnek tabanlı davranış tanımını öne çıkarır. Diğer seçenekler dokümantasyon, rol ayrımı ve hata ölçümü gibi farklı süreçlerdir."
+        },
+        {
+          "q": "Gherkin dosyalarındaki Given, When ve Then adımları ne işe yarar?",
+          "options": [
+            "Testin hangi tarayıcıda ve hangi sırayla çalışacağını belirleyen teknik yapılandırma anahtarlarıdır.",
+            "Ön koşulu, eylemi ve beklenen sonucu ayırarak bir senaryoyu okunabilir biçimde tanımlarlar.",
+            "Kodun derlenme aşamalarını sırasıyla tanımlayan ve her aşamanın çıktısını kaydeden etiketlerdir.",
+            "Veritabanı sorgularının önbelleğe alınıp alınmayacağını gösteren koşullu ifadelerdir."
+          ],
+          "answer": 1,
+          "why": "Given-When-Then, senaryonun mantığını iş diliyle ayırır. Diğer seçenekler tarayıcı yapılandırması, derleme ve önbellek kavramlarıdır."
+        },
+        {
+          "q": "Bir ekip 'Kullanıcı ödeme ekranını açar' yerine 'Butona tıklanınca modal açılır' gibi senaryolar yazıyor. Bu yaklaşımın BDD açısından sorunu nedir?",
+          "options": [
+            "Senaryo çok kısa olduğu için Gherkin tarafından desteklenmez ve otomatik teste dönüşmez.",
+            "Modal kelimesi Gherkin anahtar kelimesi olduğu için senaryonun çalışmasını engeller.",
+            "Senaryo uygulama ayrıntısını anlatır; arayüz değişince anlamını kaybeder ve iş davranışını göstermez.",
+            "Butona tıklama adımı yalnızca Cypress'te tanımlanabildiği için diğer araçlarda çalışmaz."
+          ],
+          "answer": 2,
+          "why": "BDD senaryoları davranışı anlatmalıdır. Arayüz ayrıntısına bağlı adımlar, tasarım değiştiğinde bozulur ve iş ortaklarına bir şey anlatmaz."
+        }
+      ]
+    },
+    {
+      "id": "snapshot-testi",
+      "term": "Snapshot testi",
+      "aka": [
+        "Snapshot test"
+      ],
+      "level": "orta",
+      "card": "Snapshot testi, bir çıktının ilk hâlini dosyaya kaydedip sonraki çalıştırmalarda aynı olup olmadığını karşılaştırır. Beklenmeyen bir fark varsa test kırılır.",
+      "analogy": "Odanın ilk hâlini fotoğrafla kaydetmek gibi. Sonra eşyaların yerine bakarken fotoğrafla karşılaştırırsın; farklı bir şey gördüğünde bunun bilerek mi yapıldığını sorgularsın.",
+      "explain": "Bazı çıktılar elle doğrulamak için çok uzun ya da ayrıntılıdır: büyük bir JSON yanıtı, bir HTML çıktısı ya da render edilmiş bir bileşen ağacı gibi. Bu durumda her alanı tek tek assert etmek yerine çıktının tamamını bir kez kaydedip sonraki çalıştırmalarda onunla karşılaştırmak pratik bir yoldur.\n\nİlk çalıştırmada test çıktıyı bir snapshot dosyasına yazar. Sonraki çalıştırmalarda yeni çıktı eski dosyayla karşılaştırılır. Fark varsa test başarısız olur ve farkı gösterir. Fark bilinçli bir değişiklikse snapshot güncellenir; değilse bir hata yakalanmış olur.\n\nSnapshot testinin gücü, geniş kapsamlı olması ve kolay yazılmasıdır. Zayıf yanı ise farkların körü körüne güncellenmeye açık olmasıdır: her değişiklikte 'güncelle' deyip geçmek testin amacını boşaltır. Bu yüzden snapshot'ları küçük ve anlamlı tutmak gerekir.",
+      "technical": [
+        "İlk çalıştırmada snapshot dosyası oluşur. Bu dosya kodla birlikte commit edilir ve kod incelemesinde gözden geçirilir.",
+        "Karşılaştırma genellikle birebir metin eşleşmesidir. Zaman damgası, rastgele ID gibi değişken alanlar önce sabitlenmeli ya da temizlenmelidir.",
+        "Jest ve Vitest'te toMatchSnapshot() ve toMatchInlineSnapshot() kullanılır; güncelleme için -u bayrağı verilir.",
+        "Inline snapshot beklenen değeri test dosyasının içine yazar; küçük çıktılarda okunabilirliği artırır.",
+        "Büyük snapshot'lar diff'i anlamsızlaştırır. Onlarca satırlık bir dosya her değişiklikte körü körüne güncellenir.",
+        "Snapshot testi davranışı değil çıktının biçimini kilitler. Çıktı doğru ama biçimi farklıysa da test kırılır.",
+        "Snapshot, ilk kaydedilen çıktının doğru olduğunu varsayar. Hatalı bir çıktı ilk çalıştırmada kaydedilirse test o hatalı davranışı korur.",
+        "Bileşen testlerinde DOM ağacının snapshot'ı yaygındır; ancak ağaç sık değiştiği için seçici kullanmak gerekir.",
+        "Sık hata: CI'da snapshot'ları toplu olarak -u ile güncellemek. Gerçek regresyonlar bu şekilde gizlenir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { expect, test } from 'vitest';\n\nfunction urunKarti(urun) {\n  return {\n    ad: urun.ad.trim(),\n    fiyat: `${urun.fiyat} TL`,\n    stokta: urun.stok > 0,\n  };\n}\n\ntest('ürün özet kartının biçimi', () => {\n  const kart = urunKarti({ ad: ' Kahve ', fiyat: 120, stok: 3 });\n\n  expect(kart).toMatchInlineSnapshot(`\n    {\n      \"ad\": \"Kahve\",\n      \"fiyat\": \"120 TL\",\n      \"stokta\": true,\n    }\n  `);\n});",
+        "note": "Beklenen çıktı test dosyasının içinde saklanır; kart biçimi değişirse test başarısız olur ve farkı gösterir."
+      },
+      "interview": "Snapshot testini, çıktısı uzun ve ayrıntılı olan durumlar için kullanırım: bir API yanıtının yapısı ya da bir bileşenin render ağacı gibi. İlk çalıştırmada çıktı kaydedilir, sonraki her çalıştırmada yeni çıktı eski kayıtla karşılaştırılır ve fark varsa test kırılır. Artısı, geniş kapsamlı bir testi çok az kodla yazabilmek ve istenmeden bozulan biçimleri hızlıca yakalamaktır. Eksisi ise ekibin her farkı körü körüne güncelleyebilmesi; bu yüzden snapshot'ları küçük tutar, değişiklikleri kod incelemesinde dikkatle kontrol ederim. Tarih ve ID gibi değişken alanları önce sabitlemek de bu testlerin güvenilirliği için şarttır.",
+      "questions": [
+        {
+          "q": "Snapshot testi davranışı mı yoksa çıktı biçimini mi test eder?",
+          "a": "Çıktı biçimini test eder. Snapshot, çıktı değişmediği sürece geçer; dolayısıyla iş açısından doğru olan ama biçimi değişen bir sonuç da testi kırar. Bu yüzden davranışın kritik kısmı için açık assert'ler, biçim için snapshot kullanmak daha sağlıklıdır."
+        },
+        {
+          "q": "Snapshot ne zaman güncellenmeli?",
+          "a": "Yalnızca değişikliğin bilinçli ve beklenen olduğu durumda. Farkı okuyup nedenini anlamadan güncelleme yapmak, gerçek bir regresyonu kabul etmek demektir. Güncelleme içeren commit de ayrıca gözden geçirilmelidir."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "component-testi",
+        "regresyon-testi",
+        "kod-kapsami"
+      ],
+      "quiz": [
+        {
+          "q": "Snapshot testi neyi karşılaştırır?",
+          "options": [
+            "Bir fonksiyonun girdisi ile çıktısı arasındaki matematiksel ilişkinin doğru olup olmadığını.",
+            "İki farklı servisin aynı anda döndürdüğü yanıt sürelerinin birbirine yakın olup olmadığını.",
+            "Kullanıcı arayüzündeki düğmelerin farklı tarayıcılarda aynı renkte görünüp görünmediğini.",
+            "Bir çıktının ilk hâlini dosyaya kaydedip sonraki çalıştırmalarda aynı olup olmadığını."
+          ],
+          "answer": 3,
+          "why": "Snapshot testi, kaydedilmiş bir çıktıyla birebir karşılaştırma yapar. Diğer seçenekler birim, performans ve çapraz tarayıcı kontrolleridir."
+        },
+        {
+          "q": "Snapshot testinde zaman damgası ya da rastgele ID gibi alanlar neden sorun yaratır?",
+          "options": [
+            "Her çalıştırmada değiştikleri için birebir karşılaştırma sürekli başarısız olur; bu alanlar sabitlenmeli ya da temizlenmelidir.",
+            "Snapshot dosyası bu alanları yalnızca ilk çalıştırmada kaydettiği için sonraki testlerde eksik kalır; bu yüzden her çalıştırmada yeni bir snapshot dosyası üretilmesi gerekir ve eski dosya silinmelidir.",
+            "Zaman damgası ve ID alanları Jest tarafından otomatik olarak yoksayıldığı için snapshot bozulmaz.",
+            "Bu alanlar yalnızca JSON biçiminde yazıldığı için düz metin snapshot'larında hiç görünmez."
+          ],
+          "answer": 0,
+          "why": "Birebir eşleşme kullanıldığı için değişen her karakter fark sayılır. Değişken alanlar sabitlenirse yalnızca gerçek değişiklikler test kırar."
+        },
+        {
+          "q": "Bir geliştirici snapshot testinin kırıldığını görüyor ve fark bilerek yaptığı bir arayüz değişikliğinden kaynaklanıyor. Ne yapmalı?",
+          "options": [
+            "Testi hemen silip yeni bir snapshot üretmeden testi kapatmak, çünkü bu tür kırılmalar gürültüdür.",
+            "Farkı inceleyip değişikliğin beklenen olduğunu teyit ettikten sonra snapshot'ı güncellemek ve dosyayı commit etmek.",
+            "Snapshot'ı silmeden beklenen yerine yeni değeri her zaman elle test kodunun içine kopyalamak.",
+            "Güncellemeyi her zaman -u bayrağıyla toplu yapıp farkı incelemeden commit etmek."
+          ],
+          "answer": 1,
+          "why": "Snapshot güncellemesi bilinçli bir onay adımıdır; farkı incelemeden güncelleme, yanlış davranışı kabul etmek anlamına gelebilir. Diğer seçenekler testi işlevsiz bırakır."
+        }
+      ]
+    },
+    {
+      "id": "component-testi",
+      "term": "Component testi",
+      "aka": [
+        "Bileşen testi"
+      ],
+      "level": "orta",
+      "card": "Component testi, tek bir UI bileşenini izole olarak render edip kullanıcı etkileşimine verdiği tepkiyi doğrular.",
+      "analogy": "Otomobil fabrikasında motor, araca takılmadan önce test standına bağlanıp gaz pedalına verdiği tepki ölçülür. Parça kendi başına doğru çalışıyorsa tam aracın montajına geçilir.",
+      "explain": "Bir arayüzde küçük bir parça bile birden fazla davranış içerir: butona basınca ne olur, hatalı girdide hata mesajı çıkar mı, veri yüklenirken ne görünür? Bu davranışları tüm uygulamayı açıp elle tıklayarak kontrol etmek hem yavaş hem kırılgandır.\n\nComponent testi bileşeni tek başına render eder, ona props ya da başlangıç durumu verir ve kullanıcı gibi etkileşim kurar: metin girer, butona tıklar. Ardından ekranda beklenen sonucun olup olmadığına bakar. Böylece bileşenin dışarıya karşı verdiği davranış güvence altına alınmış olur.\n\nBu testlerin en büyük faydası hız ve odaklanmadır. Bir test kırıldığında sorun büyük olasılıkla o bileşendedir. Ancak sayfadaki yerleşim, gerçek API çağrıları ve tarayıcıya özgü davranışlar bu testlerin kapsamında değildir; onlar için uçtan uca testler kullanılır.",
+      "technical": [
+        "Render: bileşen gerçek tarayıcıda değil, simüle edilmiş bir DOM içinde (ör. jsdom, happy-dom) çizilir. Bu daha hızlıdır ama tarayıcıyla birebir aynı değildir.",
+        "Sorgu: Testing Library yaklaşımında elemanlar getByRole, getByLabelText gibi kullanıcının gördüğü özelliklerle bulunur. CSS seçici ya da iç yapı yerine erişilebilirlik rolleri tercih edilir.",
+        "Etkileşim: userEvent gerçek kullanıcı olaylarını (odaklanma, tuş vuruşu, tıklama) sırayla simüle eder; fireEvent ise tek bir olayı doğrudan tetikler.",
+        "Dış bağımlılıklar: API çağrıları ya da context gibi bağımlılıklar mock ile sağlanır ya da bileşen ilgili provider ile sarılır.",
+        "Asenkron davranış: veri geldikten sonra görünen içerik findBy veya waitFor ile beklenir. Sabit süre beklemek (sleep) kırılgan testlere yol açar.",
+        "Erişilebilirlik de bu testlerde kontrol edilebilir: bir butonun adının olması ya da formun etiketlerle ilişkili olması doğrulanabilir.",
+        "Sık hata: iç state'i ya da bileşenin özel metotlarını doğrudan test etmek. Refactor'da testler kırılır, kullanıcıya görünen davranış ise test edilmemiş olur.",
+        "Sık hata: bileşeni tüm alt ağacıyla birlikte test ederek izolasyonu bozmak. Hatanın hangi parçadan geldiği belirsizleşir."
+      ],
+      "example": {
+        "lang": "jsx",
+        "code": "import { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport { expect, test, vi } from 'vitest';\nimport { useState } from 'react';\n\nfunction Sayac({ onDegisim }) {\n  const [sayi, setSayi] = useState(0);\n  return (\n    <button onClick={() => { setSayi(sayi + 1); onDegisim(sayi + 1); }}>\n      Tıkla: {sayi}\n    </button>\n  );\n}\n\ntest('butona tıklanınca sayı artar ve bildirim gider', async () => {\n  const onDegisim = vi.fn();\n  render(<Sayac onDegisim={onDegisim} />);\n\n  await userEvent.click(screen.getByRole('button', { name: /tıkla/i }));\n\n  expect(screen.getByRole('button', { name: 'Tıkla: 1' })).toBeTruthy();\n  expect(onDegisim).toHaveBeenCalledWith(1);\n});",
+        "note": "Test bileşeni render eder, butona tıklar; ekrandaki yeni metni ve dışarıya giden bildirimi doğrular."
+      },
+      "interview": "Component testini, bir UI bileşeninin kullanıcıya görünen davranışını izole biçimde doğrulamak için yazarım. Bileşeni simüle edilmiş bir DOM'da render eder, kullanıcı gibi etkileşim kurar ve ekranda beklenen sonucu kontrol ederim. Testing Library yaklaşımında elemanları rol ve metinle bulmak, testi iç yapıdan bağımsız tutar. Artısı, hızlı ve refactor'a dayanıklı testler yazabilmek; eksisi ise tarayıcıya özgü davranışları ve sayfa düzenini yakalayamaması. Bu yüzden component testini uçtan uca testin tamamlayıcısı olarak konumlandırır, dış bağımlılıkları mock'larla sınırlarım.",
+      "questions": [
+        {
+          "q": "Component testi ile E2E testi arasındaki fark nedir?",
+          "a": "Component testi tek bir bileşeni, genellikle simüle edilmiş bir DOM'da ve dış bağımlılıklar kontrollü biçimde sağlanarak test eder. E2E testi ise gerçek tarayıcıda, gerçek arka uçla tüm uygulamayı çalıştırır. Component testi daha hızlı ve odaklıdır; E2E testi ise gerçek kullanıcı akışına daha yakındır."
+        },
+        {
+          "q": "Neden CSS seçici yerine rol ve metinle eleman seçilir?",
+          "a": "Rol ve metin, kullanıcının gördüğü ve erişilebilirlik ağacında yer alan özelliklerdir. CSS sınıfı ya da iç yapı değiştiğinde test kırılmaz. Üstelik buton adının olmaması gibi erişilebilirlik sorunlarını da yakalar."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "uctan-uca-test",
+        "mock-stub-spy",
+        "test-piramidi"
+      ],
+      "quiz": [
+        {
+          "q": "Component testi neyi doğrular?",
+          "options": [
+            "Uygulamanın tüm sayfalarının birbirine doğru yönlendirildiğini ve bağlantıların çalıştığını.",
+            "Bir bileşenin sunucu tarafındaki veritabanı işlemlerinin doğru kaydedildiğini.",
+            "Tek bir UI bileşenini izole olarak render edip kullanıcı etkileşimine verdiği tepkiyi.",
+            "Tarayıcı penceresinin farklı boyutlarda bileşenlerin yerleşimini bozmadığını."
+          ],
+          "answer": 2,
+          "why": "Component testi tek bileşeni ve kullanıcı etkileşimini sınar. Sayfa akışı E2E, veritabanı kaydı entegrasyon, yerleşim ise görsel regresyon testinin konusudur."
+        },
+        {
+          "q": "Testing Library yaklaşımında elemanları bulmak için neden getByRole ya da getByLabelText gibi sorgular tercih edilir?",
+          "options": [
+            "Bu sorgular CSS seçicilerinden daha hızlı çalıştığı için test süresini kısaltır.",
+            "Bu sorgular yalnızca tarayıcı içinde çalıştığı için jsdom ortamında da desteklenir.",
+            "Bu sorgular bileşenin iç state değerini doğrudan okuyup test içinde değiştirebilir.",
+            "Kullanıcının gördüğü ve erişilebilir olan özelliklerle eşleştiği için testler iç yapı değişse de kırılmaz."
+          ],
+          "answer": 3,
+          "why": "Erişilebilirlik rolleri ve etiketler kullanıcı deneyimine yakındır. Sınıf adı ya da iç yapıya bağlı seçiciler ise refactor sırasında sık bozulur."
+        },
+        {
+          "q": "Bir component testinde userEvent ile fireEvent arasında nasıl bir seçim yapılır?",
+          "options": [
+            "userEvent odaklanma ve tuş vuruşu gibi gerçek kullanıcı olaylarını sırayla simüle eder; fireEvent tek bir olayı doğrudan tetikler.",
+            "userEvent yalnızca tıklama olaylarını, fireEvent ise yalnızca klavye ve form olaylarını destekler; bu yüzden bir bileşende hangisinin seçileceği sadece hangi olay türünün kullanıldığına bağlıdır.",
+            "userEvent gerçek bir tarayıcı açtığı için yavaştır, fireEvent ise tamamen sahte bir ortamda çalışır.",
+            "fireEvent kullanıcı etkileşimini sırayla simüle eder, userEvent ise yalnızca tek olay tetikler."
+          ],
+          "answer": 0,
+          "why": "userEvent, kullanıcının bir eylemde yaptığı olay dizisini taklit eder ve daha gerçekçidir. fireEvent ise tek bir DOM olayını doğrudan gönderir."
+        }
+      ]
+    },
+    {
+      "id": "contract-testi",
+      "term": "Contract testi",
+      "aka": [
+        "Sözleşme testi",
+        "Consumer-driven contract testing"
+      ],
+      "level": "ileri",
+      "card": "Contract testi, iki servis arasındaki istek-yanıt sözleşmesini her iki tarafta ayrı ayrı doğrular. Servisler birbirini gerçekten çağırmadan uyumsuzlukları erken yakalar.",
+      "analogy": "Bir priz ve fiş standardı gibi. Fiş üreticisi ile priz üreticisi birbirini görmeden aynı standarda uyduğu için cihaz sorunsuz takılır. Standarttan sapan biri olduğunda ise uyumsuzluk hemen anlaşılır.",
+      "explain": "İki servis HTTP ya da mesaj kuyruğu üzerinden birbirini çağırıyorsa aralarında görünmeyen bir anlaşma vardır: hangi endpoint, hangi alanlar, hangi tipler ve hangi hata kodları. Bu anlaşmaya sözleşme diyoruz. Sorun şu ki sözleşme çoğu zaman yazılı değildir ve bir taraf değiştiğinde diğeri sessizce bozulabilir.\n\nContract testi bu anlaşmayı koda döker. Tüketici servis, ihtiyaç duyduğu alanları ve beklediği yanıt biçimini bir sözleşme olarak tanımlar. Sağlayıcı servis ise bu sözleşmeyi kendi test sürecinde doğrular. İki taraf da karşı tarafı ayağa kaldırmadan uyumu kontrol eder.\n\nBu yaklaşım özellikle mikroservislerde değerlidir: her servisi tam ortamda çalıştırmak yerine hızlı ve güvenilir bir uyum kontrolü sağlanır. Yine de contract testi iş kurallarının doğruluğunu kanıtlamaz; yalnızca arayüzün uyumunu garanti eder.",
+      "technical": [
+        "Consumer-driven yaklaşımda tüketici beklentisini sözleşme olarak yazar; sağlayıcı bu beklentileri karşılamak zorundadır.",
+        "Sözleşme endpoint, metot, istek gövdesi, yanıt alanları ve tipleri ile beklenen durum kodlarını kapsar.",
+        "Esneklik kuralı: tüketici yalnızca kullandığı alanları talep etmelidir. Sağlayıcı yeni alan eklediğinde kırılma olmaz; alan silinmesi ya da tipinin değişmesi kırılma yaratır.",
+        "Pact gibi araçlar sözleşmeleri bir broker üzerinden paylaşır ve sürümlerini takip eder.",
+        "Sağlayıcı doğrulaması (provider verification), tüketicinin yayımladığı her sözleşmeyi gerçek servise karşı çalıştırır.",
+        "Şema testi (ör. OpenAPI doğrulaması) tek tarafın dokümanına bakar; contract testi ise iki tarafın gerçek beklentisini karşılaştırır.",
+        "Sık hata: sözleşmeyi her alanı kapsayacak şekilde şişirmek. Her tüketici yalnızca kullandığını yazmalıdır; aksi halde gereksiz kırılmalar olur.",
+        "Sık hata: sağlayıcı doğrulamasını CI'a koymamak. Sözleşme yazılıp hiç doğrulanmazsa güvence sağlamaz.",
+        "Sınır: sözleşme iş kurallarının doğruluğunu ya da performansı garanti etmez."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Tüketici tarafı: ihtiyaç duyduğu alanların sözleşmesi\nconst kullaniciSozlesmesi = {\n  id: 'number',\n  ad: 'string',\n  aktif: 'boolean',\n};\n\n// Sağlayıcının yanıtı (gerçek servisten gelen örnek)\nconst yanit = { id: 7, ad: 'Ece', aktif: true, rol: 'editor' };\n\nfunction sozlesmeyiDogrula(veri, sozlesme) {\n  return Object.entries(sozlesme).every(\n    ([alan, tip]) => typeof veri[alan] === tip\n  );\n}\n\nconsole.log(sozlesmeyiDogrula(yanit, kullaniciSozlesmesi)); // true\n// Sağlayıcı 'ad' alanını 'isim' yapsaydı false dönerdi",
+        "note": "Ek alan (rol) sözleşmeyi bozmaz; eksik ya da tipi farklı bir alan bozar. Pact gibi araçlar bu kontrolü iki servis arasında otomatikleştirir."
+      },
+      "interview": "Contract testini, iki servis arasındaki API anlaşmasını her iki tarafta ayrı ayrı doğrulamak için kullanırım. Tüketici beklediği alanları ve tipleri bir sözleşme olarak tanımlar, sağlayıcı da bu sözleşmeyi kendi testinde karşılar. Böylece servisleri birlikte ayağa kaldırmadan, bir alanın adı ya da tipi değiştiğinde uyumsuzluğu erken yakalarım. Artısı, mikroservislerde hızlı ve güvenilir entegrasyon güvencesi vermesi. Eksisi ise sözleşme yönetimi ve sürüm takibinin ek çaba istemesi. Bunun iş kurallarını doğrulamadığını da hatırlatırım; o kısım birim ve uçtan uca testlerde kalır.",
+      "questions": [
+        {
+          "q": "Contract testi ile entegrasyon testi arasındaki fark nedir?",
+          "a": "Entegrasyon testi servisleri gerçekten birlikte çalıştırıp davranışı uçtan uca sınar ve ortam kurulumu gerektirir. Contract testi ise iki tarafın arayüz beklentisini ayrı ayrı ve bağımsız olarak doğrular. Contract testi daha hızlı ve ayrıştırılmış bir uyum güvencesi sunar."
+        },
+        {
+          "q": "Sağlayıcı yeni bir alan eklediğinde contract testi kırılır mı?",
+          "a": "Hayır. Tüketici yalnızca kullandığı alanları tanımladığı için ek alan sözleşmeyi bozmaz. Kırılma; bir alanın silinmesi, adının ya da tipinin değişmesi gibi mevcut sözleşmeye aykırı değişikliklerde olur."
+        }
+      ],
+      "related": [
+        "entegrasyon-testi",
+        "uctan-uca-test",
+        "service-discovery",
+        "mock-stub-spy"
+      ],
+      "quiz": [
+        {
+          "q": "Contract testi neyi doğrular?",
+          "options": [
+            "Bir servisin tüm iç fonksiyonlarının birim düzeyinde doğru hesap yaptığını doğrular.",
+            "İki servis arasındaki istek-yanıt sözleşmesini her iki tarafta ayrı ayrı doğrular.",
+            "Servislerin gerçek ağ üzerinden aynı anda yüksek yük altında ayakta kaldığını doğrular.",
+            "Uygulamanın kullanıcı arayüzündeki düğmelerin sözleşme metinleriyle uyumlu olduğunu doğrular."
+          ],
+          "answer": 1,
+          "why": "Contract testi servisler arası beklentiyi kontrol eder. İç hesap birim testinin, yük altında ayakta kalma yük testinin, arayüz uyumu ise UI testinin konusudur."
+        },
+        {
+          "q": "Consumer-driven contract yaklaşımında beklentiyi kim yazar ve kim karşılamak zorundadır?",
+          "options": [
+            "Sağlayıcı sözleşmeyi yazar; tüketici ise sağlayıcının sunduğu tüm alanları kullanmak zorundadır.",
+            "Her iki taraf ortak bir sözleşme yazar ve sözleşme hiçbir zaman kimseye zorunlu olmaz.",
+            "Tüketici beklentisini sözleşme olarak yazar; sağlayıcı bu beklentileri karşılamak zorundadır.",
+            "Bir üçüncü taraf sözleşmeyi yazar ve hem tüketici hem sağlayıcı ona uymak zorundadır."
+          ],
+          "answer": 2,
+          "why": "Bu yaklaşımda sözleşme tüketicinin ihtiyacından doğar. Sağlayıcı yalnızca bu ihtiyaçları karşılamakla yükümlüdür."
+        },
+        {
+          "q": "Bir sağlayıcı yanıta yeni bir alan eklediğinde ve bir tüketici yalnızca kullandığı alanları sözleşmede tanımladığında ne olur?",
+          "options": [
+            "Tüketici kırılır, çünkü sağlayıcı yanıtı her değiştirdiğinde tüm sözleşmelerin yeniden yazılması gerekir.",
+            "Tüketici kırılmaz ama sağlayıcı sözleşme broker'ına bildirim göndermeden yeni alanı kullanamaz.",
+            "Sözleşme otomatik olarak güncellenir ve hiçbir test başarısız olmaz, çünkü alanlar her zaman eşlenir.",
+            "Tüketici kırılmaz; alan eklenmesi uyumluluğu bozmaz, ancak alan silinmesi ya da tipinin değişmesi kırılmaya yol açar."
+          ],
+          "answer": 3,
+          "why": "Esneklik kuralı, tüketicinin yalnızca kullandığı alanları istemesidir. Ek alan güvenlidir; silme ve tip değişikliği ise kırıcıdır."
+        }
+      ]
+    },
+    {
+      "id": "regresyon-testi",
+      "term": "Regresyon testi",
+      "aka": [
+        "Regression test"
+      ],
+      "level": "temel",
+      "card": "Regresyon testi, yeni bir değişikliğin daha önce çalışan bir özelliği bozup bozmadığını kontrol eden testtir. Amacı eski hataların geri dönmesini engellemektir.",
+      "analogy": "Arabanın motorunu tamir ettikten sonra frenin ve direksiyonun da hâlâ çalıştığını kontrol etmek gibi. Tamir ettiğin parça kadar, dokunmadığın ama etkilenebilecek parçaları da test edersin.",
+      "explain": "Yazılımda bir yeri düzeltirken başka bir yerin bozulması çok yaygındır. Sebebi, kod parçalarının birbirine bağlı olması ve bir değişikliğin beklenmedik yan etkiler yaratabilmesidir. Regresyon, daha önce çalışan bir özelliğin yeni bir değişiklikle geriye gitmesidir.\n\nRegresyon testi bu riski yönetmek için vardır. Daha önce yakalanmış bir hata için yazılan test, o hatanın tekrar oluşmasını engeller. Giriş, ödeme ve kayıt gibi kritik kullanıcı akışları için kurulan test seti ise her değişiklikten sonra çalıştırılarak temel işlevlerin hâlâ çalıştığını gösterir.\n\nRegresyon testleri çoğunlukla otomatiktir ve CI'da her değişiklikte koşar. Ancak sürekli büyüyen bir set zamanla yavaşlar. Bu yüzden önemli testleri öncelikli tutmak, eskiyen ve yinelenen testleri ayıklamak gerekir.",
+      "technical": [
+        "Regresyon, bir değişikliğin istenmeyen yan etkisidir; regresyon testi bu yan etkiyi yakalayan testtir.",
+        "Bir hata düzeltildiğinde, o hatayı yeniden üreten test önce yazılmalı ve düzeltmeden önce başarısız olduğu görülmelidir.",
+        "Her önemli hata düzeltmesinden sonra regresyon setine bir test eklenmesi, aynı hatanın ikinci kez yaşanmasını önler.",
+        "Kritik akışlar (giriş, ödeme, kayıt, veri kaydetme) için uçtan uca bir regresyon seti oluşturulur ve düzenli çalıştırılır.",
+        "Tam set her değişiklikte çalıştırılamayacak kadar yavaşsa, etkilenen alana göre seçici regresyon yapılır.",
+        "Test seti büyüdükçe süre uzar. Gereksiz, yinelenen ya da kırılgan testler temizlenmelidir; aksi halde ekip testlere güvenmeyi bırakır.",
+        "Sürüm öncesinde regresyon koşusu, canlıya yakın bir staging ortamında yapılır.",
+        "Sık hata: regresyon setinin yalnızca birim testlerden oluşması. Kullanıcı akışları ve entegrasyon kırılmaları gözden kaçar.",
+        "Sık hata: başarısız bir regresyon testini 'flaky' sayıp yok saymak. Gerçek bir regresyon bu yolla gizlenir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\n\n// Önceki hata: indirim %100 üzerinde olunca toplam negatif çıkıyordu\nfunction indirimliFiyat(fiyat, yuzde) {\n  const oran = Math.min(Math.max(yuzde, 0), 100);\n  return Math.max(fiyat * (1 - oran / 100), 0);\n}\n\ntest('indirim %100 üzerinde olunca fiyat negatife düşmez', () => {\n  assert.equal(indirimliFiyat(100, 150), 0);\n});\n\ntest('normal indirim hesabı bozulmamış', () => {\n  assert.equal(indirimliFiyat(200, 25), 150);\n});",
+        "note": "İlk test düzelttiğimiz hatayı, ikinci test ise düzeltmenin eski davranışı bozmadığını kontrol eder."
+      },
+      "interview": "Regresyon testini, bir değişikliğin daha önce çalışan davranışı bozmadığını doğrulamak için kullanırım. Pratikte iki katmanı var: bir hata düzeltildiğinde o hatayı yeniden üreten bir test eklemek ve kritik kullanıcı akışlarını kapsayan bir set çalıştırmak. Bunun değeri, ekibin değişiklik yapmaktan çekinmemesini sağlamasıdır. Eksisi ise set büyüdükçe süresinin uzaması ve kırılgan testlerin güveni azaltması. Bu yüzden testleri önem sırasına göre tutar, gereksiz olanları temizler ve tam setin ayrı bir aşamada çalışmasını planlarım.",
+      "questions": [
+        {
+          "q": "Regresyon testi ile birim testi arasındaki fark nedir?",
+          "a": "Birim testi tek bir fonksiyon ya da sınıfın davranışını izole olarak doğrular. Regresyon testi ise bir değişiklikten sonra daha önce çalışan davranışların hâlâ çalıştığını doğrular ve çoğu zaman daha geniş kapsamlıdır. Bir birim testi de regresyon testi olarak işlev görebilir; önemli olan amacının korunmasıdır."
+        },
+        {
+          "q": "Düzelttiğin bir hata için regresyon testini neden düzeltmeden önce yazarsın?",
+          "a": "Testin gerçekten hatayı yakaladığını kanıtlamak için önce başarısız olması gerekir. Düzeltmeden önce geçen bir test hatayı yeniden üretmediği için işe yaramaz. Önce kırmızı, sonra yeşil görmek testin doğruluğunu gösterir."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "uctan-uca-test",
+        "mutation-testi",
+        "ci-cd"
+      ],
+      "quiz": [
+        {
+          "q": "Regresyon testi neyi kontrol eder?",
+          "options": [
+            "Yeni bir değişikliğin daha önce çalışan bir özelliği bozup bozmadığını.",
+            "Yeni yazılan bir özelliğin ilk kez hiç hata vermeden çalışıp çalışmadığını.",
+            "Uygulamanın yeni bir sürümde kullanıcı sayısını ne kadar artırabileceğini.",
+            "Kod tabanındaki eski yorumların güncel kodla uyumlu olup olmadığını."
+          ],
+          "answer": 0,
+          "why": "Regresyon testi, değişikliğin istenmeyen yan etkisini yakalamak için vardır. Yeni özellik doğrulaması, büyüme tahmini ve belge uyumu farklı kontrollerdir."
+        },
+        {
+          "q": "Bir hata düzeltildiğinde regresyon testi için en doğru yaklaşım hangisidir?",
+          "options": [
+            "Düzeltme yapılır, sonra hatanın artık oluşmadığını gösteren geçen bir test eklenir; test kırmızı olup olmadığına bakılmaz, çünkü düzeltmeden önce ne olduğu zaten bilinmektedir.",
+            "Hatayı yeniden üreten bir test önce yazılır, düzeltmeden önce başarısız olduğu görülür, ardından düzeltme yapılır.",
+            "Hata düzeltildiğinde bu konuya ait testler silinir, çünkü artık gereksiz hale gelirler.",
+            "Düzeltmeyi onaylamak için mevcut tüm testler çalıştırılır ve hiçbir yeni test eklenmez."
+          ],
+          "answer": 1,
+          "why": "Önce başarısız görülen test, düzeltmenin gerçekten hatayı kapattığını kanıtlar. Sonradan eklenen geçen testin bu kanıtı yoktur."
+        },
+        {
+          "q": "Hangi akışlar için uçtan uca bir regresyon seti oluşturulması en önemlidir?",
+          "options": [
+            "Uygulamadaki en sık değişen renk ve yazı tipi ayarları için.",
+            "Yalnızca yeni geliştirilen ve henüz yayınlanmamış özellikler için.",
+            "Giriş, ödeme, kayıt ve veri kaydetme gibi kritik akışlar için.",
+            "Her sayfadaki dekoratif görseller ve animasyonlar için."
+          ],
+          "answer": 2,
+          "why": "Kritik akışların bozulması kullanıcıyı doğrudan etkiler. Stil değişiklikleri ve henüz yayınlanmamış özellikler öncelik değildir."
+        }
+      ]
+    },
+    {
+      "id": "mutation-testi",
+      "term": "Mutation testi",
+      "aka": [
+        "Mutasyon testi"
+      ],
+      "level": "ileri",
+      "card": "Mutation testi, koda bilerek küçük hatalar (mutant) ekleyip testlerin bu hataları yakalayıp yakalamadığını ölçer. Testlerin gerçekten bir şey kontrol edip etmediğini gösterir.",
+      "analogy": "Bir kasanın sağlamlığını test etmek için zayıf noktasına bilerek küçük bir müdahalede bulunup alarmın ötüp ötmediğine bakmak gibi. Alarm ötmüyorsa o nokta korunmuyor demektir.",
+      "explain": "Kod kapsamı yüksek olsa bile testler hatayı yakalamıyor olabilir. Bir satır çalıştırılabilir ama sonucu hiç kontrol edilmeyebilir. Kapsam yalnızca satırların çalıştırıldığını gösterir, testin kalitesini göstermez.\n\nMutation testi bu boşluğu kapatmak için kodu bilerek bozar: bir karşılaştırma operatörünü değiştirir, bir işareti tersine çevirir ya da bir koşulu olumsuzlar. Her bozuk kopya, yani mutant, test setine çalıştırılır. Eğer testler hata vermeden geçiyorsa mutant hayatta kalmıştır ve o davranış test edilmemiş demektir.\n\nBunun bedeli zamandır: her mutant için test seti yeniden koşar, bu yüzden büyük projelerde yavaş olabilir. Bu nedenle genellikle kritik modüllerde ya da belirli aralıklarla uygulanır.",
+      "technical": [
+        "Mutant: orijinal kodun bir operatör, sabit ya da koşul değişikliğiyle üretilmiş kopyasıdır.",
+        "Killed (öldürüldü): en az bir test mutantta başarısız oldu; yani test o davranışı yakaladı.",
+        "Survived (hayatta kaldı): hiçbir test başarısız olmadı; o davranış için bir assert eksik ya da kapsam yoktur.",
+        "Mutation score = öldürülen mutant / geçerli mutant toplamı. Yüksek skor güçlü bir testi gösterir, ama tek başına kalite garantisi değildir.",
+        "Eşdeğer mutant (equivalent mutant): davranışı değiştirmeyen mutanttır (ör. x * 1 yerine x). Hiçbir test bunu öldüremez; skoru düşürür ve elle ayıklanması gerekir.",
+        "Araçlar: JavaScript ve TypeScript için Stryker, Java için PIT yaygın olarak kullanılır.",
+        "Mutant sayısı kod büyüdükçe hızla artar; bu yüzden kapsam kritik modüllerle ve test süresiyle sınırlandırılır.",
+        "Sık hata: skoru tek hedef yapmak. Sadece mutantı öldürmek için yazılan assert'ler okunamaz hale gelir ve iş kuralını anlatmaz."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\n\n// Orijinal kod\nfunction yasGrubu(yas) {\n  return yas >= 18 ? 'yetişkin' : 'çocuk';\n}\n\ntest('yetişkin ve çocuk sınıflaması', () => {\n  assert.equal(yasGrubu(25), 'yetişkin');\n  assert.equal(yasGrubu(10), 'çocuk');\n});\n// Mutant (>= yerine >) bu testten geçer: 18 sınırı hiç denenmiyor.",
+        "note": "Sınır değer test edilmediği için >= yerine > mutantı hayatta kalır. 18 için bir test eklenirse mutant öldürülür."
+      },
+      "interview": "Mutation testini, testlerimin gerçekten hata yakalayıp yakalamadığını ölçmek için kullandığım bir yöntem olarak anlatırım. Koda bilerek küçük hatalar (mutant) eklenir; testler bunları yakalamalıdır, yakalayamayan mutant o davranışın test edilmediğini gösterir. Kod kapsamından farkı, kapsamın yalnızca satırların çalıştığını göstermesi, mutation testinin ise assert'lerin gücünü ölçmesidir. Artısı zayıf testleri somut olarak ortaya çıkarması. Eksisi ise yavaş olması ve eşdeğer mutantların skoru bozması. Bu yüzden onu kritik modüllerde ve belirli aralıklarla uygularım.",
+      "questions": [
+        {
+          "q": "Mutation score yüzde 100 olursa kod hatasız demek midir?",
+          "a": "Hayır. Skor, testlerin ele aldığı mutant türlerini ne kadar yakaladığını gösterir; testin gereksinimi doğru kontrol edip etmediğini garanti etmez. Yanlış beklenti yazılmış bir test de mutantları öldürebilir. Skor, test kalitesi hakkında bir gösterge olarak okunmalıdır."
+        },
+        {
+          "q": "Kod kapsamı yüksekken mutation testi neden hâlâ gerekli olabilir?",
+          "a": "Kod kapsamı bir satırın çalıştığını ölçer, ama o satırın sonucunu doğrulayıp doğrulamadığını ölçmez. Assert'i eksik testler yüksek kapsam üretir ama hata yakalamaz. Mutation testi bu boşluğu görünür kılar."
+        }
+      ],
+      "related": [
+        "kod-kapsami",
+        "unit-test",
+        "regresyon-testi",
+        "tdd"
+      ],
+      "quiz": [
+        {
+          "q": "Mutation testi neyi ölçer?",
+          "options": [
+            "Kodun her satırının en az bir kez çalıştırılıp çalıştırılmadığını, hangi dalların hiç girilmediğini ve bu oranın tüm modüllerde ne kadar tuttuğunu, düşük kalan dosyaları da gösterdiğini.",
+            "Testlerin ne kadar hızlı tamamlandığını ve paralel koşuda ne kadar süre harcadığını.",
+            "Kodun dış kütüphanelerle ne kadar sıkı bağlı olduğunu ve bağımlılık sayısını.",
+            "Koda bilerek eklenen küçük hataları (mutant) testlerin yakalayıp yakalamadığını; yani testlerin gerçekten bir şey kontrol edip etmediğini."
+          ],
+          "answer": 3,
+          "why": "Mutation testi testin hata yakalama gücünü ölçer. Satır kapsamı, süre ve bağımlılık analizi ise farklı ölçümlerdir."
+        },
+        {
+          "q": "Mutation testinde 'survived' (hayatta kaldı) bir mutant neyi gösterir?",
+          "options": [
+            "Hiçbir testin başarısız olmadığını; o davranış için bir assert eksik ya da kapsam bulunmadığını.",
+            "Mutantın derlenemediğini ve bu yüzden test sürecinin tamamen durduğunu.",
+            "Testlerin mutantı yakaladığını ama kodun yine de doğru çalıştığını.",
+            "Mutantın gerçek bir hata olduğunu ve kodun bu noktada düzeltilmesi gerektiğini kesin olarak, testlerin de bunu bu yüzden bulamadığını gösterdiğini."
+          ],
+          "answer": 0,
+          "why": "Hayatta kalan mutant, testlerin o değişikliği fark edemediğini gösterir. Derleme hatası ya da mutantın gerçek hata olduğu sonucu buradan çıkmaz."
+        },
+        {
+          "q": "Bir projede mutation skoru yüksek çıktı. Bu sonuç ne anlama gelir?",
+          "options": [
+            "Kodda hiç hata kalmadığını ve projenin üretim ortamına hazır olduğunu gösterir.",
+            "Testlerin güçlü olduğunu gösterir, ancak tek başına kalite garantisi değildir.",
+            "Test kapsamının yüzde yüz olduğunu ve yeni test yazmaya gerek olmadığını gösterir.",
+            "Mutasyon araçlarının doğru çalıştığını ama testlerin hiçbir şey doğrulamadığını gösterir."
+          ],
+          "answer": 1,
+          "why": "Yüksek skor güçlü testleri işaret eder, fakat test edilmeyen senaryolar ve mimari sorunlar hâlâ kalabilir. Skoru kesin kanıt saymak yanıltıcıdır."
+        }
+      ]
+    },
+    {
+      "id": "flaky-test",
+      "term": "Flaky test",
+      "aka": [
+        "Kararsız test"
+      ],
+      "level": "orta",
+      "card": "Flaky test, kodda değişiklik olmadan bazen geçip bazen kalan testtir. Zamanlama, paylaşılan durum ya da dış bağımlılık yüzünden tekrarlanabilir olmaz ve ekibin test sonucuna güvenini azaltır.",
+      "analogy": "Bazen çalan, bazen çalmayan bir alarm saatine benzer. Bir gün çalar, bir gün çalmaz; sebebini bulmadan 'bugün çalmadı, sorun yok' demek mümkün değildir.",
+      "explain": "Bir test ilk çalıştırmada geçip sonra kalıyorsa ve koda dokunulmadıysa, bu flaky testtir. En kötü etkisi, ekibin kırmızı sonuçlara alışması ve gerçek hataların da 'yine test hatası' diye yok sayılmasıdır. Test sistemine güven kaybolduğunda, kırmızı ışığın da anlamı kalmaz.\n\nFlaky testlerin kaynakları çoğu zaman tahmin edilebilir: sabit süre beklemek, testler arasında paylaşılan global durum, sıraya bağlı çalışma, sistem saati, rastgele veri, ağ ve dış servisler. Çözüm, belirsiz olan her kaynağı kontrol altına almaktır.\n\nEkipler flaky testleri çoğu zaman tekrar çalıştırarak 'geçene kadar retry' yöntemiyle gizler. Bu kısa vadede rahatlatır ama sorunu büyütür. Doğru yaklaşım, kararsız testi karantinaya alıp sebebini bulmak ve düzeltmektir.",
+      "technical": [
+        "Tekrar üretme: testi tek başına ve tekrarlı biçimde (ör. 50 kez) çalıştırmak kararsızlığı ölçmenin ilk adımıdır.",
+        "Zamanlama: sabit süre beklemek yerine koşulu bekleyen waitFor ya da findBy benzeri yardımcılar kullanılmalıdır.",
+        "Paylaşılan durum: testler arasında global değişken, veritabanı kaydı ya da dosya paylaşılıyorsa sıraya bağlı hata oluşur. Her test kendi verisini hazırlamalıdır.",
+        "Zaman ve rastgelelik: Date.now() ve Math.random() gibi kaynaklar sabitlenmeli ya da dışarıdan enjekte edilmelidir.",
+        "Ağ ve dış servis: gerçek API yerine kontrollü bir double ya da kayıtlı bir yanıt kullanılmalıdır.",
+        "Sıra bağımlılığı: testler rastgele sırada çalıştırılarak gizli bağımlılıklar ortaya çıkarılabilir (Vitest'te --sequence.shuffle, Jest'te --randomize).",
+        "Karantina: sebebi bulunamayan test CI'ı bloklamadan ayrı bir listeye alınır. Bu geçici bir önlemdir ve takip edilmelidir.",
+        "Sık hata: retry ile her kararsız testi geçirmek. Gerçek bir regresyon da tekrar denemeyle geçebilir ve fark edilmez."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\n\n// Kararsız: işin süresi değişken, bekleme ise sabit\ntest('sabit süre beklemek', async () => {\n  const durum = { hazir: false };\n  setTimeout(() => (durum.hazir = true), Math.random() * 100);\n  await new Promise((r) => setTimeout(r, 50));\n  assert.equal(durum.hazir, true); // bazen geçer, bazen kalır\n});\n// Kararlı: koşul gerçekleşene kadar kontrol eder\nasync function bekle(kosul, limit = 1000) {\n  const basla = Date.now();\n  while (!kosul()) {\n    if (Date.now() - basla > limit) throw new Error('zaman aşımı');\n    await new Promise((r) => setTimeout(r, 10));\n  }\n}\n\ntest('koşulu bekle', async () => {\n  const durum = { hazir: false };\n  setTimeout(() => (durum.hazir = true), Math.random() * 100);\n  await bekle(() => durum.hazir);\n  assert.equal(durum.hazir, true);\n});",
+        "note": "İlk test sabit süreyle beklediği için kararsızdır; ikinci test koşulu bekleyerek bu sorunu giderir."
+      },
+      "interview": "Flaky testi, kodda değişiklik olmadan bazen geçip bazen kalan test olarak tanımlarım ve en büyük zararının güven kaybı olduğunu söylerim. Genellikle sebebi sabit süre beklemek, paylaşılan global durum, sıraya bağımlılık, zaman ya da ağ gibi kontrol edilmeyen bir kaynaktır. Bunu bulmak için testi tekrarlı ve tek başına çalıştırıp kararsızlığı üretirim, sonra belirsiz kaynağı kontrol altına alırım. Retry ile geçirmeyi çözüm saymam, çünkü gerçek regresyonlar da böyle gizlenir. Sebebi hemen bulunamıyorsa testi ayrı bir karantina listesine alır ve takip ederim.",
+      "questions": [
+        {
+          "q": "Flaky test nasıl tespit edilir?",
+          "a": "Testi aynı kodda birçok kez, gerekirse paralel ve farklı sıralarda çalıştırarak. Sonuçlar arasında fark varsa test kararsızdır. CI geçmişinde aynı testin tutarsız sonuçlar üretmesi de bir ipucudur; tekrar denemeyle geçen testler de incelenmelidir."
+        },
+        {
+          "q": "Retry kullanmak neden çözüm değildir?",
+          "a": "Retry kararsızlığın sebebini ortadan kaldırmaz, yalnızca sonucu değiştirir. Gerçek bir hata da tekrar denemede geçebilir ve gözden kaçar. Ayrıca CI süresi uzar. Kalıcı çözüm, belirsiz kaynağı (zamanlama, paylaşılan durum, ağ) kontrol altına almaktır."
+        }
+      ],
+      "related": [
+        "regresyon-testi",
+        "test-fixture-ve-veri-hazirlama",
+        "ci-cd",
+        "unit-test"
+      ],
+      "quiz": [
+        {
+          "q": "Flaky test nedir?",
+          "options": [
+            "Her zaman başarısız olan ama hatası nedeniyle henüz düzeltilmemiş olan test.",
+            "Yalnızca bir kez çalıştırıldığında sonuç veren ve sonraki koşularda silinen test.",
+            "Kodda değişiklik olmadan bazen geçip bazen kalan, tekrarlanabilir olmayan test.",
+            "Çok yavaş çalıştığı için zaman aşımına uğrayan ve bu yüzden atlanan test."
+          ],
+          "answer": 2,
+          "why": "Flaky test kararsızlığıyla tanınır: aynı kodda farklı sonuçlar verir. Sürekli başarısız olan test kararsız değildir; yalnızca yavaş olan ise zaman aşımına bağlıdır."
+        },
+        {
+          "q": "Bir testin kararsız olup olmadığını anlamak için ilk adım ne olmalıdır?",
+          "options": [
+            "Testi hemen silmek ve yalnızca başarılı çalışan testleri sürüm için tutmak.",
+            "Testin içindeki tüm bekleme sürelerini ikiye katlayıp tek bir koşu yapmak; sonuç geçerse sorunun çözüldüğü kabul edilir ve test tekrar CI'a alınır.",
+            "Testi yalnızca CI dışında, yerel makinede bir kez çalıştırıp sonucuna güvenmek.",
+            "Testi tek başına ve tekrarlı biçimde, örneğin 50 kez çalıştırıp sonuçların değişip değişmediğine bakmak."
+          ],
+          "answer": 3,
+          "why": "Tekrarlı koşu kararsızlığı ortaya çıkarır. Silmek ya da tek koşuya güvenmek sorunu gizler, bekleme süresini artırmak ise çoğu zaman yeterli değildir."
+        },
+        {
+          "q": "Bir test, aynı koşulda bazen geçip bazen kalıyor ve test içinde sabit 2 saniyelik bir sleep var. Doğru çözüm hangisidir?",
+          "options": [
+            "Sabit beklemeyi, elementin görünmesini ya da ağ isteğinin bitmesini bekleyen koşula bağlı bir yardımcıyla değiştirmek.",
+            "Sleep süresini 10 saniyeye çıkarmak, böylece her koşulda yeterli süre kesin olarak bulunur.",
+            "Testi her çalıştırmadan önce bilgisayarı yeniden başlatıp kaynakların temiz olmasını sağlamak.",
+            "Testi kararsız olduğu için CI'dan çıkarıp yalnızca yerelde bazen çalıştırmak, böylece sorun görünmez hale gelir ve ekip bunu bir sonraki sürüme kadar fark etmez."
+          ],
+          "answer": 0,
+          "why": "Sabit süre ya gereksiz yavaşlatır ya da yetersiz kalır. Koşula bağlı bekleme, hazır olunca devam ettiği için hem hızlı hem kararlı çalışır."
+        }
+      ]
+    },
+    {
+      "id": "test-fixture-ve-veri-hazirlama",
+      "term": "Test fixture ve veri hazırlama",
+      "aka": [
+        "Test fixture",
+        "Test verisi"
+      ],
+      "level": "orta",
+      "card": "Test fixture, bir testin çalışması için gereken sabit ve tekrarlanabilir başlangıç verisi ve ortamıdır. Her test kendi verisini hazırlayıp sonunda temizlerse birbirinden bağımsız kalır.",
+      "analogy": "Her yemeğe başlamadan önce tezgâhı temizleyip malzemeleri aynı yere koymak gibi. Bir önceki yemeğin tuzu tezgâhta kalmışsa, yeni yemeğin tadı beklenmedik olur.",
+      "explain": "Bir test belirli bir başlangıç durumundan başlar. Bu durum bir veritabanı kaydı, bir kullanıcı, bir dosya ya da bir yapılandırma olabilir. Başlangıç durumu her çalıştırmada aynıysa test tekrarlanabilir olur. Fixture, bu hazırlık işine verilen addır.\n\nSorun şu ki testler birbirinin verisini değiştirirse, bir testin sonucu diğerinin çalışma sırasına bağlanır. Çözüm, her testin kendi verisini hazırlaması ve işi bitince temizlemesidir. Veritabanı kullanan testlerde her testi bir transaction içinde çalıştırıp sonunda geri almak yaygın bir yöntemdir.\n\nVeri hazırlamayı kolaylaştırmak için factory fonksiyonları kullanılır: varsayılan değerleri olan bir kullanıcı üretirsin ve yalnızca testin ilgilendiği alanı değiştirirsin. Böylece testin asıl konusu gözden kaybolmaz.",
+      "technical": [
+        "Fixture türleri: inline (testin içinde kurulan), paylaşılan (beforeAll ile bir kez kurulan) ve dosyadan yüklenen (JSON ya da SQL seed).",
+        "Paylaşılan fixture hızlıdır ama testler arasında bağımlılık yaratır; bu yüzden yalnızca değişmeyen, salt okunur veriler için uygundur.",
+        "Factory fonksiyonu, makul varsayılanları olan ve yalnızca gereken alanı değiştiren bir yardımcıdır (ör. kullanici({ rol: 'admin' })).",
+        "Veritabanı testlerinde her testi transaction içinde çalıştırıp sonunda rollback yapmak veriyi izole etmenin hızlı yollarından biridir.",
+        "Gerçek kişisel veri test ortamına konmamalıdır; Faker gibi kütüphanelerle sahte ama gerçekçi veri üretilebilir.",
+        "Zaman, UUID ve otomatik artan ID gibi değerler sabitlenmeli ya da testte okunup karşılaştırılmalıdır.",
+        "Temizlik (teardown) her durumda çalışmalıdır. Testin ortasında hata olsa bile veri kalmamalıdır; bu yüzden afterEach gibi yapılar kullanılır.",
+        "Sık hata: fixture'ı çok büyük tutmak. Testin hangi verinin önemli olduğu gizlenir ve okunurluk düşer.",
+        "Sık hata: testler arasında veri paylaşıp sıraya bağlı çalışmak. Tek bir testi tek başına çalıştırmak başarısız olabilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { expect, test } from 'vitest';\n\n// Factory: varsayılanlar + gerektiğinde değiştirilen alan\nfunction kullaniciUret(degisiklikler = {}) {\n  return {\n    id: 1,\n    ad: 'Test Kullanıcı',\n    rol: 'okuyucu',\n    aktif: true,\n    ...degisiklikler,\n  };\n}\n\nfunction yetkiliMi(u) {\n  return u.aktif && u.rol === 'yonetici';\n}\n\ntest('aktif yönetici yetkilidir', () => {\n  const yonetici = kullaniciUret({ rol: 'yonetici' });\n  expect(yetkiliMi(yonetici)).toBe(true);\n});\n\ntest('varsayılan okuyucu yetkili değildir', () => {\n  expect(yetkiliMi(kullaniciUret())).toBe(false);\n});",
+        "note": "Factory her testte taze veri üretir; ikinci test yalnızca ihtiyaç duyulan alanı (rol) değiştirir, geri kalanı varsayılan kalır."
+      },
+      "interview": "Test fixture'ını, bir testin tekrarlanabilir başlangıç durumu olarak tanımlarım ve her testin kendi verisini hazırlayıp temizlemesini tercih ederim. Veritabanı kullanan testlerde transaction içinde çalışıp rollback yapmak ya da her seferinde temiz bir şema kurmak yaygın yöntemlerdir. Factory fonksiyonlarıyla makul varsayılanlar verip yalnızca testin önemli bulduğu alanı değiştiririm; böylece testin asıl konusu okunur kalır. Artısı, testlerin birbirinden bağımsız ve tekrarlanabilir olması. Eksisi ise hazırlık kodunun büyümesi ve paylaşılan fixture'ların gizli bağımlılık yaratması; bu yüzden paylaşılan veriyi yalnızca salt okunur veriler için kullanırım.",
+      "questions": [
+        {
+          "q": "Testler neden birbirinin verisini kullanmamalı?",
+          "a": "Çünkü bir testin sonucu diğerinin çalışma sırasına ve çalışıp çalışmadığına bağlanır. Tek bir testi çalıştırmak ya da sırayı değiştirmek başarısızlığa yol açabilir. Her testin kendi verisini hazırlayıp temizlemesi bağımsızlığı sağlar."
+        },
+        {
+          "q": "Factory fonksiyonu ile sabit bir fixture arasındaki fark nedir?",
+          "a": "Sabit fixture her seferinde aynı veriyi döner ve farklı senaryolar için çoğaltmak zordur. Factory ise varsayılan değerleri olan bir üretici fonksiyondur; her test yalnızca ihtiyacı olan alanı değiştirerek kendi senaryosunu kurar. Bu, veriyi gereksiz büyütmeden esneklik sağlar."
+        }
+      ],
+      "related": [
+        "arrange-act-assert",
+        "unit-test",
+        "flaky-test",
+        "entegrasyon-testi"
+      ],
+      "quiz": [
+        {
+          "q": "Test fixture nedir?",
+          "options": [
+            "Testlerin sonucunu otomatik olarak raporlayan ve ekranda gösteren görsel araç.",
+            "Bir testin çalışması için gereken sabit ve tekrarlanabilir başlangıç verisi ve ortamı.",
+            "Testin çalıştığı sunucunun donanım ve işletim sistemi bilgilerini içeren yapılandırma dosyası.",
+            "Birden fazla test dosyasını tek bir komutla sırayla çalıştıran betik."
+          ],
+          "answer": 1,
+          "why": "Fixture, testin güvenilir biçimde başlaması için gereken veriyi ve ortamı temsil eder. Diğer seçenekler raporlama, donanım yapılandırması ve komut betiği kavramlarıdır."
+        },
+        {
+          "q": "Paylaşılan (beforeAll ile bir kez kurulan) fixture için en önemli risk nedir?",
+          "options": [
+            "Kurulumun her test için tekrarlanması nedeniyle test süresinin gereğinden çok uzaması ve her testin ayrı bir veritabanı bağlantısı açarak kaynakların hızla tükenmesi.",
+            "Fixture'ın yalnızca JSON formatında saklanabilmesi ve SQL ile çalışmaması.",
+            "Testler arasında bağımlılık yaratması; bir testin verisi değişirse diğerleri sıraya bağlı olarak etkilenir.",
+            "Testlerin birbirinden tamamen bağımsız çalışması ve bu yüzden hata yakalanamaması."
+          ],
+          "answer": 2,
+          "why": "Paylaşılan veri hızlıdır ama değiştiğinde testler arasında gizli bağımlılık oluşturur. Tekrarlanan kurulum ise bu fixture türünün avantajıdır, riski değil."
+        },
+        {
+          "q": "Bir veritabanı testinde her testi transaction içinde çalıştırıp sonunda rollback yapmak neyi sağlar?",
+          "options": [
+            "Veritabanındaki tüm kayıtların kalıcı olarak silinmesini ve tabloların yeniden oluşturulmasını.",
+            "Testlerin veritabanına hiç yazmadan yalnızca önbellek üzerinden çalışmasını.",
+            "Her testin kendi veritabanı sunucusunu başlatıp kapatmasını ve bunun için ek donanım kullanmasını.",
+            "Her testin verisini izole eder ve veritabanını bir sonraki test için hızlıca eski hâline döndürür."
+          ],
+          "answer": 3,
+          "why": "Transaction ve rollback, testin yaptığı değişiklikleri geri alır; bu hem hızlı hem izoledir. Diğer seçenekler kalıcı silme, önbellek ve sunucu başlatma yöntemleridir."
+        }
+      ]
+    },
+    {
+      "id": "jest-ve-vitest",
+      "term": "Jest ve Vitest",
+      "aka": [
+        "Jest",
+        "Vitest"
+      ],
+      "level": "temel",
+      "card": "Jest ve Vitest, JavaScript için test koşucusu ve assert araçları sunan iki kütüphanedir. Vitest Vite altyapısını kullanır ve Jest ile büyük ölçüde uyumlu bir API sunar.",
+      "analogy": "İkisi aynı mutfak robotunun iki modeli gibi düşünülebilir. Jest yıllardır kullanılan, sağlam ve yaygın bir model; Vitest ise aynı kumandayla çalışan, daha hızlı ısınan yeni bir model.",
+      "explain": "Test yazarken bir koşucuya (runner) ve bir assert kütüphanesine ihtiyacın var. Koşucu testleri bulup çalıştırır ve sonuçları raporlar; assert ise beklenen değeri kontrol eder. Jest bu ikisini tek pakette sunan, uzun süredir yaygın bir araçtır ve React gibi ekosistemlerde standart hâline gelmiştir.\n\nVitest ise Vite'ın dönüşüm hattını kullanır. Bu sayede TypeScript ve ESM kodunu ek dönüşüm ayarı olmadan çalıştırır ve izleme (watch) modunda hızlı yanıt verir. API'si Jest'e çok benzediği için describe, test ve expect gibi kullanımların büyük kısmı olduğu gibi kalır.\n\nHangisini seçeceğin projenin altyapısına bağlıdır. Vite tabanlı bir projede Vitest doğal seçimdir. Eski bir Babel ya da Webpack projesinde Jest'in eklenti ekosistemi daha olgun olabilir. İkisi aynı zihinsel modeli kullandığı için birini öğrenmek diğerini kolaylaştırır.",
+      "technical": [
+        "describe ile testler gruplanır; test ya da it tek bir durumu tanımlar; expect beklentiyi kontrol eder.",
+        "Matcher'lar: toBe (ilkel değer eşitliği), toEqual (derin eşitlik), toThrow (hata fırlatma), toHaveBeenCalledWith (mock çağrısı doğrulama).",
+        "Mock: Jest'te jest.fn() ve jest.mock(), Vitest'te vi.fn() ve vi.mock() kullanılır. Kavram aynıdır, yalnızca isim değişir.",
+        "Zamanlayıcı kontrolü: Jest'te jest.useFakeTimers(), Vitest'te vi.useFakeTimers() ile setTimeout gibi zamana bağlı kod kontrol edilir.",
+        "DOM ortamı: Jest'te testEnvironment: 'jsdom', Vitest'te test.environment: 'jsdom' ayarı kullanılır; jsdom paketi ayrıca kurulur.",
+        "Kapsam (coverage): ikisi de kapsam raporu üretebilir. Vitest varsayılan olarak v8 sağlayıcısını kullanabilir.",
+        "Snapshot desteği ikisinde de vardır; -u bayrağı snapshot'ları güncellemek içindir.",
+        "Watch modu: Jest'te --watch, Vitest'te geliştirme sırasında varsayılan olarak izleme modu çalışır. CI'da vitest run ile tek seferlik koşu yapılır.",
+        "Sık hata: mock hoisting kuralını bilmemek. Jest ve Vitest mock çağrılarını dosyanın başına taşır; fabrika fonksiyonunda üst seviyedeki bir değişkene erişmek undefined hatalarına yol açabilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { describe, expect, test, vi } from 'vitest';\n\nfunction indirimliFiyat(fiyat, yuzde) {\n  return fiyat - (fiyat * yuzde) / 100;\n}\n\nfunction fiyatiBildir(fiyat, yuzde, bildir) {\n  bildir(indirimliFiyat(fiyat, yuzde));\n}\n\ndescribe('indirimliFiyat', () => {\n  test('yüzde 20 indirim uygular', () => {\n    expect(indirimliFiyat(250, 20)).toBe(200);\n  });\n\n  test('sonucu bildirim fonksiyonuna iletir', () => {\n    const bildir = vi.fn();\n    fiyatiBildir(100, 10, bildir);\n    expect(bildir).toHaveBeenCalledWith(90);\n  });\n});",
+        "note": "describe ile gruplanmış testler ve vi.fn ile sahte bir callback'in çağrısının doğrulanması gösterilmektedir."
+      },
+      "interview": "Jest ve Vitest'i JavaScript test koşucusu ve assert aracı olarak kullanıyorum. Jest uzun süredir yaygın ve olgun bir araç; Vitest ise Vite tabanlı projelerde daha hızlı çalışan ve TypeScript'i ek ayar olmadan destekleyen bir alternatif. API'leri büyük ölçüde aynı olduğu için describe, test ve expect kullanımı iki araçta da benzerdir. Hangisini seçeceğim projenin derleme altyapısına bağlı: Vite varsa Vitest, eski bir Babel ya da Webpack projesinde Jest'i tercih ederim. Eksisi, Jest'te TypeScript ve ESM için ek yapılandırma gerekebilmesi; Vitest'te ise bazı Jest eklentilerinin doğrudan çalışmamasıdır.",
+      "questions": [
+        {
+          "q": "Vitest, Jest'in yerine geçebilir mi?",
+          "a": "Çoğu projede evet; API büyük ölçüde uyumludur ve mock'lar vi üzerinden yazılır. Ancak bazı Jest'e özgü eklentiler ya da yapılandırmalar değişiklik ister. Geçişte önce jest çağrılarının vi karşılığına çevrilmesi ve yapılandırmanın gözden geçirilmesi gerekir."
+        },
+        {
+          "q": "Mock hoisting kuralı neden önemli?",
+          "a": "Jest ve Vitest mock çağrılarını dosyanın en başına taşır; böylece mock'lanan modül import edilmeden önce mock kurulur. Mock fabrikası içinde dosyanın üst seviyesindeki bir değişkene erişmek, o değişken henüz tanımlanmadığı için undefined ya da hata üretebilir."
+        }
+      ],
+      "related": [
+        "unit-test",
+        "mock-stub-spy",
+        "kod-kapsami",
+        "tdd"
+      ],
+      "quiz": [
+        {
+          "q": "Jest ve Vitest hangi işi görür?",
+          "options": [
+            "JavaScript için test koşucusu ve assert araçları sağlayan kütüphanelerdir.",
+            "Tarayıcıda çalışan gerçek kullanıcı akışlarını kaydedip video olarak saklayan araçlardır.",
+            "Kod tabanındaki stil ve biçimlendirme kurallarını otomatik olarak düzelten araçlardır.",
+            "Sunucu yanıt sürelerini canlı ortamda izleyip uyarı üreten izleme araçlarıdır."
+          ],
+          "answer": 0,
+          "why": "Jest ve Vitest test yazma ve çalıştırma araçlarıdır. Kayıt, biçimlendirme ve canlı izleme farklı kategorilerdedir."
+        },
+        {
+          "q": "Vitest ile Jest arasında mock ve zamanlayıcı kontrolü açısından ne fark vardır?",
+          "options": [
+            "Vitest mock desteklemez, zamanlayıcıları ise yalnızca gerçek saat üzerinden kontrol edebilir; bu yüzden Jest'e göre mock ve zamanlayıcı kullanımı çok daha sınırlıdır.",
+            "Kavram aynıdır; Jest'te jest.fn ve jest.useFakeTimers, Vitest'te vi.fn ve vi.useFakeTimers kullanılır.",
+            "Jest mock'ları yalnızca TypeScript dosyalarında çalışır, Vitest ise yalnızca JavaScript dosyalarında.",
+            "Vitest yalnızca tek tarayıcıda çalışır; zamanlayıcılar Jest'te bu yüzden daha az kullanılır."
+          ],
+          "answer": 1,
+          "why": "Vitest, Jest ile büyük ölçüde uyumlu bir API sunar ve isimler farklıdır. Diğer seçenekler mock desteğini ya da dil kısıtlarını yanlış anlatır."
+        },
+        {
+          "q": "Bir Vitest testinde setTimeout içeren bir fonksiyonu gerçek beklemeden test etmek istiyorsun. Hangi yaklaşım uygundur?",
+          "options": [
+            "Testi bir saniye boyunca bekleyecek şekilde yazıp gerçek zamanın geçmesini beklemek.",
+            "setTimeout fonksiyonunu tamamen silip testte doğrudan sonuç üretmek.",
+            "vi.useFakeTimers ile sahte zamanlayıcıyı açıp vi.advanceTimersByTime ile zamanı ilerletmek.",
+            "Testi tarayıcı konsolunda elle çalıştırıp süreyi göz kararı izlemek."
+          ],
+          "answer": 2,
+          "why": "Sahte zamanlayıcı testi hızlı ve tekrarlanabilir kılar. Gerçek bekleme yavaşlatır, kodu silmek ise test edilen davranışı yok eder."
+        }
+      ]
+    },
+    {
+      "id": "playwright-ve-cypress",
+      "term": "Playwright ve Cypress",
+      "aka": [
+        "Playwright",
+        "Cypress"
+      ],
+      "level": "orta",
+      "card": "Playwright ve Cypress, gerçek tarayıcıda uçtan uca test yazmak için kullanılan iki popüler araçtır. Playwright çoklu tarayıcı ve paralel koşuda, Cypress geliştirici deneyiminde öne çıkar.",
+      "analogy": "Restorana gerçek bir müşteri gibi girip menüyü okuyan, sipariş veren ve hesabı ödeyen birinin deneyimini baştan sona izlemek gibi. Mutfağı parça parça kontrol etmek yerine müşterinin yaşadığı akışı görürsün.",
+      "explain": "Uçtan uca (E2E) test, uygulamayı gerçek bir tarayıcıda açıp bir kullanıcının yapacağı işlemleri sırayla yapar: sayfayı açar, giriş yapar, ürün ekler, ödemeyi tamamlar. Birim ve entegrasyon testlerinin kaçırabileceği kopmaları yakalar, çünkü her parça birlikte çalışır.\n\nPlaywright ve Cypress bu işi kolaylaştıran araçlardır. İkisi de tarayıcıyı otomatik kontrol eder, elemanları bulur, tıklama ve yazma işlemlerini yapar ve ekran durumunu doğrular. Hata anında ekran görüntüsü ya da iz (trace) kaydedebilirler; bu da başarısız testin nedenini bulmayı kolaylaştırır.\n\nİki araç arasındaki seçim ekibin ihtiyacına bağlıdır. Playwright Chromium, Firefox ve WebKit'i tek bir API ile sürer ve paralel koşuda güçlüdür. Cypress ise interaktif test koşucusu ve zaman yolculuğu gibi özelliklerle test yazmayı kolaylaştırır. İkisinde de testin kırılganlığı; doğru seçici ve doğru bekleme stratejisine bağlıdır.",
+      "technical": [
+        "Playwright, Chromium, Firefox ve WebKit'i tek API ile çalıştırır. npx playwright test ile koşar; paralel çalışma ve yeniden deneme yerleşiktir.",
+        "Cypress testleri tarayıcının içinde çalıştırır ve her adımın görüntüsünü gösteren interaktif bir koşucuya sahiptir. Testler cy.visit, cy.get gibi komut zinciriyle yazılır.",
+        "Cypress komutları otomatik olarak beklenir ve kuyruğa alınır; Playwright'ta ise her işlem await ile açıkça beklenir.",
+        "Seçici önerisi: data-testid ya da erişilebilir rol ve metin kullanılmalıdır. Playwright'ta getByRole ve getByTestId bu amaçla yerleşiktir.",
+        "Sabit süreli bekleme (Playwright'ta waitForTimeout, Cypress'te cy.wait(ms)) kırılgan testlerin başlıca nedenidir. Otomatik bekleyen assert'ler tercih edilmelidir.",
+        "Hata izleme: Playwright, trace: 'on-first-retry' ile iz kaydedebilir; Cypress başarısız testlerde ekran görüntüsü üretir.",
+        "Ortam yönetimi: test için ayrı bir ortam ve sahte veri kullanılır; canlı kullanıcı verileriyle test yapılmaz.",
+        "Sık hata: her testi arayüz üzerinden kurmak. Giriş gibi hazırlık adımları API çağrısı ya da saklanmış oturumla (Playwright storageState) atlanırsa testler hızlanır.",
+        "Sınır: E2E testleri yavaş ve kırılgandır; test piramidinin üst katmanında az sayıda kritik akış için kullanılmalıdır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { test, expect } from '@playwright/test';\n\ntest('kullanıcı giriş yapıp panele ulaşır', async ({ page }) => {\n  await page.goto('https://ornek.test/giris');\n\n  await page.getByLabel('E-posta').fill('ece@ornek.test');\n  await page.getByLabel('Şifre').fill('test-sifresi');\n  await page.getByRole('button', { name: 'Giriş yap' }).click();\n\n  await expect(page).toHaveURL(/panel/);\n  await expect(page.getByRole('heading', { name: 'Panel' })).toBeVisible();\n});",
+        "note": "Erişilebilir seçiciler ve otomatik bekleyen assert'ler kullanılmıştır; sabit süre beklenmez."
+      },
+      "interview": "Uçtan uca testi, gerçek tarayıcıda kullanıcının yaptığı işlemleri baştan sona doğruladığım katman olarak anlatırım. Playwright ya da Cypress ile giriş, sepet ve ödeme gibi kritik akışları kontrol ederim. Bu testlerin en büyük değeri, birim testlerin göremediği entegrasyon kopmalarını yakalamasıdır. Eksisi ise yavaş ve kırılgan olmaları; bu yüzden az sayıda kritik akışla sınırlı tutar, hazırlık adımlarını API ya da saklanmış oturumla atlar ve seçicileri data-testid ya da erişilebilir rollerle yazarım. Sabit süre beklemek yerine otomatik bekleyen assert'leri kullanmak, flaky testlerin en yaygın çözümüdür.",
+      "questions": [
+        {
+          "q": "Playwright ile Cypress arasında nasıl seçim yaparsın?",
+          "a": "Çoklu tarayıcı (özellikle WebKit) ve paralel koşu ihtiyacı varsa Playwright daha uygundur. Geliştiricinin test yazarken interaktif izleme ve hızlı geri bildirim istediği ekiplerde Cypress öne çıkar. Ekibin dilini, CI altyapısını ve mevcut test deneyimini de hesaba katarım."
+        },
+        {
+          "q": "E2E testleri neden kararsız olma eğilimindedir?",
+          "a": "Gerçek tarayıcıda ağ gecikmeleri, animasyonlar, asenkron yüklemeler ve paylaşılan test verisi devreye girer. Elemanın hazır olmadan tıklanması ya da sabit sürelerle beklenmesi kararsızlığa yol açar. Otomatik bekleme ve bağımsız test verisi bu riski ciddi biçimde azaltır."
+        }
+      ],
+      "related": [
+        "uctan-uca-test",
+        "flaky-test",
+        "smoke-test",
+        "ci-cd"
+      ],
+      "quiz": [
+        {
+          "q": "Playwright ve Cypress'in belirgin farkı nedir?",
+          "options": [
+            "Playwright yalnızca mobil cihazlarda, Cypress ise yalnızca masaüstü tarayıcılarda çalışır.",
+            "Cypress yalnızca JavaScript için kullanılır, Playwright ise yalnızca Python ile çalıştırılır.",
+            "Playwright yalnızca görsel karşılaştırma yapar, Cypress ise yalnızca API testlerini destekler.",
+            "Playwright çoklu tarayıcı ve paralel koşuda, Cypress ise geliştirici deneyiminde öne çıkar."
+          ],
+          "answer": 3,
+          "why": "Playwright birden çok tarayıcıyı tek API ile ve paralel çalıştırır. Cypress interaktif koşucusuyla geliştirici deneyimini öne çıkarır; diğer seçenekler bu bilgilerle çelişir."
+        },
+        {
+          "q": "Cypress ile Playwright'ta bekleme davranışı nasıl farklıdır?",
+          "options": [
+            "Cypress komutları otomatik beklenir ve kuyruğa alınır; Playwright'ta her işlem await ile açıkça beklenir.",
+            "Cypress hiçbir komutu beklemez, Playwright ise her işlemi otomatik olarak iki kez bekletir.",
+            "Playwright yalnızca sabit sleep ile çalışır, Cypress ise her zaman koşula bağlı bekler.",
+            "İkisi de beklemeyi tamamen kapatır; bu yüzden testlerde bekleme yazmaya gerek kalmaz."
+          ],
+          "answer": 0,
+          "why": "Cypress komut zincirini kendi kuyruğuyla yönetir, Playwright ise açık await ile bekler. Sabit sleep ya da hiç bekleme olmaması, iki aracın da kararlı çalışmasını bozar."
+        },
+        {
+          "q": "Bir E2E testinde seçici olarak hangisi kararlı kalmak için en uygundur?",
+          "options": [
+            "Her adımda elementin sayfadaki sıra numarasına göre seçilmesi, örneğin üçüncü div.",
+            "data-testid gibi teste özel bir öznitelik ya da getByRole ile erişilebilir rol ve metin.",
+            "Stil dosyasındaki sınıf adının olduğu gibi kopyalanıp seçicide kullanılması.",
+            "Elementin ekrandaki piksel koordinatlarının sabit değerlerle belirtilmesi."
+          ],
+          "answer": 1,
+          "why": "Teste özel öznitelik ve erişilebilir roller, görünüm ve yapı değişse de kararlı kalır. Sıra numarası, stil sınıfı ve koordinatlar ise sık değişir."
+        }
+      ]
+    }
+  ]
+}

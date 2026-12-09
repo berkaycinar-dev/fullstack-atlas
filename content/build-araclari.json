@@ -1,0 +1,1837 @@
+{
+  "category": "build-araclari",
+  "title": "Build ve araçlar",
+  "terms": [
+    {
+      "id": "npm-ve-package-json",
+      "term": "npm ve package.json",
+      "aka": [
+        "Node Package Manager"
+      ],
+      "level": "temel",
+      "card": "npm, JavaScript paketlerini indirip yöneten araçtır. package.json ise projenin adını, sürümünü, bağımlılıklarını ve npm run komutlarını tutan manifest dosyasıdır.",
+      "analogy": "package.json bir yemek tarifinin malzeme listesi gibidir: hangi malzemelerin gerektiğini yazar; malzemeleri getirmek ise npm'in işidir.",
+      "explain": "Bir Node.js projesinin kökünde genelde package.json bulunur. Bu dosya projenin kimliğini (name, version) ve çalıştırma komutlarını (scripts) tutar. En önemli kısmı bağımlılık listesidir: uygulamanın hangi kütüphanelere ihtiyacı olduğu burada yazar.\n\nnpm install paket-adi komutu paketi indirip node_modules klasörüne koyar ve package.json'a ekler. Bağımlılıklar iki yere ayrılır: dependencies uygulamanın çalışması için gereken paketleri, devDependencies ise yalnızca geliştirme sırasında gereken araçları (test, linter, bundler) tutar.\n\nnode_modules klasörü Git'e eklenmez. Onun içeriği package.json ve lock dosyasından yeniden üretilebildiği için repoda saklamaya gerek yoktur.",
+      "technical": [
+        "npm install paket-adi paketi node_modules klasörüne indirir ve package.json'daki dependencies alanına ekler.",
+        "dependencies çalışma zamanında gereken paketleri, devDependencies yalnızca geliştirme ve build sırasında gereken araçları tutar.",
+        "scripts alanı npm run komutlarını tanımlar; örneğin \"dev\": \"vite\" yazıldığında npm run dev komutu vite'ı çalıştırır.",
+        "node_modules .gitignore dosyasına yazılır; kaynak olarak package.json ve lock dosyası yeterlidir.",
+        "npm install bağımlılıkları kurar ve lock dosyasını günceller; npm ci lock dosyasındaki sürümleri birebir kurar ve CI ortamlarında tercih edilir.",
+        "Sürüm önekleri (^ ve ~) bir aralık tanımlar; bu aralığın anlamı semantik versiyonlamaya dayanır.",
+        "Install sırasında paketlerin postinstall gibi script'leri çalışabilir; bu yüzden bağımlılıklar güvenilir kaynaklardan seçilmelidir."
+      ],
+      "example": {
+        "lang": "json",
+        "code": "{\n  \"name\": \"kitap-takip\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"test\": \"vitest\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.3.1\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"^5.4.0\"\n  }\n}",
+        "note": "Proje kimliği, çalıştırma komutları ve bağımlılıklar tek bir package.json dosyasında tanımlanır."
+      },
+      "interview": "npm, Node.js'in paket yöneticisidir; paketleri indirir, bağımlılıkları çözer ve komutları çalıştırır. Projenin kökündeki package.json, adını, sürümünü, scripts komutlarını ve bağımlılıklarını tutan manifest dosyasıdır. Ben bağımlılıkları dependencies ve devDependencies diye ayırırım; production ortamına yalnızca çalışma zamanında gereken paketler girer. Önemli olan node_modules'ü Git'e koymamak ve onu lock dosyasıyla yeniden üretilebilir tutmaktır. Eksi tarafı, install sırasında çalışabilen script'ler nedeniyle bağımlılıkları düzenli denetlemek gerekir.",
+      "questions": [
+        {
+          "q": "dependencies ile devDependencies arasındaki fark nedir?",
+          "a": "dependencies uygulamanın çalışma zamanında ihtiyaç duyduğu paketleri, devDependencies ise yalnızca geliştirme ve build sırasında gereken araçları tutar. Production kurulumunda devDependencies genelde atlanır, bu da kurulumu küçültür."
+        },
+        {
+          "q": "node_modules neden Git'e eklenmez?",
+          "a": "Klasör çok büyüktür ve platforma bağlı derlenmiş dosyalar içerebilir. Aynı bağımlılıklar package.json ve lock dosyasından yeniden kurulabildiği için repoya koymaya gerek yoktur."
+        },
+        {
+          "q": "npm install ile npm ci arasındaki fark nedir?",
+          "a": "npm install package.json'daki aralıklara göre paketleri kurar ve lock dosyasını güncelleyebilir. npm ci ise node_modules'ü silip lock dosyasındaki tam sürümleri kurar ve lock dosyasını değiştirmez; CI için daha tutarlıdır."
+        }
+      ],
+      "related": [
+        "lock-dosyasi",
+        "semantik-versiyonlama",
+        "node-js",
+        "ci-cd"
+      ],
+      "quiz": [
+        {
+          "q": "package.json dosyasının temel görevi nedir?",
+          "options": [
+            "Derlenmiş JavaScript çıktısını tarayıcı için tek dosyada toplayan paketleme ayarıdır",
+            "Kurulan paketlerin kaynak dosyalarının indirildiği klasördür (node_modules)",
+            "Projenin adını, sürümünü, bağımlılıklarını ve scripts komutlarını tutan manifest dosyasıdır",
+            "Sunucuya gönderilecek ortam değişkenlerini şifreli biçimde tutan gizli dosyadır"
+          ],
+          "answer": 2,
+          "why": "package.json bir manifest dosyasıdır; paketleri npm indirir, çıktıyı bundler üretir, gizli değerler ise .env içinde tutulur."
+        },
+        {
+          "q": "Projede npm install paket-adi çalıştırıldığında hangisi doğru olur?",
+          "options": [
+            "Paket node_modules klasörüne iner ve dependencies alanına eklenir",
+            "Paket yalnızca global önbelleğe iner, package.json hiç değişmez",
+            "Paket devDependencies alanına yazılır ve node_modules oluşmaz",
+            "Mevcut node_modules silinir ve paket lock dosyasına kopyalanır"
+          ],
+          "answer": 0,
+          "why": "npm install paketi node_modules içine indirir ve varsayılan olarak dependencies'e yazar; devDependencies için -D gerekir."
+        },
+        {
+          "q": "Yalnızca geliştirme sırasında kullanılacak bir test aracı (vitest) hangi komutla kurulmalıdır?",
+          "options": [
+            "npm install vitest --global",
+            "npm run vitest ile paketi kurmak",
+            "node_modules/vitest klasörünü elle kopyalamak",
+            "npm install -D vitest"
+          ],
+          "answer": 3,
+          "why": "-D (--save-dev) paketi devDependencies'e yazar ve üretim kurulumunda atlanabilir; global kurulum projeye bağlı değildir."
+        }
+      ]
+    },
+    {
+      "id": "semantik-versiyonlama",
+      "term": "Semantik versiyonlama (semver)",
+      "aka": [
+        "Semantic Versioning"
+      ],
+      "level": "temel",
+      "card": "Semver, sürümü MAJOR.MINOR.PATCH biçiminde yazan kuraldır. MAJOR kırıcı değişikliği, MINOR geriye uyumlu yeniliği, PATCH hata düzeltmesini gösterir.",
+      "analogy": "Bir kitabın baskı numarası gibi düşün: sayfa düzeni değiştiyse ana numara artar, yeni bir bölüm eklendi ama eskisi aynı kaldıysa ara numara, sadece yazım hatası düzeldiyse son numara artar.",
+      "explain": "Bir kütüphaneyi güncellemek her zaman güvenli değildir. Semver, sürüm numarasına bakarak güncellemenin ne kadar riskli olduğunu anlaşılır kılar. Numara üç parçadan oluşur: MAJOR, MINOR ve PATCH.\n\nMAJOR artar, geriye uyumsuz bir değişiklik yapıldığında: bir fonksiyonun parametresi kaldırıldıysa ya da davranışı değiştiyse. MINOR artar, eski kullanımı bozmayan yeni bir özellik eklendiğinde. PATCH artar, sadece hata düzeltildiğinde.\n\npackage.json'daki ^ ve ~ önekleri, npm'in hangi güncellemeleri otomatik alacağını belirler. Bu önekleri anlamak, bağımlılık güncellemelerinin riskini yönetmenin temelidir.",
+      "technical": [
+        "MAJOR: geriye uyumsuz değişiklik. Örneğin bir API'den bir parametre kaldırıldığında MAJOR artırılır.",
+        "MINOR: geriye uyumlu yeni özellik. Eski kullanım çalışmaya devam eder.",
+        "PATCH: geriye uyumlu hata düzeltmesi.",
+        "^1.2.3, 1.2.3 ile 2.0.0 arasındaki (2.0.0 hariç) güncellemeleri kabul eder; ~1.2.3 yalnızca 1.2.x aralığındaki PATCH güncellemelerini kabul eder.",
+        "0.y.z sürümleri ilk geliştirme aşamasındadır; semver'e göre her değişiklik kırıcı olabilir, bu yüzden 0.x paketlerde dikkatli olunmalıdır.",
+        "Ön sürümler (ör. 2.0.0-beta.1) tire ile yazılır ve normal sürümden önce gelir.",
+        "Sürüm artışı paket yazarının dürüstlüğüne dayanır; yanlış etiketlenmiş bir PATCH kırıcı değişiklik içeriyorsa projeleri bozar."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Sürüm metnini parçalara ayırıp artış türüne göre yeni sürümü hesaplar\nfunction artir(surum, tur) {\n  const [major, minor, patch] = surum.split(\".\").map(Number);\n  if (tur === \"major\") return `${major + 1}.0.0`;\n  if (tur === \"minor\") return `${major}.${minor + 1}.0`;\n  return `${major}.${minor}.${patch + 1}`;\n}\n\nconsole.log(artir(\"1.4.2\", \"patch\")); // 1.4.3\nconsole.log(artir(\"1.4.2\", \"minor\")); // 1.5.0\nconsole.log(artir(\"1.4.2\", \"major\")); // 2.0.0",
+        "note": "Artış kuralları: MAJOR artınca alt sürümler sıfırlanır, MINOR artınca PATCH sıfırlanır."
+      },
+      "interview": "Semver, sürüm numarasının anlamını standartlaştıran bir kuraldır: MAJOR kırıcı değişikliği, MINOR geriye uyumlu yeniliği, PATCH hata düzeltmesini gösterir. Bunu bir bağımlılığı güncellerken riski tahmin etmek için kullanırım. package.json'daki ^ ve ~ önekleri de npm'in hangi güncellemeleri otomatik alacağını belirler. Önemi, bağımlılık güncellemelerinde kırıcı değişiklik riskini azaltmasıdır. Eksi tarafı, semver bir sözleşmedir; paket yazarı yanlış etiketlerse sürüm numarası bir şeyi garanti etmez, bu yüzden testler ve lock dosyası hâlâ gerekir.",
+      "questions": [
+        {
+          "q": "^1.2.3 ile ~1.2.3 arasındaki fark nedir?",
+          "a": "^1.2.3, 1.2.3 ile 2.0.0 arasındaki (2.0.0 hariç) MINOR ve PATCH güncellemelerini kabul eder. ~1.2.3 ise yalnızca 1.2.x aralığındaki PATCH güncellemelerine izin verir; daha dar ve daha güvenli bir aralıktır."
+        },
+        {
+          "q": "Neden 0.x sürümleri daha dikkatli takip edilmeli?",
+          "a": "Semver'e göre 0.y.z sürümleri ilk geliştirme aşamasındadır ve her değişiklik kırıcı olabilir. Bu yüzden 0.x bir paketin MINOR güncellemesi bile uyumsuzluk getirebilir; güncellemeleri test ederek almak gerekir."
+        },
+        {
+          "q": "Bir PATCH sürümü projeyi bozarsa bu neyi gösterir?",
+          "a": "Paket yazarının sürüm etiketlemesinde hata yaptığını gösterir; kırıcı bir değişiklik PATCH olarak yayınlanmıştır. Çözüm için lock dosyasıyla eski sürüme dönülür ya da paket sürümü sabitlenir."
+        }
+      ],
+      "related": [
+        "npm-ve-package-json",
+        "lock-dosyasi",
+        "api-versiyonlama"
+      ],
+      "quiz": [
+        {
+          "q": "Semver'e göre 2.4.0 sürümünden 2.5.0 sürümüne geçiş neyi ifade eder?",
+          "options": [
+            "Geriye uyumsuz bir değişiklik yapıldığını",
+            "Geriye uyumlu yeni bir özellik eklendiğini",
+            "Yalnızca bir hata düzeltmesi yapıldığını",
+            "Paketin ilk kararlı sürüm olduğunu"
+          ],
+          "answer": 1,
+          "why": "MINOR artışı geriye uyumlu yeni özelliği gösterir; MAJOR kırıcı değişiklik, PATCH hata düzeltmesi içindir."
+        },
+        {
+          "q": "package.json'da \"^4.17.0\" aralığı hangi sürümleri kabul eder?",
+          "options": [
+            "Yalnızca tam olarak 4.17.0 sürümünü kabul eder",
+            "4.17.x içinde yalnızca yama sürümlerini",
+            "4.x.x içinde 4.17.0 ve üstünü, 5.0.0 hariç",
+            "5.0.0 ve üstündeki tüm sürümleri"
+          ],
+          "answer": 2,
+          "why": "^ MINOR ve PATCH güncellemelerine izin verir, MAJOR'a vermez; yani 4.17.21 kurulabilir, 5.0.0 kurulamaz."
+        },
+        {
+          "q": "Bir kütüphanenin 3.2.1 sürümünde bir fonksiyonun parametresi kaldırıldı. Yeni sürüm numarası ne olmalı?",
+          "options": [
+            "4.0.0",
+            "3.3.0",
+            "3.2.2",
+            "3.10.0"
+          ],
+          "answer": 0,
+          "why": "Parametre kaldırmak geriye uyumsuz bir değişikliktir; MAJOR artırılır, MINOR ve PATCH sıfırlanır."
+        }
+      ]
+    },
+    {
+      "id": "lock-dosyasi",
+      "term": "Lock dosyası",
+      "aka": [
+        "package-lock.json"
+      ],
+      "level": "temel",
+      "card": "Lock dosyası, kurulan tüm bağımlılıkların tam sürümünü ve bağımlılık ağacını kaydeder. Aynı lock dosyasıyla herkes ve her sunucu birebir aynı paketleri kurar.",
+      "analogy": "Restorandaki sipariş fişi gibi: 'pizza' demek yerine 'orta boy, ince hamur, sucuklu' yazılır; her mutfak aynı pizzayı yapar.",
+      "explain": "package.json bağımlılıklar için sürüm aralığı verir, örneğin ^4.17.0. Aynı aralık bugün ve üç ay sonra farklı bir sürüme çözülebilir. Bu yüzden iki farklı kurulum farklı paketlerle sonuçlanabilir ve 'bende çalışıyor' sorunu ortaya çıkar.\n\nLock dosyası, npm'in o an çözdüğü tam sürümleri ve bağımlılıkların bağımlılıklarını (transitive dependencies) kaydeder. Her paket için bir integrity hash'i de tutulur; indirilen paket bu hash ile eşleşmezse kurulmaz.\n\nBu yüzden lock dosyası Git'e commit edilir. Geliştiriciler ve CI sunucusu aynı ağacı kurar. Dosya npm tarafından yönetilmelidir; elle düzenlenmez, güncelleme npm install ya da npm update ile yapılır.",
+      "technical": [
+        "package.json bir aralık (^4.17.0), lock dosyası ise çözülen tam sürümü (4.17.21) saklar.",
+        "npm install lock dosyası varsa onu kullanır; yoksa package.json'dan çözüp yeni bir lock dosyası üretir.",
+        "Bağımlılıkların bağımlılıkları da lock dosyasına girer; ağacın tamamı sabitlenir.",
+        "integrity alanındaki hash, indirilen paketin değişmediğini doğrular.",
+        "npm ci lock dosyasını okur ve sürümleri birebir kurar; lock dosyası ile package.json uyuşmuyorsa hata verir.",
+        "Paket yöneticisine göre dosya adı değişir: npm için package-lock.json, Yarn için yarn.lock, pnpm için pnpm-lock.yaml.",
+        "Lock dosyası büyük diff'ler üretebilir ve merge çakışmalarına yol açabilir; güncellemeleri ayrı commit olarak tutmak faydalıdır."
+      ],
+      "example": {
+        "lang": "bash",
+        "code": "# package.json'da \"^4.17.0\" yazıyor; lock dosyası kurulan tam sürümü saklar\nnpm install          # lock dosyasına göre kurar, gerekirse günceller\nnpm ci               # lock dosyasındaki sürümleri birebir kurar (CI için)\nnpm update lodash    # lodash'ı package.json aralığında günceller ve lock dosyasını yazar",
+        "note": "install ile ci arasındaki temel fark, lock dosyasını değiştirip değiştirmemesidir."
+      },
+      "interview": "Lock dosyası, npm install sırasında çözülen tam bağımlılık ağacını sabitleyen dosyadır. package.json bir aralık verir, ama aynı aralık farklı zamanlarda farklı sürümler kurabilir; lock dosyası bu belirsizliği kaldırır. Ben bu dosyayı her zaman Git'e commit ederim ve CI'da npm ci kullanırım, böylece geliştirici makinesi ile sunucu aynı paketleri kurar. Önemi, 'bende çalışıyor' sorununu azaltması ve bir paketin sessizce değişmesini engellemesidir. Eksi tarafı, büyük diff'ler ve çakışmalar üretebilmesidir; bu yüzden güncellemeleri ayrı bir commit olarak yaparım.",
+      "questions": [
+        {
+          "q": "package.json varken neden lock dosyası da gerekiyor?",
+          "a": "package.json sürüm aralığı verir, lock dosyası ise o an çözülen tam sürümleri kaydeder. Aralık yüzünden iki kurulum farklı sürümler alabilir; lock dosyası ekip ve sunucuda aynı ağacı garanti eder."
+        },
+        {
+          "q": "Lock dosyasını elle düzenlemek neden kötü fikirdir?",
+          "a": "Dosya npm tarafından tutarlılık kontrolleriyle üretilir; elle yapılan değişiklik integrity değerleri ve bağımlılık ağacıyla uyuşmayabilir. Güncelleme için npm install ya da npm update kullanılmalıdır."
+        },
+        {
+          "q": "Lock dosyası Git'e eklenmeli mi?",
+          "a": "Uygulamalarda evet, çünkü aynı sürümlerin tekrar üretilmesini sağlar. Kütüphane geliştiricileri için tercih meselesidir; bazı kütüphaneler lock dosyasını commit etmez, çünkü kullanıcıların kurulumunu o belirlemez."
+        }
+      ],
+      "related": [
+        "npm-ve-package-json",
+        "semantik-versiyonlama",
+        "ci-cd"
+      ],
+      "quiz": [
+        {
+          "q": "Lock dosyasının temel amacı nedir?",
+          "options": [
+            "Projenin adını ve scripts komutlarını tanımlamak",
+            "Üretim build çıktısını küçültüp sıkıştırmak",
+            "Geliştirme ortamındaki ortam değişkenlerini saklayıp üretim sunucusuna aktarmak",
+            "Bağımlılıkların tam sürümlerini ve ağacını sabitlemek"
+          ],
+          "answer": 3,
+          "why": "package.json bir aralık tanımlar, lock dosyası ise çözülen tam sürümleri kaydeder; böylece herkes aynı paketleri kurar."
+        },
+        {
+          "q": "package.json'da \"^4.17.0\" ve lock dosyasında 4.17.21 varken npm install ne kurar?",
+          "options": [
+            "Aralıktaki en yeni sürümü (ör. 4.18.0) ve lock dosyasını yok sayarak",
+            "Lock dosyasındaki 4.17.21 sürümünü",
+            "Lock dosyasını silip 4.17.0 sürümünü",
+            "Hangi sürümün kurulacağını sorup kurulumu durdurarak"
+          ],
+          "answer": 1,
+          "why": "npm install mevcut lock dosyasını kullanır; sürümü bilinçli değiştirmek için paketi güncellemek ya da npm update gerekir."
+        },
+        {
+          "q": "CI sunucusunda ekip arkadaşlarıyla birebir aynı bağımlılık sürümlerini garanti etmek için hangisi tercih edilir?",
+          "options": [
+            "Lock dosyasını .gitignore'a ekleyip npm install çalıştırmak",
+            "Her kurulumda npm install --latest kullanmak",
+            "Lock dosyasını repoya ekleyip npm ci çalıştırmak",
+            "node_modules klasörünü her commit'e eklemek"
+          ],
+          "answer": 2,
+          "why": "npm ci lock dosyasındaki sürümleri birebir kurar; lock dosyası repoda değilse sürümler kurulumdan kuruluma kayabilir."
+        }
+      ]
+    },
+    {
+      "id": "bundler",
+      "term": "Bundler",
+      "aka": [
+        "Module bundler"
+      ],
+      "level": "orta",
+      "card": "Bundler, uygulamadaki JavaScript, CSS ve varlık dosyalarını import ilişkilerine göre takip edip tarayıcının yükleyebileceği birkaç dosyaya birleştiren araçtır.",
+      "analogy": "Bir kargo şirketi gibi düşün: yüzlerce küçük paketi bölgeye göre birkaç büyük koliye toplayıp tek seferde yollar; alıcı her paketi ayrı beklemez.",
+      "explain": "Bir frontend projesinde onlarca hatta yüzlerce modül dosyası olabilir. Tarayıcı her dosya için ayrı bir HTTP isteği atarsa sayfa geç açılır. Bundler, bu dosyaların birbirini nasıl import ettiğini bilerek hepsini tek bir çıktı paketinde birleştirir.\n\nSüreç bir giriş noktasından (entry, ör. src/main.js) başlar. Bundler import ilişkilerini izleyerek bağımlılık grafiğini çıkarır. Her dosyayı gerekiyorsa dönüştürür (JSX, TypeScript, Sass gibi) ve sonunda minify ederek çıktıyı üretir.\n\nGeliştirme sırasında bundler dosya değişikliklerini izler ve hot module replacement (HMR) ile sayfayı yeniden yüklemeden günceller. Webpack, Rollup, esbuild ve Vite bilinen bundler'lardır.",
+      "technical": [
+        "Giriş noktasından (entry) başlayıp import ve require ilişkilerini izleyerek bağımlılık grafiğini oluşturur.",
+        "JSX, TypeScript ve CSS gibi tarayıcının doğrudan anlamadığı dosyaları loader ya da eklentilerle dönüştürür.",
+        "Minify ile boşlukları ve uzun isimleri kısaltır; tree shaking ile kullanılmayan kodu çıkarır.",
+        "Code splitting ile çıktıyı parçalara (chunk) ayırabilir; ilk yüklemede yalnızca gerekli parça indirilir.",
+        "Geliştirme sunucusunda değişiklikleri izleyip HMR ile sayfayı tamamen yenilemeden günceller.",
+        "Çıktı dosyalarına içerik hash'i eklenebilir (ör. app.3f2a1c.js); içerik değişmediyse tarayıcı önbellekten kullanır.",
+        "Tarayıcının yerel ES modüllerini desteklemesi bundler'ı gereksiz kılmaz; istek sayısı, optimizasyon ve dönüşüm ihtiyaçları hâlâ bundler gerektirir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// src/main.js (giriş noktası, entry)\nimport { topla } from \"./matematik.js\";\nimport \"./stil.css\"; // CSS'i de bağımlılık grafiğine dahil eder\n\nconsole.log(topla(2, 3));\n\n// src/matematik.js\nexport function topla(a, b) {\n  return a + b;\n}",
+        "note": "Bundler bu iki dosyayı import ilişkisinden çıkarıp tek bir çıktı dosyasına birleştirir; CSS importu da bu sürecin parçasıdır."
+      },
+      "interview": "Bundler, bir uygulamadaki modül dosyalarını giriş noktasından başlayıp import ilişkilerini izleyerek bulan ve tarayıcıya uygun birkaç dosyaya dönüştüren araçtır. Build sırasında TypeScript ve JSX dönüşümü, minify, tree shaking ve kod bölme bu aşamada yapılır. Önemi, tarayıcının yüzlerce küçük dosya için ayrı istek atmasını engellemesi ve çıktı boyutunu küçültmesidir. Eksi tarafı, yapılandırmanın karmaşıklaşabilmesi ve üretilen kodda hata ayıklamanın zorlaşmasıdır; bu yüzden source map kullanıp konfigürasyonu mümkün olduğunca varsayılana yakın tutarım.",
+      "questions": [
+        {
+          "q": "Bundler ile transpiler arasındaki fark nedir?",
+          "a": "Transpiler kodun bir sözdizimini başkasına çevirir, örneğin TypeScript'i JavaScript'e. Bundler ise modülleri ve bağımlılıklarını takip edip tek veya birkaç çıktı dosyasında birleştirir. Gerçek projelerde bundler dönüşümleri loader ya da eklentiler aracılığıyla yapar."
+        },
+        {
+          "q": "Tarayıcı ES modüllerini destekliyorsa bundler neden gerekli?",
+          "a": "Tarayıcı import'ları doğrudan çalıştırabilir, ama her import ayrı bir istek olur ve TypeScript, JSX ya da CSS importu doğrudan çalışmaz. Bundler bu dönüşümleri yapar, istek sayısını ve dosya boyutunu azaltır."
+        },
+        {
+          "q": "Hot module replacement nedir?",
+          "a": "Geliştirme sunucusunda bir modül değiştiğinde sayfayı baştan yüklemeden yalnızca o modülü günceller. Uygulamanın mevcut durumu korunduğu için geliştirme döngüsü hızlanır."
+        }
+      ],
+      "related": [
+        "vite",
+        "transpiler-ve-babel",
+        "tree-shaking",
+        "code-splitting"
+      ],
+      "quiz": [
+        {
+          "q": "Bundler'ın temel işi nedir?",
+          "options": [
+            "Import ilişkilerini izleyip JS, CSS ve varlıkları tek tarayıcı dosyalarına birleştirmek",
+            "Kodu çalıştırmadan hatalı yazımları, kural ihlallerini ve potansiyel hataları bulup rapor etmek",
+            "Kod satırlarının girintisini ve tırnak tipini kurala göre düzenlemek",
+            "Paketleri npm deposundan indirip package.json'a yazmak"
+          ],
+          "answer": 0,
+          "why": "Bundler bağımlılık grafiğini çıkarıp paketler; linter hata bulur, formatter biçimlendirir, paket yöneticisi indirir."
+        },
+        {
+          "q": "Bir bundler JSX ya da TypeScript dosyalarını nasıl işler?",
+          "options": [
+            "Dosyaları olduğu gibi tarayıcıya gönderir, dönüşüm yapmaz",
+            "Bu dosyaları yalnızca çalıştırma anında yorumlar, paketlemez",
+            "Her dosyayı ayrı bir npm paketine çevirip yayınlar",
+            "Loader ya da eklentilerle tarayıcının anlayacağı biçime dönüştürür"
+          ],
+          "answer": 3,
+          "why": "Tarayıcı JSX ve TypeScript'i doğrudan anlamaz; loader veya eklenti bu dönüşümü yapar, ardından dosyalar paketlenir."
+        },
+        {
+          "q": "Üretim paketi beklenenden çok büyük. Hangi adım bunu en doğrudan küçültür?",
+          "options": [
+            "Tüm kaynak dosyaları dev sunucusunda çalıştırmak",
+            "Kullanılmayan kodu tree shaking ile çıkarmak ve minify uygulamak",
+            "Kaynak haritası (source map) ekleyerek kodu ayrıntılandırmak",
+            "Tüm bağımlılıkları dependencies alanına taşımak"
+          ],
+          "answer": 1,
+          "why": "Tree shaking kullanılmayan export'ları, minify ise isim ve boşlukları kısaltır; source map hata ayıklama içindir, boyutu küçültmez."
+        }
+      ]
+    },
+    {
+      "id": "vite",
+      "term": "Vite",
+      "aka": [],
+      "level": "temel",
+      "card": "Vite, frontend projeleri için hızlı bir geliştirme sunucusu ve üretim build aracıdır. Geliştirmede modülleri paketlemeden tarayıcıya anında sunar.",
+      "analogy": "Mutfakta her malzemeyi önceden tek tek hazırlayıp bekletmek yerine, sipariş geldikçe yalnızca istenen tabağı hazırlayan bir aşçı gibidir.",
+      "explain": "Eski araçlarda geliştirme sunucusu açılmadan önce tüm uygulama paketlenirdi. Büyük projelerde bu, her değişiklikten sonra uzun bekleme demekti. Vite bu sorunu farklı bir yolla çözer: geliştirme sırasında tarayıcının kendi ES modül desteğini kullanır.\n\nTarayıcı hangi modülü isterse o dosya istek anında dönüştürülüp sunulur. Bu yüzden sunucu neredeyse anında açılır ve değişiklikler HMR ile sayfaya hemen yansır.\n\nÜretim için ise Vite tüm modülleri paketler ve optimize eder: minify, tree shaking ve kod bölme uygulanır. Geliştirme ve üretim arasında küçük farklar olabileceği için build çıktısını da test etmek iyi bir alışkanlıktır.",
+      "technical": [
+        "vite (dev) geliştirme sunucusunu başlatır; modüller istek geldikçe dönüştürülüp tarayıcıya ES modülü olarak sunulur.",
+        "vite build üretim derlemesini yapar; minify, tree shaking ve kod bölme uygular.",
+        "Yapılandırma vite.config.js ya da vite.config.ts dosyasında yapılır; React, Vue gibi framework desteği eklentilerle (plugins) eklenir.",
+        "TypeScript ve JSX dosyaları ek ayar olmadan dönüştürülür, ancak Vite tip denetimi yapmaz; tip kontrolü için tsc ayrıca çalıştırılır.",
+        "Ortam değişkenleri import.meta.env üzerinden okunur; istemci koduna yalnızca VITE_ önekli değişkenler gömülür.",
+        "public klasöründeki dosyalar olduğu gibi kopyalanır; src içindeki varlıklar hash'li adlarla işlenir.",
+        "npm create vite@latest komutu hazır bir proje iskeleti oluşturur."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// vite.config.js\nimport { defineConfig } from \"vite\";\nimport react from \"@vitejs/plugin-react\";\n\nexport default defineConfig({\n  plugins: [react()],\n  server: {\n    port: 3000,\n  },\n});",
+        "note": "React eklentisi ve geliştirme sunucusunun portu bu dosyada tanımlanır."
+      },
+      "interview": "Vite, frontend projeleri için hızlı bir geliştirme sunucusu ve üretim build aracıdır. Geliştirme sırasında her dosyayı önceden paketlemek yerine tarayıcının ES modüllerini doğrudan kullanır; istenen dosya anında dönüştürülür, bu yüzden sunucu çok hızlı açılır. Üretim build'inde ise modülleri paketleyip optimize eder. Önemi, büyük projelerde geliştirme döngüsünü hızlandırmasıdır. Eksi tarafı, geliştirme ile üretim arasında küçük davranış farkları olabilmesidir; bu yüzden build çıktısını da test ederim.",
+      "questions": [
+        {
+          "q": "Vite geliştirme sunucusu neden hızlı açılır?",
+          "a": "Tüm uygulamayı baştan paketlemek yerine tarayıcının istediği modülleri istek geldikçe dönüştürüp sunar. Bu yüzden açılış süresi uygulamanın büyüklüğüne göre orantısız biçimde artmaz."
+        },
+        {
+          "q": "Üretim build'i neden geliştirmeden farklı çalışır?",
+          "a": "Üretimde amaç yüklemeyi optimize etmektir; bu yüzden tüm modüller paketlenir, minify edilir ve kullanılmayan kod çıkarılır. Geliştirmede ise hız ve anlık geri bildirim önceliklidir."
+        },
+        {
+          "q": "Ortam değişkeni neden VITE_ ile başlamalı?",
+          "a": "Vite yalnızca VITE_ önekli değişkenleri istemci koduna gömer. Bu, gizli anahtarların yanlışlıkla tarayıcıya sızmasını önleyen bir önlemdir; gizli değerler sunucu tarafında tutulmalıdır."
+        }
+      ],
+      "related": [
+        "bundler",
+        "ortam-degiskenleri",
+        "transpiler-ve-babel"
+      ],
+      "quiz": [
+        {
+          "q": "Vite'ın geliştirme sunucusu modülleri nasıl tarayıcıya sunar?",
+          "options": [
+            "Tüm uygulamayı tek büyük dosyaya paketleyip sunar",
+            "Kodu yalnızca üretim derlemesinde çalıştırır, geliştirmede sunmaz",
+            "Modülleri paketlemeden, istek geldikçe ES modülü olarak sunar",
+            "Her değişiklikte tüm sayfayı sunucu tarafında yeniden üretir"
+          ],
+          "answer": 2,
+          "why": "Vite geliştirmede bundle yapmadan ESM sunar, bu yüzden açılış hızlıdır; paketleme build aşamasında yapılır."
+        },
+        {
+          "q": "Vite projesinde React desteği nasıl eklenir?",
+          "options": [
+            "vite.config.js içindeki plugins dizisine framework eklentisi koyarak",
+            "package.json'daki scripts alanına react yazarak",
+            "Her React bileşenini index.html içine ayrı script etiketi olarak ekleyerek",
+            "Tarayıcı eklentisi kurarak sunucu ayarlarını değiştirerek"
+          ],
+          "answer": 0,
+          "why": "Vite yapılandırması vite.config.js'tedir; React gibi framework desteği plugins içinde eklenir (ör. @vitejs/plugin-react)."
+        },
+        {
+          "q": "Ekip bir projeyi webpack'ten Vite'a taşıyor. Geliştirme sırasında hızı en çok hangi fark artırır?",
+          "options": [
+            "Vite, sayfayı her değişiklikte tamamen önbellekten yükler ve güncel dosyaları sunucuda tutmaz",
+            "Vite, kodu sunucuda önceden tamamen derleyip diske yazar",
+            "Vite, npm yerine yalnızca Yarn ile çalışabilir",
+            "Geliştirmede ESM'i doğrudan kullanır, her değişiklikte paket üretmez"
+          ],
+          "answer": 3,
+          "why": "Vite dev modunda modülleri istek geldikçe dönüştürür; build için yine paketleme yapar, dev için değil."
+        }
+      ]
+    },
+    {
+      "id": "transpiler-ve-babel",
+      "term": "Transpiler ve Babel",
+      "aka": [
+        "Source-to-source compiler"
+      ],
+      "level": "orta",
+      "card": "Transpiler, koda aynı seviyedeki başka bir sözdizimine çeviri yapar. Babel, modern JavaScript'i eski tarayıcıların anlayacağı biçime dönüştüren en bilinen araçtır.",
+      "analogy": "Bir kitabı İngilizceden Türkçeye çevirmek gibi: anlam aynı kalır, ama okuyucunun anlayacağı dile çevrilir.",
+      "explain": "Modern JavaScript'te ok fonksiyonu, class, async/await ve template literal gibi kullanışlı sözdizimleri vardır. Ama her tarayıcı her yeniyi desteklemez. Geliştirici modern kodu yazar, build aracı da hedef tarayıcılar için eski karşılığa çevirir. Bu çeviri işine transpile denir.\n\nBabel bu işi AST (soyut sözdizimi ağacı) üzerinden yapar. Kodu ağaca çevirir, eklentilerle ağacı değiştirir ve yeni kodu yazar. Hangi dönüşümlerin gerektiği hedef tarayıcı listesine (Browserslist) göre seçilir.\n\nDikkat edilmesi gereken bir ayrım var: sözdizimi dönüşümü ile polyfill farklıdır. Transpile, Promise gibi yeni API'leri sağlamaz; onları polyfill ile eklemek gerekir.",
+      "technical": [
+        "Transpile, bir dilden aynı soyutlama düzeyindeki başka bir dile çeviridir; TypeScript'ten JavaScript'e çeviri de bunun bir örneğidir.",
+        "Babel kodu AST'ye çevirir, eklentilerle dönüştürür ve yeniden yazar.",
+        "@babel/preset-env hedef tarayıcılara göre gerekli dönüşümleri seçer; hedefler Browserslist yapılandırmasıyla belirlenir.",
+        "Ok fonksiyonu, let/const ve template literal gibi sözdizimleri eski hedeflerde eşdeğer kodla değiştirilir.",
+        "Polyfill, tarayıcıda olmayan API'leri (ör. Promise, Array.prototype.includes) sağlar; sözdizimi dönüşümüyle aynı şey değildir.",
+        "Modern araçlar çoğu zaman Babel yerine esbuild ya da SWC gibi daha hızlı derleyicileri kullanır.",
+        "Transpile işlemi build süresini uzatabilir ve üretilen kodu okumayı zorlaştırabilir; bu yüzden kaynak haritaları (source map) önemlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Girdi: modern sözdizimi\nconst selamla = (isim) => `Merhaba, ${isim}!`;\nconsole.log(selamla(\"Ayşe\"));\n\n// Eski bir hedef için Babel'in üretebileceği yaklaşık çıktı:\n// var selamla = function (isim) {\n//   return \"Merhaba, \" + isim + \"!\";\n// };",
+        "note": "Ok fonksiyonu ve template literal, eski sözdizimine eşdeğer kodla değiştirilir; anlam aynı kalır."
+      },
+      "interview": "Transpiler, bir kaynak kodu aynı seviyedeki başka bir sözdizimine çeviren araçtır; JavaScript için en bilinen örnek Babel'dir. Babel kodu AST'ye çevirir, eklentilerle dönüştürür ve hedef tarayıcıya uygun JavaScript üretir. Önemi, geliştiricinin modern sözdizimini yazabilmesi ve eski tarayıcıda da çalışmasıdır. Sözdizimi dönüşümü ile polyfill'in farklı şeyler olduğunu bilmek de önemlidir. Eksi tarafı, dönüşüm build süresini uzatır ve üretilen kodda hata ayıklamayı zorlaştırabilir.",
+      "questions": [
+        {
+          "q": "Transpile ile polyfill arasındaki fark nedir?",
+          "a": "Transpile yeni sözdizimini (ok fonksiyon, const, class) eski sözdizimine çevirir. Polyfill ise tarayıcıda olmayan API'leri (ör. Promise, fetch) kod olarak sağlar. Biri dil yapısını, diğeri çalışma zamanı kütüphanesini ele alır."
+        },
+        {
+          "q": "Babel hangi tarayıcılar için dönüşüm yapacağını nereden bilir?",
+          "a": "Browserslist yapılandırmasındaki hedef listesinden. Hedefler değiştiğinde gereksiz dönüşümler kaldırılır ya da eklenir; böylece modern tarayıcılara gereksiz kod gönderilmez."
+        },
+        {
+          "q": "TypeScript kodu çalıştırılmadan önce ne olur?",
+          "a": "Tip ek açıklamaları silinerek JavaScript'e dönüştürülür. Bu adım tip denetimi yapmaz; tip hatalarını yakalamak için tsc ile ayrıca kontrol gerekir."
+        }
+      ],
+      "related": [
+        "bundler",
+        "typescript",
+        "vite"
+      ],
+      "quiz": [
+        {
+          "q": "Transpiler nedir?",
+          "options": [
+            "Kodu makine diline çevirip çalıştırılabilir ikili dosya üreten, çalışma zamanına ihtiyaç duymayan araçtır",
+            "Kodu aynı soyutlama düzeyinde başka bir sözdizimine çeviren araçtır",
+            "Kodu yalnızca çalıştırma sırasında yorumlayan ortamdır",
+            "Kodun boşluklarını ve yorumlarını silen küçültme aracıdır"
+          ],
+          "answer": 1,
+          "why": "TypeScript'ten JavaScript'e ya da modern JS'ten eski JS'e çeviri transpile'dır; makine diline çeviri ise derleme (compile) olarak anılır."
+        },
+        {
+          "q": "@babel/preset-env hangi bilgiye göre hangi dönüşümleri seçer?",
+          "options": [
+            "Dosyanın boyutuna göre minify seviyesine",
+            "Dosyadaki yorum satırı sayısına göre polyfill sayısına",
+            "Hedef tarayıcılara göre (Browserslist yapılandırması)",
+            "Git geçmişindeki son commit tarihine göre"
+          ],
+          "answer": 2,
+          "why": "preset-env hedef tarayıcıları Browserslist'ten okur ve yalnızca gerekli sözdizimi dönüşümlerini uygular."
+        },
+        {
+          "q": "Eski bir tarayıcıda optional chaining (?.) sözdizimi çalışmıyor. Hangisi sorunu çözer?",
+          "options": [
+            "Babel ile sözdizimini hedef tarayıcıya uygun hâle getirmek",
+            "Yalnızca fetch için bir polyfill eklemek",
+            "Dosyayı küçültmek (minify) yeterlidir",
+            "Kaynak haritası dosyasını tarayıcıya yüklemek, böylece eski sözdizimi kendiliğinden çalışır"
+          ],
+          "answer": 0,
+          "why": "Sözdizimi çevirisi transpiler (Babel) işidir; polyfill yalnızca eksik API'yi, minify ise boyutu küçültür, ikisi de sözdizimini çevirmez."
+        }
+      ]
+    },
+    {
+      "id": "tree-shaking",
+      "term": "Tree shaking",
+      "aka": [
+        "Dead code elimination"
+      ],
+      "level": "orta",
+      "card": "Tree shaking, bundler'ın ES modüllerinde hiç kullanılmayan kodu çıktıdan çıkarmasıdır. Böylece paket boyutu küçülür ve tarayıcı daha az kod indirir.",
+      "analogy": "Bahçıvanın ağacı sallayıp kuru yaprakları süpürmesi gibi: kullanılmayan ne varsa elenir, geri kalan düzgün çalışmaya devam eder.",
+      "explain": "Bir kütüphane yüzlerce fonksiyon dışa aktarabilir, ama projen belki sadece ikisini kullanır. Bundler bu kütüphaneyi tamamen paketlerse kullanmadığın kodun da tarayıcıya gitmesi gerekir. Tree shaking bu fazlalığı temizler.\n\nBunun mümkün olması ES modüllerinin statik yapısından gelir: import ve export ifadeleri çalışma zamanında değil derleme sırasında analiz edilebilir. Bundler hangi export'un kullanıldığını bilir ve kullanılmayanları çıktıdan atar.\n\nAncak her kod silinemez. Yan etkisi olan modüller korunur ve dinamik erişimler analiz edilemez. Bu yüzden paket yazarları package.json içindeki sideEffects alanıyla bundler'a yardımcı olur.",
+      "technical": [
+        "Tree shaking, ES modüllerindeki statik import ve export yapısına dayanır.",
+        "CommonJS (require) dinamik çözümlendiği için tree shaking genelde çok daha zordur.",
+        "Bundler kullanılan export'ları işaretler; işaretlenmeyenler minify aşamasında çıktıdan çıkarılır.",
+        "Yan etkisi olan modüller korunur; package.json içindeki sideEffects alanı paketin hangi dosyalarının yan etkisiz olduğunu bundler'a bildirir.",
+        "import { debounce } from 'lodash-es' gibi tek fonksiyon import etmek, tüm kütüphaneyi import etmekten genelde daha küçük çıktı verir.",
+        "Dinamik erişimler (obj[anahtar]) ve bazı yapılar analiz edilemediği için gereksiz kod kalabilir.",
+        "Tree shaking tek başına yeterli değildir; minify ve kod bölme ile birlikte çalışır. Etkisi bundle analyzer ile ölçülür."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// utils.js: üç fonksiyon dışa aktarılıyor\nexport function topla(a, b) { return a + b; }\nexport function carp(a, b) { return a * b; }\nexport function bol(a, b) { return a / b; }\n\n// main.js: yalnızca topla kullanılıyor\nimport { topla } from \"./utils.js\";\nconsole.log(topla(2, 3));",
+        "note": "Üretim build'inde carp ve bol hiçbir yerde kullanılmadığı için çıktıya girmez; yalnızca topla kalır."
+      },
+      "interview": "Tree shaking, bundler'ın ES modül import ve export ilişkilerinden hangi kodun gerçekten kullanıldığını çıkarıp kullanılmayanı pakete almamasıdır. Ben bunu büyük kütüphanelerde doğru import yolunu seçerek destekliyorum: tüm kütüphaneyi değil, yalnızca gereken fonksiyonu import ederim. Önemi, frontend'de paket boyutunu ve ilk yükleme süresini düşürmesidir. Çalışması için kodun ES modülü olması ve yan etkilerin doğru bildirilmesi gerekir; CommonJS çoğu zaman bunu engeller. Eksi tarafı, dinamik kullanımlar yüzünden bazı ölü kodların yine de kalabilmesidir.",
+      "questions": [
+        {
+          "q": "Tree shaking neden ES modüllerinde çalışır, CommonJS'te zordur?",
+          "a": "ES modüllerinde import ve export ifadeleri statiktir; derleme sırasında hangi bağlantının kullanıldığı bilinebilir. CommonJS'te require çalışma zamanında dinamik çözülür, bu da analizi zorlaştırır."
+        },
+        {
+          "q": "sideEffects alanı ne işe yarar?",
+          "a": "package.json içinde paketin hangi dosyalarının yan etkisiz olduğunu belirtir. Bundler yan etkisi olduğu bilinmeyen modülleri koruyup, yan etkisiz olanları güvenle çıkarabilir."
+        },
+        {
+          "q": "Tree shaking her zaman paketi küçültür mü?",
+          "a": "Hayır. Dinamik erişimler, yan etkili modüller ve CommonJS kullanımı kaldırılmayı engelleyebilir. Ayrıca kütüphanenin ES modül sürümü olmalıdır; etkisi bundle analyzer ile ölçülmelidir."
+        }
+      ],
+      "related": [
+        "bundler",
+        "code-splitting",
+        "es-modulleri",
+        "core-web-vitals"
+      ],
+      "quiz": [
+        {
+          "q": "Tree shaking neyi ifade eder?",
+          "options": [
+            "Sayfanın kodunu her route için ayrı chunk'lara bölmesini",
+            "Kullanılmayan npm paketlerini node_modules klasöründen silmesini",
+            "Kodu eski tarayıcılar için başka bir sözdizimine çevirmesini",
+            "Bundler'ın ES modüllerinde hiç kullanılmayan kodu çıktıdan çıkarmasını"
+          ],
+          "answer": 3,
+          "why": "Tree shaking kullanılmayan kodu paketten çıkarır; sayfa bazlı bölme code splitting'dir, node_modules temizliği ise ayrı bir işlemdir."
+        },
+        {
+          "q": "Bundler'ın tree shaking yapabilmesi için hangi import biçimi en uygundur?",
+          "options": [
+            "const lib = require('lib') gibi CommonJS importu",
+            "import { format } from 'lib' gibi statik ES modül importu",
+            "Her modülü ayrı bir script etiketiyle sayfaya yüklemek",
+            "Paket içeriğini JSON olarak içe aktarmak"
+          ],
+          "answer": 1,
+          "why": "Statik ES import/export bundler'a hangi kodun kullanıldığını önceden bildirir; require dinamik çözümlendiği için budama zorlaşır."
+        },
+        {
+          "q": "Bir kütüphanenin büyük kısmı kullanılmıyor ama paket hâlâ çok büyük. Önce hangi nedeni kontrol etmek en doğrudur?",
+          "options": [
+            "Projenin Node.js sürümünün eski olup olmadığını",
+            "Kaynak dosyaların ANSI yerine UTF-8 kodlanıp kodlanmadığını ve satır sonu biçimini",
+            "Paketin ES modül yapısına ve sideEffects alanına uygun olup olmadığını",
+            "node_modules klasörünün .gitignore'da bulunup bulunmadığını"
+          ],
+          "answer": 2,
+          "why": "Tree shaking ES modül yapısına ve sideEffects bildirimine bağlıdır; bundle analizi hangi export'ların kaldığını gösterir."
+        }
+      ]
+    },
+    {
+      "id": "code-splitting",
+      "term": "Code splitting",
+      "aka": [
+        "Chunking"
+      ],
+      "level": "orta",
+      "card": "Code splitting, uygulama kodunu birden fazla parçaya (chunk) bölüp her parçayı ihtiyaç duyulduğunda yüklemektir. İlk yükleme daha hafif ve hızlı olur.",
+      "analogy": "Bir kitabın tamamını tek seferde vermek yerine bölüm bölüm vermek gibi: okuyucu ilk bölümü hemen alır, diğerlerini sırası gelince ister.",
+      "explain": "Tek parça bir JavaScript dosyası büyüdükçe tarayıcı açılışta hepsini indirmek ve çalıştırmak zorunda kalır. Kullanıcı ilk sayfada yalnızca bir kısmını görse bile. Code splitting, kodu kullanım zamanına göre ayırarak bu yükü azaltır.\n\nEn yaygın yöntem route bazlı bölmedir: her sayfa kendi kodunu ayrı bir chunk'ta taşır ve kullanıcı o sayfaya gidince indirilir. Ağır bir grafik kütüphanesi gibi yalnızca belli bir bileşende gereken kodlar da böyle ayrılabilir.\n\nDinamik import() ifadesi bunun temelidir: modülü ayrı bir chunk olarak üretmeyi bundler'a söyler ve bir Promise döndürür. Ama çok fazla küçük parça da ağ isteği ve gecikme demektir; bu yüzden dengeli bölmek gerekir.",
+      "technical": [
+        "Dinamik import() ifadesi modülü ayrı bir chunk'a çıkarır ve bir Promise döndürür.",
+        "Route bazlı bölme en yaygın yöntemdir; her sayfanın kodu kendi chunk'ında yüklenir.",
+        "React'te React.lazy ile bileşenler yalnızca ihtiyaç duyulduğunda yüklenir; Suspense yükleme sırasında gösterilecek içeriği belirler.",
+        "Ortak modüller ayrı bir chunk'a çıkarılarak aynı kodun birden çok kez indirilmesi önlenir.",
+        "Her chunk ayrı bir HTTP isteğidir; çok küçük parçalar ağ gecikmesini artırabilir.",
+        "Dosya adlarına içerik hash'i eklenirse değişmeyen chunk'lar tarayıcı önbelleğinden kullanılır.",
+        "Bölme etkisi, ilk yüklemede indirilen kod miktarı ve LCP gibi Core Web Vitals metrikleriyle ölçülür."
+      ],
+      "example": {
+        "lang": "jsx",
+        "code": "import { lazy, Suspense } from \"react\";\n\n// Grafik bileşeni yalnızca render edildiğinde indirilir\nconst Grafik = lazy(() => import(\"./Grafik.jsx\"));\n\nexport default function Panel() {\n  return (\n    <Suspense fallback={<p>Yükleniyor...</p>}>\n      <Grafik />\n    </Suspense>\n  );\n}",
+        "note": "Grafik.jsx ayrı bir chunk olur ve Panel render edilip Grafik gösterilmek istendiğinde yüklenir."
+      },
+      "interview": "Code splitting, uygulama kodunu ihtiyaç duyulduğunda yüklenecek parçalara ayırmaktır. Tarayıcı ilk açılışta tüm uygulamayı indirmek zorunda kalmaz, yalnızca ilk ekranın kodunu alır. Bunu dinamik import ile yaparım: import() bir Promise döndürür ve bundler ayrı bir chunk üretir. Önemi, özellikle yavaş bağlantılarda ilk yükleme süresini ve LCP gibi Core Web Vitals metriklerini iyileştirmesidir. Eksi tarafı, çok küçük parçaların çok sayıda istek demek olmasıdır; bu yüzden bölmeyi route ve ağır bileşenler üzerinden dengeli yaparım.",
+      "questions": [
+        {
+          "q": "Dinamik import() ile statik import arasındaki fark nedir?",
+          "a": "Statik import modülü uygulama yüklenirken hemen getirir. import() ise çalışma zamanında ve gerektiğinde yükler, bir Promise döndürür. Bu ayrım chunk oluşturmanın temelidir."
+        },
+        {
+          "q": "Code splitting ne zaman ters etki yapar?",
+          "a": "Çok fazla küçük chunk üretilirse her biri için ayrı ağ isteği ve gecikme oluşur. Her bileşen için ayrı bir yükleme ekranı gösterilirse kullanıcı deneyimi de bozulabilir."
+        },
+        {
+          "q": "Route bazlı splitting nedir?",
+          "a": "Her sayfanın (route) kodunun ayrı bir chunk olarak yüklenmesidir. Kullanıcı yalnızca gittiği sayfanın kodunu indirir; çoğu framework bunu router üzerinden destekler."
+        }
+      ],
+      "related": [
+        "tree-shaking",
+        "lazy-loading",
+        "next-js",
+        "core-web-vitals"
+      ],
+      "quiz": [
+        {
+          "q": "Code splitting'in temel amacı nedir?",
+          "options": [
+            "Kodu chunk'lara bölüp ihtiyaç duyulduğunda yükleyerek ilk yüklemeyi hafifletmek",
+            "Kodu birden fazla Git deposuna dağıtarak yönetmek",
+            "Tüm chunk'ları tek istekte önceden indirmek",
+            "Kullanılmayan kodu kaynak dosyadan kalıcı olarak silmek ve bu temizliği her derlemede elle yapmak"
+          ],
+          "answer": 0,
+          "why": "Code splitting ilk yüklemeyi hafifletir; kullanılmayan kodu silmek ise tree shaking'in işidir."
+        },
+        {
+          "q": "Bir modülü ayrı bir chunk'a çıkarıp ihtiyaç anında yüklemek için hangi yapı kullanılır?",
+          "options": [
+            "Dosyanın en üstündeki statik import ifadesi, modülü ilk pakete her zaman dahil eder",
+            "Senkron çalışan require() çağrısı",
+            "export default ifadesi",
+            "Dinamik import() ifadesi, bir Promise döndürür"
+          ],
+          "answer": 3,
+          "why": "Statik import modülü ilk pakete koyar; import() ayrı bir chunk oluşturur ve Promise döndürür."
+        },
+        {
+          "q": "Ana sayfanın açılışı yavaş; yönetim paneli ise çok nadir ziyaret ediliyor. En uygun çözüm hangisi?",
+          "options": [
+            "Yönetim sayfasını ana giriş dosyasında statik import ile tutmak, böylece ilk açılışta hazır olsun",
+            "Yönetim sayfasını route bazlı lazy yüklemek (ör. React.lazy)",
+            "Ana sayfanın tüm görsellerini base64 olarak HTML'e gömmek",
+            "Tarayıcı önbelleğini her sayfa açılışında kapatmak"
+          ],
+          "answer": 1,
+          "why": "Route bazlı bölme sayfanın kodunu yalnızca ziyaret edildiğinde indirir; statik import ise onu ilk pakete ekler."
+        }
+      ]
+    },
+    {
+      "id": "linter",
+      "term": "Linter (ESLint)",
+      "aka": [
+        "ESLint"
+      ],
+      "level": "temel",
+      "card": "Linter, kodu çalıştırmadan tarayıp hatalı, şüpheli ya da kurala aykırı yazımları bulan araçtır. JavaScript için standart olan ESLint'tir.",
+      "analogy": "Bir metni yayınlamadan önce yazım denetleyicisinin altını çizdiği kelimeler gibidir: yazıyı okumadan sorunlu yerleri işaretler.",
+      "explain": "Kod çalıştırılmadan önce bile birçok hata fark edilebilir: kullanılmayan bir değişken, yanlışlıkla yazılmış bir karşılaştırma ya da hiç çalışmayacak bir kod parçası. Linter, kodu tarayarak bu tür sorunları bulur ve sana bildirir.\n\nKurallar bir yapılandırma dosyasında seçilir. ESLint'te modern yapılandırma eslint.config.js dosyasında yazılır. Bazı kurallar otomatik düzeltilebilir (eslint --fix), bazıları sana bırakılır.\n\nLinter test yerine geçmez. Kodun doğru çalışıp çalışmadığını değil, belirlenen kurallara uyup uymadığını denetler. Bu yüzden testlerle birlikte kullanılır.",
+      "technical": [
+        "Statik analiz yapar: kodu çalıştırmadan AST üzerinde kuralları uygular.",
+        "Hataları yakalar: kullanılmayan değişken, == yerine === kullanılmaması, erişilemeyen kod gibi durumlar.",
+        "Kurallar eslint.config.js (flat config) dosyasında açılıp kapatılır; plugin'lerle React hook kuralları ya da erişilebilirlik kuralları eklenebilir.",
+        "eslint --fix bazı ihlalleri otomatik düzeltir; her kural otomatik düzeltilemez.",
+        "Linter kalite ve hata kalıplarına odaklanır; boşluk ve tırnak gibi biçim işi formatter'a bırakılır.",
+        "CI'da lint adımı çalıştırılarak kuralları ihlal eden kodun ana dala girmesi engellenebilir.",
+        "Yanlış pozitifler ve aşırı katı kurallar geliştiriciyi yavaşlatabilir; kurallar ekiple birlikte seçilmelidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// eslint.config.js (basit bir örnek)\nimport js from \"@eslint/js\";\n\nexport default [\n  js.configs.recommended,\n  {\n    rules: {\n      \"no-unused-vars\": \"error\",\n      eqeqeq: \"error\",\n    },\n  },\n];",
+        "note": "Önerilen kurallara ek olarak kullanılmayan değişken ve == kullanımı hata olarak işaretlenir."
+      },
+      "interview": "Linter, kodu çalıştırmadan analiz edip hata ve kötü kalıpları bulan araçtır; JavaScript için standart olan ESLint'tir. Kuralları eslint.config.js içinde tanımlarım, editörde anlık uyarı alırım ve CI'da lint adımıyla kötü kodun ana dala girmesini engellerim. Önemi, hataları çalışma zamanına kalmadan yakalamak ve ekip genelinde tutarlılık sağlamaktır. Eksi tarafı, aşırı katı kurallar geliştiriciyi yavaşlatabilir; bu yüzden kuralları ekiple birlikte seçerim.",
+      "questions": [
+        {
+          "q": "Linter ile formatter arasındaki fark nedir?",
+          "a": "Linter hatalı ya da şüpheli kodu bulur, örneğin kullanılmayan değişkeni. Formatter ise boşluk, satır sonu ve tırnak gibi görünümü standartlaştırır. Biri kaliteyi, diğeri biçimi denetler; birlikte kullanılırlar."
+        },
+        {
+          "q": "Linter kodu çalıştırmadan ne yapar?",
+          "a": "Kaynak kodu ayrıştırıp AST üzerinde kuralları uygular. Kodun doğru çalışıp çalışmadığını değil, kurallara uyup uymadığını denetler; bu yüzden test yerine geçmez."
+        },
+        {
+          "q": "Lint neden CI'da çalıştırılır?",
+          "a": "Ekibin tüm değişikliklerinin aynı kurallardan geçmesini sağlar ve ihlal içeren kodun ana dala girmesini engeller. Yerelde atlanan uyarılar sunucuda yakalanmış olur."
+        }
+      ],
+      "related": [
+        "formatter",
+        "ci-cd",
+        "clean-code"
+      ],
+      "quiz": [
+        {
+          "q": "Linter nasıl çalışır?",
+          "options": [
+            "Kodu çalıştırıp çıktısını beklenen sonuçlarla karşılaştırır ve başarısız durumları raporlar",
+            "Kodun görünümünü kurala göre otomatik olarak düzeltir",
+            "Kodu çalıştırmadan tarar ve kurallara aykırı yazımları bulur",
+            "Bağımlılıkları indirip lock dosyasına sürüm olarak yazar"
+          ],
+          "answer": 2,
+          "why": "Linter kodu çalıştırmadan analiz eder; test çalıştırmak test aracının, düzeltme ise formatter'ın işidir."
+        },
+        {
+          "q": "ESLint'in eqeqeq kuralı neyi kontrol eder?",
+          "options": [
+            "== ve != yerine === ve !== kullanılıp kullanılmadığını",
+            "Değişkenlerin girinti sayısının tutarlı olup olmadığını",
+            "package.json'da kullanılmayan paketlerin bulunup bulunmadığını",
+            "Her ifadenin sonunda noktalı virgül olup olmadığını"
+          ],
+          "answer": 0,
+          "why": "eqeqeq gevşek eşitliği (==) yasaklar; tip dönüşümünden doğan sessiz hataları önler."
+        },
+        {
+          "q": "Bir uyarı yalnızca tek bir satırda yanlış pozitif veriyor. En doğru yaklaşım hangisi?",
+          "options": [
+            "Linter'ı projeden tamamen kaldırmak",
+            "Kuralı tüm proje için kalıcı olarak kapatmak",
+            "Dosyayı .gitignore'a ekleyip linter'ın görmesini engellemek, böylece uyarı hiç çıkmaz",
+            "Yalnızca o satıra özgü, gerekçeli bir devre dışı bırakma yorumu eklemek"
+          ],
+          "answer": 3,
+          "why": "Hedefli devre dışı bırakma yalnızca gerçek yanlış pozitifi susturur; kuralı ya da aracı kaldırmak diğer hataların da kaçmasına yol açar."
+        }
+      ]
+    },
+    {
+      "id": "formatter",
+      "term": "Formatter (Prettier)",
+      "aka": [
+        "Prettier"
+      ],
+      "level": "temel",
+      "card": "Formatter, kodun görünümünü (girinti, tırnak, satır sonu) kurala göre otomatik düzenleyen araçtır. Anlamı değiştirmez. Prettier bunun en yaygın örneğidir.",
+      "analogy": "Bir gazetenin sütun ve yazı tipi standardı gibidir: içerik değişmez, ama herkesin yazısı aynı düzende görünür.",
+      "explain": "Ekip içinde en çok vakit kaybettiren tartışmalardan biri biçimdir: çift tırnak mı tek tırnak mı, iki boşluk mu dört boşluk mu. Formatter bu tartışmayı ortadan kaldırır. Ayarlar bir kez belirlenir ve araç her dosyayı aynı kurala göre yeniden yazar.\n\nFormatter kodun anlamına dokunmaz; sadece metnin biçimini değiştirir. Bu yüzden güvenle otomatik çalıştırılabilir, kaydetme anında bile.\n\nFormatter kalite kontrolü yapmaz. Kullanılmayan değişken ya da yanlış karşılaştırma gibi sorunları bulmak linter'ın işidir. İkisi birlikte kullanılır ve çakışan stil kuralları ayrıca ayarlanır.",
+      "technical": [
+        "Kodun anlamını değiştirmez; yalnızca metin biçimini yeniden yazar.",
+        "Prettier ayarlarını .prettierrc gibi bir dosyadan okur: tırnak tipi, noktalı virgül, girinti ve sondaki virgüller gibi seçenekler vardır.",
+        "npx prettier --write . komutu tüm dosyaları biçimlendirir; editörde kaydetme anında çalıştırmak da yaygındır.",
+        "prettier --check komutu biçime uymayan dosyaları raporlar ve CI'da kontrol için kullanılır.",
+        "ESLint ile çakışmaması için stil kuralları ESLint'te kapatılır ya da eslint-config-prettier eklenir.",
+        "Formatter kod kalitesini denetlemez; bu linter'ın işidir.",
+        "İlk kez uygulandığında çok sayıda dosyada değişiklik üretir; bu yüzden ayrı bir commit olarak yapılması tercih edilir."
+      ],
+      "example": {
+        "lang": "json",
+        "code": "{\n  \"semi\": true,\n  \"singleQuote\": false,\n  \"tabWidth\": 2,\n  \"trailingComma\": \"all\"\n}",
+        "note": "Bu ayarlar noktalı virgül kullanır, çift tırnak tercih eder, 2 boşluk girinti ve sondaki virgülleri ekler."
+      },
+      "interview": "Formatter, kodun biçimini bir kurala göre otomatik düzenleyen araçtır; JavaScript dünyasında Prettier bunun standardıdır. Anlamı değiştirmeden girinti, tırnak ve satır sonlarını tek bir düzene getirir. Ben bunu kaydetme anında çalıştırır ve CI'da prettier --check ile denetlerim, böylece code review'da biçim tartışması olmaz. Önemi, ekip içinde tutarlılık sağlamak ve review'ları gerçek konulara odaklamaktır. Eksi tarafı, ilk uygulamada büyük diff'ler çıkabilmesidir; bu yüzden bunu ayrı bir commit olarak yaparım.",
+      "questions": [
+        {
+          "q": "Formatter kodun davranışını değiştirir mi?",
+          "a": "Hayır. Formatter yalnızca metnin biçimini değiştirir, sözdizimi ağacı ve anlam aynı kalır. Bu yüzden ekipler formatter'ı otomatik çalıştırabilir."
+        },
+        {
+          "q": "Prettier ile ESLint çakışırsa ne yapılır?",
+          "a": "Stil kuralları çakışıyorsa ESLint'te stil kuralları kapatılır; eslint-config-prettier bunu kolaylaştırır. Böylece linter kalite kurallarını, Prettier ise biçimi yönetir ve birbirinin düzenlemesini geri almazlar."
+        },
+        {
+          "q": "Formatter neden CI'da kontrol edilir?",
+          "a": "prettier --check biçime uymayan dosyaları raporlayıp hata döner. Böylece biçimlendirilmemiş kod ana dala girmez ve yerelde atlanan biçim sorunları sunucuda yakalanır."
+        }
+      ],
+      "related": [
+        "linter",
+        "ci-cd",
+        "pull-request-ve-code-review"
+      ],
+      "quiz": [
+        {
+          "q": "Prettier gibi bir formatter'ın temel özelliği nedir?",
+          "options": [
+            "Hatalı kodu bulup uyarı vermesi",
+            "Kodun anlamını değiştirmeden görünümünü düzenlemesi",
+            "Kodu eski tarayıcılar için başka bir sözdizimine çevirmesi",
+            "Bağımlılık sürümlerini en yeni sürüme yükseltmesi"
+          ],
+          "answer": 1,
+          "why": "Formatter yalnızca metin biçimini değiştirir; hata bulma linter'ın, sözdizimi çevirisi transpiler'ın işidir."
+        },
+        {
+          "q": "Prettier ayarları projede nereden okunur?",
+          "options": [
+            "Her dosyanın ilk satırındaki yorumdan, yalnızca o dosya için",
+            "Tarayıcının kullanıcı tercihlerinden",
+            ".prettierrc gibi bir yapılandırma dosyasından",
+            ".gitattributes dosyasındaki satır sonu tanımından"
+          ],
+          "answer": 2,
+          "why": "Prettier .prettierrc (ya da prettier.config.js) dosyasını okur; tırnak, noktalı virgül ve girinti seçenekleri orada durur."
+        },
+        {
+          "q": "Bir pull request yalnızca boşluk ve tırnak değişiklikleri yüzünden çok büyük görünüyor. En iyi önlem hangisi?",
+          "options": [
+            "Formatter'ı commit öncesi ya da kaydetmede çalıştırıp tek biçim kuralı kullanmak",
+            "Her geliştiricinin kendi stilini serbestçe kullanmasına izin vermek, kod incelemesini ise sonraya bırakmak",
+            "Her dosya için farklı tırnak kuralı tanımlamak",
+            "Değişiklikleri tek bir commit'te gizleyerek diff'i küçültmek"
+          ],
+          "answer": 0,
+          "why": "Tek bir biçim kuralı ve otomatik çalıştırma, stil farklarının PR'ları kirletmesini önler."
+        }
+      ]
+    },
+    {
+      "id": "ortam-degiskenleri",
+      "term": "Ortam değişkenleri (.env)",
+      "aka": [
+        ".env"
+      ],
+      "level": "temel",
+      "card": "Ortam değişkenleri, gizli ve ortama özgü ayarların koda yazılmadan dışarıdan verilmesini sağlar. Yerelde .env dosyası, canlıda platform paneli kullanılır.",
+      "analogy": "Otel oda kartı gibi: kapının kendisi aynı kalır, ama her misafirin kartı farklı odayı açar; erişim bilgisi kapının içinde değil, dışarıdan verilir.",
+      "explain": "Veritabanı adresi, API anahtarı ya da hangi portta çalışılacağı gibi bilgiler geliştirme, test ve canlı ortamlarda farklı olabilir. Bunları koda yazarsan kodu her ortam için değiştirmek zorunda kalırsın ve gizli bilgiler repoya sızar.\n\nÇözüm, bu değerleri ortam değişkeni olarak dışarıdan vermektir. Yerelde bunlar genelde .env dosyasında tutulur. Node.js'te process.env ile okunur; dosyanın kendisi dotenv paketi ya da --env-file bayrağıyla yüklenir. Vite ise .env dosyasını otomatik okur.\n\n.env dosyası .gitignore'a eklenir. Repoda bunun yerine değişken adlarını gösteren bir .env.example dosyası bulunur. Canlıda değerler hosting panelinden ya da CI secret'larından verilir.",
+      "technical": [
+        "Ortam değişkenleri süreç ortamına (environment) yazılan anahtar=değer çiftleridir; Node.js'te process.env.DB_URL ile okunur.",
+        ".env dosyası geliştirme için kullanılır; Node.js'te dotenv ya da --env-file ile yüklenir, Vite ise otomatik okur.",
+        ".env dosyası .gitignore'a eklenir; gizli değerler repoya girmez.",
+        "Repoda .env.example gibi bir dosya tutulur; hangi değişkenlerin gerektiği yazılır, değerler boş ya da örnek bırakılır.",
+        "Tüm ortam değişkenleri metin (string) olarak gelir; sayı için Number(), boolean için açık karşılaştırma gerekir.",
+        "Vite'ta yalnızca VITE_ önekli değişkenler istemci koduna gömülür; bu değerler tarayıcıda görülebilir, gizli anahtar konmaz.",
+        "Eksik zorunlu değişken için uygulama açılışta hata vermelidir; sessizce undefined ile çalışmak sorun yaratır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// .env dosyası (Git'e eklenmez): DB_URL=postgres://... PORT=3000\nimport \"dotenv/config\"; // Node.js'te .env dosyasını yükler\n\nconst port = Number(process.env.PORT) || 3000;\nconst dbUrl = process.env.DB_URL;\n\nif (!dbUrl) {\n  throw new Error(\"DB_URL tanımlı değil\");\n}\n\nconsole.log(`Sunucu ${port} portunda başlıyor`);",
+        "note": "Zorunlu değişken eksikse uygulama açılışta durur; PORT ise sayıya çevrilip varsayılan değerle desteklenir."
+      },
+      "interview": "Ortam değişkenleri, şifre, API anahtarı ve ortama özgü adresler gibi ayarları kodun dışında tutmak için kullanılır. Yerelde .env dosyasından okurum, bu dosyayı .gitignore'a ekler ve repoda yalnızca .env.example bırakırım. Canlıda değerleri hosting panelinden ya da CI secret'larından veririm. Önemi, gizli bilgilerin repoya sızmasını engellemek ve aynı kodu dev, staging ve prod'da değiştirmeden çalıştırabilmektir. Eksi tarafı, değişkenlerin yanlış ortama gidebilmesi ya da eksik kalabilmesidir; bu yüzden açılışta zorunlu değişkenleri doğrularım.",
+      "questions": [
+        {
+          "q": "Frontend'de API anahtarı ortam değişkeni olsa da neden güvenli değildir?",
+          "a": "Frontend kodu tarayıcıya indirildiği için build sırasında gömülen her değer kullanıcı tarafından okunabilir. Vite'ta VITE_ değişkenleri bu şekilde görünür. Gizli anahtarlar sunucuda tutulmalı, tarayıcı sunucuya istek atmalıdır."
+        },
+        {
+          "q": "Ortam değişkenleri neden metin olarak gelir?",
+          "a": "Ortam değişkenleri işletim sistemi düzeyinde metin olarak tutulur. Sayı ya da boolean gerekiyorsa Number() ya da açık bir karşılaştırma ile dönüştürülmelidir. Tanımsız bir değişken ise undefined döner, bu yüzden kontrol gerekir."
+        },
+        {
+          "q": "Neden .env dosyası Git'e eklenmez?",
+          "a": "İçinde veritabanı şifresi ve API anahtarı gibi gizli bilgiler bulunur; repoya girerse commit geçmişiyle birlikte herkes erişebilir. .env.example ile değişken adları paylaşılır, değerler paylaşılmaz."
+        }
+      ],
+      "related": [
+        "gizli-bilgi-yonetimi",
+        "vite",
+        "docker"
+      ],
+      "quiz": [
+        {
+          "q": "Ortam değişkenlerinin temel amacı nedir?",
+          "options": [
+            "Kodu tarayıcıda çalışacak biçime dönüştürmek",
+            "Paketlerin sürümlerini kalıcı olarak kilitlemek ve kurulumların aynı sonucu vermesini sağlamak",
+            "Dosyaları sıkıştırıp küçültmek",
+            "Gizli ve ortama özgü ayarları kodun dışından vermek"
+          ],
+          "answer": 3,
+          "why": "Ortam değişkenleri sırları ve ortama göre değişen değerleri koddan ayırır; sürüm kilidi lock dosyasının işidir."
+        },
+        {
+          "q": "Vite projesinde tarayıcı koduna açılacak bir ortam değişkeninin adı hangi önekle başlamalıdır?",
+          "options": [
+            "REACT_APP_",
+            "VITE_",
+            "NEXT_PUBLIC_",
+            "NODE_"
+          ],
+          "answer": 1,
+          "why": "Vite yalnızca VITE_ önekli değişkenleri istemci koduna açar; diğer öneklerin Vite'ta bu anlamı yoktur. Gizli anahtarı VITE_ ile yazmak onu tarayıcıya sızdırır."
+        },
+        {
+          "q": "Bir API anahtarı yanlışlıkla commit edildi. Doğru ilk adım hangisi?",
+          "options": [
+            "Commit'i silmek ve başka bir işlem yapmamak",
+            "Anahtarı kodun yorum satırına taşımak",
+            "Anahtarı hemen iptal edip yenisini üretmek, .env'i .gitignore'a eklemek",
+            "Repo özel olduğu için anahtarın sızmış sayılmayacağını ve değiştirmeye gerek olmadığını varsaymak"
+          ],
+          "answer": 2,
+          "why": "Git geçmişinde kalan bir sır sızmış sayılır; önce iptal edilmeli, .env gibi dosyalar da .gitignore'a eklenmelidir."
+        }
+      ]
+    },
+    {
+      "id": "webpack",
+      "term": "Webpack",
+      "aka": [
+        "Modül paketleyici"
+      ],
+      "level": "orta",
+      "card": "Webpack, giriş noktasından başlayıp import ile bağlı tüm modülleri bir bağımlılık grafiğine dönüştüren ve tarayıcının yükleyeceği dosyalara paketleyen bundler'dır.",
+      "analogy": "Farklı tezgâhlardan gelen malzemeleri tek bir servis tabağında toplayan garson gibidir. Hangi malzemenin nereden geldiğini bilir ve hepsini doğru sırayla tabağa koyar.",
+      "explain": "Modern bir frontend projesinde kodun çoğu onlarca dosyaya bölünür. Tarayıcı ise bu dosyaların birbirine nasıl bağlı olduğunu kendiliğinden bilmez. Webpack, `entry` olarak verdiğin dosyadan başlar, `import` ve `require` satırlarını takip eder ve bütün bağımlılık ağını çıkarır.\n\nBu ağı çıkardıktan sonra modülleri `output` ayarına göre birkaç paket dosyasına yazar. Dosyaları tek tek dönüştürmek için **loader** kullanılır (ör. CSS'i ya da TypeScript'i işlemek). Derlemenin genelinde müdahale etmek için ise **plugin** kullanılır (ör. HTML dosyası üretmek).\n\nÜretim modunda minification ve tree shaking gibi optimizasyonlar açılır. Vite gibi daha yeni araçlar geliştirme aşamasında bu işin bir kısmını farklı yöntemle yapsa da Webpack büyük ve eski projelerde hâlâ yaygın kullanılır.",
+      "technical": [
+        "Bağımlılık grafiğinde her modül bir düğümdür; yalnızca bu grafikte yer alan kod pakete girer.",
+        "`entry` başlangıç noktasıdır; birden fazla giriş verilebilir ve her biri ayrı bir çıktı üretebilir.",
+        "`use` dizisindeki loader'lar sondan başa doğru çalışır: `[\"style-loader\", \"css-loader\"]` yazıldığında önce css-loader, sonra style-loader çalışır.",
+        "Plugin'ler derlemenin yaşam döngüsündeki kancalara (hook) bağlanır; HTML üretmek, ortam değişkenlerini tanımlamak ya da bundle raporu çıkarmak için kullanılır.",
+        "`mode` alanı `development` ve `production` olarak ayrılır; production modunda minification ve tree shaking varsayılan olarak açılır.",
+        "`[contenthash]` içeren dosya adları, içerik değiştiğinde değişir; böylece tarayıcı eski önbelleği kullanmaz.",
+        "Dinamik `import()` ile yazılan parçalar ayrı chunk dosyalarına bölünür; code splitting'in temelidir.",
+        "Webpack 5'te `cache: { type: \"filesystem\" }` ayarıyla derleme önbelleği diske yazılır ve yeniden derlemeler hızlanır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const path = require(\"node:path\");\n\nmodule.exports = {\n  mode: \"production\",\n  entry: \"./src/index.js\",\n  output: {\n    path: path.resolve(__dirname, \"dist\"),\n    filename: \"app.[contenthash].js\",\n    clean: true,\n  },\n  module: {\n    rules: [\n      { test: /\\.css$/i, use: [\"style-loader\", \"css-loader\"] },\n    ],\n  },\n};",
+        "note": "CSS import eden bir projede, style-loader ve css-loader kuruluyken çıktıyı hash'li adla üreten minimal yapılandırma."
+      },
+      "interview": "Webpack'i bağımlılık grafiği çıkarıp modülleri tek ya da birkaç pakete dönüştüren bundler olarak anlatırdım. Giriş noktasından başlar, import ilişkilerini takip eder, her modülü loader zinciriyle işler ve çıktıyı plugin'lerle zenginleştirir. Bunu anlatırken loader sırasının sondan başa çalıştığını özellikle vurgulardım, çünkü yapılandırma hatalarının çoğu buradan çıkar. Artısı, neredeyse her dosya türünü ve üretim optimizasyonunu kapsayan olgun bir ekosistem olması. Eksisi ise yapılandırmanın karmaşıklığı ve büyük projelerde geliştirme sunucusunun yavaşlayabilmesi. Bu yüzden yeni projelerde daha hafif bir araç tercih edilir, Webpack ise mevcut büyük yapılarda bakım için kullanılır.",
+      "questions": [
+        {
+          "q": "Webpack'te loader ile plugin arasındaki fark nedir?",
+          "a": "Loader, belirli dosya türlerini tek tek dönüştürür; örneğin CSS'i ya da TypeScript'i JavaScript'e çevirir. Plugin ise derlemenin tamamına müdahale eder: HTML üretmek, ortam değişkenlerini tanımlamak ya da bundle analizi çıkarmak gibi görevleri yapar."
+        },
+        {
+          "q": "Tarayıcı önbelleği yüzünden eski bir dosyanın yüklenmesini nasıl önlersin?",
+          "a": "Çıktı dosya adına `[contenthash]` eklenir. İçerik değişince hash de değişir ve tarayıcı yeni dosyayı farklı bir URL'den yükler. HTML dosyası ise kısa süreli önbelleğe alınır ki yeni hash'li adlar hemen görülsün."
+        },
+        {
+          "q": "Webpack'in geliştirme sunucusu büyük projelerde neden yavaşlayabilir?",
+          "a": "Webpack geliştirme sırasında da modülleri derleyip paketler ve proje büyüdükçe her değişiklikte yeniden derlenen modül sayısı artar. Filesystem önbelleği, `include` ile loader kapsamını daraltmak ve gereksiz loader'ları kaldırmak bu maliyeti azaltır."
+        }
+      ],
+      "related": [
+        "bundler",
+        "vite",
+        "tree-shaking",
+        "code-splitting",
+        "minification"
+      ],
+      "quiz": [
+        {
+          "q": "Webpack'in temel işi nedir?",
+          "options": [
+            "Giriş noktasından import'larla bağlı modülleri bağımlılık grafiğine dönüştürüp paketlemek",
+            "Kodu tarayıcıda çalıştırıp hataları raporlamak ve performans ölçümlerini bir panelde göstermek",
+            "Paketleri npm deposuna yayınlamak",
+            "Kodun biçimini kurallara göre düzenlemek ve her dosyaya başlık yorumu eklemek"
+          ],
+          "answer": 0,
+          "why": "Webpack bir bundler'dır; hata raporu, npm yayını ve biçimlendirme bu aracın değil diğer araçların işidir."
+        },
+        {
+          "q": "webpack'te use: [\"style-loader\", \"css-loader\"] yazıldığında hangisi doğrudur?",
+          "options": [
+            "Loader'lar baştan sona çalışır: önce style-loader, sonra css-loader",
+            "İkisi aynı anda ve birbirinden bağımsız çalışır",
+            "Yalnızca ilk loader çalışır, ikincisi yok sayılır",
+            "Loader'lar sondan başa çalışır: önce css-loader, sonra style-loader"
+          ],
+          "answer": 3,
+          "why": "css-loader CSS'i çözümler, style-loader ise çıktıyı sayfaya ekler; sıra sondan başa işler."
+        },
+        {
+          "q": "Bir dosya projede duruyor ama hiçbir import zincirine bağlı değil. Webpack bu dosyaya ne yapar?",
+          "options": [
+            "Her zaman pakete girer, çünkü klasörde bulunur",
+            "Pakete girmez; yalnızca giriş noktasından erişilen kod pakete girer",
+            "Otomatik olarak yeni bir giriş noktası (entry) olur",
+            "Tarayıcı tarafından çalışma anında dinamik olarak yüklenir, ancak yalnızca ilk istekte indirilir"
+          ],
+          "answer": 1,
+          "why": "Webpack paketleri giriş noktasından başlayan import zincirine göre kurar; zincire bağlanmayan dosya pakete dahil edilmez."
+        }
+      ]
+    },
+    {
+      "id": "esbuild-ve-swc",
+      "term": "esbuild ve SWC",
+      "aka": [
+        "Speedy Web Compiler"
+      ],
+      "level": "orta",
+      "card": "esbuild (Go) ve SWC (Rust), TypeScript ve JSX dönüşümünü ile paketlemeyi Babel'e göre çok daha hızlı yapan derleyici ve paketleyicilerdir.",
+      "analogy": "Eskiden her evrakı elle kopyalayan bir katip vardı. Şimdi aynı işi çok hızlı bir fotokopi makinesi yapıyor: çıktının niteliği aynı kalıyor, süre ise çok kısalıyor.",
+      "explain": "Kod yazarken TypeScript, JSX ve modern JavaScript kullanırsın, ama tarayıcı bunların bir kısmını doğrudan anlamaz. Bu yüzden bir **derleyici** kodu hedef sürüme çevirir. Babel uzun yıllardır bu işin standart aracıdır, ancak büyük projelerde yavaş kalabilir.\n\nesbuild Go dilinde, SWC ise Rust dilinde yazılmıştır. İkisi de kodu çok hızlı ayrıştırıp dönüştürür ve çoğu projede paketleme de yapabilir. Next.js derleyici olarak SWC kullanır; Vite ise geliştirme sırasında TypeScript dosyalarını esbuild ile dönüştürür.\n\nBu araçların bir sınırı var: tip kontrolü yapmazlar. Tip hatalarını yakalamak için `tsc --noEmit` gibi ayrı bir adım çalıştırılır. Babel eklentilerinin hepsi de desteklenmeyebilir, bu yüzden Babel'e bağımlı bir projeden geçiş dikkatli planlanmalıdır.",
+      "technical": [
+        "esbuild Go ile yazılır ve işleri paralel yürütür; SWC Rust ile yazılmıştır ve Next.js gibi çatıların derleyicisi olarak kullanılır.",
+        "esbuild'in `build` API'si `bundle: true` ile import edilen modülleri tek bir çıktı dosyasında toplar.",
+        "Her dosya bağlamından bağımsız dönüştürülür (isolatedModules mantığı); bu yüzden yalnızca tip olan export'lar `export type` ile işaretlenmelidir.",
+        "Tip kontrolü yapılmaz; tip hataları için `tsc --noEmit` ayrı bir komutla çalıştırılır.",
+        "`target` ile hedef ortam (ör. `es2020`) verilir; küçültme (`minify`) ve kaynak haritası (`sourcemap`) seçenekleri aynı yerden yönetilir.",
+        "Babel'in çok sayıdaki özel eklentisi desteklenmez; özel bir Babel dönüşümüne ihtiyaç duyan projelerde bu araçlar yetersiz kalabilir.",
+        "Eklenti API'si Webpack'teki kadar geniş değildir; loader ekosistemi daha dardır.",
+        "Hızın kaynağı, işin JavaScript yerine native kodla yapılmasıdır; bu da CI sürelerini belirgin biçimde kısaltır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { build } from \"esbuild\";\n\nawait build({\n  entryPoints: [\"src/index.ts\"],\n  bundle: true,\n  minify: true,\n  sourcemap: true,\n  platform: \"browser\",\n  target: \"es2020\",\n  outfile: \"dist/app.js\",\n});",
+        "note": "Tek bir TypeScript giriş dosyasından küçültülmüş ve kaynak haritalı bir bundle üreten esbuild betiği (ESM ortamında çalışır)."
+      },
+      "interview": "esbuild ve SWC'yi Babel'e göre çok daha hızlı çalışan, sırasıyla Go ve Rust ile yazılmış derleyici ve paketleyiciler olarak anlatırdım. Hızlarının kaynağı, işi JavaScript yerine native kodla yapmaları ve işleri paralel yürütmeleridir. Vite'ın geliştirme sırasında TypeScript dosyalarını esbuild ile dönüştürmesi ya da Next.js'in SWC kullanması bunun pratik örnekleridir. Eksisi, tip kontrolü yapmamaları ve Babel kadar geniş bir eklenti ekosistemine sahip olmamalarıdır. Bu yüzden tip kontrolünü `tsc --noEmit` ile ayrı tutmayı ve `isolatedModules` ayarını açmayı öneririm.",
+      "questions": [
+        {
+          "q": "esbuild neden tip hatalarını yakalamaz?",
+          "a": "esbuild her dosyayı yalnızca sözdizimi açısından dönüştürür, tip sistemini çalıştırmaz. Tip kontrolü `tsc --noEmit` ile ayrı bir adımda yapılır. Böylece derleme hızlı kalır, tip kontrolü de CI'da ayrıca zorunlu tutulabilir."
+        },
+        {
+          "q": "isolatedModules neden gereklidir?",
+          "a": "Dosyaları tek tek dönüştüren araçlar, bir ismin tip mi değer mi olduğunu başka dosyadan bilemez. `isolatedModules` açıkken bu belirsiz yeniden export'lar hataya düşürülür. Tip export'ları `export type` ile yazılarak sorun önlenir."
+        }
+      ],
+      "related": [
+        "transpiler-ve-babel",
+        "bundler",
+        "minification",
+        "tree-shaking"
+      ],
+      "quiz": [
+        {
+          "q": "esbuild ve SWC'nin ortak özelliği nedir?",
+          "options": [
+            "Tarayıcı içinde çalışan, dosya değişince sayfayı yenileyen geliştirme sunucularıdır, paketlemez",
+            "Yalnızca CSS dosyalarını işleyen ve sass çıktısını üreten eklentilerdir",
+            "TypeScript, JSX dönüşümü ve paketlemeyi Babel'den çok daha hızlı yapan derleyicilerdir",
+            "npm'in yerini alan, bağımlılık çözümü ve lock dosyası yöneten paket yöneticileridir"
+          ],
+          "answer": 2,
+          "why": "İkisi de hız için Go ve Rust ile yazılmıştır; ikisi de paket yöneticisi değildir."
+        },
+        {
+          "q": "esbuild'de bundle: true seçeneği ne yapar?",
+          "options": [
+            "Import edilen modülleri tek bir çıktı dosyasında toplar",
+            "TypeScript tip denetimini açar",
+            "Her dosyayı ayrı bir çıktı olarak bırakır, import zincirini çözmez ve tip denetimini ayrıca yapar",
+            "Çıktıyı otomatik olarak minify eder"
+          ],
+          "answer": 0,
+          "why": "bundle: true import zincirini tek dosyada toplar; esbuild tip denetimi yapmaz, minify ise ayrıca açılmalıdır."
+        },
+        {
+          "q": "Bir dosya yalnızca tip olan bir öğeyi export ediyor. Neden export type ile işaretlenmelidir?",
+          "options": [
+            "Tip export'ları tarayıcıda çalışmadığı için minify aşamasında otomatik olarak silinmeli ve kaynakta bırakılmamalı",
+            "Yazılmazsa esbuild kodu çalıştırmayı reddeder",
+            "export type yalnızca Babel'de desteklendiği için gereklidir",
+            "Her dosya bağlamdan bağımsız dönüştürüldüğü için tip açıkça belirtilmeli"
+          ],
+          "answer": 3,
+          "why": "esbuild her dosyayı tek başına dönüştürür ve başka dosyadaki tip bilgisini bilmez; export type bunu açıkça bildirir."
+        }
+      ]
+    },
+    {
+      "id": "monorepo-ve-workspaces",
+      "term": "Monorepo ve workspaces",
+      "aka": [
+        "Tek repo, çok paket",
+        "npm workspaces"
+      ],
+      "level": "orta",
+      "card": "Monorepo, birden çok paket ya da uygulamanın tek bir Git deposunda tutulmasıdır. Workspaces ise bu paketlerin ortak bir kurulumla birbirine bağlanmasını sağlar.",
+      "analogy": "Aynı binadaki daireler gibidir: her daire kendi eşyasını taşır, ama elektrik ve su hattı tek bir ana sistemden gelir. Ortak olan kısım bir kez kurulur.",
+      "explain": "Bir ürünün web uygulaması, API'si ve ortak arayüz kütüphanesi ayrı paketler olarak geliştirilebilir. Monorepo, bu paketleri tek bir depoda tutma yaklaşımıdır. Böylece bir kütüphanedeki değişiklik, onu kullanan uygulamalarla aynı commit içinde test edilebilir.\n\nWorkspaces özelliği bu yapıyı kurar. npm ve Yarn'da kök `package.json` içindeki `workspaces` alanı hangi klasörlerin paket olduğunu söyler; pnpm'de bu iş `pnpm-workspace.yaml` ile tanımlanır. Bağımlılıklar çoğu zaman köke ortak kurulur ve paketler birbirini paket adıyla import eder.\n\nSorun, paket sayısı arttıkça her değişiklikte tüm projeyi derlemenin yavaşlamasıdır. Bu yüzden monorepo'larda yalnızca değişen paketleri derleyen ve sonuçları önbelleğe alan görev yürütücüler (Turborepo, Nx) birlikte kullanılır.",
+      "technical": [
+        "Kök `package.json` içinde `\"private\": true` yayınlanmayı engeller; `workspaces` dizisi `apps/*` ve `packages/*` gibi glob desenleri alır.",
+        "npm ve Yarn'da workspace bağımlılıkları çoğunlukla kökteki `node_modules`'a yükseltilir (hoisting).",
+        "pnpm bağımlılıkları sembolik bağlantılarla bağlar ve bir paketin kendi bağımlılığı olmayan modüllere erişimini engeller.",
+        "pnpm ve Yarn'da `workspace:*` protokolü, yerel paketi sürüm aramadan doğrudan bağlar.",
+        "Paketler birbirini göreli yollarla (`../../packages/ui`) değil paket adıyla (`@proje/ui`) import etmelidir; göreli yollar yapı değişince kırılır.",
+        "Sürümleme ve yayınlama için Changesets gibi araçlar kullanılır; her paket bağımsız sürümlenebilir.",
+        "Etkilenen paketleri çalıştırmak için pnpm'de `--filter`, Nx'te `nx affected` gibi komutlar kullanılır.",
+        "Aynı bağımlılığın farklı sürümleri farklı paketlerde kullanılırsa bundle içinde kopyalar oluşabilir; sürüm çakışması ayrıca izlenmelidir."
+      ],
+      "example": {
+        "lang": "json",
+        "code": "{\n  \"name\": \"proje-kok\",\n  \"private\": true,\n  \"workspaces\": [\"apps/*\", \"packages/*\"]\n}",
+        "note": "npm ya da Yarn için kök package.json; apps ve packages altındaki her klasör bir workspace paketi olur."
+      },
+      "interview": "Monorepo'yu birden çok paketin tek bir repoda tutulması, workspaces'i ise bu paketlerin ortak bir kurulumla birbirine bağlanma mekanizması olarak anlatırdım. Asıl faydası, ortak bir kütüphanedeki değişikliğin onu kullanan uygulamalarla aynı değişiklik içinde test edilebilmesidir. Kök package.json'daki workspaces alanı ya da pnpm'de pnpm-workspace.yaml, hangi klasörlerin paket olduğunu belirler. Eksisi, paket sayısı arttıkça derleme ve test sürelerinin büyümesi ve sürüm çakışması riskidir. Bu yüzden monorepo'yu Turborepo ya da Nx gibi bir görev yürütücüyle birlikte kurmak gerekir.",
+      "questions": [
+        {
+          "q": "Monorepo ile çok repo yaklaşımının temel farkı nedir?",
+          "a": "Çok repo yaklaşımında her paketin kendi deposu ve sürüm döngüsü vardır; paylaşılan kod npm'e yayınlanıp sürümle tüketilir. Monorepo'da paketler aynı depodadır ve bir değişiklik tek commit'te birlikte gider. Karşılığında derleme ve CI süreleri için ek araçlara ihtiyaç duyulur."
+        },
+        {
+          "q": "Workspace paketleri neden göreli yol yerine paket adıyla import edilir?",
+          "a": "Paket adı paketin kimliğini tanımlar; göreli yollar ise klasör yapısı değişince kırılır. Ayrıca paket `exports` alanıyla dışarı açtığı dosyaları kontrol eder. Paket adıyla import, paketin yayınlanmış haliyle aynı davranışı verir."
+        }
+      ],
+      "related": [
+        "npm-ve-package-json",
+        "pnpm-ve-yarn",
+        "turborepo-ve-nx",
+        "semantik-versiyonlama"
+      ],
+      "quiz": [
+        {
+          "q": "Workspaces nedir?",
+          "options": [
+            "Her paketin ayrı bir Git deposunda tutulmasıdır",
+            "Monorepo'daki paketleri ortak kurulumla birbirine bağlayan özelliktir",
+            "Projeyi tarayıcıda çalıştıran, dosya değişikliklerini izleyen geliştirme sunucusudur",
+            "Yayınlanan npm paketlerinin sürüm geçmişini tutar"
+          ],
+          "answer": 1,
+          "why": "Monorepo tek depoda çok paket demektir; workspaces ortak kurulum ve iç bağlantıyı sağlar. Ayrı depolar ise multirepo'dur."
+        },
+        {
+          "q": "Kökteki package.json içinde \"private\": true neden yazılır?",
+          "options": [
+            "Workspaces özelliğini devre dışı bırakmak için",
+            "Üretim kurulumunda tüm bağımlılıkları atlamak için",
+            "Kök paketin yanlışlıkla npm'e yayınlanmasını engellemek için",
+            "Kök paketi Node.js sürümünden bağımsız hâle getirmek için"
+          ],
+          "answer": 2,
+          "why": "private: true yayınlanmayı engeller; workspaces alanı ise hangi paketlerin bu monorepo'ya ait olduğunu tanımlar."
+        },
+        {
+          "q": "Monorepo'da apps/web uygulaması packages/ui paketini kullanacak. Doğru kurulum hangisi?",
+          "options": [
+            "apps/web/package.json'da packages/ui'yi paket adıyla dependencies'e yazmak",
+            "packages/ui klasörünü her uygulamanın node_modules'una elle kopyalamak",
+            "packages/ui klasörünü apps/web içine kopyalayıp bağımlılık yazmamak",
+            "packages/ui npm'e yayınlanmadan kullanılamayacağını varsaymak"
+          ],
+          "answer": 0,
+          "why": "Workspace paketleri adlarıyla birbirine bağlanır; elle kopyalama sürüm ve bağlantı tutarlılığını bozar."
+        }
+      ]
+    },
+    {
+      "id": "pnpm-ve-yarn",
+      "term": "pnpm ve Yarn",
+      "aka": [
+        "Performant npm"
+      ],
+      "level": "orta",
+      "card": "pnpm ve Yarn, npm'e alternatif paket yöneticileridir. Paketleri merkezi bir depoda tek kopya tutup lock dosyasıyla sabitleyerek disk kullanımını ve kurulum süresini azaltırlar.",
+      "analogy": "Bir kütüphanede her öğrencinin aynı kitabı kendi masasına koyması yerine, herkesin tek bir kitabın kopyasına bağlanması gibidir. Kitap bir kez saklanır, herkes ona erişir.",
+      "explain": "npm varsayılan paket yöneticisidir, ama büyük projelerde aynı paketin her projede ayrı kopyalanması disk ve zaman harcar. pnpm bu sorunu **içerik adresli bir depoyla** çözer: her paket sürümü makinede bir kez saklanır, projelerdeki `node_modules` ise bu dosyalara bağlantılarla işaret eder.\n\nYarn iki ana dönemle bilinir. Yarn Classic (1.x) npm'e çok benzer çalışır. Yarn Berry (2 ve sonrası) ise varsayılan olarak Plug'n'Play modunu kullanır; bu modda `node_modules` klasörü oluşmaz ve bağımlılıklar doğrudan arşivlerden çözülür.\n\nHangisini seçeceğin çoğu zaman ekip ve ekosistem kararıdır. İkisi de lock dosyası tutar (`pnpm-lock.yaml`, `yarn.lock`). Node'un `corepack` aracı, projede hangi paket yöneticisi sürümünün kullanılacağını `packageManager` alanıyla sabitlemeye yarar.",
+      "technical": [
+        "pnpm paketleri merkezi bir store'da, içerik hash'iyle saklar; aynı dosya birden çok projede tek kopya olarak durur.",
+        "pnpm, paketin kendi `package.json`'ında yazmadığı bir bağımlılığın import edilmesini engeller; bu da phantom dependency hatasını baştan önler.",
+        "npm ve Yarn Classic bağımlılıkları düzleştirir (hoisting); bu yüzden kendi bağımlılığında olmayan bir paket sessizce import edilebilir ve sonra kırılabilir.",
+        "Yarn Berry'de `nodeLinker: node-modules` ayarıyla klasik `node_modules` yapısına dönülebilir; varsayılan mod PnP'dir.",
+        "CI'da `pnpm install --frozen-lockfile` ya da `yarn install --immutable` kullanılırsa lock dosyası ile `package.json` uyuşmadığında kurulum hata verir.",
+        "`corepack enable` komutu, `packageManager` alanındaki sürümü otomatik kullanır; ekipte herkes aynı paket yöneticisi sürümüyle çalışır.",
+        "Workspace desteği iki araçta da vardır; pnpm bunu `pnpm-workspace.yaml` dosyasıyla tanımlar.",
+        "Eski bazı paketler klasik `node_modules` düzenine bağlı olduğundan, katı yapılarda uyumluluk sorunları çıkabilir."
+      ],
+      "example": {
+        "lang": "bash",
+        "code": "corepack enable\npnpm install --frozen-lockfile\npnpm add -D vitest",
+        "note": "Projeyi pnpm ile kurar ve geliştirme bağımlılığı olarak Vitest ekler."
+      },
+      "interview": "pnpm ve Yarn'ı npm'e alternatif paket yöneticileri olarak anlatırdım ve farkın nerede olduğunu önce söylerdim. pnpm, paketleri merkezi bir depoda tek kopya tuttuğu ve projelerde bağlantılarla kullandığı için disk ve kurulum süresinde belirgin bir kazanç sağlar. Katı node_modules yapısı da kendi bağımlılığında olmayan paketin yanlışlıkla import edilmesini engeller. Yarn Berry ise Plug'n'Play ile node_modules'u tamamen kaldırabilir. Eksisi, bazı eski paketlerin klasik node_modules düzenine bağlı olması ve ekipte farklı araçların karışmasıdır. Bu yüzden lock dosyasını ve packageManager alanını sabitlemeyi, CI'da da frozen kurulum kullanmayı öneririm.",
+      "questions": [
+        {
+          "q": "pnpm'de phantom dependency nedir ve neden önlenir?",
+          "a": "Phantom dependency, bir paketin package.json'a yazmadığı ama dolaylı olarak kurulmuş bir bağımlılığı import edebilmesidir. npm'de düzleştirme yüzünden bu sessizce çalışır, bağımlılık güncellenince ise kırılır. pnpm her paketi yalnızca kendi bağımlılıklarına bağladığı için bu hatayı baştan yakalar."
+        },
+        {
+          "q": "CI'da `--frozen-lockfile` neden kullanılır?",
+          "a": "Bu bayrak, lock dosyası ile package.json uyuşmuyorsa kurulumu hata vererek durdurur. Böylece CI, geliştiricinin makinesindeki sürümlerle değil commit edilmiş kesin sürümlerle çalışır. Tekrarlanabilir kurulum için bu gereklidir."
+        }
+      ],
+      "related": [
+        "lock-dosyasi",
+        "npm-ve-package-json",
+        "monorepo-ve-workspaces",
+        "semantik-versiyonlama"
+      ],
+      "quiz": [
+        {
+          "q": "pnpm ve Yarn'ın npm'e göre ortak avantajı nedir?",
+          "options": [
+            "Node.js'in yerine geçen çalışma zamanları olmaları",
+            "Lock dosyasını tamamen ortadan kaldırmaları",
+            "Tarayıcıda paketleri çalıştırmak için dev sunucusu sunmaları",
+            "Paketleri tek kopya tutup disk kullanımını azaltmaları"
+          ],
+          "answer": 3,
+          "why": "Kartın tanımına göre ikisi de paketleri merkezi depoda tek kopya tutup lock dosyasıyla sabitler; Node.js'in yerini almazlar."
+        },
+        {
+          "q": "pnpm'de phantom dependency hatasını engelleyen nedir?",
+          "options": [
+            "Her paketin ayrı bir Docker konteyneri içinde çalıştırılması ve ağ erişiminin kapatılması",
+            "Bir paketin yalnızca kendi package.json'ındaki bağımlılıklara erişmesi",
+            "Tüm bağımlılıkların kökteki node_modules'a düzleştirilmesi",
+            "Her kurulumda lock dosyasının sıfırlanması"
+          ],
+          "answer": 1,
+          "why": "pnpm sembolik bağlantı kullanır; npm ve Yarn Classic bağımlılıkları düzleştirdiği için tanımsız bir paket sessizce import edilebilir."
+        },
+        {
+          "q": "Ekip hem npm hem pnpm kullanıyor ve lock dosyaları sürekli çakışıyor. En sağlıklı karar hangisi?",
+          "options": [
+            "Her geliştiricinin paket yöneticisini serbestçe seçmesine izin vermek",
+            "Lock dosyasını .gitignore'a ekleyip sürümleri her seferinde en yeniye çekmek",
+            "Projede tek bir paket yöneticisi seçip onun lock dosyasını commit etmek",
+            "Lock dosyalarını birleştirmek için elle düzenlemek"
+          ],
+          "answer": 2,
+          "why": "Birden çok yöneticinin lock dosyası aynı sürümleri farklı çözer; tek yönetici seçmek tutarlılık sağlar."
+        }
+      ]
+    },
+    {
+      "id": "package-json-scripts",
+      "term": "package.json scripts",
+      "aka": [
+        "npm scripts",
+        "npm run"
+      ],
+      "level": "temel",
+      "card": "package.json içindeki scripts alanı, projede sık kullanılan komutlara kısa adlar verir. Örneğin npm run build yazmak, arkasındaki uzun komutu hatırlama ihtiyacını ortadan kaldırır.",
+      "analogy": "Telefondaki hızlı arama tuşu gibidir. Uzun bir numarayı ezberlemek yerine tek dokunuşla aranır; numara değişse bile tuşun adı aynı kalır.",
+      "explain": "Her projede geliştirme sunucusunu başlatmak, derlemek ya da testleri çalıştırmak için uzun komutlar vardır. `scripts` alanı bu komutlara `dev`, `build`, `test` gibi adlar verir. Ekipteki herkes aynı adları kullanır ve komutun içinde ne olduğunu bilmek zorunda kalmaz.\n\nÇalıştırmak için `npm run dev` yazarsın. `start` ve `test` gibi birkaç ad özeldir; `npm start` ve `npm test` diye `run` yazmadan da çalışırlar. npm, `pre` ve `post` ile başlayan adları da otomatik çalıştırır: `prebuild` adlı script, `npm run build` sırasında `build`'den önce çalışır.\n\nKomutlar bir shell'de çalışır ve `node_modules/.bin` klasörü otomatik olarak PATH'e eklenir. Bu yüzden `vite` ya da `eslint` gibi araçları global kurmadan doğrudan yazabilirsin.",
+      "technical": [
+        "`npm run <ad>` scripti çalıştırır; `npm run` tek başına çalıştırılabilir scriptlerin listesini verir.",
+        "`start`, `test`, `stop` ve `restart` gibi adlar `run` olmadan çalıştırılabilir.",
+        "`pre<ad>` ve `post<ad>` scriptleri, `npm run <ad>` çalıştırıldığında ana scriptin önünde ve arkasında otomatik çalışır.",
+        "`&&` ile birden çok komut sırayla çalıştırılır; önceki komut hata verirse sonrakiler çalışmaz.",
+        "Komutlar Windows'ta cmd, Unix'te sh ile çalışır; ortam değişkeni sözdizimi platforma göre değişir. Bu farkı kapatmak için `cross-env` kullanılır.",
+        "npm scriptleri varsayılan olarak sırayla çalışır; paralel çalıştırmak için `concurrently` gibi paketler gerekir.",
+        "Script'e ek argüman geçirmek için `npm run test -- --watch` gibi `--` ayıracı kullanılır; `--` sonrasındaki her şey script'e iletilir.",
+        "Script çalışırken `npm_package_version` gibi `npm_package_*` ortam değişkenleri de okunabilir."
+      ],
+      "example": {
+        "lang": "json",
+        "code": "{\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc --noEmit && vite build\",\n    \"test\": \"vitest run\",\n    \"lint\": \"eslint .\"\n  }\n}",
+        "note": "Vite tabanlı bir projede dört temel script; build önce tip kontrolü yapar, sonra derleme yapar."
+      },
+      "interview": "package.json'daki scripts alanını, projenin ortak komut arayüzü olarak anlatırdım. Geliştirici dev, build ve test gibi adları bilir ve bu adlar, arkasındaki araçlar değişse bile sabit kalır. Yeni birinin projeyi kurması npm install ve npm run dev ile biter. Pre ve post scriptlerle adımların sırası da tanımlanabilir. Sınırı ise platform farklarıdır: Windows ve Unix'te ortam değişkeni sözdizimi değişir ve paralel çalıştırma için ek paket gerekir. Bu yüzden ortak adımları script olarak, karmaşık mantığı ise ayrı bir node dosyasına taşımayı tercih ederim.",
+      "questions": [
+        {
+          "q": "`npm test` ile `npm run test` arasında fark var mı?",
+          "a": "Bu durumda sonuç aynıdır; `npm test` ve `npm start` için `run` yazmak gerekmez. Ancak `test` dışındaki adlar için `npm run <ad>` zorunludur. Ekipte tutarlılık için her zaman `npm run <ad>` kullanmak daha açık bir alışkanlıktır."
+        },
+        {
+          "q": "Bir script'e argüman nasıl geçirilir?",
+          "a": "npm run adından sonra `--` yazılır ve ondan sonra gelen her şey script'e iletilir. Örneğin `npm run test -- --watch` komutu, `test` scriptindeki komuta `--watch` bayrağını ekler. `--` olmadan bayrak npm'in kendisine gider ve script'e ulaşmaz."
+        }
+      ],
+      "related": [
+        "npm-ve-package-json",
+        "devdependencies-ve-dependencies",
+        "ortam-degiskenleri",
+        "linter"
+      ],
+      "quiz": [
+        {
+          "q": "package.json içindeki scripts alanı ne işe yarar?",
+          "options": [
+            "Sık kullanılan komutlara kısa adlar verir (ör. npm run build)",
+            "Projenin bağımlılık listesini tutar",
+            "Tarayıcıda çalışacak JavaScript dosyalarının sırasını belirler",
+            "Sürüm numarasını her commit'te otomatik artırır"
+          ],
+          "answer": 0,
+          "why": "scripts alanı komutları adlandırır; bağımlılıklar dependencies'te, sürüm numarası ise version alanındadır."
+        },
+        {
+          "q": "build için pre ve post önekli (prebuild, postbuild) scriptler ne zaman çalışır?",
+          "options": [
+            "Yalnızca npm install sırasında",
+            "Proje tarayıcıda açıldığında",
+            "Her commit'ten önce bir git hook olarak, commit mesajını kontrol edip ardından çalışır",
+            "npm run build çalıştığında ana scriptin önünde ve arkasında otomatik"
+          ],
+          "answer": 3,
+          "why": "Pre ve post scriptler npm run ile tetiklenen ana scriptin çevresinde çalışır; npm install ile ilgileri yoktur."
+        },
+        {
+          "q": "Bir geliştirici npm build yazıyor ve hata alıyor; package.json'da build scripti tanımlı. Ne yapmalı?",
+          "options": [
+            "npm build yerine npm install build yazmalı",
+            "npm run build yazmalı; build gibi özel olmayan adlar run ile çağrılır",
+            "build scriptini dependencies alanına taşımalı ve paketi her kurulumda yeniden indirmeli",
+            "npx build komutunu global olarak kurmalı"
+          ],
+          "answer": 1,
+          "why": "start ve test gibi bazı adlar run olmadan çalışır; build gibi adlar npm run ile çağrılır."
+        }
+      ]
+    },
+    {
+      "id": "devdependencies-ve-dependencies",
+      "term": "devDependencies ve dependencies",
+      "aka": [
+        "Geliştirme bağımlılıkları",
+        "Çalışma zamanı bağımlılıkları"
+      ],
+      "level": "temel",
+      "card": "dependencies, uygulamanın çalışması için gereken paketleri; devDependencies ise yalnızca geliştirme sırasında gereken araçları (test, linter, bundler) tutar.",
+      "analogy": "Arabanın yakıtı ile tamir atölyesinin aletleri gibidir. Yolculuk için yakıt gerekir; aletler yalnızca bakım yapılırken lazımdır, bu yüzden yolda her zaman yanında taşımazsın.",
+      "explain": "`package.json` içindeki iki liste, paketlerin hangi amaçla kurulduğunu ayırır. Uygulama çalışırken import edilen paketler (ör. `express`, `react`) **dependencies** içine yazılır. Test çerçevesi, TypeScript ya da linter gibi yalnızca kodu yazarken ve derlerken gerekenler **devDependencies** içine yazılır.\n\nBu ayrım kurulumun boyutunu ve güvenlik yüzeyini etkiler. Üretim kurulumunda `npm ci --omit=dev` gibi bir komutla devDependencies atlanır ve imaj küçük kalır. Ama çalışma zamanında gereken bir paket devDependencies'te kalırsa üretimde modül bulunamaz ve uygulama hata verir.\n\nKütüphane yazarken de benzer bir ayrım yapılır: kullanıcının kendi kurmasını beklediğin paketler `peerDependencies` ile tanımlanır.",
+      "technical": [
+        "`npm install paket` varsayılan olarak `dependencies` alanına yazar; geliştirme aracı için `npm install -D paket` (ya da `--save-dev`) kullanılır.",
+        "Bir paketin `dependencies` içinde olması, o paketin uygulamayla birlikte üretimde kurulacağı anlamına gelir.",
+        "`npm ci --omit=dev` ya da `pnpm install --prod` ile üretim kurulumunda devDependencies atlanır.",
+        "Sunucuda çalışma zamanında çağrılan bir paket devDependencies'te kalırsa üretim imajında modül bulunamaz; hata yalnızca production'da çıkar.",
+        "`peerDependencies` kütüphanenin kullanıcısından beklenen paketi (ör. React) belirtir; npm 7 ve sonrası bu paketleri otomatik kurmaya çalışır.",
+        "`optionalDependencies` kurulamazsa hata vermeden atlanan paketler içindir; kodun bu paketin yokluğunu ele alması gerekir.",
+        "Sürüm aralığı `^` (küçük ve yama güncellemelerine izin verir) ya da `~` (yalnızca yama) ile belirtilir; kesin sürümü lock dosyası tutar.",
+        "Hangi listede yer aldığına bakılmaksızın tüm bağımlılıklar lock dosyasına yazılır; bir paketi bir listeden diğerine taşımak lock dosyasını da değiştirir."
+      ],
+      "example": {
+        "lang": "bash",
+        "code": "npm install express\nnpm install -D typescript vitest\nnpm ci --omit=dev",
+        "note": "express çalışma zamanı paketidir ve dependencies'e yazılır; TypeScript ile Vitest devDependencies'e yazılır; son komut üretim kurulumunu yapar."
+      },
+      "interview": "dependencies ile devDependencies ayrımını, kurulumun neyi ve neden içerdiğini belirleyen bir sınır olarak anlatırdım. Uygulamanın çalışması için gereken paketler dependencies'te durur; test, lint ve derleme araçları devDependencies'e gider. Pratik faydası, üretim kurulumunu küçültmek ve gereksiz kodu sunucuya taşımamaktır. Dikkat edilmesi gereken hata, çalışma zamanında çağrılan bir paketi devDependencies'e koymaktır; imaj çalışmaz ve hata yalnızca üretimde çıkar. Kütüphane geliştirirken ise kullanıcının kendi sürümünü kullanması için peerDependencies'i tercih ederim.",
+      "questions": [
+        {
+          "q": "Bir paket devDependencies'te olduğu hâlde üretimde kullanılıyorsa ne olur?",
+          "a": "Üretim kurulumu devDependencies'i atladığı için paket bulunamaz ve uygulama 'Cannot find module' gibi bir hatayla açılmaz ya da ilk çağrıda çöker. Çözüm, paketi dependencies'e taşıyıp kurulumu yeniden yapmaktır. Hata yerel geliştirmede görünmez, çünkü orada her paket kuruludur."
+        },
+        {
+          "q": "peerDependencies ne zaman kullanılır?",
+          "a": "Bir kütüphane React gibi başka bir paketin belirli bir sürümüne ihtiyaç duyuyor ama o paketi kendisi getirmek istemiyorsa peerDependencies kullanılır. Kullanıcı aynı React'i kendi uygulamasında kurar ve iki kopya çakışmaz. npm 7'den itibaren peer bağımlılıklar otomatik kurulmaya çalışılır."
+        }
+      ],
+      "related": [
+        "npm-ve-package-json",
+        "package-json-scripts",
+        "semantik-versiyonlama",
+        "lock-dosyasi"
+      ],
+      "quiz": [
+        {
+          "q": "devDependencies neyi tutar?",
+          "options": [
+            "Üretimde çalışan uygulamanın paketlerini",
+            "Tarayıcıya gönderilen CSS dosyalarını",
+            "Yalnızca geliştirme sırasında gereken araçları (test, linter)",
+            "Git'e eklenmeyen node_modules klasörünün içeriğini ve kurulu sürüm bilgisini tutar"
+          ],
+          "answer": 2,
+          "why": "dependencies çalışma zamanına girer; devDependencies ise üretim kurulumunda atlanabilir."
+        },
+        {
+          "q": "npm install paket komutu paketi varsayılan olarak hangi alana yazar ve geliştirme aracı için hangi bayrak kullanılır?",
+          "options": [
+            "dependencies; geliştirme aracı için -D (--save-dev)",
+            "devDependencies; geliştirme aracı için --prod",
+            "scripts; geliştirme aracı için -D",
+            "dependencies; geliştirme aracı için --global"
+          ],
+          "answer": 0,
+          "why": "npm install varsayılan olarak dependencies'e yazar; -D ile devDependencies'e yazılır, --prod ise üretim kurulumu içindir."
+        },
+        {
+          "q": "Üretim sunucusunda kurulum yapılırken yalnızca çalışma zamanı paketleri kurulmak isteniyor. Hangi komut kullanılır?",
+          "options": [
+            "npm install --global",
+            "npm install -D ile tüm paketleri kurmak",
+            "npm ci --dev",
+            "npm ci --omit=dev"
+          ],
+          "answer": 3,
+          "why": "--omit=dev devDependencies'i atlar; böylece üretim ortamında test ve build araçları kurulmaz."
+        }
+      ]
+    },
+    {
+      "id": "source-map",
+      "term": "Source map",
+      "aka": [
+        "Kaynak haritası",
+        ".map dosyası"
+      ],
+      "level": "orta",
+      "card": "Source map, derlenmiş ve küçültülmüş kodun konumlarını orijinal kaynak dosyadaki karşılıklarına bağlayan dosyadır. Hata izlerini okunabilir hâle getirir.",
+      "analogy": "Çevrilmiş bir kitabın sayfa eşleme tablosu gibidir. Çeviri sayfasındaki bir cümleye bakınca, tabloyla orijinalde hangi cümle olduğunu bulursun.",
+      "explain": "Tarayıcıda çalışan kod, geliştirdiğin TypeScript ya da JSX'ten çok farklıdır: birleştirilmiş, küçültülmüş ve dönüştürülmüştür. Bir hata olduğunda izleme ekranı `app.js:1:48392` gibi okunmaz bir konum verir. Source map, bu konumu orijinal dosyadaki satır ve sütuna çevirir.\n\nSource map genellikle `app.js.map` adıyla üretilir ve derlenen dosyanın sonuna `//# sourceMappingURL=app.js.map` yorumu eklenir. Tarayıcının geliştirici araçları bu bağlantıyı takip eder; böylece orijinal kodu görebilir ve TypeScript dosyası üzerinde breakpoint koyabilirsin.\n\nÜretimde kaynak haritayı herkese açık sunmak, kodun okunabilir hâlini de paylaşmak demektir. Bu yüzden genellikle yalnızca hata izleme servisine (ör. Sentry) yüklenir ve tarayıcıya sunulmaz.",
+      "technical": [
+        "Dosya `version`, `sources`, `sourcesContent`, `names` ve `mappings` alanlarından oluşan bir JSON'dur.",
+        "`mappings` alanı VLQ ile kodlanmış bir dizidir; her segment üretilen satır ve sütunu kaynak dosyadaki satır ve sütunla eşler.",
+        "Geliştirici araçları bu eşlemeyi kullanır; orijinal TypeScript dosyasında kırılma noktası koymayı mümkün kılar.",
+        "`sourcesContent` orijinal kaynağı dosyanın içine gömer; bu dosya büyütür ve kaynak kodu dışarı taşır.",
+        "Hata izleme servisleri, stack trace'i source map ile çözer; bu yüzden yayınlanan her sürümün source map'i de saklanmalıdır.",
+        "Vite'ta `build.sourcemap` `true`, `false` ya da `'hidden'` alır; `hidden` dosyayı üretir ama derlenen koda referans eklemez.",
+        "Webpack'te `devtool` ayarı türü belirler: `eval-source-map` geliştirme için hızlıdır, `hidden-source-map` üretimde referansı gizler.",
+        "Normal kullanıcı için source map indirilmez; tarayıcı yalnızca geliştirici araçları açıldığında istek atar."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { defineConfig } from \"vite\";\n\nexport default defineConfig({\n  build: {\n    sourcemap: \"hidden\",\n  },\n});",
+        "note": "Üretim derlemesinde source map üretir ama derlenen dosyaya referans bırakmaz; dosya ayrıca hata izleme servisine yüklenebilir."
+      },
+      "interview": "Source map'i derlenmiş kodla kaynak kod arasındaki eşleme tablosu olarak anlatırdım. Küçültülmüş bir hatayı okunabilir hâle getirmenin yoludur ve geliştirici araçlarında TypeScript dosyası üzerinde breakpoint koymayı sağlar. mappings alanının VLQ ile kodlandığını bilmek, araçların eşlemeyi neden hızlı çözdüğünü açıklar. Üretimde ise kaynak kodu dışarı açmamak için hidden seçeneğiyle dosyayı üretip doğrudan hata izleme servisine yüklemeyi tercih ederim. Eksisi, dosyaların büyük olabilmesi ve yanlış yapılandırılırsa kaynak kodunu sızdırabilmesidir.",
+      "questions": [
+        {
+          "q": "Üretimde source map neden herkese açık sunulmamalı?",
+          "a": "Source map, orijinal kaynak kodunu (sourcesContent) ve yapıyı açığa çıkarabilir. Bu da iş mantığını ve olası güvenlik detaylarını herkese gösterir. Yaygın çözüm, map'i yalnızca hata izleme servisine yüklemek ve tarayıcıya sunmamaktır."
+        },
+        {
+          "q": "Source map kodun davranışını değiştirir mi?",
+          "a": "Hayır. Source map yalnızca konum eşlemesidir ve çalışan kodu değiştirmez. Tarayıcı, derlenmiş koddaki bir hatayı orijinal dosyadaki satıra çevirir. Doğru konum için map'in, derlemeyle birebir eşleşen sürümde olması gerekir."
+        }
+      ],
+      "related": [
+        "minification",
+        "webpack",
+        "transpiler-ve-babel",
+        "bundler"
+      ],
+      "quiz": [
+        {
+          "q": "Source map'in amacı nedir?",
+          "options": [
+            "Kodu tarayıcıda daha hızlı çalıştırmak",
+            "Derlenmiş kodun konumlarını orijinal kaynak karşılıklarına bağlamak",
+            "Bağımlılıkların sürümlerini lock dosyasına yazmak",
+            "Sürüm numarasını MAJOR, MINOR ve PATCH olarak ayırmak ve her sürümü etiketlemek"
+          ],
+          "answer": 1,
+          "why": "Source map hata izlerini ve hata ayıklamayı orijinal kaynağa çevirir; çalışma performansına değil geliştirmeye yardım eder."
+        },
+        {
+          "q": "Source map dosyasında mappings alanı neyi tutar?",
+          "options": [
+            "Kaynak dosyanın tam metnini sıkıştırılmış hâlde, dosya adı ve satır sonlarıyla birlikte",
+            "Projedeki tüm bağımlılıkların sürümlerini",
+            "Üretilen satır ve sütunları kaynaktakilerle eşleyen VLQ kodlu dizi",
+            "Tarayıcının desteklediği API'lerin listesini"
+          ],
+          "answer": 2,
+          "why": "mappings üretilen konumu kaynağa bağlar; kaynağın kendisi ise sourcesContent alanında tutulabilir."
+        },
+        {
+          "q": "Üretim hatasının yığın izi (stack trace) minify edilmiş dosyadaki bir satırı gösteriyor. Orijinal konumu bulmak için ne gerekir?",
+          "options": [
+            "Source map dosyası ile hata izini çözümlemek",
+            "Tarayıcının önbelleğini temizlemek",
+            "Bundle'ı npm'den yeniden indirmek",
+            "package.json'daki sürüm numarasını artırmak"
+          ],
+          "answer": 0,
+          "why": "Minify kodda iz okunamaz; source map ile hata izi orijinal kaynak satırına çevrilir."
+        }
+      ]
+    },
+    {
+      "id": "hot-module-replacement",
+      "term": "Hot Module Replacement",
+      "aka": [
+        "HMR",
+        "Sıcak modül değişimi"
+      ],
+      "level": "orta",
+      "card": "HMR, kod değiştiğinde yalnızca değişen modülü çalışan uygulamaya yerleştirir. Sayfa tamamen yenilenmediği için uygulamanın durumu büyük ölçüde korunur.",
+      "analogy": "Bir oyunda ilerlerken yalnızca bir karakterin kostümünü değiştirmek gibidir. Oyun kaydın silinmez, değişen yalnızca görünümdür.",
+      "explain": "Geliştirme sırasında her küçük değişiklikte sayfanın baştan yüklenmesi hem yavaştır hem de sinir bozucudur. Bir form doldurmuş ya da bir modalın içindeysen her şey sıfırlanır. HMR, değişen modülü çalışan sayfaya yerleştirerek bu kaybı önler.\n\nYapı, modüllere bir kabul (accept) noktası tanımlamaya dayanır. Değişen modülü kabul eden en yakın modül yeniden çalıştırılır. Hiçbiri kabul etmezse değişiklik üst modüllere yükselir ve sonunda tam yenileme yapılır. React'te Fast Refresh bu mekanizmayı bileşen state'ini koruyacak şekilde kullanır.\n\nHMR yalnızca geliştirme ortamında çalışır. Modül seviyesinde yan etkisi olan kodda (ör. global değişken ya da zamanlayıcı) eski kod kalabilir; bu durumda temizlik yapılmazsa bazen sayfayı yenilemek gerekir.",
+      "technical": [
+        "Vite, tarayıcının native ESM desteğini kullanır; değişen modül tek bir istekle yeniden çekilir, paketleme yapılmaz.",
+        "Vite'ta `import.meta.hot`, webpack'te `module.hot` HMR API'sini sunar; yalnızca geliştirme ortamında tanımlıdır.",
+        "`accept` bir modülün güncellemeyi kabul ettiğini belirtir; kabul yoksa değişiklik bağımlı olan modüle yükselir.",
+        "Değişiklik kök modüle kadar kabul edilmezse sayfa tamamen yenilenir; bu bir HMR sınırının olmadığını gösterir.",
+        "Modül dışında tutulan state (React state'i, store) yenilemede korunur; modül seviyesindeki değişkenler ise yeniden başlatılır.",
+        "`import.meta.hot.dispose` ile modül yerine konmadan önce zamanlayıcı, listener ya da bağlantı kapatılır; bu yapılmazsa her güncellemede kopyalar birikir.",
+        "Fast Refresh, React bileşen fonksiyonunu değiştirirken hook state'ini korur; hook kurallarına uymayan kodda tam yenileme yapılabilir.",
+        "HMR, sunucuyla WebSocket üzerinden konuşur; ağ ya da proxy ayarları bu bağlantıyı keserse güncellemeler gelmez ya da sayfa sürekli yenilenir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// src/zamanlayici.js\nconst id = setInterval(() => console.log(\"tik\"), 1000);\n\nif (import.meta.hot) {\n  import.meta.hot.dispose(() => {\n    clearInterval(id);\n  });\n  import.meta.hot.accept();\n}",
+        "note": "Modül her güncellendiğinde eski zamanlayıcı dispose ile temizlenir; yeni modül kendi zamanlayıcısını başlatır."
+      },
+      "interview": "HMR'ı, çalışan uygulamaya yalnızca değişen modülü yerleştiren mekanizma olarak anlatırdım. Asıl değeri, form ve arayüz durumunun geliştirme sırasında korunması ve geri bildirimin saniyeler içinde gelmesidir. Vite'ta tarayıcının native ESM yeteneği kullanıldığı için değişiklik tek bir modül isteğiyle güncellenir. Kabul sınırının nasıl çalıştığını da açıklarım: değişen modül ve üst modülleri kabul etmezse sayfa yenilenir. Sınırı ise yan etkili kodun ve modül seviyesindeki state'in temizlenmesini gerektirmesidir. Bu yüzden dispose ile zamanlayıcıları ve listener'ları temizlemeyi bir alışkanlık hâline getiririm.",
+      "questions": [
+        {
+          "q": "HMR ile sayfa yenilemenin farkı nedir?",
+          "a": "Sayfa yenilemede tarayıcı belgeyi baştan yükler ve JavaScript durumunun tamamı sıfırlanır. HMR'da yalnızca değişen modül yeniden yüklenir ve sayfadaki state korunabilir. HMR yanlış kurulduğunda ise sonuç yenilemeyle aynı olur; bu yüzden kabul sınırının doğru yerde olması önemlidir."
+        },
+        {
+          "q": "dispose ne işe yarar?",
+          "a": "Modül güncellenmeden önce çalışan temizlik fonksiyonudur. Zamanlayıcıları, event listener'ları ya da WebSocket bağlantılarını kapatır. Yapılmazsa her güncellemede yeni bir zamanlayıcı eklenir ve eskileri çalışmaya devam eder; bu da bellek ve davranış sorunlarına yol açar."
+        }
+      ],
+      "related": [
+        "vite",
+        "bundler",
+        "usestate-hook-u",
+        "error-boundary"
+      ],
+      "quiz": [
+        {
+          "q": "Hot Module Replacement (HMR) nedir?",
+          "options": [
+            "Her değişiklikte sayfayı baştan yükleyen özellik",
+            "Üretim derlemesinde kodu küçülten bir adım",
+            "Modülleri tarayıcı önbelleğine kalıcı olarak kaydeden ve her açılışta sunucuya sormadan yükleyen mekanizma",
+            "Kod değişince yalnızca modülü çalışan sayfaya yerleştirip durumu korumak"
+          ],
+          "answer": 3,
+          "why": "HMR sayfayı yenilemeden yalnızca modülü günceller; tam yenileme (live reload) ise uygulamanın durumunu sıfırlar."
+        },
+        {
+          "q": "import.meta.hot.accept ne işe yarar?",
+          "options": [
+            "Modülü üretim derlemesine zorunlu olarak ekler ve tarayıcıya her seferinde yeniden indirir",
+            "Modülün kendi güncellemesini kabul ettiğini belirtir, yoksa değişiklik yukarı yükselir",
+            "Modülün yalnızca ilk yüklemesinde çalışmasını sağlar ve sonraki güncellemeleri tamamen yok sayar",
+            "Modülü npm paketi olarak yayınlar"
+          ],
+          "answer": 1,
+          "why": "accept ile modül kendini güncelleyebilir; kabul yoksa değişiklik zincirde yukarı çıkar ve gerekirse sayfa yenilenir."
+        },
+        {
+          "q": "HMR bir projede üretim ortamında hiç çalışmıyor. En olası neden hangisi?",
+          "options": [
+            "HMR yalnızca Node.js sunucu kodunda çalışır, tarayıcı tarafındaki modül değişikliklerine hiç uygulanmaz",
+            "HMR yalnızca CSS dosyalarını kapsar, JavaScript'e uygulanmaz",
+            "HMR API'si yalnızca geliştirme ortamında tanımlıdır; üretim paketi sabittir",
+            "HMR yalnızca her Git commit'inden sonra tetiklenir"
+          ],
+          "answer": 2,
+          "why": "HMR API'leri yalnızca geliştirme sunucusunda tanımlıdır; üretim derlemesi sabit paket olarak sunulur."
+        }
+      ]
+    },
+    {
+      "id": "polyfill",
+      "term": "Polyfill",
+      "aka": [
+        "Dolgu kodu",
+        "Shim"
+      ],
+      "level": "orta",
+      "card": "Polyfill, eski bir tarayıcıda bulunmayan bir API'nin (ör. fetch, Promise) işlevini JavaScript ile sağlayan kod parçasıdır. Sözdizimini çevirmez, yalnızca eksik API'yi tamamlar.",
+      "analogy": "Eski bir kapıya sonradan takılan adaptör gibidir. Kapının kendisi değişmez, ama yeni tip bir fişi takabilirsin.",
+      "explain": "Tarayıcılar yeni API'leri zamanla ekler, ama kullanıcıların hepsi aynı tarayıcıyı kullanmaz. `fetch`, `Promise` ya da `Array.prototype.includes` gibi bir özellik eski bir tarayıcıda yoksa kod orada hata verir. Polyfill, bu özelliği JavaScript ile yeniden yazar ve yoksa tanımlar.\n\nÖnemli bir ayrım var: polyfill yalnızca **API'leri** tamamlar. `class`, `async/await` ya da optional chaining gibi **sözdizimi** eski tarayıcıda ayrıştırılamaz; bunlar bir derleyici (transpiler) ile dönüştürülür. Babel ve SWC gibi araçlar hem sözdizimini çevirir hem de gerekli polyfill'leri ekleyebilir.\n\nPolyfill her zaman bedava değildir: paket boyutunu büyütür ve global nesneleri değiştirir. Hedef tarayıcıları `browserslist` ile belirleyip yalnızca gerekenleri eklemek bu maliyeti düşürür.",
+      "technical": [
+        "Feature detection ile önce özelliğin var olup olmadığına bakılır (`if (!(\"fetch\" in window))`); yoksa polyfill yüklenir.",
+        "`core-js` en yaygın polyfill kütüphanesidir; ECMAScript özelliklerini modüler parçalar hâlinde sunar.",
+        "Babel'in `useBuiltIns: \"usage\"` seçeneği kodda kullanılan API'lere göre polyfill ekler; `\"entry\"` ise bir kez import edilen tüm paketi getirir.",
+        "Hedef tarayıcılar `browserslist` ile tanımlanır (ör. `>0.5%, not dead`); hedef eski oldukça eklenen polyfill sayısı artar.",
+        "Polyfill'ler global nesneleri (ör. `Array.prototype`) değiştirir; bu yüzden bir kütüphanenin kendi polyfill'ini yüklemesi uygulamayla çakışabilir.",
+        "Polyfill'ler bundle boyutunu ve ayrıştırma süresini artırır; büyük paketten yalnızca gereken modülü import etmek daha hafiftir.",
+        "Güvenlik: üçüncü taraf bir CDN'den polyfill çekmek, o alan adı ele geçirilirse kötü amaçlı kod çalıştırabilir. polyfill.io'nun 2024'te bu nedenle sorun yaşaması bilinen bir örnektir.",
+        "Modern tarayıcılar için polyfill çoğu zaman gerekmez; önce hedef tarayıcı kararı verilmelidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Tarayıcıda fetch yoksa dolgu paketini yükle\nif (!(\"fetch\" in window)) {\n  await import(\"whatwg-fetch\");\n}\n\nconst yanit = await fetch(\"/api/durum\");\nconsole.log(yanit.status);",
+        "note": "Özellik tespiti yapıp dolguyu yalnızca gerektiğinde dinamik olarak yükleyen örnek."
+      },
+      "interview": "Polyfill'i, eski tarayıcılarda eksik bir API'yi JavaScript ile tamamlayan kod olarak anlatırdım. Önce sözdizimi ile API'yi ayırırdım: sözdizimi polyfill ile düzeltilmez, Babel gibi bir derleyici gerekir. Hedef tarayıcıları browserslist ile belirleyip core-js'i useBuiltIns: usage ile kullanmak, yalnızca gereken dolguları eklemenin pratik yoludur. Artısı, eski ortamlarda da uygulamanın çalışması; eksisi ise bundle boyutunun artması ve global nesneleri değiştirmesidir. Üçüncü taraf CDN'den polyfill çekmeyi polyfill.io olayından sonra güvenlik riski olarak görürüm; paketi kendi bundle'ıma koymayı tercih ederim.",
+      "questions": [
+        {
+          "q": "Polyfill ile transpiler arasındaki fark nedir?",
+          "a": "Polyfill, eksik bir API'nin işlevini çalışma zamanında sağlar. Transpiler ise yeni sözdizimini (ör. optional chaining) eski sözdizimine çevirir. Sözdizimi polyfill ile çözülemez; bu yüzden ikisi genelde birlikte kullanılır."
+        },
+        {
+          "q": "Polyfill'i koşulsuz yüklemek neden kötü bir fikirdir?",
+          "a": "Modern tarayıcılar özelliği zaten sağladığı için gereksiz kod indirilir ve sayfa yavaşlar. Koşullu yükleme ve hedef tarayıcı tanımı, yalnızca gerçekten gereken dolguların paketlenmesini sağlar. Ayrıca global nesneleri değiştirdiği için gereksiz dolgu çakışma riskini de artırır."
+        }
+      ],
+      "related": [
+        "transpiler-ve-babel",
+        "bundler",
+        "tree-shaking",
+        "cdn-ve-edge-onbellek"
+      ],
+      "quiz": [
+        {
+          "q": "Polyfill nedir?",
+          "options": [
+            "Eski tarayıcıda eksik bir API'nin işlevini JavaScript ile sağlayan koddur",
+            "Modern sözdizimini eski sözdizimine çeviren derleyicidir ve genellikle yalnızca build aşamasında çalışır",
+            "Kodun boşluklarını ve yorumlarını silen küçültme aracıdır",
+            "Tarayıcıya yeni CSS özellikleri ekleyen bir eklentidir"
+          ],
+          "answer": 0,
+          "why": "Polyfill eksik API'yi tamamlar; sözdizimi çevirisi ise transpiler (Babel) işidir."
+        },
+        {
+          "q": "Babel'de useBuiltIns: \"usage\" ile \"entry\" arasındaki fark nedir?",
+          "options": [
+            "usage yalnızca CSS polyfill'lerini, entry ise yalnızca JavaScript polyfill'lerini ekler ve çıktıyı ayrıca sınırlar",
+            "usage üretimde, entry geliştirmede çalışır",
+            "İkisi aynı işi yapar, yalnızca adları farklıdır",
+            "usage kodda kullanılan API'lere göre polyfill ekler; entry tüm paketi getirir"
+          ],
+          "answer": 3,
+          "why": "usage gereksiz polyfill'leri azaltır; entry tüm core-js paketini getirdiği için daha büyük çıktı üretir."
+        },
+        {
+          "q": "Projede fetch kullanılıyor ve eski tarayıcılarda çalışmıyor. Ayrıca ?. sözdizimi bazı tarayıcılarda hata veriyor. Hangisi doğru?",
+          "options": [
+            "İkisi de yalnızca polyfill ile çözülür",
+            "fetch için polyfill, ?. için Babel dönüşümü gerekir",
+            "İkisi de yalnızca minify ile çözülür",
+            "İkisi de yalnızca tarayıcı güncellemesiyle çözülür"
+          ],
+          "answer": 1,
+          "why": "Eksik API polyfill ile, sözdizimi farkı ise transpiler ile çözülür; ikisi birbirinin yerine geçmez."
+        }
+      ]
+    },
+    {
+      "id": "minification",
+      "term": "Minification",
+      "aka": [
+        "Küçültme",
+        "Minify"
+      ],
+      "level": "orta",
+      "card": "Minification, kodun davranışını değiştirmeden boşluk, yorum ve yerel değişken adlarını kaldırarak dosya boyutunu küçültme işlemidir. Üretim derlemesinin standart adımıdır.",
+      "analogy": "Bir mektubu yazarken gereksiz boşlukları, süslemeleri ve tekrarları atıp yalnızca mesajı bırakmak gibidir. Okunuşu zorlaşır ama anlamı değişmez.",
+      "explain": "Geliştirirken kodu okunabilir yazarsın: anlamlı isimler, girintiler ve yorumlar kullanılır. Tarayıcı ise bunların hiçbirine ihtiyaç duymaz; her byte indirme süresine eklenir. Minification, çalışma sonucunu değiştirmeden bu fazlalığı atar.\n\nYaygın adımlar şunlardır: boşluk ve yorumları silmek, yerel değişken adlarını kısaltmak, kullanılmayan kodu çıkarmak (dead code elimination) ve sabit ifadeleri önceden hesaplamak. Bu işi Terser, esbuild ve SWC gibi araçlar yapar.\n\nMinification tek başına yeterli değildir. Dosya boyutu ayrıca gzip ya da Brotli ile sıkıştırılarak azalır. Küçültülmüş kodun hata ayıklaması da zorlaşır; bu yüzden source map ile birlikte kullanılır.",
+      "technical": [
+        "Minifier kodu bir AST (soyut sözdizimi ağacı) üzerinde işler: ağaca ayrılır, dönüştürülür ve yeniden metne yazılır.",
+        "Yerel değişken adları kısaltılır; global adlar, dışarı açılan (export) isimler ve obje özellik adları genelde değiştirilmez, çünkü davranış bozulur.",
+        "`process.env.NODE_ENV` gibi ifadeler derleme anında sabite çevrilir ve ulaşılamayan dallar kaldırılır.",
+        "Fonksiyon adına bağlı kod (`fn.name`) ya da ad üzerinden yapılan reflection küçültmeyle bozulabilir; Terser'da `keep_fnames` gibi seçenekler bu nedenle vardır.",
+        "Gzip ve Brotli sıkıştırması küçültmenin üstüne ek kazanç sağlar; küçültme kaynağı, sıkıştırma aktarımı küçültür.",
+        "Küçültülmüş kod tek satırda olur ve hata satır numaraları anlamsızlaşır; bu yüzden üretimde source map şarttır.",
+        "Vite'ın üretim derlemesinde minify varsayılan olarak açıktır; geliştirme sunucusunda kapalıdır.",
+        "Küçültmenin sonucu boyut analiziyle ölçülmelidir; ne kadar kazanıldığı tahmin edilmez, ölçülür."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "function toplamFiyat(u){let t=0;for(const r of u)t+=r.fiyat;return t}\nconsole.log(toplamFiyat([{fiyat:10},{fiyat:5}])); // 15",
+        "note": "Anlamlı adlar kısaltılmış, boşluklar silinmiştir; dışarıdan çağrılan fonksiyon adı ve fiyat özelliği korunmuştur."
+      },
+      "interview": "Minification'ı, dosyanın davranışını değiştirmeden fazlalığını atma işlemi olarak anlatırdım. Yerel değişken adlarını kısaltır, boşlukları ve kullanılmayan kodu silerim; ama dışarı açılan adlar ve obje özellikleri korunur, yoksa uygulama kırılır. Sonucu gzip ya da Brotli ile birlikte düşünmek gerekir, çünkü ikisi farklı katmanlarda çalışır. Artısı indirme ve ayrıştırma süresinin kısalması, eksisi ise hata ayıklamanın zorlaşmasıdır. Bu yüzden üretimde küçültmeyi açık tutup source map'i ayrı bir servise yüklerim. keep_fnames gibi seçeneklerin neden var olduğunu bilmek de fonksiyon adına bağlı kodda işe yarar.",
+      "questions": [
+        {
+          "q": "Minification ile gzip arasındaki fark nedir?",
+          "a": "Minification kaynak dosyanın kendisini küçültür. Gzip ya da Brotli ise dosyayı ağ üzerinden sıkıştırılmış olarak aktarır ve tarayıcı açar. İkisi birbirinin yerine geçmez; genelde birlikte kullanılır ve kazançları toplanır."
+        },
+        {
+          "q": "Küçültme neden bazen uygulamayı bozar?",
+          "a": "Küçültücü, kodun dışarıdan ulaşılan adlarını bilemez. Obje özelliklerini ya da `fn.name` gibi çalışma zamanı adlarına bağlı kodu değiştirirse davranış bozulur. Çözüm, bu adları korumak (ör. keep_fnames) ya da dış API'yi değişmeyen adlarla tutmaktır."
+        }
+      ],
+      "related": [
+        "tree-shaking",
+        "source-map",
+        "bundler",
+        "gzip-ve-brotli"
+      ],
+      "quiz": [
+        {
+          "q": "Minification nedir?",
+          "options": [
+            "Kodu okunabilir biçimde yeniden girintilemek",
+            "Kodu eski tarayıcılar için başka bir sözdizimine çevirmek ve hedef sürüme göre paketleri ayırmak",
+            "Davranışı değiştirmeden boşluk, yorum ve yerel adları kaldırarak küçültmek",
+            "Kullanılmayan npm paketlerini projeden silmek"
+          ],
+          "answer": 2,
+          "why": "Minify boyutu küçültür; kullanılmayan kodu tree shaking çıkarır, sözdizimini ise transpiler çevirir."
+        },
+        {
+          "q": "Minifier yerel değişken adlarını kısaltırken neden dışa açılan (export) adları değiştirmez?",
+          "options": [
+            "Dışarıdan kullanıldıkları için değişirse çağıran kod kırılır",
+            "Export adları zaten en kısa biçimde olduğu için",
+            "Minifier export'ları yorum satırına çevirdiği ve bu yüzden dışa açılan adlar değişmediği için",
+            "Export adları sürüm numarasına bağlı olduğu için"
+          ],
+          "answer": 0,
+          "why": "Yerel değişkenler yalnızca kendi kapsamında kullanılır; export adları dışarıdan okunur, değiştirilirse davranış bozulur."
+        },
+        {
+          "q": "Üretim bundle'ında process.env.NODE_ENV kontrollerine bağlı geliştirme dalları hâlâ paketin içinde. Bu dalları hangi süreç temizler?",
+          "options": [
+            "Tarayıcının çalışma sırasında dalları yorumlaması, her iki dalı da yükleyip sonra atlaması",
+            "Geliştirme sunucusunun her istekte dalları silmesi",
+            "Git'in dalları commit geçmişinden ayıklaması",
+            "Derleme anında değerin sabite çevrilip ulaşılamayan dalların kaldırılması"
+          ],
+          "answer": 3,
+          "why": "Derleyici NODE_ENV değerini derleme anında sabitler; ulaşılamayan dal minify ve dead-code elimination ile çıkar."
+        }
+      ]
+    },
+    {
+      "id": "bundle-boyutu-analizi",
+      "term": "Bundle boyutu analizi",
+      "aka": [
+        "Bundle analizi",
+        "Bundle analyzer"
+      ],
+      "level": "orta",
+      "card": "Bundle analizi, üretilen JavaScript paketinde hangi kütüphane ve modüllerin ne kadar yer kapladığını ölçmek ve gereksiz ya da çift kopya bağımlılıkları bulmaktır.",
+      "analogy": "Bavulu toplamadan önce içindekileri tartmak gibidir. Hangi eşyanın ağır olduğunu görmeden bavulu hafifletemezsin.",
+      "explain": "Bir uygulamanın yavaşlamasının sebebi çoğu zaman kendi kodunda değil, eklenen bir kütüphanededir. Bundle analizi bu sebebi görünür kılar: çıktı paketinin hangi parçasının kaç kilobayt tuttuğunu ağaç ya da treemap olarak gösterir.\n\nİki ölçüt önemlidir. Parsed size, bundle'ın küçültülmüş ama sıkıştırılmamış boyutudur ve tarayıcının işlemesi gereken veriyi gösterir. Gzip veya Brotli boyutu ise ağdan gerçekten indirilen miktardır. Bir paket indirme açısından küçük, ayrıştırma açısından büyük olabilir.\n\nAnalizde genellikle şu sorunlar çıkar: bir kütüphanenin tamamının yalnızca bir fonksiyon için içe aktarılması, aynı paketin iki sürümünün bundle'a girmesi ya da yalnızca bir yerde kullanılan büyük bir veri dosyası. Bunları düzeltmek çoğu zaman en kolay kazançtır.",
+      "technical": [
+        "source-map-explorer gibi araçlar source map gerektirir; rollup-plugin-visualizer ve webpack-bundle-analyzer ise bundle yapısını doğrudan okur.",
+        "Vite'ta `rollup-plugin-visualizer` eklentisi build sonunda etkileşimli bir HTML raporu üretir.",
+        "Tree shaking'in çalışıp çalışmadığı rapordan görülür; kullanılmayan export'lar hâlâ paketteyse içe aktarma biçimi ya da package.json'daki `sideEffects` alanı kontrol edilmelidir.",
+        "Aynı paketin birden çok sürümü raporda çift görünür; `npm ls <paket>` hangi bağımlılığın hangi sürümü çektiğini gösterir.",
+        "Büyük kütüphanelerde tam import yerine modüler import ya da `-es` sürümü (ör. `lodash-es`) kullanmak boyutu belirgin biçimde düşürür.",
+        "Locale dosyaları ve `moment` gibi büyük paketler sık görülen sebeplerdir; gerekli dil dosyalarını sınırlamak ya da daha hafif bir alternatif kullanmak gerekir.",
+        "`size-limit` gibi araçlarla CI'a boyut bütçesi eklenebilir; bütçe aşılırsa build başarısız sayılır.",
+        "Her sürümün boyutunu kaydetmek, hangi değişikliğin paketi büyüttüğünü bulmayı kolaylaştırır."
+      ],
+      "example": {
+        "lang": "bash",
+        "code": "npx source-map-explorer dist/assets/*.js",
+        "note": "Build sonrası source map'li JavaScript dosyalarını analiz edip her modülün kaç bayt tuttuğunu listeler."
+      },
+      "interview": "Bundle analizini, üretilen paketin neden büyüdüğünü ölçme işi olarak anlatırdım. Önce parsed ve gzip boyutunu ayırır, sonra treemap raporundaki en büyük parçalara bakarım. Tipik sorunlar tam kütüphane importu, aynı paketin iki sürümü ve gereksiz locale dosyalarıdır. Tree shaking'in gerçekten çalıştığını da bu raporla doğrularım. Eksisi, analizin yalnızca mevcut durumu göstermesidir; bu yüzden size-limit gibi bir boyut bütçesini CI'a eklemek gerekir. Bunu bir kez kurup her PR'da kontrol etmek, boyutun sessizce büyümesini önler.",
+      "questions": [
+        {
+          "q": "Parsed size ile gzip boyutu arasındaki fark nedir?",
+          "a": "Parsed size, küçültülmüş ama sıkıştırılmamış dosyanın boyutudur ve tarayıcının işlemesi gereken veriyi gösterir. Gzip ya da Brotli boyutu ise sunucudan gerçekten indirilen miktardır. Ağ maliyeti için gzip boyutuna, çalıştırma maliyeti için parsed size'a bakılır."
+        },
+        {
+          "q": "Bundle'da aynı kütüphanenin iki sürümü varsa nasıl bulunur?",
+          "a": "Analiz raporunda aynı paket adı iki kez görünür. Kaynağı bulmak için `npm ls <paket>` kullanılır; bu komut hangi bağımlılığın hangi sürümü çektiğini gösterir. Genellikle bağımlılıkları güncelleyerek ya da package.json'daki `overrides` alanıyla tek sürüme indirerek çözülür."
+        }
+      ],
+      "related": [
+        "tree-shaking",
+        "code-splitting",
+        "minification",
+        "gzip-ve-brotli"
+      ],
+      "quiz": [
+        {
+          "q": "Bundle boyutu analizi neyi ölçer?",
+          "options": [
+            "Projedeki toplam satır sayısını, yorum oranını ve dosya adlarının uzunluğunu",
+            "Paketteki modüllerin ne kadar yer kapladığını ve çift kopyaları",
+            "Her geliştiricinin yaptığı commit sayısını",
+            "Tarayıcının sunucudaki ilk açılış süresini"
+          ],
+          "answer": 1,
+          "why": "Analiz hangi paketin büyük olduğunu gösterir; satır sayısı ve commit sayısı bu ölçümün konusu değildir."
+        },
+        {
+          "q": "Vite projesinde build sonunda etkileşimli bir bundle raporu üretmek için hangi eklenti kullanılır?",
+          "options": [
+            "vitest",
+            "eslint-plugin-react",
+            "rollup-plugin-visualizer",
+            "prettier-plugin-tailwind"
+          ],
+          "answer": 2,
+          "why": "rollup-plugin-visualizer build sonunda etkileşimli HTML raporu üretir; diğerleri test, linter ve biçimlendirici eklentileridir."
+        },
+        {
+          "q": "Bundle raporu, kullanılmayan bir kütüphanenin tümünün pakette kaldığını gösteriyor. En olası neden hangisi?",
+          "options": [
+            "İçe aktarma biçimi ya da sideEffects yüzünden budanamaması",
+            "Kütüphanenin Node.js sürümünün eski olması ve bu yüzden paketin çalışma zamanında yüklenmesi",
+            "Projede ESLint'in açık olması",
+            "Kaynak dosyanın UTF-8 kodlanmış olması"
+          ],
+          "answer": 0,
+          "why": "Tree shaking budayamazsa kullanılmayan export'lar pakette kalır; içe aktarma biçimi ve sideEffects bunu doğrudan etkiler."
+        }
+      ]
+    },
+    {
+      "id": "turborepo-ve-nx",
+      "term": "Turborepo ve Nx",
+      "aka": [
+        "Monorepo görev yürütücüleri"
+      ],
+      "level": "ileri",
+      "card": "Turborepo ve Nx, monorepo'daki görevleri (build, test, lint) bağımlılık sırasına göre çalıştıran ve sonuçlarını önbelleğe alan araçlardır. Değişmeyen paketi yeniden derlemez.",
+      "analogy": "Büyük bir inşaatta işleri koordine eden şantiye şefi gibidir. Hangi işin önce bitmesi gerektiğini bilir ve daha önce tamamlanmış, değişmemiş bir duvarı yeniden örmez.",
+      "explain": "Monorepo'da on paket varsa her değişiklikte hepsini derlemek ve test etmek gereksiz zaman harcar. Turborepo ve Nx, hangi paketin değiştiğini ve hangi paketlerin ona bağlı olduğunu bilir. Yalnızca etkilenen görevleri çalıştırır.\n\nİkisi de her görevin girdilerini (kaynak dosyalar, bağımlılıklar, ortam değişkenleri) bir hash ile işaretler. Aynı hash daha önce üretildiyse çıktı önbellekten geri yüklenir ve görev tekrar çalışmaz. Paylaşılan uzak önbellek (remote cache) ile bu kazanç CI ve geliştirici makinelerine de yayılır.\n\nTurborepo daha sade bir yapılandırmayla çalışır; Nx ise proje grafiği, generator'lar ve `affected` komutuyla daha geniş bir araç seti sunar. Seçim, projenin büyüklüğüne ve ekibin ihtiyacına göre yapılır.",
+      "technical": [
+        "Turborepo yapılandırması `turbo.json` dosyasındadır; Turborepo 2.x'te `pipeline` alanının yerini `tasks` almıştır.",
+        "`dependsOn: [\"^build\"]` içindeki `^`, bağımlı olunan paketlerin aynı görevini önce çalıştırır; `build` ise yalnızca kendi paketinin görevidir.",
+        "`outputs` alanı önbelleğe alınacak ve geri yüklenecek dosyaları belirtir; tanımlanmazsa çıktı önbelleğe alınmaz.",
+        "Nx'te proje bağımlılık grafiği kaynak koddaki import'lardan otomatik çıkarılır ve `nx graph` ile görselleştirilir.",
+        "`nx affected -t build` gibi komutlar, git farkına göre değişen projeleri ve onlara bağlı projeleri hedefler.",
+        "Önbellek anahtarı girdilerin hash'idir; ortam değişkeni gibi bir girdi tanımlanmazsa değişiklik olsa da eski çıktı geri yüklenebilir.",
+        "İlk çalıştırma (soğuk önbellek) tam süre sürer; kazanç sonraki çalıştırmalarda ve uzak önbellek paylaşıldığında ortaya çıkar.",
+        "Her iki araç da npm, pnpm ya da Yarn workspaces üzerinde çalışır; paket yöneticisinin yerini almaz, görev yürütmeyi düzenler."
+      ],
+      "example": {
+        "lang": "json",
+        "code": "{\n  \"$schema\": \"https://turbo.build/schema.json\",\n  \"tasks\": {\n    \"build\": {\n      \"dependsOn\": [\"^build\"],\n      \"outputs\": [\"dist/**\"]\n    },\n    \"test\": {\n      \"dependsOn\": [\"build\"]\n    }\n  }\n}",
+        "note": "Her paketin build çıktısını önbelleğe alan ve testlerden önce bağımlı paketlerin build'ini bekleyen minimal turbo.json."
+      },
+      "interview": "Turborepo ve Nx'i, monorepo'daki görevleri bağımlılık sırasına göre çalıştıran ve sonuçları önbelleğe alan araçlar olarak anlatırdım. Asıl kazançları, değişmeyen paketlerin derlemesini atlamalarıdır; girdilerin hash'i aynıysa çıktı önbellekten gelir. Uzak önbellek paylaşıldığında bu kazanç CI'da da geçerli olur. dependsOn içindeki ^build ifadesinin bağımlı paketleri önce derlediğini de açıklarım. Eksisi, girdi tanımlarını yanlış yaparsam önbelleğin yanlış sonuç verebilmesi ve yapılandırmanın öğrenme eğrisidir. Bu yüzden önbellek anahtarına giren ortam değişkenlerini açıkça tanımlamayı önemserim.",
+      "questions": [
+        {
+          "q": "`^build` ifadesi ne anlama gelir?",
+          "a": "Görev tanımındaki `^` işareti, bağımlı olunan paketlerin aynı görevini (burada build) önce çalıştırır. Örneğin ui paketi core paketine bağlıysa, ui'nin build'i core'un build'i bittikten sonra başlar. Böylece bağımlılıklar her zaman güncel çıktıyla derlenir."
+        },
+        {
+          "q": "Önbellek ne zaman yanlış sonuç verir?",
+          "a": "Bir görevin çıktısını etkileyen bir girdi (ortam değişkeni, dış dosya) önbellek anahtarına girmediyse, değişiklik olsa da eski çıktı geri yüklenir. Çözüm, bu girdileri `env` ya da `inputs` ile tanımlamaktır. Şüphe varsa `--force` ile önbelleksiz çalıştırmak teşhis için işe yarar."
+        }
+      ],
+      "related": [
+        "monorepo-ve-workspaces",
+        "package-json-scripts",
+        "pnpm-ve-yarn",
+        "cache-invalidation"
+      ],
+      "quiz": [
+        {
+          "q": "Turborepo ve Nx'in temel işi nedir?",
+          "options": [
+            "Monorepo'daki paketleri npm'e yayınlamak",
+            "Tüm paketler için tek bir tarayıcı dev sunucusu başlatmak ve her paketin HMR ayarını ayrı tutmak",
+            "Her pakete ayrı bir Git deposu açmak",
+            "Monorepo'daki görevleri bağımlılık sırasına göre çalıştırıp önbelleğe almak"
+          ],
+          "answer": 3,
+          "why": "Bu araçlar değişmeyen paketi yeniden derlemez; yayınlama, dev sunucusu ve Git yapısı bunların işi değildir."
+        },
+        {
+          "q": "turbo.json içinde \"dependsOn\": [\"^build\"] ne anlama gelir?",
+          "options": [
+            "Yalnızca kendi paketinin build'i çalışır, bağımlılıklar yok sayılır",
+            "Bağımlı olunan paketlerin build görevi önce, kendi build'i sonra çalışır",
+            "Build görevi, tüm paketlerin test görevinden sonra çalışır",
+            "Build çıktısı npm'e otomatik olarak yayınlanır"
+          ],
+          "answer": 1,
+          "why": "^ öneki bağımlılıkları kapsar; öneksiz \"build\" yalnızca kendi paketinin görevidir."
+        },
+        {
+          "q": "Bir paketin kaynak dosyaları değişmeden CI yeniden çalıştırılıyor. outputs alanı tanımlı bir build görevi ne yapar?",
+          "options": [
+            "Her seferinde sıfırdan derler ve önbelleği yok sayar, böylece çıktı her zaman taze olur",
+            "Görevi atlar ve mevcut çıktıyı siler",
+            "Çıktıyı önbellekten geri yükler ve görevi yeniden çalıştırmaz",
+            "Çıktıyı npm'e yayınlar ve sonlandırır"
+          ],
+          "answer": 2,
+          "why": "outputs ile tanımlanan dosyalar önbelleğe alınır ve girdiler değişmediyse geri yüklenir; outputs tanımlı değilse çıktı önbelleğe alınmaz."
+        }
+      ]
+    }
+  ]
+}

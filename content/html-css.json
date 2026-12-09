@@ -1,0 +1,2111 @@
+{
+  "category": "html-css",
+  "title": "HTML ve CSS",
+  "terms": [
+    {
+      "id": "html",
+      "term": "HTML",
+      "aka": [
+        "HyperText Markup Language"
+      ],
+      "level": "temel",
+      "card": "HTML (HyperText Markup Language), bir web sayfasının içeriğini ve yapısını etiketlerle tanımlayan işaretleme dilidir. Görünümünden değil, anlamından sorumludur.",
+      "analogy": "HTML bir evin iskeleti gibidir: duvarların, odaların ve kapıların yerini belirler. Boyasını ve mobilyasını ise CSS belirler.",
+      "explain": "Bir web sayfasını tarayıcıya tarif etmenin yolu HTML'dir. Sayfadaki her parçayı bir etiketle işaretlersin: başlık için h1, paragraf için p, bağlantı için a, görsel için img. Tarayıcı bu etiketleri okuyup ekrana ne koyacağını bilir.\n\nHTML'in asıl gücü, her öğenin ne olduğunu söylemesidir. Bir metnin başlık mı, liste mi, yoksa alıntı mı olduğu etiketten anlaşılır. Bu sayede hem tarayıcı, hem arama motorları, hem de ekran okuyucu kullanan biri sayfayı doğru anlar.\n\nDikkat edilmesi gereken nokta, HTML'in bir programlama dili olmadığıdır. Döngü ya da koşul yazamazsın. Davranış için JavaScript, görünüm için CSS kullanılır; HTML bu üçlünün yapı katmanıdır.",
+      "technical": [
+        "Etiket (tag) genellikle açılış ve kapanış çiftiyle yazılır: `<p>metin</p>`. `<img>` ve `<br>` gibi void öğeler kapanmaz.",
+        "Öznitelikler (attribute) açılış etiketinde durur: `<a href=\"...\">`. Değerler çoğunlukla tırnak içine alınır.",
+        "Belgenin iskeleti `<!DOCTYPE html>` ile başlar; kök öğe `<html>`, görünen kısım `<body>` içindedir. `<head>` ise başlık, meta bilgi ve dış kaynakları taşır.",
+        "`<meta charset=\"UTF-8\">` karakter kodlamasını belirtir. Türkçe karakterlerin (ç, ğ, ı, ş) doğru görünmesi için bu satır önemlidir.",
+        "Tarayıcı HTML'i yukarıdan aşağıya okuyup DOM ağacını kurar. Hatalı yazılmış etiketleri düzeltmeye çalışır, ama bu düzeltme her zaman öngörülebilir değildir.",
+        "`<script>` etiketi, okumayı durdurup kodu hemen çalıştırabilir. `defer` özniteliği ya da script'i sayfa sonuna koymak bu engeli azaltır.",
+        "Hatalı HTML genellikle hata vermez; sessizce yanlış görünür. W3C doğrulayıcı ve tarayıcı geliştirici araçları bu yüzden değerlidir."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<!DOCTYPE html>\n<html lang=\"tr\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Merhaba</title>\n  </head>\n  <body>\n    <h1>Merhaba, dünya</h1>\n    <p>Bu bir paragraf. <a href=\"https://developer.mozilla.org\">Bağlantı</a></p>\n    <img src=\"logo.png\" alt=\"Şirket logosu\">\n  </body>\n</html>",
+        "note": "Bir sayfanın temel iskeleti: belge tipi, dil, karakter kodlaması, başlık ve gövde."
+      },
+      "interview": "HTML, web sayfasının iskeletini etiketlerle tanımladığım işaretleme dilidir. Başlık, paragraf, bağlantı ve görsel gibi öğeleri anlamlarına göre yazarım, tarayıcı da bunları okuyup DOM ağacına dönüştürür. Önemli olan, bir öğenin nasıl göründüğünü değil ne olduğunu belirtmektir; bu yüzden erişilebilirlik ve arama motorları için de doğru yapıyı kurmak gerekir. Sık yaptığım bir hata, görünümü sağlamak için her şeyi div ile kurup uygun etiketleri kullanmamaktır. Kısacası HTML yapıyı ve içeriği taşır; görünümü CSS, davranışı JavaScript'e bırakırım.",
+      "questions": [
+        {
+          "q": "HTML ile CSS arasındaki fark nedir?",
+          "a": "HTML sayfanın içeriğini ve yapısını (başlık, paragraf, liste) tanımlar. CSS bu öğelerin renk, boyut ve düzen gibi görünümünü belirler. İkisi ayrı tutulduğunda içerik ve tasarım birbirinden bağımsız değiştirilebilir."
+        },
+        {
+          "q": "Neden img etiketine alt özniteliği yazılır?",
+          "a": "alt, görsel yüklenemediğinde ya da ekran okuyucu kullanıldığında görselin ne anlattığını metinle verir. Yalnızca süs amaçlı bir görselse alt boş bırakılabilir (alt=\"\"). Bu hem erişilebilirlik hem de SEO açısından önemlidir."
+        },
+        {
+          "q": "Tarayıcı HTML'i nasıl işler?",
+          "a": "Tarayıcı HTML'i yukarıdan aşağıya ayrıştırıp DOM ağacını oluşturur. Senkron bir script etiketiyle karşılaşırsa ayrıştırmayı durdurup o kodu çalıştırır. Bu yüzden defer özniteliği ya da script'i sayfa sonuna koymak sık görülen bir çözümdür."
+        }
+      ],
+      "related": [
+        "semantik-html",
+        "dom",
+        "css",
+        "erisilebilirlik"
+      ],
+      "quiz": [
+        {
+          "q": "HTML'in temel görevi nedir?",
+          "options": [
+            "İçeriği ve yapıyı etiketlerle tanımlamak",
+            "Renk, boyut ve yerleşimi belirlemek",
+            "Tarayıcıda döngü ve koşul gibi mantığı çalıştırmak",
+            "Verileri sunucuda kalıcı olarak saklamak"
+          ],
+          "answer": 0,
+          "why": "HTML anlamdan ve yapıdan sorumludur. Görünüm CSS'e, davranış JavaScript'e aittir."
+        },
+        {
+          "q": "`<img>` etiketi için aşağıdakilerden hangisi doğrudur?",
+          "options": [
+            "Kapanış etiketi zorunludur: `<img></img>`",
+            "Void öğedir, kapanış etiketi yazılmaz",
+            "Görsel adresi href özniteliğiyle verilir",
+            "Yalnızca `<head>` içinde kullanılabilir"
+          ],
+          "answer": 1,
+          "why": "img void bir öğedir; adresi src ile verilir, gövde (body) içinde kullanılır."
+        },
+        {
+          "q": "Bir sayfada Türkçe karakterler (ç, ğ, ş) bozuk görünüyor. İlk bakacağın yer hangisi?",
+          "options": [
+            "Sayfanın CSS'teki renk tanımlarını",
+            "Her paragrafın font-family değerini",
+            "`<meta charset=\"UTF-8\">` etiketini",
+            "script etiketlerinin yazım sırasını"
+          ],
+          "answer": 2,
+          "why": "Karakter kodlaması belirtilmezse tarayıcı metni yanlış yorumlayabilir; meta charset bunu çözer."
+        }
+      ]
+    },
+    {
+      "id": "semantik-html",
+      "term": "Semantik HTML",
+      "aka": [
+        "Semantic HTML",
+        "anlamsal HTML"
+      ],
+      "level": "temel",
+      "card": "Semantik HTML, etiketleri görünüşe göre değil içerdikleri anlama göre seçmektir. header, nav, main ve article gibi etiketler yapının ne olduğunu da belirtir.",
+      "analogy": "Bir dosya dolabındaki klasör etiketleri gibi: Fatura, Sözleşme, Rapor. Etiket olmasa da içeriği görebilirsin, ama etiket varsa dolabı kimse yanlış anlamaz.",
+      "explain": "div ve span, anlamı olmayan kapsayıcılardır. Onlarla bir sayfayı görsel olarak kurabilirsin, ama tarayıcı içinde ne olduğunu bilmez. Semantik etiketler ise doğrudan anlam taşır: nav bir gezinme menüsü, main sayfanın asıl içeriği, article bağımsız bir yazıdır.\n\nBu neden önemli? Ekran okuyucu kullanan biri header, nav ve main gibi bölgeler arasında hızlıca geçebilir. Arama motorları da içeriğin hangi kısmının asıl konu olduğunu daha iyi anlar. Ayrıca kodu okuyan biri için yapı kendini açıklar.\n\nSemantik etiketlerin bir sınırı var: kendiliğinden stil taşımazlar. header bir kutu gibi davranır, görünümü yine CSS ile verirsin. Bu yüzden anlam ile görünümü ayrı düşünmek iyi bir alışkanlıktır.",
+      "technical": [
+        "header, nav, main, article, section, aside ve footer sayfanın yapısal bölümlerini anlatır. div ve span ise anlamsızdır.",
+        "main sayfada yalnızca bir kez kullanılır ve asıl içerik bölgesini işaretler.",
+        "button, klavyeyle odaklanabilen ve tıklanabilen bir öğedir. Bir div'e onclick eklemek bu davranışların hiçbirini kendiliğinden sağlamaz.",
+        "h1 ile h6 arasındaki başlıklar bir hiyerarşi kurar. Başlık seviyesini sadece görünüm için atlamak ekran okuyucu kullanıcılarını yanıltır.",
+        "nav gezinme bağlantılarını gruplar ve ekran okuyucular tarafından ayrı bir bölge (landmark) olarak listelenir.",
+        "article, bağımsız anlam taşıyan bir içeriktir (haber, yorum, ürün kartı). section ise başlıklı bir bölüm için kullanılır.",
+        "strong ve em vurgunun anlamını belirtir; b ve i yalnızca görsel üsluptur. Kural: önce anlam, sonra görünüm.",
+        "Sayfanın ana konusu genellikle tek bir h1 ile belirtilir."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<!-- Anlamsız: tarayıcı ve ekran okuyucu bu yapıyı tanımaz -->\n<div class=\"ust\">\n  <div class=\"baslik\">Blog</div>\n</div>\n\n<!-- Anlamlı: yapı kendini açıklar -->\n<header>\n  <h1>Blog</h1>\n  <nav>\n    <a href=\"/\">Ana sayfa</a>\n    <a href=\"/yazilar\">Yazılar</a>\n  </nav>\n</header>\n<main>\n  <article>\n    <h2>Semantik HTML neden önemli?</h2>\n    <p>Anlam, yapıyı açıklar.</p>\n  </article>\n</main>\n<footer>\n  <p>&copy; 2026</p>\n</footer>",
+        "note": "Aynı görsel yapı, farklı anlam: div yerine header, nav, main ve article kullanmak."
+      },
+      "interview": "Semantik HTML'i, öğeleri görünümlerine göre değil anlamlarına göre seçmek olarak anlatırım. Menü için nav, ana içerik için main, bir haber ya da yorum için article kullanırım. Bunun iki somut faydası var: ekran okuyucu kullanıcıları sayfadaki bölgeler arasında hızlıca gezebilir ve arama motorları içeriğin yapısını daha iyi anlar. Kodu okuyan biri için de yapı kendini açıklar, CSS'te sınıf yağmuruna gerek kalmaz. Eksisi, bu etiketlerin kendiliğinden stil taşımamasıdır; görünümü yine CSS ile kurmak gerekir. Bu yüzden anlam ve görünümü ayrı düşünürüm.",
+      "questions": [
+        {
+          "q": "div ve span ne zaman kullanılır?",
+          "a": "İkisi de anlamsız kapsayıcıdır: div blok, span satır içi gruplama için kullanılır. Uygun bir semantik etiket yokken yalnızca düzen ya da stil için sarmalama gerektiğinde tercih edilirler. Anlam taşıyan bir öğe varsa önce onu kullanmak gerekir."
+        },
+        {
+          "q": "Bir butonu neden div ile değil button ile yapmalıyız?",
+          "a": "button klavyeyle odaklanabilir, Enter ve Space ile tetiklenebilir ve ekran okuyucuya buton olarak tanıtılır. Bir div'e tıklama olayı eklemek bu davranışların hiçbirini sağlamaz; hepsini elle kodlamak gerekir ve genelde eksik kalır."
+        },
+        {
+          "q": "Sayfada birden fazla h1 kullanmak yanlış mı?",
+          "a": "HTML5 teknik olarak birden fazla h1'e izin verir, ama pratikte sayfanın ana başlığı tek bir h1 ile belirtilir. Başlıkların hiyerarşisi (h1, h2, h3) anlamlı bir sırayla kurulmalı; seviyeler yalnızca görünüm için atlanmamalıdır."
+        }
+      ],
+      "related": [
+        "html",
+        "erisilebilirlik",
+        "aria",
+        "dom"
+      ],
+      "quiz": [
+        {
+          "q": "Semantik HTML'de bir etiketi seçmenin temel ölçütü nedir?",
+          "options": [
+            "Sayfada kaç satır yer kapladığı",
+            "Görünümünün nasıl olacağı",
+            "Yazı tipinin ne kadar büyük olduğu",
+            "İçeriğin sayfada ne anlama geldiği"
+          ],
+          "answer": 3,
+          "why": "Semantik etiket anlam taşır; görünüm CSS ile ayrıca belirlenir. Anlam önce, görünüm sonra gelir."
+        },
+        {
+          "q": "Ekran okuyucu kullanan biri için `<nav>` etiketinin asıl faydası nedir?",
+          "options": [
+            "Gezinme bölgesini landmark olarak sunar",
+            "Bağlantıların rengini otomatik değiştirir",
+            "Menüyü klavyeyle açılır hale getirir",
+            "Sayfayı arama motorlarından gizler"
+          ],
+          "answer": 0,
+          "why": "nav, ekran okuyucuda gezinme bölgesi olarak listelenir. Renk ve klavye davranışını kendiliğinden sağlamaz."
+        },
+        {
+          "q": "Sayfada 'Sepete ekle' eylemi için tıklanabilir bir öğe gerekiyor. Hangisini seçersin?",
+          "options": [
+            "`<div>` ve üzerine onclick eklemeyi",
+            "`<button>` etiketini kullanmak",
+            "`<span>` ve yalnızca mavi renk vermeyi",
+            "`<div>` ve CSS ile cursor: pointer vermeyi"
+          ],
+          "answer": 1,
+          "why": "button klavyeyle odaklanır ve Enter/Space ile çalışır. Bir div bunları kendiliğinden sağlamaz."
+        }
+      ]
+    },
+    {
+      "id": "dom",
+      "term": "DOM",
+      "aka": [
+        "Document Object Model"
+      ],
+      "level": "temel",
+      "card": "DOM (Document Object Model), tarayıcının HTML belgesini bellekte bir nesne ağacı olarak temsil etmesidir. JavaScript bu ağacı okuyup değiştirerek sayfayı günceller.",
+      "analogy": "Bir ağaç gibi düşün: bir kök, dallar ve yapraklar. Her öğe bir düğümdür ve ebeveyn-çocuk ilişkisiyle bağlıdır. Bir dalı değiştirdiğinde ağacın o kısmı da değişir.",
+      "explain": "Tarayıcı bir HTML dosyası aldığında onu metin olarak bırakmaz. Metni okuyup her etiket, yazı ve öznitelik için bir düğüm oluşturur ve bunları bir ağaç halinde bağlar. Bu ağaca DOM denir.\n\nDOM canlıdır. JavaScript ile bir öğenin metnini, rengini ya da bir yenisini eklediğinde değişiklik hemen ekrana yansır. Ama HTML dosyası değişmez; sayfayı yenilediğinde değişiklikler kaybolur, çünkü ağaç yeniden kurulur.\n\nYani DOM, HTML ile JavaScript arasındaki köprüdür. JavaScript öğeleri bulur, değiştirir, yenilerini ekler ve tıklamalara tepki verir. Bu işlemlerin maliyeti olduğunu da unutmamak gerekir.",
+      "technical": [
+        "Tarayıcı, her etiket, metin ve öznitelik için bir düğüm (node) oluşturur ve bunlardan bir ağaç kurar.",
+        "DOM canlıdır: JavaScript ile yapılan değişiklik hemen görüntüye yansır, HTML dosyası ise değişmez.",
+        "querySelector ilk eşleşen öğeyi, querySelectorAll tüm eşleşenleri döndürür. getElementById de sık kullanılır.",
+        "textContent yalnızca metin okur ve yazar. innerHTML ise veriyi HTML olarak yorumlar; kullanıcı girdisiyle kullanıldığında XSS riski doğurur.",
+        "createElement, appendChild ve remove ile öğe oluşturulur, eklenir ve silinir.",
+        "Her DOM değişikliği stil hesaplamasını, yerleşimi (reflow) ve boyamayı tetikleyebilir. Çok sayıda değişikliği tek seferde yapmak performansı korur.",
+        "addEventListener ile öğelere olay dinleyicisi eklenir. Olaylar köpüklenerek (bubbling) üst öğelere de ulaşır.",
+        "DOM bir web standardıdır; JavaScript'e özgü değildir, ama tarayıcıda en yaygın kullanımı JavaScript'tir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Başlığı bul, metnini değiştir ve JavaScript ile yeni bir paragraf ekle\nconst baslik = document.querySelector('h1');\nbaslik.textContent = 'Yeni başlık';\n\nconst p = document.createElement('p');\np.textContent = 'Bu paragraf JavaScript ile eklendi.';\ndocument.body.appendChild(p);\n\n// Tıklamaya tepki ver: butona basılınca paragrafı kaldır\ndocument.querySelector('#sil')?.addEventListener('click', () => {\n  p.remove();\n});",
+        "note": "Öğeyi seçip değiştirmek, yeni öğe ekleyip tıklamaya tepki vermek: DOM üzerinde temel işlemler."
+      },
+      "interview": "DOM, tarayıcının HTML belgesini nesne ağacı olarak bellekte tutmasıdır. Sayfa yüklenince HTML ayrıştırılır ve her öğe bir düğüm olur. JavaScript bu ağacı querySelector ile seçip metnini, özniteliğini ya da yapısını değiştirebilir, değişiklik de anında ekrana yansır. Önemli olan, DOM işlemlerinin pahalı olabileceğidir; çok sayıda ardışık değişiklik yeniden düzen maliyeti doğurur, bu yüzden değişiklikleri toplu yapmak iyi bir alışkanlıktır. Kullanıcı girdisini innerHTML ile basmanın XSS riski taşıdığını da özellikle vurgularım. React gibi kütüphaneler bu maliyeti azaltmak için sanal DOM kullanır.",
+      "questions": [
+        {
+          "q": "DOM ile HTML arasındaki fark nedir?",
+          "a": "HTML, sunucudan gelen ve dosyada duran metindir. DOM ise tarayıcının bu metinden oluşturduğu, JavaScript ile değiştirilebilen canlı bir nesne ağacıdır. JavaScript DOM'u değiştirir, dosyayı değiştirmez."
+        },
+        {
+          "q": "innerHTML ile textContent arasındaki fark nedir?",
+          "a": "textContent içeriği düz metin olarak yazar; etiketler yorumlanmaz. innerHTML ise veriyi HTML olarak ayrıştırır. Kullanıcıdan gelen metni innerHTML ile basarsanız kötü niyetli bir script çalışabilir (XSS). Bu yüzden metin için textContent tercih edilir."
+        },
+        {
+          "q": "Neden DOM işlemleri yavaş olabilir?",
+          "a": "Her değişiklik tarayıcının yerleşimi yeniden hesaplamasına (reflow) ve yeniden boyamasına yol açabilir. Çok sayıda ardışık değişiklik bu işlemleri tekrarlatır. Değişiklikleri hazırlayıp tek seferde uygulamak ya da DocumentFragment kullanmak bu maliyeti azaltır."
+        }
+      ],
+      "related": [
+        "html",
+        "event-ler-ve-event-delegation",
+        "virtual-dom-ve-reconciliation",
+        "xss"
+      ],
+      "quiz": [
+        {
+          "q": "DOM nedir?",
+          "options": [
+            "HTML dosyasının sunucudaki kopyası",
+            "JavaScript'in yerleşik bir veri tabanı katmanı",
+            "HTML belgesinin bellekte ağaç olarak temsil edilmesi",
+            "CSS kurallarını sıkıştıran bir dosya biçimi"
+          ],
+          "answer": 2,
+          "why": "Tarayıcı HTML'i okuyup düğümlerden oluşan bir ağaç kurar; JavaScript bu ağacı değiştirerek sayfayı günceller."
+        },
+        {
+          "q": "innerHTML ile textContent arasındaki temel fark nedir?",
+          "options": [
+            "innerHTML yalnızca okur, textContent yalnızca yazar",
+            "textContent verilen etiketleri çalıştırarak ekler",
+            "İkisi de yalnızca body içinde çalışır",
+            "innerHTML etiketleri ayrıştırır, textContent düz metin"
+          ],
+          "answer": 3,
+          "why": "innerHTML etiketleri ayrıştırır; textContent ise metni olduğu gibi yazar. Bu fark güvenlik açısından önemlidir."
+        },
+        {
+          "q": "Kullanıcının girdiği bir metni sayfaya yazacaksın. Hangisi daha güvenlidir?",
+          "options": [
+            "textContent ile düz metin olarak yazmak",
+            "innerHTML, tarayıcı girdiyi kendiliğinden temizler",
+            "innerHTML, sayfa yenilenince veri kaybolmasın diye",
+            "outerHTML ile öğenin tamamını değiştirmek"
+          ],
+          "answer": 0,
+          "why": "Düz metin olarak yazılan içerik etiket olarak yorumlanmaz; innerHTML ile yazılan girdi XSS riski doğurabilir."
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "term": "CSS",
+      "aka": [
+        "Cascading Style Sheets"
+      ],
+      "level": "temel",
+      "card": "CSS (Cascading Style Sheets), HTML öğelerinin renk, boyut, düzen ve konum gibi görünümünü tanımlayan stil dilidir. Kurallar bir seçici ve bildirimlerden oluşur.",
+      "analogy": "Bir odanın dekorasyonuna benzer: duvarlar (HTML) aynı kalır, ama boyayı, halıyı ve perdeyi değiştirerek odanın havasını tamamen değiştirirsin.",
+      "explain": "CSS, bir sayfanın nasıl görüneceğini anlatır. Her kural iki parçadan oluşur: hangi öğeye uygulanacağını söyleyen seçici ve ne değişeceğini söyleyen bildirimler. Örneğin bir paragrafın rengini, boyutunu ya da aralığını değiştirebilirsin.\n\nStiller üç şekilde eklenebilir: öğenin style özniteliğine, sayfa içindeki bir style bloğuna ya da ayrı bir .css dosyasına. Gerçek projelerde ayrı dosya tercih edilir, çünkü görünüm ile yapı birbirinden ayrı tutulur ve tek bir yerden yönetilir.\n\nCSS'in adındaki \"kaskad\" fikri önemlidir. Aynı öğeye birden çok kural uygulanabilir ve tarayıcı bunlardan birini seçer. Hangisinin kazanacağı özgüllük ve kaynak sırasıyla belirlenir; bu konuyu bir sonraki terimde ele alıyoruz.",
+      "technical": [
+        "Kural bir seçici ve bildirimlerden oluşur: seçici { özellik: değer; }. Bildirimler noktalı virgülle ayrılır.",
+        "Kaskad: aynı öğe için çakışan kurallarda önem ve özgüllük karşılaştırılır; eşitse kaynakta sonra gelen kazanır.",
+        "Miras (inheritance): color ve font-family gibi metin özellikleri çocuk öğelere geçer. margin ve border gibi kutu özellikleri geçmez.",
+        "!important kaskadı bozar ve bakımı zorlaştırır. Sorunu özgüllük ya da yapıyı düzelterek çözmek daha sağlıklıdır.",
+        "Stil eklemenin üç yolu vardır: satır içi style özniteliği, style bloğu ve harici .css dosyası. Üretimde genellikle harici dosya kullanılır.",
+        "Tarayıcı CSS yüklenene kadar sayfayı boyamayı bekler (render-blocking). Bu yüzden CSS genellikle head içinde yüklenir.",
+        "px sabit bir değerdir. rem, kök öğenin yazı boyutuna göre ölçeklenir ve kullanıcının yazı boyutu tercihine uyduğu için erişilebilirlik açısından çoğu zaman daha iyi bir seçimdir.",
+        "CSS bir programlama dili değildir: koşul ve döngü yoktur. Yine de calc(), değişkenler ve @media ile dinamik davranış sağlanabilir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "/* Seçici { bildirimler } */\nbody {\n  font-family: system-ui, sans-serif;\n  color: #222;\n  line-height: 1.6;\n}\n\n.kart {\n  padding: 1rem;\n  border: 1px solid #ddd;\n  border-radius: 8px;\n}\n\n.kart h2 {\n  color: #0b5394;\n}",
+        "note": "Sınıf ve iç içe seçicilerle yazılmış temel bir stil: metin, kart ve başlık."
+      },
+      "interview": "CSS, HTML öğelerinin görünümünü tanımlayan stil dilidir. Bir seçici hedefi belirler, bildirimler özellikleri değiştirir ve birden çok kural çakışırsa kaskad mekanizması kazananı seçer. Miras sayesinde metin renkleri ve yazı tipleri çocuk öğelere kendiliğinden geçer. Bence en önemli ilke, yapıyı görünümden ayırmaktır: HTML anlamı, CSS görünümü taşır. Dikkat edilmesi gereken nokta, global seçicilerle birbirine karışan kurallar yazmaktır. Bu yüzden düşük özgüllüklü, sınıf tabanlı bir yapı tercih ederim.",
+      "questions": [
+        {
+          "q": "Kaskad ne anlama gelir?",
+          "a": "Kaskad, aynı öğeye uygulanan çakışan kurallardan hangisinin geçerli olacağına karar veren mekanizmadır. Önce önem ve özgüllük, eşitse kaynak sırası karşılaştırılır. Bu sayede kuralların hangisinin kazanacağı tahmin edilebilir bir sıraya bağlanır."
+        },
+        {
+          "q": "Miras (inheritance) nedir?",
+          "a": "Bazı özelliklerin ebeveyn öğeden çocuğa kendiliğinden geçmesidir. color ve font-family miras alınır; bu yüzden body'e yazılan yazı tipi sayfanın tamamına yayılır. margin ve border gibi kutu özellikleri ise miras alınmaz."
+        },
+        {
+          "q": "px ile rem arasındaki fark nedir?",
+          "a": "px sabit bir piksel değeridir. rem ise kök öğenin yazı boyutuna göre ölçeklenir. Kullanıcı tarayıcısında yazı boyutunu büyütürse rem değerleri de büyür, px değerleri sabit kalır. Bu yüzden metin boyutları için rem daha erişilebilirdir."
+        }
+      ],
+      "related": [
+        "css-secicileri-ve-ozgulluk",
+        "kutu-modeli",
+        "css-degiskenleri",
+        "html"
+      ],
+      "quiz": [
+        {
+          "q": "CSS'in temel görevi nedir?",
+          "options": [
+            "Sayfanın yapısını ve anlamını belirlemek",
+            "HTML öğelerinin görünümünü tanımlamak",
+            "Tarayıcıda sunucu tarafı işlemleri yürütmek",
+            "Form verilerini sunucuya göndermek"
+          ],
+          "answer": 1,
+          "why": "CSS görünümün dilidir. Yapı HTML'e, davranış JavaScript'e aittir."
+        },
+        {
+          "q": "Aynı öğeye birden çok CSS kuralı uygulandığında, kaynakta sonra gelen kural hangi durumda kazanır?",
+          "options": [
+            "Seçicisi her zaman daha uzunsa",
+            "Her zaman en üstte yazılmışsa",
+            "Özgüllükleri birbirine eşitse",
+            "Sayfada ilk kez tanımlanmışsa"
+          ],
+          "answer": 2,
+          "why": "Kaskadda önce özgüllük karşılaştırılır; eşitse kaynak sırası belirleyici olur."
+        },
+        {
+          "q": "Bir stil bir yerde çalışıyor, başka bir yerde ezilmiş görünüyor. İlk bakacağın şey hangisi?",
+          "options": [
+            "Bildirimlerin alfabetik sıralaması",
+            "Yalnızca değeri en uzun olan bildirim",
+            "Öğenin id adındaki harf sayısı",
+            "Özgüllük ve kaynak sırası"
+          ],
+          "answer": 3,
+          "why": "Hangi kuralın kazandığı özgüllük ve kaynak sırasıyla belirlenir. Ezilmenin nedeni çoğu zaman bu ikisidir."
+        }
+      ]
+    },
+    {
+      "id": "css-secicileri-ve-ozgulluk",
+      "term": "CSS seçicileri ve özgüllük",
+      "aka": [
+        "CSS selectors",
+        "specificity"
+      ],
+      "level": "orta",
+      "card": "Seçici, stilin hangi öğelere uygulanacağını belirtir. Özgüllük ise aynı öğeye çakışan kurallardan hangisinin kazanacağını belirleyen puandır: satır içi > id > sınıf, öznitelik ve sahte sınıf > öğe.",
+      "analogy": "Bir okulda üç duyuru olsun: \"tüm öğrenciler\", \"9-A sınıfı\" ve doğrudan \"Ali\". Hepsi Ali'ye ulaşır, ama en belirgin hitap genellikle öncelikli kabul edilir. Özgüllük de böyle bir öncelik sistemidir.",
+      "explain": "Seçiciler, bir kuralın hangi öğelere uygulanacağını belirler. En temel olanlar öğe (p), sınıf (.kart), id (#ana) ve öznitelik ([type=\"email\"]) seçicileridir. Bunları birleştirerek daha hassas hedefler yazabilirsin: .kart h2 ile bir kartın içindeki tüm h2 başlıklarını, .kart > h2 ile yalnızca doğrudan çocuğu seçersin.\n\nSorun, aynı öğeye birden çok kuralın uygulanabilmesinde çıkar. Tarayıcı bu durumda özgüllük puanına bakar. Id içeren bir seçici, ne kadar sınıf içerirse içersin, id içermeyen bir seçiciyi yener. Puanlar soldan sağa karşılaştırılır; ilk fark kazananı belirler.\n\nPratik kural: stil için id kullanma ve gereksiz yere derin iç içe seçici yazma. Böylece kuralların özgüllüğü düşük kalır ve sonradan değiştirmek kolaylaşır.",
+      "technical": [
+        "Temel seçiciler: öğe (p), sınıf (.kart), id (#ana), evrensel (*) ve öznitelik ([type=\"email\"]).",
+        "Birleşik seçiciler: .kart h2 (torun), .kart > h2 (doğrudan çocuk), h2 + p (hemen sonraki kardeş), h2 ~ p (sonraki tüm kardeşler).",
+        "Özgüllük üç sayıyla düşünülür: (id sayısı, sınıf/öznitelik/sahte sınıf sayısı, öğe sayısı). #ana .kart p 1-1-1, .kart p 0-1-1 ve p 0-0-1 değerindedir.",
+        "Özgüllükleri eşit kurallarda, kaynak dosyada sonra gelen kazanır.",
+        ":hover, :focus ve :nth-child() gibi sahte sınıflar sınıf düzeyinde sayılır; ::before ve ::after gibi sahte öğeler öğe düzeyinde sayılır.",
+        ":where() özgüllüğü sıfır sayar; :is() ise içindeki en güçlü seçicinin özgüllüğünü alır. Bu fark, uzun seçicilerde önemlidir.",
+        "Stil için id kullanmak özgüllüğü yükseltir ve sonradan geçersiz kılmayı zorlaştırır. Sınıf tercih edilir.",
+        "Çakışmayı !important ile çözmek son çaredir; önce seçiciyi ya da kuralların yerini düzeltmek gerekir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "/* Puanlar: (id, sınıf, öğe) */\np              /* 0-0-1 */\n.kart p        /* 0-1-1 */\n#ana .kart p   /* 1-1-1 */\n\n/* Aynı öğeye iki kural: özgüllüğü yüksek olan kazanır */\n#ana .kart p {\n  color: navy;   /* uygulanır */\n}\n.kart p {\n  color: gray;   /* bu kural kaybeder */\n}",
+        "note": "Özgüllük puanları ve çakışan kurallarda daha güçlü seçicinin kazanması."
+      },
+      "interview": "Seçici, bir kuralın hangi öğelere uygulanacağını belirten kalıptır. Sınıf, öğe, öznitelik ve birleşik seçicilerle hedefleme yaparım. Aynı öğeye birden çok kural uygulanabildiğinde özgüllük devreye girer: satır içi stil en güçlüsüdür, sonra id, sonra sınıf, öznitelik ve sahte sınıf, en sonda öğe gelir. Eşitse kaynakta sonra gelen kazanır. Pratikte sorunların en yaygın nedeni, id ya da derin iç içe seçicilerle özgüllüğü gereksiz yükseltmektir. Bu yüzden düşük özgüllüklü bir yapı ve gerektiğinde :where() kullanmayı tercih ediyorum.",
+      "questions": [
+        {
+          "q": "Özgüllük nasıl hesaplanır?",
+          "a": "Id, sınıf/öznitelik/sahte sınıf ve öğe sayıları ayrı ayrı sayılır ve soldan sağa karşılaştırılır. Bir id içeren seçici, id içermeyen herhangi bir seçiciyi geçer. Tüm sayılar eşitse kaynak sırasına bakılır."
+        },
+        {
+          "q": "Neden stil için id kullanmak tercih edilmez?",
+          "a": "Id'ler özgüllüğü çok yükseltir. Sonradan aynı öğeyi değiştirmek için daha güçlü bir seçici ya da !important yazmak gerekir, bu da kodu karmaşıklaştırır. Sınıflar daha esnek ve yeniden kullanılabilirdir."
+        },
+        {
+          "q": "> ile + arasındaki fark nedir?",
+          "a": ".kart > h2 yalnızca doğrudan alt öğeyi seçer; .kart h2 ise iç içe olan tüm h2'leri seçer. h2 + p hemen ardından gelen kardeş p'yi, h2 ~ p ise sonraki tüm kardeş p'leri seçer."
+        }
+      ],
+      "related": [
+        "css",
+        "html",
+        "dom",
+        "css-degiskenleri"
+      ],
+      "quiz": [
+        {
+          "q": "Özgüllük (specificity) nedir?",
+          "options": [
+            "Çakışan kuralları karşılaştıran puan",
+            "Bir seçicinin sayfada kaç öğeyi seçtiği",
+            "Bir CSS dosyasının boyutu",
+            "Tarayıcının seçiciyi ne kadar hızlı çözdüğü"
+          ],
+          "answer": 0,
+          "why": "Özgüllük, çakışan kurallar arasında karşılaştırma yapmak için kullanılan puandır."
+        },
+        {
+          "q": "Aşağıdaki seçicilerden hangisinin özgüllüğü en yüksektir?",
+          "options": [
+            ".kart .baslik p",
+            "#ana .kart p",
+            "div > .kart p",
+            "#ana .kart"
+          ],
+          "answer": 1,
+          "why": "#ana .kart p bir id, bir sınıf ve bir öğe içerir (1-1-1). Diğerleri daha düşük özgüllüğe sahiptir."
+        },
+        {
+          "q": "Hem p { color: red; } hem .kart p { color: blue; } yazıldı. .kart içindeki bir paragraf hangi renk olur?",
+          "options": [
+            "Kırmızı, çünkü öğe seçicisi her zaman önceliklidir",
+            "Kırmızı, çünkü p kuralı kaynakta daha sonra geliyor",
+            "Mavi, çünkü .kart p daha yüksek özgüllüğe sahiptir",
+            "İki kural karışır ve renk belirsiz kalır"
+          ],
+          "answer": 2,
+          "why": "Sınıf içeren seçici, yalnızca öğe içeren seçiciden daha yüksek özgüllüğe sahiptir. Bu yüzden kaynak sırasından bağımsız olarak kendini uygular."
+        }
+      ]
+    },
+    {
+      "id": "kutu-modeli",
+      "term": "Kutu modeli",
+      "aka": [
+        "Box model"
+      ],
+      "level": "temel",
+      "card": "Her HTML öğesi bir kutudur: içerik, padding (iç boşluk), border (çerçeve) ve margin (dış boşluk) katmanlarından oluşur. Genişlik ve yükseklik bu kutulara göre hesaplanır.",
+      "analogy": "Bir hediye kutusu gibi: ürün içeriktir, ürünün etrafındaki köpük padding, kutunun kendisi border, kutular arasındaki boşluk ise margin. Kutunun dış ölçüsü, içindekinden büyüktür.",
+      "explain": "Tarayıcı her öğeyi bir kutu gibi yerleştirir. Kutunun ortasında içerik vardır. Onu padding sarar ve bu alan içeride bir boşluk bırakır; arka plan rengi padding alanına da uzanır. Padding'in dışında border çerçeveyi çizer. En dışta margin, komşu kutulardan uzaklığı belirler ve şeffaftır.\n\nBu dört katman, bir öğenin sayfada kapladığı alanı belirler. Bir kartın yazılarının kenardan uzaklığını padding, kartın diğer kartlardan uzaklığını margin ile ayarlarsın.\n\nYaygın bir hata, width değerinin her zaman kutunun dış genişliği olduğunu sanmaktır. Varsayılan modda width yalnızca içeriği ölçer. Bunu bilmek, düzenlerdeki taşmaların büyük kısmını önler.",
+      "technical": [
+        "Katmanlar içten dışa: content (içerik), padding (iç boşluk), border (çerçeve) ve margin (dış boşluk).",
+        "Varsayılan box-sizing: content-box modunda width yalnızca içeriği ölçer; padding ve border toplam genişliğe eklenir ve kutu beklenenden büyür.",
+        "box-sizing: border-box, width değerine padding ve border'ı da dahil eder. Projelerin çoğunda *, *::before, *::after için bu değer baştan tanımlanır.",
+        "Blok öğeler (div, p, h1) satırın tamamını kaplar ve alt alta dizilir. Satır içi öğeler (span, a) yalnızca içeriği kadar yer kaplar.",
+        "Satır içi öğelerde width ve height uygulanmaz; bu tür öğelerin boyutunu ayarlamak için display değerini değiştirmek gerekir.",
+        "Dikey margin çöküşü (margin collapse): bitişik kardeş blok öğelerin üst ve alt margin'leri toplanmaz, büyük olan kalır. Yatay margin'lerde bu olmaz.",
+        "margin: 0 auto blok öğeyi yatayda ortalar; bunun için öğenin genişliği sabit (veya max-width ile sınırlı) olmalıdır.",
+        "width verilmeyen blok öğe ebeveynin genişliğini alır; height verilmezse içeriğin yüksekliği kadar olur."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "*,\n*::before,\n*::after {\n  box-sizing: border-box; /* width, padding ve border'ı da kapsar */\n}\n\n.kart {\n  width: 300px;\n  padding: 16px;     /* iç boşluk */\n  border: 1px solid #ccc;\n  margin: 0 auto;    /* yatayda ortala */\n}",
+        "note": "border-box ile genişlik 300px kalır; padding ve border kutunun içinde hesaplanır."
+      },
+      "interview": "Tarayıcı her öğeyi bir kutu olarak düşünür; içerik, padding, border ve margin katmanları vardır. Padding içeride boşluk bırakır ve arka plan rengi bu alana da uzanır, border çerçeveyi çizer, margin ise kutular arası dış boşluğu verir. Varsayılan content-box modunda width yalnızca içeriği ölçtüğü için padding eklemek kutuyu büyütür ve düzeni bozabilir. Bu yüzden projelerimde box-sizing: border-box ile başlarım. Dikey margin'lerin çakışması ve satır içi öğelerde width'in uygulanmaması da sık karşılaştığım iki tuzaktır.",
+      "questions": [
+        {
+          "q": "content-box ile border-box arasındaki fark nedir?",
+          "a": "content-box modunda width yalnızca içeriği ölçer, padding ve border ise üstüne eklenir. border-box modunda width padding ve border dahil toplam kutuyu ölçer. Böylece width değeri, kutunun kenarları arasındaki genişliğe eşit olur ve düzen hesapları kolaylaşır."
+        },
+        {
+          "q": "Padding ile margin arasındaki fark nedir?",
+          "a": "Padding, içerikle border arasındaki boşluktur ve arka plan rengi bu alanı da kaplar. Margin ise border'ın dışındaki boşluktur ve şeffaftır. Bir kartın içindeki yazının kenardan uzaklığı padding, kartın komşu kartlardan uzaklığı margin ile ayarlanır."
+        },
+        {
+          "q": "Neden bazen iki dikey margin toplanmaz?",
+          "a": "Bitişik blok öğelerin dikey margin'leri çakışır (margin collapse) ve iki değerden büyük olanı kalır. Bu tarayıcının bilinçli bir kuralıdır. Boşluğu kontrol etmek için yalnızca birinin margin'ini kullanmak ya da flex ve grid içinde gap vermek çözüm olur."
+        }
+      ],
+      "related": [
+        "css",
+        "flexbox",
+        "css-grid",
+        "responsive-tasarim"
+      ],
+      "quiz": [
+        {
+          "q": "Kutu modelindeki katmanlar içten dışa hangi sırayla dizilir?",
+          "options": [
+            "Margin, border, padding, içerik",
+            "İçerik, margin, border, padding",
+            "Border, içerik, padding, margin",
+            "İçerik, padding, border, margin"
+          ],
+          "answer": 3,
+          "why": "Kutu içerikten başlar; padding onu sarar, border çerçeveyi çizer, margin dış boşluğu belirler."
+        },
+        {
+          "q": "box-sizing: border-box kullanıldığında width neyi kapsar?",
+          "options": [
+            "İçerik, padding ve border dahil toplam",
+            "Yalnızca içeriğin genişliğini ölçer",
+            "Margin de dahil olmak üzere dış genişliği",
+            "Yalnızca padding'in genişliğini ölçer"
+          ],
+          "answer": 0,
+          "why": "border-box modunda padding ve border width'in içine dahil edilir; margin ise hiçbir zaman dahil edilmez."
+        },
+        {
+          "q": "width: 300px olan bir kutuya her yanda padding: 20px ve border: 5px verdin. box-sizing varsayılan (content-box). Kutu yatayda ne kadar yer kaplar?",
+          "options": [
+            "300 piksel, width her şeyi kapsar",
+            "Yatayda 350 piksel, padding ve border dahil",
+            "320 piksel, yalnızca bir yan padding eklenir",
+            "340 piksel, border hesaba katılmaz"
+          ],
+          "answer": 1,
+          "why": "content-box modunda 300 + 2x20 + 2x5 = 350 piksel. Width yalnızca içeriği ölçer; padding ve border eklenir."
+        }
+      ]
+    },
+    {
+      "id": "flexbox",
+      "term": "Flexbox",
+      "aka": [
+        "CSS Flexible Box Layout"
+      ],
+      "level": "orta",
+      "card": "Flexbox, öğeleri tek boyutta (satır ya da sütun) hizalayıp aralarındaki boşluğu dağıtan CSS düzen modelidir. Menü, kart dizilimi ve dikey ortalama için idealdir.",
+      "analogy": "Bir sıra koltuk gibi: koltukların yönü ve aralarındaki boşluk ayarlanabilir. Sıra genişlediğinde ya da daraldığında koltuklar kendiliğinden yeniden dağılır.",
+      "explain": "Flexbox'ta bir kapsayıcıya display: flex verirsin ve içindeki öğeler esnek kutulara dönüşür. Varsayılan olarak öğeler yatay bir çizgide, soldan sağa dizilir. Bu çizgiye ana eksen denir; ona dik olan eksen ise çapraz eksendir.\n\nHizalama iki eksende ayrı yönetilir. justify-content, öğeleri ana eksen boyunca dağıtır; align-items, çapraz eksende hizalar. Örneğin dikey ortalama için justify-content: center ve align-items: center birlikte kullanılır.\n\nFlexbox'ın gücü, boş alanın nasıl paylaşılacağını söyleyebilmendir. flex-grow ile öğelerin büyüyüp büyümeyeceğini, flex-wrap ile sığmayınca alt satıra geçip geçmeyeceğini belirlersin.",
+      "technical": [
+        "Kapsayıcıya display: flex verildiğinde doğrudan çocukları flex öğesi olur. Varsayılan flex-direction değeri row'dur (yatay ana eksen).",
+        "flex-direction ana ekseni değiştirir (row, column). Eksenler değiştiğinde justify-content ve align-items'ın yönü de değişir.",
+        "justify-content ana eksen boyunca, align-items çapraz eksen boyunca hizalar.",
+        "flex-wrap: wrap sığmayan öğelerin alt satıra geçmesini sağlar. Varsayılan nowrap'tır ve öğeler küçülerek sığmaya çalışır.",
+        "flex-grow, flex-shrink ve flex-basis boş alanın paylaşımını ve küçülme davranışını belirler. flex: 1, flex: 1 1 0% anlamına gelir.",
+        "gap öğeler arasında boşluk verir; eskiden margin hileleri gerekiyordu, artık flex içinde doğrudan kullanılır.",
+        "Flexbox tek boyutludur: ya satırı ya da sütunu kontrol eder. İki boyutlu sayfa iskeleti için CSS Grid daha uygundur.",
+        "Flex öğelerinin varsayılan min-width değeri auto olduğundan uzun bir metin öğeyi küçülmekten alıkoyabilir; bu durumda min-width: 0 gerekebilir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ".navbar {\n  display: flex;\n  justify-content: space-between; /* öğeleri iki uca yay */\n  align-items: center;            /* çapraz eksende ortala */\n  gap: 16px;\n}\n\n.kartlar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.kartlar > div {\n  flex: 1 1 200px;  /* en az 200px, boş alanı öğeler arasında paylaş */\n}",
+        "note": "Yatay bir menü ve sığmayınca alt satıra geçen bir kart dizilimi."
+      },
+      "interview": "Flexbox'ı tek boyutlu düzen aracı olarak anlatırım: ana eksen boyunca öğeleri dizer, çapraz eksende hizalar. justify-content ana eksende, align-items çapraz eksende hizalamayı kontrol eder; flex-direction bu eksenleri değiştirir. flex-grow ve flex-basis ile kalan boşluğun nasıl paylaşılacağı belirlenir, gap ile de aralar verilir. Dikey ortalamayı eskiden zahmetli bir iş olmaktan çıkarır. Sınırı ise tek boyutlu olmasıdır; hem satırı hem sütunu birlikte kontrol edecek sayfa iskeleti için CSS Grid'e geçerim.",
+      "questions": [
+        {
+          "q": "justify-content ile align-items arasındaki fark nedir?",
+          "a": "justify-content ana eksen boyunca hizalar. flex-direction row iken bu yatay yöndür. align-items çapraz eksende hizalar, yani row iken dikey yöndür. flex-direction column yapıldığında eksenler yer değiştirir."
+        },
+        {
+          "q": "flex: 1 ne anlama gelir?",
+          "a": "Kısaltmadır ve flex: 1 1 0% anlamına gelir: öğe büyüyebilir (grow 1), küçülebilir (shrink 1) ve başlangıç boyutu sıfırdan başlar. Böylece kalan alan öğeler arasında eşit paylaşılır."
+        },
+        {
+          "q": "Flexbox ile Grid nasıl seçilir?",
+          "a": "Tek bir satır ya da sütun içindeki hizalama için Flexbox, hem satır hem sütunu olan sayfa iskeletleri için Grid tercih edilir. İçerik boyutu düzeni belirliyorsa Flexbox, düzen önceden planlanmışsa Grid daha uygundur."
+        }
+      ],
+      "related": [
+        "css-grid",
+        "kutu-modeli",
+        "responsive-tasarim",
+        "css"
+      ],
+      "quiz": [
+        {
+          "q": "Flexbox nedir?",
+          "options": [
+            "Sayfayı iki boyutlu ızgaraya bölen düzen modeli",
+            "Yalnızca görsellerin boyutunu ölçekleyen bir özellik",
+            "Öğeleri tek eksende hizalayan düzen modeli",
+            "Öğeleri sürükle-bırak yapan bir tarayıcı arayüzü"
+          ],
+          "answer": 2,
+          "why": "Flexbox tek eksende (ana eksen) çalışır. İki boyutlu yerleşim için CSS Grid kullanılır."
+        },
+        {
+          "q": "justify-content ve align-items için hangisi doğrudur?",
+          "options": [
+            "align-items ana, justify-content çapraz ekseni hizalar",
+            "İkisi de yalnızca yatay eksende çalışır",
+            "justify-content tek öğeyi, align-items tümünü hizalar",
+            "justify-content ana, align-items çapraz ekseni hizalar"
+          ],
+          "answer": 3,
+          "why": "Ana eksen flex-direction ile belirlenir. justify-content bu eksende, align-items ona dik eksende çalışır."
+        },
+        {
+          "q": "Bir menüdeki öğeler ekrana sığmıyor ve sıkışıyor. Öğelerin alt satıra geçmesini istiyorsun. Hangisini kullanırsın?",
+          "options": [
+            "flex-wrap: wrap (alt satıra geçer)",
+            "flex-wrap: nowrap (varsayılan)",
+            "justify-content: center (ortalar)",
+            "flex-grow: 1 (boş alanı doldurur)"
+          ],
+          "answer": 0,
+          "why": "flex-wrap: wrap sığmayan öğeleri alt satıra geçirir. Varsayılan nowrap ise öğeleri küçültmeye çalışır."
+        }
+      ]
+    },
+    {
+      "id": "css-grid",
+      "term": "CSS Grid",
+      "aka": [
+        "Grid Layout"
+      ],
+      "level": "orta",
+      "card": "CSS Grid, satır ve sütunlardan oluşan iki boyutlu bir ızgara tanımlayıp öğeleri bu ızgaraya yerleştiren düzen modelidir. Sayfa iskeleti ve karmaşık yerleşimler için uygundur.",
+      "analogy": "Kareli bir defter ya da satranç tahtası gibi: önce kare sayısı ve genişliği tanımlanır, sonra her öğe bir ya da birden çok kareye oturur.",
+      "explain": "Grid'de önce bir ızgara çizersin: grid-template-columns ile sütunları, grid-template-rows ile satırları tanımlarsın. Ardından öğeler bu ızgaranın hücrelerine yerleşir. Flexbox tek bir yönde çalışırken Grid hem satırları hem sütunları aynı anda kontrol eder.\n\nGrid'in güçlü yanlarından biri fr birimidir. 1fr 2fr dersen, kalan alan üç parçaya bölünür ve ikinci sütun iki parça alır. repeat ve minmax ile de ekrana göre değişen kart düzenleri kısa kodla kurulabilir.\n\nÖğeleri belirli alanlara oturtmak için grid-column ve grid-row ya da grid-template-areas kullanılır. Özellikle grid-template-areas, düzenin metin gibi okunabilmesini sağladığı için sayfa iskeletlerinde çok kullanılır.",
+      "technical": [
+        "display: grid kapsayıcıyı ızgaraya dönüştürür. grid-template-columns sütunları, grid-template-rows satırları tanımlar.",
+        "fr birimi kalan alanın orantılı payıdır. 1fr 2fr ikinci sütunu birincinin iki katı yapar.",
+        "repeat(3, 1fr) üç eşit sütun üretir. repeat(auto-fit, minmax(200px, 1fr)) ise ekrana sığdığı kadar sütun oluşturur.",
+        "grid-column: 1 / 3 öğeyi birinci ve ikinci sütunları kaplayacak şekilde yayar; grid-column: span 2 aynı etkiyi kısaca verir.",
+        "grid-template-areas ile alanlara isim verilebilir (ust, menu, icerik) ve düzen okunaklı hale gelir.",
+        "gap satır ve sütun aralarına boşluk verir.",
+        "Öğeler açıkça yerleştirilmezse otomatik yerleşir (auto-placement). grid-auto-rows ve grid-auto-flow bu davranışı yönetir.",
+        "Grid ve Flexbox birlikte kullanılabilir: Grid sayfa iskeletini, Flexbox bileşen içindeki hizalamayı yönetir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ".sayfa {\n  display: grid;\n  grid-template-columns: 220px 1fr;   /* sol menü ve esnek içerik */\n  grid-template-rows: auto 1fr auto;  /* üst, orta, alt */\n  grid-template-areas:\n    \"ust  ust\"\n    \"menu icerik\"\n    \"alt  alt\";\n  min-height: 100vh;\n  gap: 16px;\n}\n\n.ust     { grid-area: ust; }\n.menu    { grid-area: menu; }\n.icerik  { grid-area: icerik; }\n.alt     { grid-area: alt; }",
+        "note": "Üst, menü, içerik ve alt bölgeden oluşan klasik bir sayfa iskeleti."
+      },
+      "interview": "CSS Grid'i iki boyutlu düzen aracı olarak anlatırım: hem satırları hem sütunları tanımlayıp öğeleri bu ızgaraya yerleştirirsiniz. fr birimiyle kalan alan orantılı paylaşılır, repeat ve minmax ile de ekran genişliğine uyan kartlar kolayca kurulur. grid-template-areas düzeni okunaklı bir metin gibi yazmayı sağlar. Flexbox'tan farkı, öğelerin iki eksende birlikte kontrol edilebilmesidir. Pratikte sayfa iskeleti için Grid, bileşen içi hizalama için Flexbox kullanırım; ikisi birbirini tamamlar.",
+      "questions": [
+        {
+          "q": "fr birimi ne işe yarar?",
+          "a": "Kalan boş alanın orantılı bir bölümünü temsil eder. 1fr 2fr dersen boş alan üç eşit parçaya bölünür ve ikinci sütun iki parça alır. Sabit ölçülerle (px) karıştırılabilir; önce sabit ölçüler düşülür, kalan alan fr değerlerine göre paylaştırılır."
+        },
+        {
+          "q": "auto-fit ve minmax neden birlikte kullanılır?",
+          "a": "repeat(auto-fit, minmax(200px, 1fr)) sütun sayısını, ekrana sığabildiği kadar 200px ve üzeri genişlikte sütun olarak otomatik belirler. Böylece medya sorgusu yazmadan kartlar ekran genişliğine göre sarılır."
+        },
+        {
+          "q": "grid-column: 1 / 3 ne yapar?",
+          "a": "Öğeyi 1. çizgiden 3. çizgiye kadar yayar; yani birinci ve ikinci sütunu kaplar. Aynı etki grid-column: span 2 ile de sağlanır."
+        }
+      ],
+      "related": [
+        "flexbox",
+        "responsive-tasarim",
+        "media-query",
+        "kutu-modeli"
+      ],
+      "quiz": [
+        {
+          "q": "CSS Grid'in Flexbox'tan temel farkı nedir?",
+          "options": [
+            "Grid yalnızca sütun, Flexbox yalnızca satır tanımlar",
+            "Grid iki boyutlu çalışır, Flexbox tek boyutludur",
+            "Grid yalnızca eski tarayıcılarda çalışır",
+            "Flexbox iki boyutlu, Grid tek boyutludur"
+          ],
+          "answer": 1,
+          "why": "Grid satır ve sütunları aynı anda kontrol eder. Flexbox ise bir eksende öğeleri dizer."
+        },
+        {
+          "q": "grid-template-columns: 1fr 2fr; ile ne elde edilir?",
+          "options": [
+            "İki sütun da birbirine eşit genişlikte olur",
+            "Birinci sütun 2 piksel, ikinci sütun 1 piksel olur",
+            "Kalan alan üçe bölünür, ikinci sütun iki pay alır",
+            "Sütunlar içerik kadar genişler ve fr yok sayılır"
+          ],
+          "answer": 2,
+          "why": "fr, kalan alanın orantılı payıdır. 1fr 2fr toplamda üç paya bölünür."
+        },
+        {
+          "q": "Üst menü, yan menü ve ana içerikten oluşan bir sayfa iskeletini iki boyutta kuracaksın. Hangisini kullanırsın?",
+          "options": [
+            "Yalnızca flex-direction: column ile dizmek",
+            "Her bölüme sabit px genişlik ve yükseklik vererek",
+            "Yalnızca float ile iki sütunu yan yana",
+            "CSS Grid ile grid-template-areas tanımı"
+          ],
+          "answer": 3,
+          "why": "grid-template-areas, satır ve sütunları isimli alanlarla okunaklı biçimde tanımlar. Tek eksenli çözümler iki boyutu yönetemez."
+        }
+      ]
+    },
+    {
+      "id": "responsive-tasarim",
+      "term": "Responsive tasarım",
+      "aka": [
+        "Duyarlı tasarım",
+        "Responsive web design"
+      ],
+      "level": "orta",
+      "card": "Responsive tasarım, bir sayfanın telefon, tablet ve masaüstü gibi farklı ekran boyutlarında okunabilir ve kullanılabilir kalacak şekilde esnek düzen ve boyutlarla tasarlanmasıdır.",
+      "analogy": "Su gibi kabın şeklini alması: aynı su bardakta bardağın, kovada kovanın biçimini alır. İçerik aynıdır, ama kabın ölçüsüne göre yeniden düzenlenir.",
+      "explain": "Responsive tasarımın temeli, sabit ölçüler yerine esnek ölçüler kullanmaktır. Genişliği px ile kilitlemek yerine yüzde, fr ya da max-width gibi değerlerle sınır koyarsın. Böylece kutu daraldığında küçülür, genişlediğinde büyür.\n\nMobil tarayıcılar sayfayı varsayılan olarak masaüstü genişliğinde çizip küçültür. Bunu önlemek için head içine viewport meta etiketi eklenir. Ardından düzen değişikliklerini media query ile belirli genişliklerde yaparsın.\n\nEn iyi yaklaşım genellikle mobil öncelikli (mobile-first) çalışmaktır. Temel stili küçük ekrana yazarsın ve büyük ekranlar için min-width ile eklemeler yaparsın. Bu, karmaşıklığı kademeli olarak artırmanı sağlar.",
+      "technical": [
+        "viewport meta etiketi olmadan mobil tarayıcılar sayfayı masaüstü genişliğinde çizer. width=device-width, initial-scale=1 bu davranışı değiştirir.",
+        "Akışkan düzen için sabit px yerine %, fr, max-width ve minmax() kullanılır.",
+        "img { max-width: 100%; height: auto; } görsellerin kapsayıcısından taşmasını önler.",
+        "Mobil öncelikli yazımda temel stil küçük ekrana yazılır ve min-width ile büyük ekran kuralları eklenir.",
+        "Kırılma noktaları (breakpoint) cihaz markalarına göre değil, içeriğin bozulduğu yere göre seçilmelidir.",
+        "clamp(en-az, tercih, en-çok) yazı tipi ve boşlukları ekran genişliğine göre akıcı biçimde ölçekler.",
+        "Responsive yalnızca genişlik değildir: dokunmatik hedeflerin boyutu, okunabilir yazılar ve performans da mobil deneyimi belirler.",
+        "Tasarımı test etmek için tarayıcının cihaz modu ve gerçek cihazlar kullanılır."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "/* Mobil öncelikli: temel stil küçük ekrana */\n.kartlar {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: 1fr;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n/* Genişlik en az 700px olduğunda iki sütun */\n@media (min-width: 700px) {\n  .kartlar {\n    grid-template-columns: 1fr 1fr;\n  }\n}",
+        "note": "Küçük ekranda tek sütun, geniş ekranda iki sütun: mobil öncelikli bir yaklaşım."
+      },
+      "interview": "Responsive tasarımı, aynı sayfanın her ekran genişliğinde okunabilir ve kullanılabilir kalması olarak tanımlarım. Bunu üç temel araçla kurarım: viewport meta etiketi, akışkan birimler ve grid ya da flexbox gibi esnek düzenler. Ardından içeriğin bozulduğu noktalarda media query ile düzeni değiştiririm. Mobil öncelikli yazmanın avantajı, önce küçük ekranın sadeliğini kurup büyüyen ekrana özellik eklemek ve karmaşıklığı kademeli artırmaktır. Sık yaptığım hata, cihaz markalarına göre kırılma noktası koymaktır; oysa kırılma noktası içeriğin ihtiyacına göre belirlenmelidir.",
+      "questions": [
+        {
+          "q": "viewport meta etiketi neden gerekli?",
+          "a": "Mobil tarayıcılar varsayılan olarak sayfayı geniş bir masaüstü viewport'unda çizip ekrana sığdırmaya çalışır. width=device-width ve initial-scale=1 ile sayfanın cihaz genişliğinde çizilmesi istenir. Bu olmadan media query'ler beklenen ekran genişliğini görmez."
+        },
+        {
+          "q": "Mobil öncelikli (mobile-first) yaklaşım nedir?",
+          "a": "Temel stil küçük ekran için yazılır, sonra min-width ile büyük ekranlara özellik eklenir. Bu, mobil için yazılmış kuralları sonradan ezmek yerine sade bir temelin üzerine eklemek demektir ve genellikle daha az kod doğurur."
+        },
+        {
+          "q": "Kırılma noktalarını nasıl seçmeli?",
+          "a": "Tasarımı farklı genişliklerde denerken içeriğin bozulduğu noktayı bulup oraya kırılma noktası koyarsın. Popüler cihaz genişlikleri bir başlangıç olabilir ama kesin kural değildir; asıl ölçüt içeriğin okunabilirliğidir."
+        }
+      ],
+      "related": [
+        "media-query",
+        "css-grid",
+        "flexbox",
+        "kutu-modeli"
+      ],
+      "quiz": [
+        {
+          "q": "Responsive tasarım neyi hedefler?",
+          "options": [
+            "Farklı ekranlarda sayfanın kullanılabilir kalmasını",
+            "Her cihaz için ayrı bir uygulama yazılmasını",
+            "Sayfanın yalnızca masaüstü tarayıcıda görünmesini",
+            "Sayfa yükleme süresinin sıfıra indirilmesini"
+          ],
+          "answer": 0,
+          "why": "Tek bir sayfa, esnek ölçüler ve kırılma noktalarıyla farklı ekranlara uyum sağlar."
+        },
+        {
+          "q": "Mobil tarayıcının sayfayı masaüstü genişliğinde çizmesini önlemek için `<head>` içine ne eklenir?",
+          "options": [
+            "`<meta name=\"description\" content=\"Sayfa özeti, kısa bir metin\">`",
+            "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`",
+            "`<meta name=\"robots\" content=\"index, follow, noarchive\">`",
+            "`<link rel=\"stylesheet\" href=\"stil.css\" media=\"print\">`"
+          ],
+          "answer": 1,
+          "why": "Viewport meta etiketi, sayfanın cihaz genişliğinde çizilmesini söyler. Diğer seçenekler farklı işler yapar."
+        },
+        {
+          "q": "Bir görsel kart kutusundan taşıyor. Hangi CSS en yaygın ve güvenli çözümdür?",
+          "options": [
+            "img { width: 1200px; height: 800px; }",
+            "img { position: absolute; top: 0; }",
+            "img { max-width: 100%; height: auto; }",
+            "img { overflow: visible; display: block; }"
+          ],
+          "answer": 2,
+          "why": "max-width: 100% görseli kapsayıcının genişliğiyle sınırlar; height: auto oranı korur."
+        }
+      ]
+    },
+    {
+      "id": "media-query",
+      "term": "Media query",
+      "aka": [
+        "Medya sorgusu",
+        "@media"
+      ],
+      "level": "orta",
+      "card": "Media query, CSS'te ekran genişliği, yükseklik, yönlendirme veya kullanıcı tercihi gibi koşullara göre stil uygulamayı sağlayan @media kuralıdır. Responsive tasarımın temel aracıdır.",
+      "analogy": "Havalimanındaki \"120 cm üstü binebilir\" levhası gibi: koşul sağlanırsa kural devreye girer, sağlanmazsa uygulanmaz.",
+      "explain": "Media query, CSS'e \"bu koşul doğruysa şu kurallar geçerli olsun\" dediğin yapıdır. En sık kullanılan koşul ekran genişliğidir. Örneğin min-width: 768px yazdığında kural yalnızca görünüm alanı en az 768 piksel olduğunda uygulanır.\n\nKullanıcının tercihlerini de koşul olarak kullanabilirsin. prefers-color-scheme sistemin açık ya da koyu temasını, prefers-reduced-motion ise hareket azaltma tercihini okur. Bu, koyu tema ve daha az animasyon gibi erişilebilirlik ayarlarını kurmayı kolaylaştırır.\n\nSıralama da önemlidir. Aynı özellik için birden çok media query çakışırsa, kaskadın özgüllük ve kaynak sırası kuralları burada da geçerlidir. Bu yüzden kırılma noktalarını genellikle küçükten büyüğe yazarsın.",
+      "technical": [
+        "Sözdizimi: @media (koşul) { kurallar }. Koşul sağlandığında içindeki kurallar uygulanır.",
+        "min-width ve max-width genişlik sınırı verir. Mobil öncelikli yazımda genellikle min-width kullanılır.",
+        "Birden çok koşul and ile birleştirilir: (min-width: 600px) and (max-width: 900px). Virgül ise \"veya\" anlamına gelir.",
+        "Medya tipleri: screen ekran içindir, print yazdırma içindir. @media print ile yazdırma için ayrı bir stil verilebilir.",
+        "prefers-color-scheme açık ya da koyu tercihi, prefers-reduced-motion hareket azaltma tercihini okur.",
+        "Kırılma değerleri çoğunlukla px ile yazılır. em kullanımı, kullanıcının yazı boyutu tercihine göre ölçeklendiği için bazı ekiplerce tercih edilir.",
+        "Kural sırası önemlidir: çakışan kurallarda kaynak sırası ve özgüllük kazananı belirler.",
+        "Container queries (@container), viewport yerine bir öğenin kendi kapsayıcısının boyutuna göre stil vermeyi sağlar."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ".menu {\n  display: flex;\n  flex-direction: column;   /* dar ekran: dikey */\n}\n\n@media (min-width: 768px) {\n  .menu {\n    flex-direction: row;    /* geniş ekran: yatay */\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  * {\n    transition: none;       /* kullanıcı hareket azaltmayı istediyse geçişleri kapat */\n  }\n}",
+        "note": "Ekran genişliğine ve kullanıcı tercihine göre farklı stil uygulanması."
+      },
+      "interview": "Media query, CSS'e \"bu koşul sağlanırsa şu kurallar geçerli olsun\" dediğim yapıdır. En çok ekran genişliği için min-width ile kullanırım; mobil öncelikli yazarken temel düzeni küçük ekrana yazıp belirli genişliklerde üzerine eklerim. prefers-color-scheme ve prefers-reduced-motion gibi kullanıcı tercihlerine de bakarım, bu erişilebilirlik açısından önemlidir. Eksisi, çok fazla kırılma noktası olduğunda kodun dağılıp takibinin zorlaşmasıdır. Bu yüzden kırılma noktalarını az ve içeriğe göre tutmaya çalışırım.",
+      "questions": [
+        {
+          "q": "min-width ile max-width arasındaki fark nedir?",
+          "a": "min-width, görünüm alanı en az bu genişlikteyse kuralı uygular; max-width ise en fazla bu genişlikte uygular. Mobil öncelikli yazımda min-width tercih edilir, çünkü temel stil küçük ekrana aittir ve büyük ekranlara ekleme yapılır."
+        },
+        {
+          "q": "Birden çok koşul nasıl yazılır?",
+          "a": "and ile birleştirilir: (min-width: 600px) and (max-width: 900px) iki koşulun da sağlanmasını ister. Virgülle ayrılan koşullar ise OR anlamına gelir; herhangi biri sağlanırsa kural uygulanır."
+        },
+        {
+          "q": "prefers-reduced-motion ne için kullanılır?",
+          "a": "Kullanıcı işletim sisteminde hareket azaltma tercihini açtıysa animasyon ve geçişleri azaltmak için kullanılır. Vestibüler bozukluğu olan kişiler için önemli bir erişilebilirlik ayarıdır."
+        }
+      ],
+      "related": [
+        "responsive-tasarim",
+        "css-grid",
+        "flexbox",
+        "erisilebilirlik"
+      ],
+      "quiz": [
+        {
+          "q": "Media query ne işe yarar?",
+          "options": [
+            "Sayfanın HTML yapısını değiştirmek",
+            "Tarayıcıya ek bir JavaScript dosyası yüklemek",
+            "Görselleri otomatik olarak sıkıştırmak",
+            "Ekran genişliği gibi koşullara göre CSS uygulamak"
+          ],
+          "answer": 3,
+          "why": "@media kuralı, koşul sağlandığında içindeki stilleri uygular. HTML yapısına dokunmaz."
+        },
+        {
+          "q": "min-width: 768px ile max-width: 768px arasındaki fark nedir?",
+          "options": [
+            "min-width en az, max-width en çok genişlikte uygulanır",
+            "İkisi aynı anlama gelir, yalnızca yazım farkı vardır",
+            "min-width yalnızca yazdırmada, max-width ekranda çalışır",
+            "max-width yalnızca 768 pikselde tek başına çalışır"
+          ],
+          "answer": 0,
+          "why": "min-width mobil öncelikli yazımda 'bu genişlikten büyük' anlamına gelir. max-width ise tersini ifade eder."
+        },
+        {
+          "q": "Kullanıcı sistem ayarında hareket azaltmayı açtı. Animasyonları kapatmak için hangisini yazarsın?",
+          "options": [
+            "@media (prefers-color-scheme: dark) { ... }",
+            "@media (prefers-reduced-motion: reduce) { ... }",
+            "@media (orientation: landscape) { ... }",
+            "@media (prefers-contrast: more) { ... }"
+          ],
+          "answer": 1,
+          "why": "prefers-reduced-motion kullanıcının hareket azaltma tercihini okur. Diğer koşullar başka amaçlara yöneliktir."
+        }
+      ]
+    },
+    {
+      "id": "css-degiskenleri",
+      "term": "CSS değişkenleri",
+      "aka": [
+        "CSS custom properties",
+        "CSS özel özellikleri"
+      ],
+      "level": "orta",
+      "card": "CSS değişkenleri (custom properties), --ad: değer biçiminde tanımlanıp var() ile kullanılan yeniden kullanılabilir değerlerdir. Tek bir yerden değiştirildiğinde tüm kullanım yerleri güncellenir.",
+      "analogy": "Bir ev tadilatında boya kodunu not almak gibi: her duvara ayrı renk seçmek yerine tek bir boya kodu tanımlarsın. Bu kodu değiştirdiğinde tüm duvarlar yeni renge geçer.",
+      "explain": "Renk, boşluk ve yazı tipi gibi değerleri her seçicide tekrar yazmak, bakımı zorlaştırır. CSS değişkenleri bu değerleri bir kez tanımlamanı ve istediğin yerde kullanmanı sağlar. Tanımlama genellikle :root seçicisi altında yapılır.\n\nSass gibi araçların değişkenlerinden farklı olarak, CSS değişkenleri tarayıcıda çalışma zamanında yaşar. Kaskada katılır, miras alınır ve JavaScript ile değiştirilebilir. Bu sayede koyu tema gibi özellikleri yalnızca değişkenlerin değerlerini değiştirerek kurabilirsin.\n\nDeğişkenler, bir öğede yeniden tanımlanarak yerel olarak da değiştirilebilir. Bu, bir bileşenin kendi tema değerlerini taşımasını kolaylaştırır.",
+      "technical": [
+        "Tanım --ad: değer; biçimindedir. Ad iki tire ile başlar ve büyük-küçük harfe duyarlıdır.",
+        "Kullanım var(--ad) ile yapılır. İkinci parametre yedek (fallback) değerdir: var(--ad, #333). Değişken tanımlı değilse yedek kullanılır.",
+        ":root seçicisi genel değişkenleri tanımlamak için yaygındır; html ile aynı öğeyi hedefler.",
+        "Özel özellikler miras alınır ve kaskada dahildir. Bir öğede yeniden tanımlanınca o öğenin alt ağacında değer değişir.",
+        "Değerler çalışma zamanında değişebilir: JavaScript ile element.style.setProperty('--renk', 'red') çağrılabilir ve media query içinde yeniden tanımlanabilir.",
+        "Tip denetimi yoktur: width için tanımlanan --boyut: 16 gibi birimsiz bir değer geçersiz olur ve ilgili kural uygulanmaz.",
+        "Birbirini döngüsel olarak referans eden değişkenler (--a: var(--b); --b: var(--a);) geçersiz değer üretir.",
+        "calc() ile birlikte kullanılarak dinamik hesaplar yapılabilir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ":root {\n  --renk-ana: #0b5394;\n  --bosluk: 16px;\n}\n\n.buton {\n  background: var(--renk-ana);\n  padding: var(--bosluk);\n  color: var(--renk-metin, #fff);  /* tanımsızsa #fff kullanılır */\n}\n\n/* Koyu tema: yalnızca değişkenlerin değeri değişir */\n@media (prefers-color-scheme: dark) {\n  :root {\n    --renk-ana: #6fa8dc;\n  }\n}",
+        "note": "Tek bir yerde tanımlanan değerler ve yedek değer ile koyu tema geçişi."
+      },
+      "interview": "CSS değişkenleri, tasarım sistemindeki renk ve boşluk gibi değerleri tek bir yerde tanımlayıp var() ile her yerde kullanmamı sağlar. Sass değişkenlerinden farklı olarak tarayıcıda çalışma zamanında yaşarlar: kaskada katılır, miras alınır ve JavaScript ile ya da bir media query içinde değiştirilebilirler. Bu özellik koyu temayı sadece değerleri değiştirerek kurmamı sağlar. Dikkat edilmesi gereken nokta, değişkenlerde tip denetimi olmadığıdır; yanlış tipte bir değer sessizce geçersiz olur. Bu yüzden yedek değer vermeyi ve isimlendirmeyi düzenli tutmayı öneririm.",
+      "questions": [
+        {
+          "q": "CSS değişkenleri ile Sass değişkenleri arasındaki fark nedir?",
+          "a": "Sass değişkenleri derleme sırasında sabit değerlere dönüşür, tarayıcı onları görmez. CSS değişkenleri tarayıcıda çalışma zamanında yaşar; kaskada dahildir, miras alınır ve JavaScript ile değiştirilebilir. Bu sayede tema değiştirme gibi dinamik senaryolar mümkündür."
+        },
+        {
+          "q": "var() ikinci parametresi ne işe yarar?",
+          "a": "Yedek (fallback) değerdir. Değişken tanımlı değilse ya da geçersizse kullanılır. Örneğin var(--renk, #333) tanımsız durumda koyu gri uygular. Böylece bileşen değişken olmadan da düzgün görünür."
+        },
+        {
+          "q": "Bir öğede özel özellik tanımlanırsa ne olur?",
+          "a": "Değer o öğe ve alt ağacı için geçerli olur ve ebeveynden miras alınan değeri geçersiz kılar. Bu, bir bileşenin içinde temayı yerel olarak değiştirmek için kullanılabilir. Alt öğelerde yeniden tanımlamaya gerek kalmaz."
+        }
+      ],
+      "related": [
+        "css",
+        "css-secicileri-ve-ozgulluk",
+        "responsive-tasarim",
+        "javascript"
+      ],
+      "quiz": [
+        {
+          "q": "CSS değişkeni nasıl tanımlanır?",
+          "options": [
+            "$renk: #333; biçiminde dolar işaretiyle",
+            "@var renk: #333; biçiminde kuralla",
+            "--renk: #333; biçiminde iki tireyle",
+            "var renk = #333; biçiminde atamayla"
+          ],
+          "answer": 2,
+          "why": "CSS değişkenleri -- ile başlar ve var() ile kullanılır. $ Sass'a, @ at kuralı gibi yapılara aittir."
+        },
+        {
+          "q": "var(--boyut, 16px) ifadesinde 16px ne işe yarar?",
+          "options": [
+            "Değişkenin izin verilen en büyük değeridir",
+            "Değişkenin birimini zorunlu olarak belirler",
+            "Değişkeni sabit kilitler, değişmesini engeller",
+            "--boyut tanımlı değilse kullanılan yedek değer"
+          ],
+          "answer": 3,
+          "why": "İkinci parametre yedek değerdir ve değişken tanımlı değilse devreye girer."
+        },
+        {
+          "q": "Koyu tema için renkleri tek yerden yönetmek istiyorsun. En temiz yaklaşım hangisi?",
+          "options": [
+            "Renkleri :root'ta değişken yapıp temada yeniden tanımlamak",
+            "Her seçicideki renk değerini tek tek elle yeniden yazmak",
+            "Renkleri ayrı bir görsel dosyasında tutup her seçiciye yüklemek",
+            "Her renk için ayrı bir JavaScript dosyası açıp yüklemek"
+          ],
+          "answer": 0,
+          "why": "Değişken bir kez tanımlanır, tema değiştiğinde yalnızca değişkenin değeri güncellenir."
+        }
+      ]
+    },
+    {
+      "id": "erisilebilirlik",
+      "term": "Erişilebilirlik (a11y)",
+      "aka": [
+        "Accessibility",
+        "a11y"
+      ],
+      "level": "temel",
+      "card": "Erişilebilirlik (a11y), bir web sitesinin görme, işitme, motor ya da bilişsel farklılığı olan kişiler dahil herkes tarafından kullanılabilmesidir. Doğru semantik HTML bunun temelidir.",
+      "analogy": "Bir binadaki rampa ve asansör gibi: bunlar yalnızca engelli kişiler için değil, bebek arabasıyla gelen, valiz taşıyan ya da geçici olarak yaralanmış herkes için işe yarar. Web'de de durum aynıdır.",
+      "explain": "Erişilebilirlik, sitenin herkes için çalışması demektir. Bazı kullanıcılar fareyi kullanamaz, bazıları ekran okuyucuyla gezinir, bazıları metni zor okur, bazıları ise yalnızca klavye kullanır. Bunların hepsini düşünmek, sayfayı herkes için daha iyi yapar.\n\nTemel prensip WCAG standardında yer alır ve dört ilkeye dayanır: algılanabilir, işletilebilir, anlaşılabilir ve sağlam. Yani içerik duyulabilir ya da görülebilir olmalı, klavyeyle kullanılabilmeli, anlaşılır olmalı ve yardımcı teknolojilerle uyumlu çalışmalıdır.\n\nÇoğu erişilebilirlik sorunu, doğru HTML kullanarak önlenebilir. Gerçek bir button, label ile bağlanmış bir form alanı ya da anlamlı bir alt metni, ek bir çaba olmadan birçok kullanıcıya yardım eder.",
+      "technical": [
+        "WCAG (Web Content Accessibility Guidelines), W3C'nin yayımladığı standarttır ve dört ilke (POUR) üzerine kuruludur: algılanabilir, işletilebilir, anlaşılabilir, sağlam.",
+        "Yerleşik HTML öğeleri (button, a, label, select) klavye ve ekran okuyucu desteğini kendiliğinden getirir; bunları div ile taklit etmek gereksiz iştir.",
+        "Görseller için anlamlı alt metni yazılır; yalnızca süs amaçlı görsellerde alt=\"\" kullanılır.",
+        "Form alanları label ile ilişkilendirilir (for ve id ile ya da alanın içine alarak). Böylece ekran okuyucu alanın adını okur.",
+        "Tüm işlemler klavyeyle yapılabilmelidir (Tab, Enter, Space, ok tuşları). Odak göstergesi (focus outline) sebepsiz kaldırılmamalıdır.",
+        "Normal metin ile arka plan arasındaki kontrast WCAG AA için en az 4.5:1 olmalıdır; büyük metinlerde bu oran 3:1 yeterlidir.",
+        "Renk tek bilgi taşıyıcısı olmamalıdır. Hata durumu yalnızca kırmızıyla değil, metin ya da simgeyle de belirtilmelidir.",
+        "html lang=\"tr\" özniteliği, ekran okuyucunun metni doğru dilde seslendirmesi için gereklidir.",
+        "Otomatik araçlar (axe, Lighthouse) bazı sorunları bulur, ama tüm sorunları bulamaz. Gerçek kontrol klavyeyle gezinerek ve ekran okuyucuyla yapılmalıdır."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<!-- Form alanı label ile ilişkili: ekran okuyucu alanın adını okur -->\n<label for=\"eposta\">E-posta adresiniz</label>\n<input id=\"eposta\" type=\"email\" autocomplete=\"email\" required>\n\n<!-- Anlamlı alt metni: görseli görmeyen kişi de içeriği anlar -->\n<img src=\"grafik.png\" alt=\"Yıl bazında satış artışını gösteren çizgi grafik\">\n\n<!-- Süs görseli: alt boş bırakılır, ekran okuyucu atlar -->\n<img src=\"cizgi.svg\" alt=\"\">\n\n<!-- Gerçek buton: klavyeyle odaklanır, Enter ve Space ile tetiklenir -->\n<button type=\"button\" onclick=\"menuAc()\">Menüyü aç</button>",
+        "note": "Label bağlantısı, anlamlı alt metni ve gerçek buton ile temel erişilebilirlik."
+      },
+      "interview": "Erişilebilirliği, sitenin yalnızca görsel olarak değil klavye ve ekran okuyucu kullanıcıları için de çalışması olarak tanımlarım. Temeli semantik HTML: doğru etiketler, alt metinleri, label bağlantıları ve klavyeyle erişilebilen etkileşimler. Ardından kontrast oranına ve odak görünürlüğüne bakarım; WCAG AA için normal metinde 4.5:1 kontrast hedeflerim. Otomatik araçlar iyi bir başlangıç verir ama asıl kontrolü klavyeyle gezinerek ve ekran okuyucuyla yaparım. Yaygın hata, div'i buton gibi göstermek ve klavye desteğini unutmaktır.",
+      "questions": [
+        {
+          "q": "WCAG nedir, POUR ilkeleri nelerdir?",
+          "a": "WCAG, W3C'nin web erişilebilirlik standardıdır. Dört ilkesi: algılanabilir (içerik görülebilir ya da duyulabilir olmalı), işletilebilir (klavyeyle kullanılabilmeli), anlaşılabilir (metin ve işleyiş net olmalı) ve sağlam (yardımcı teknolojilerle uyumlu olmalı)."
+        },
+        {
+          "q": "Neden div yerine button kullanmalıyız?",
+          "a": "button klavyeyle odaklanır, Enter ve Space ile tetiklenir ve ekran okuyucuya buton olarak tanıtılır. Bir div'e tıklama olayı eklemek bu davranışları sağlamaz; hepsini elle yazmak gerekir ve genellikle bir kısmı eksik kalır."
+        },
+        {
+          "q": "Kontrast neden önemli?",
+          "a": "Düşük kontrastlı metin, görme zorluğu olan kişiler ya da parlak ortamda ekran kullanan herkes için okunamaz hale gelir. WCAG AA normal metinde 4.5:1, büyük metinde 3:1 oranını ister. Bu yüzden renk seçimi yalnızca estetik bir tercih değildir."
+        }
+      ],
+      "related": [
+        "aria",
+        "semantik-html",
+        "formlar-ve-dogrulama",
+        "html"
+      ],
+      "quiz": [
+        {
+          "q": "WCAG'deki POUR ilkeleri nedir?",
+          "options": [
+            "Hızlı, güvenli, ekonomik, kolay bakımlı",
+            "Algılanabilir, işletilebilir, anlaşılabilir, sağlam",
+            "Kodlanabilir, test edilebilir, ölçülebilir, yayılabilir",
+            "Erişilebilir, ölçülebilir, taşınabilir, güvenli"
+          ],
+          "answer": 1,
+          "why": "WCAG dört ilke üzerine kuruludur: algılanabilir, işletilebilir, anlaşılabilir, sağlam (Perceivable, Operable, Understandable, Robust)."
+        },
+        {
+          "q": "Normal boyuttaki metin için WCAG AA düzeyinde asgari kontrast oranı nedir?",
+          "options": [
+            "3:1 (normal metin için)",
+            "2:1 (normal metin için)",
+            "4.5:1 (normal metin için)",
+            "7:1 (her metin için)"
+          ],
+          "answer": 2,
+          "why": "AA için normal metinde 4.5:1, büyük metinde 3:1 gerekir. 3:1 yalnızca büyük metin için yeterlidir."
+        },
+        {
+          "q": "Bir form alanının ekran okuyucuya adını doğru bildirmesini istiyorsun. Hangisi doğru ilişkiyi kurar?",
+          "options": [
+            "Input'a yalnızca placeholder yazmak",
+            "Etiketi bir div ile yazıp üstüne renk vermek",
+            "Input'u bir div içine alıp div'e tıklama olayı eklemek",
+            "`<label for=\"ad\">` ile input'un id'sini eşlemek"
+          ],
+          "answer": 3,
+          "why": "label ile id eşlemesi, alanın adını erişilebilir ad olarak sunar. Placeholder ise etiketin yerine geçmez."
+        }
+      ]
+    },
+    {
+      "id": "aria",
+      "term": "ARIA",
+      "aka": [
+        "Accessible Rich Internet Applications"
+      ],
+      "level": "orta",
+      "card": "ARIA, HTML öğelerinin rolünü, durumunu ve özelliklerini ekran okuyucuya bildiren öznitelik kümesidir. Yerleşik HTML anlamı yetmediğinde eklenir; HTML'in yerine geçmez.",
+      "analogy": "Bir müzedeki eser tabelası gibi: eser aynı kalır, ama \"Bu bir heykel, dokunmayın\" gibi açıklama görünmeyen ya da anlaşılması zor bir şeyi belirtir.",
+      "explain": "ARIA (Accessible Rich Internet Applications), ekran okuyucuya bir öğenin ne olduğunu ve durumunun ne olduğunu anlatmak için kullanılır. Örneğin bir açılır menünün açık mı kapalı mı olduğunu ya da yalnızca bir simge olan bir butonun adının ne olduğunu ARIA ile bildirirsin.\n\nAma ilk kural şudur: yerleşik bir HTML öğesi aynı işi yapıyorsa onu kullan. Bir button zaten odaklanabilir ve tıklanabilirdir. ARIA öğeye davranış eklemez, yalnızca bilgi verir. Bu yüzden ARIA, HTML'in yetmediği yerde son çare olarak düşünülmelidir.\n\nARIA'nın durum özellikleri (aria-expanded gibi) dinamiktir. Menü açıldığında değerin de değişmesi gerekir; aksi halde ekran okuyucu yanlış bilgi verir.",
+      "technical": [
+        "Birinci kural: yerleşik HTML öğesi varsa onu kullan. Bir div'e role=\"button\" yazmak, klavye ve olay davranışını da elle eklemeni gerektirir.",
+        "role öğenin türünü belirtir (örneğin role=\"dialog\", role=\"alert\"). Rol, davranışı kendiliğinden eklemez.",
+        "aria-label görünmeyen ya da yalnızca simge olan öğeye ad verir: <button aria-label=\"Kapat\">×</button>.",
+        "aria-labelledby başka bir öğenin metnini ad olarak kullanır; aria-describedby ise ek açıklama sağlar.",
+        "Durum özellikleri (aria-expanded, aria-checked, aria-disabled) JavaScript ile güncellenmelidir; sabit yazılırsa yanlış bilgi verir.",
+        "aria-hidden=\"true\" öğeyi ekran okuyucudan gizler, ama görsel olarak görünmeye devam eder. Odaklanabilir bir öğeye uygulanması ciddi bir sorundur.",
+        "aria-live (polite veya assertive) dinamik değişen içeriği ekran okuyucuya duyurur; form hata mesajları için kullanılır.",
+        "Yanlış ARIA kullanımı, tarayıcının sağladığı varsayılan davranışı bozabilir. Test için gerçek ekran okuyucularla deneme yapılmalıdır."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<!-- Açılır menü: açık/kapalı durumu aria-expanded ile bildirilir -->\n<button type=\"button\" aria-expanded=\"false\" aria-controls=\"menu\">\n  Menü\n</button>\n<ul id=\"menu\" hidden>\n  <li><a href=\"/\">Ana sayfa</a></li>\n  <li><a href=\"/iletisim\">İletişim</a></li>\n</ul>\n\n<script>\n  const buton = document.querySelector('[aria-controls=\"menu\"]');\n  const menu = document.getElementById('menu');\n\n  buton.addEventListener('click', () => {\n    const acik = buton.getAttribute('aria-expanded') === 'true';\n    buton.setAttribute('aria-expanded', String(!acik));\n    menu.hidden = acik;\n  });\n</script>",
+        "note": "aria-expanded değeri JavaScript ile güncellenir; görünürlük de hidden ile yönetilir."
+      },
+      "interview": "ARIA'yı HTML'in yetmediği yerde ekrana ek bilgi vermek için kullanırım, ama ilk kuralım önce yerleşik öğeyi seçmektir. Rol, etiket ve durum özellikleriyle ekran okuyucuya bir menünün açık mı kapalı mı olduğunu ya da bir simge butonun adının ne olduğunu söylerim. aria-expanded gibi durum değerlerini JavaScript ile senkron tutmam gerekir, yoksa kullanıcıya yanlış bilgi verilir. Dinamik hata mesajlarında aria-live kullanırım. Eksisi, ARIA'nın yanlış kullanıldığında tarayıcının kendi davranışını bozabilmesidir; bu yüzden her değişikliği gerçek bir ekran okuyucuyla test etmek gerekir.",
+      "questions": [
+        {
+          "q": "ARIA ne zaman kullanılmaz?",
+          "a": "Yerleşik bir HTML öğesi aynı işi zaten yapıyorsa ARIA eklenmez. Örneğin button varken role=\"button\" yazmak gereksizdir. ARIA öğenin davranışını değiştirmez, yalnızca bildirir. Bu yüzden önce semantik HTML seçilir, ARIA son çare olur."
+        },
+        {
+          "q": "aria-label ile aria-labelledby arasındaki fark nedir?",
+          "a": "aria-label öğeye doğrudan metin olarak bir ad verir. aria-labelledby ise başka bir öğenin id'sini gösterir ve o öğenin metnini ad olarak kullanır. Görünür bir başlık varsa aria-labelledby ile ona bağlanmak, metni tekrarlamayı önler."
+        },
+        {
+          "q": "aria-hidden ne işe yarar, nelere dikkat edilmelidir?",
+          "a": "Öğeyi ekran okuyucunun gördüğü ağaçtan çıkarır, ama görsel olarak gösterilmeye devam eder. Dekoratif simgeler için uygundur. Odaklanabilir bir butona uygulanırsa klavye kullanıcısı odaklanır ama ekran okuyucu bir şey duyamaz; bu ciddi bir erişilebilirlik sorunudur."
+        }
+      ],
+      "related": [
+        "erisilebilirlik",
+        "semantik-html",
+        "formlar-ve-dogrulama",
+        "dom"
+      ],
+      "quiz": [
+        {
+          "q": "ARIA nedir?",
+          "options": [
+            "Ekran okuyucuya rol ve durum bildiren öznitelikler",
+            "Tarayıcıda çalışan bir JavaScript kütüphanesi",
+            "Yerleşik HTML etiketlerinin yerini alan yeni bir etiket seti",
+            "Sayfanın renklerini kontrast oranına göre değiştiren bir araç"
+          ],
+          "answer": 0,
+          "why": "ARIA anlamı bildirir, davranışı ya da görünümü kendiliğinden değiştirmez. Yerleşik HTML anlamı yetmediğinde eklenir."
+        },
+        {
+          "q": "Yerleşik bir `<button>` varken bir div'e role=\"button\" yazmanın sakıncası nedir?",
+          "options": [
+            "Ekran okuyucu role=\"button\" yazılmış öğeyi ayrıca okumaz",
+            "Klavye ve odak davranışını elle eklemek gerekir",
+            "Tarayıcı role özniteliğini tamamen yok sayar",
+            "Sayfa arama motorlarında daha yavaş taranır"
+          ],
+          "answer": 1,
+          "why": "role yalnızca anlamı bildirir. Enter/Space ile tetikleme ve odaklanma gibi davranışları ayrıca yazman gerekir; button bunları zaten sağlar."
+        },
+        {
+          "q": "Yalnızca çarpı (×) simgesi olan bir kapatma butonuna ekran okuyucu için ad vermek istiyorsun. Hangisi doğrudur?",
+          "options": [
+            "`<button aria-hidden=\"true\">`×`</button>`",
+            "`<button aria-expanded=\"true\">`×`</button>`",
+            "`<button aria-label=\"Kapat\">`×`</button>`",
+            "`<button role=\"presentation\">`×`</button>`"
+          ],
+          "answer": 2,
+          "why": "aria-label görünmeyen ya da simge olan öğeye erişilebilir ad verir. aria-hidden öğeyi tamamen gizler, aria-expanded ise yalnızca açık/kapalı durumunu bildirir."
+        }
+      ]
+    },
+    {
+      "id": "formlar-ve-dogrulama",
+      "term": "Formlar ve doğrulama",
+      "aka": [
+        "Form validation",
+        "form doğrulama"
+      ],
+      "level": "orta",
+      "card": "Form, kullanıcıdan veri toplayan HTML yapısıdır. Doğrulama, verinin gönderilmeden ya da sunucuda kontrol edilip hatalı girişlerin engellenmesidir ve her iki tarafta da yapılmalıdır.",
+      "analogy": "Havalimanındaki check-in gibi: önce görevli pasaportu hızlıca kontrol eder (tarayıcı), sonra uçuş sisteminde kayıt doğrulanır (sunucu). İlki hız sağlar, ikincisi olmazsa olmazdır.",
+      "explain": "Bir formda her alan bir name özniteliğiyle veriye bağlanır ve kullanıcı gönder dediğinde bu veriler sunucuya gider. Alanların doğru tipte olması (email, tel, number gibi) hem tarayıcının doğru klavyeyi açmasını hem de temel kontrollerin yapılmasını sağlar.\n\nDoğrulama iki katmanda düşünülür. Tarayıcı tarafında required, minlength ve pattern gibi özniteliklerle kullanıcıya anında geri bildirim verirsin. Ancak bu kontroller kolayca atlanabildiği için sunucuda aynı kurallar yeniden denetlenmelidir. Asıl güvenlik ve veri bütünlüğü sunucuda sağlanır.\n\nHata mesajları da erişilebilir olmalıdır. Mesajı ilgili alana bağlamak ve gerektiğinde ekran okuyucuya duyurmak, kullanıcının neyi düzeltmesi gerektiğini anlamasını sağlar.",
+      "technical": [
+        "Alanların name özniteliği, gönderilen verideki anahtardır. name olmayan alan gönderilmez; id ise yalnızca sayfa içinde öğeyi bulmak ve label bağlamak içindir.",
+        "type (email, tel, number, date, url) tarayıcıya girişin biçimini bildirir; bazı doğrulamaları otomatik yapar ve mobilde uygun klavyeyi açar.",
+        "Yerleşik kurallar: required, minlength, maxlength, min, max ve pattern (düzenli ifade). Kural bozulursa tarayıcı gönderimi engeller ve bir mesaj gösterir.",
+        "checkValidity() ve reportValidity() ile JavaScript'ten doğrulama tetiklenebilir; :valid ve :invalid sahte sınıfları ile stil verilebilir.",
+        "Tarayıcı doğrulaması devtools, cURL ya da kötü niyetli bir istemci ile atlanabilir. Bu yüzden sunucu aynı kuralları yeniden kontrol etmelidir.",
+        "autocomplete (email, new-password gibi) tarayıcının alanı doğru doldurmasına yardım eder.",
+        "form elemanındaki method ve action, gönderimin GET mi POST mu olduğunu ve nereye gideceğini belirler. JavaScript ile gönderimde fetch kullanılıyorsa event.preventDefault() sayfa yenilemesini durdurur.",
+        "Hata mesajları ilgili alana aria-describedby ile bağlanır ve gerektiğinde aria-live ile duyurulur.",
+        "pattern hatası için anlamlı bir metin üretmez; özel mesaj gerekiyorsa setCustomValidity ile tanımlanır."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<form action=\"/kayit\" method=\"post\">\n  <label for=\"ad\">Ad soyad</label>\n  <input id=\"ad\" name=\"ad\" required minlength=\"3\">\n\n  <label for=\"eposta\">E-posta</label>\n  <input id=\"eposta\" name=\"eposta\" type=\"email\" autocomplete=\"email\" required>\n\n  <label for=\"telefon\">Telefon (5xx xxx xx xx)</label>\n  <input id=\"telefon\" name=\"telefon\" type=\"tel\"\n         pattern=\"5[0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}\">\n\n  <button type=\"submit\">Kaydet</button>\n</form>",
+        "note": "name veriye, type ve required ise tarayıcı doğrulamasına bağlanır; alanlar label ile etiketlenir."
+      },
+      "interview": "Formda önce doğru input tiplerini seçerim: email, tel, number gibi. Sonra required, minlength ve pattern ile tarayıcının ilk kontrolünü sağlarım; bu hızlı geri bildirim verir. Ama tarayıcı kontrolü atlanabilir, bu yüzden sunucuda aynı kuralları yeniden doğrularım, güvenlik ve veri bütünlüğü için asıl kontrol orada yapılır. Hata mesajlarını alanla ilişkilendirip erişilebilir hale getiririm. Formu genellikle fetch ile gönderdiğim için event.preventDefault kullanırım. Eksisi, tarayıcıların hata mesajlarını farklı göstermesi; bu yüzden kendi mesajlarımla tutarlı bir görünüm kurmaya çalışırım.",
+      "questions": [
+        {
+          "q": "Neden hem tarayıcıda hem sunucuda doğrulama yapılır?",
+          "a": "Tarayıcı doğrulaması kullanıcıya hızlı geri bildirim verir, ama istemci tamamen kontrol edilemez: devtools ile değiştirilebilir ya da istek doğrudan gönderilebilir. Sunucu doğrulaması, veritabanına hatalı veri girmesini engelleyen asıl güvencedir."
+        },
+        {
+          "q": "label neden önemli?",
+          "a": "label alanın adını görünür metin olarak verir ve for ile id eşleşmesiyle girişe bağlanır. Böylece etikete tıklamak alana odaklanır ve ekran okuyucu alanın adını okur. Yalnızca placeholder kullanmak, yazı girilince ipucunu kaybettirir ve erişilebilirliği zayıflatır."
+        },
+        {
+          "q": "name özniteliği olmazsa ne olur?",
+          "a": "Form gönderildiğinde o alan veriye dahil edilmez ve sunucu ilgili anahtarı alamaz. name, alanın gönderilen veri içindeki adıdır; id ise sayfa içinde öğeyi bulmak ve label bağlamak içindir. İkisi farklı amaçlara hizmet eder."
+        }
+      ],
+      "related": [
+        "erisilebilirlik",
+        "aria",
+        "dogrulama",
+        "kontrollu-ve-kontrolsuz-form"
+      ],
+      "quiz": [
+        {
+          "q": "Formlarda doğrulama neden hem istemcide hem sunucuda yapılmalıdır?",
+          "options": [
+            "Sunucu kontrolü gereksizdir, istemci her zaman güvenlidir",
+            "İstemci kontrolü yalnızca mobil tarayıcılarda çalışır",
+            "Sunucu kontrolü tarayıcının veri göndermesini engeller",
+            "İstemci hızlı geri bildirir, güvenlik sunucuda sağlanır"
+          ],
+          "answer": 3,
+          "why": "Tarayıcı kontrolü kullanıcı deneyimi içindir. Devtools ya da cURL ile atlanabildiği için güvenlik sunucuda sağlanır."
+        },
+        {
+          "q": "Bir form alanında name özniteliği yoksa ne olur?",
+          "options": [
+            "Alanın değeri form verisiyle sunucuya gönderilmez",
+            "Tarayıcı alanı otomatik adlandırıp gönderir",
+            "Alan yalnızca required kuralını atlar",
+            "Alanın id'si name yerine geçerek veriye bağlanır"
+          ],
+          "answer": 0,
+          "why": "Gönderilen verideki anahtar name'dir. id ise sayfa içinde öğeyi bulmak ve label bağlamak için kullanılır."
+        },
+        {
+          "q": "E-posta alanının biçimi tarayıcı tarafında kontrol edilsin istiyorsun. En uygun giriş tipi hangisi?",
+          "options": [
+            "type=\"text\"",
+            "type=\"email\"",
+            "type=\"number\"",
+            "type=\"url\""
+          ],
+          "answer": 1,
+          "why": "type=\"email\" tarayıcıya e-posta biçimini bildirir ve mobilde uygun klavyeyi açar. Diğer tipler e-posta biçimini denetlemez."
+        }
+      ]
+    },
+    {
+      "id": "block-ve-inline-elemanlar",
+      "term": "Block ve inline elemanlar",
+      "aka": [
+        "Block-level element",
+        "Inline element"
+      ],
+      "level": "temel",
+      "card": "Block elemanlar tam satır genişliğini kaplayıp alt satıra geçer; inline elemanlar metnin akışında yan yana durur ve genişlik-yükseklik vermek çoğu zaman etkisizdir.",
+      "analogy": "Block eleman, kitapta her paragrafın yeni satırdan başlaması gibidir: kendine bir satır ayırır. Inline eleman ise cümlenin içindeki kalın bir kelime gibidir; yanındakilerle aynı satırda akar.",
+      "explain": "Her HTML elemanı tarayıcıda ya **block** ya da **inline** olarak yerleşir. Bu, elemanın sayfada kendine satır ayırıp ayırmadığını belirler. `div` ve `p` block, `span` ve `a` inline davranır.\n\nBlock bir eleman, bulunduğu satırın kalan bütün genişliğini kaplar ve önünde ile sonrasında alt satır oluşturur. Inline bir eleman ise yalnızca içeriği kadar yer tutar; `width` ve `height` değerleri ona uygulanmaz.\n\nBu ayrımı bilmek, neden bir `span`'e genişlik verdiğinde hiçbir şey olmadığını ve neden iki kutunun yan yana gelmediğini anlamanı sağlar. İhtiyaca göre `display` özelliğiyle elemanın davranışını değiştirebilirsin.",
+      "technical": [
+        "`div`, `p`, `h1`-`h6`, `section`, `ul` gibi elemanlar varsayılan olarak block; `span`, `a`, `strong`, `em` gibi elemanlar inline'dır.",
+        "Block eleman satırın kalan tüm genişliğini kaplar ve önünde ile sonrasında satır kırar.",
+        "Inline elemanın `width` ve `height` değerleri yok sayılır; dikey `padding` ve `margin` komşu satırları itmez, yalnızca görsel olarak yer kaplar.",
+        "`inline-block` iki davranışı birleştirir: yan yana akar ve `width`/`height` kabul eder.",
+        "`display` özelliğiyle elemanın tipi değiştirilebilir; `display: block` yapılan bir `span` artık kendine satır ayırır.",
+        "Inline ve inline-block elemanlar arasındaki boşluk, HTML'deki boşluk karakterlerinden gelir; istenmeyen aralıklar bu yüzden oluşabilir.",
+        "HTML içerik modeli gereği `p` elemanının içine `div` koymak geçersizdir; tarayıcı `p`'yi kapatıp yapıyı bozabilir.",
+        "Flex ve grid konteynerinin çocukları, `display` değerleri ne olursa olsun block düzeyde öğe gibi davranır."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "span {\n  width: 200px;  /* inline: yok sayılır */\n  height: 80px;  /* inline: yok sayılır */\n}\n\n.kutu {\n  display: inline-block;\n  width: 200px;  /* inline-block: uygulanır */\n  height: 80px;\n}",
+        "note": "Aynı genişlik ve yükseklik `span` için etkisizdir; `inline-block` yapılan kutuda uygulanır."
+      },
+      "interview": "Block ile inline ayrımını, bir elemanın sayfada kendine satır ayırıp ayırmadığıyla anlatırım. Block elemanlar tam genişlik kaplar ve alt satıra geçer; inline elemanlar metnin akışında kalır ve genişlik verdiğimde bile etkisiz kalır. Bu bilgi, bir `span`'e neden `width` verdiğimde sonuç görmediğimi açıklar. Pratikte ihtiyaca göre `display` değerini değiştirmeyi tercih ederim. Bunun artısı, aynı elemanı farklı düzenlere uyarlayabilmek. Eksisi ise inline-block öğeler arasında beklenmedik boşluklar oluşabilmesi; bunu da çoğu zaman flex ya da grid ile aşarım.",
+      "questions": [
+        {
+          "q": "Bir span'e width vermek neden etkisiz kalır?",
+          "a": "`span` varsayılan olarak inline'dır ve inline elemanlarda `width` ile `height` yok sayılır. Genişlik gerekiyorsa `display: block` ya da `inline-block` ile elemanın davranışı değiştirilmelidir."
+        },
+        {
+          "q": "p içine div koymak neden sorun, div içine p koymak neden sorun değil?",
+          "a": "`div` içine her türlü akış içeriği konabilir, `p` de bu içeriğin parçasıdır. `p` yalnızca satır içi (phrasing) içerik kabul eder; içine `div` konulması HTML'de geçersizdir ve tarayıcı yapıyı düzeltirken tasarımı bozabilir."
+        }
+      ],
+      "related": [
+        "css",
+        "kutu-modeli",
+        "flexbox",
+        "css-position"
+      ],
+      "quiz": [
+        {
+          "q": "Block ve inline elemanlar arasındaki temel fark nedir?",
+          "options": [
+            "Block yalnızca görsel, inline yalnızca metin içerir",
+            "Inline elemanlar her zaman sayfanın ortasında durur",
+            "Block kendine satır ayırır, inline metin akışında durur",
+            "Block elemanlar yalnızca mobilde kullanılabilir"
+          ],
+          "answer": 2,
+          "why": "Varsayılan display değeri elemanın satır davranışını belirler. div bir block, span bir inline elemandır."
+        },
+        {
+          "q": "Bir span'a (inline) width: 200px verdin ama bir etki görmüyorsun. Doğru çözüm hangisi?",
+          "options": [
+            "Yalnızca margin-left değerini artırmak",
+            "width değerine !important eklemek",
+            "Yalnızca height değerini artırmak",
+            "display değerini inline-block yapmak"
+          ],
+          "answer": 3,
+          "why": "Inline elemanda width ve height yok sayılır. display değiştirilince bu değerler kabul edilir."
+        },
+        {
+          "q": "HTML'de bir `<p>` elemanının içine `<div>` koymak istiyorsun. Doğru yaklaşım hangisi?",
+          "options": [
+            "p'yi kapatıp div'i dışarıda, span'ı içeride kullanmak",
+            "p içine div koymak, tarayıcı düzeltir ve geçerli sayılır",
+            "p içine div koymak, yalnızca CSS display ile geçerli olur",
+            "p içine div koymak, yalnızca alt satırda görünmesini sağlar"
+          ],
+          "answer": 0,
+          "why": "p yalnızca metin içeriğine izin verir. Geçersiz iç içe yapı tarayıcıda beklenmeyen ayrıştırmalara yol açabilir."
+        }
+      ]
+    },
+    {
+      "id": "css-position",
+      "term": "CSS position",
+      "aka": [
+        "position özelliği",
+        "CSS positioning"
+      ],
+      "level": "orta",
+      "card": "position, bir elemanın normal akıştaki yerinden nasıl çıkacağını belirler: static, relative, absolute, fixed ya da sticky. Konum top, right, bottom ve left ile ayarlanır.",
+      "analogy": "Sınıftaki oturma düzenine benzetebilirsin. Relative öğrenci yerinde kalıp birkaç adım kayar; absolute sınıftan çıkıp odanın belirli bir köşesine oturur; fixed ise tahtanın yanında hep aynı yerde durur.",
+      "explain": "Her eleman varsayılan olarak `static` konumludur ve HTML'deki sırasına göre akar. `top`, `right`, `bottom`, `left` gibi değerler `static` elemanda etkisizdir; bunları yalnızca `position` başka bir değer aldığında kullanırsın.\n\n`relative` elemanı normal yerinde bırakır, sadece görsel olarak kaydırır; kapladığı alan korunur. `absolute` ise elemanı akıştan çıkarır, arkasında boşluk bırakmaz ve en yakın konumlu atayı baz alır. `fixed` benzerdir, ama baz alınan yer sayfanın görünen alanıdır; sayfa kaydırılsa da yerinde kalır.\n\n`sticky` ise normal ve sabit arasında davranır: kaydırırken belirlediğin eşiğe gelene kadar normal akar, sonra kapsayıcısının sınırları içinde yapışır.",
+      "technical": [
+        "`static` dışındaki her değer, elemana bir konumlandırma bağlamı kazandırır; mutlak konumlu çocuklar bu elemana göre yerleşir.",
+        "`absolute` elemanın baz aldığı yer, üst zincirdeki ilk `position` değeri `static` olmayan atadır; böyle bir ata yoksa sayfanın ilk kapsayıcı bloğu kullanılır.",
+        "`absolute` ve `fixed` elemanlar akıştan çıkar; kardeş elemanlar onların yerini boş sayıp kayabilir.",
+        "`fixed` elemanın baz aldığı yer viewport'tur; ancak bir üst elemanda `transform`, `filter` ya da `perspective` varsa baz o elemana kayar.",
+        "`sticky` için `top`, `bottom`, `left` ya da `right` değerlerinden en az biri verilmelidir; aksi halde yapışma gerçekleşmez.",
+        "`sticky` elemanın yapışması kapsayıcısının sınırları içinde olur; üst elemanlardan biri `overflow: hidden` ya da `auto` ise yapışma o elemana göre hesaplanır ve beklenen davranış görünmeyebilir.",
+        "Mutlak konumlu bir bileşenin kapsayıcısına `position: relative` vermek, konumlandırmayı en öngörülebilir hâle getirir.",
+        "`z-index` yalnızca konumlu elemanlarda (ve flex ya da grid çocuklarında) etkilidir; ayrıntısı için stacking context konusuna bakılmalıdır."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ".kart {\n  position: relative;   /* rozetin bağlandığı yer */\n}\n\n.rozet {\n  position: absolute;   /* kartın sağ üst köşesi */\n  top: 8px;\n  right: 8px;\n}\n\n.ust-menu {\n  position: sticky;     /* kaydırınca üstte kalır */\n  top: 0;\n  background: #fff;\n}",
+        "note": "Kart `relative` olduğu için rozet kartın içinde konumlanır; üst menü ise kaydırınca üstte yapışır."
+      },
+      "interview": "CSS position'ı, bir elemanın normal akıştan nasıl çıkacağını belirleyen özellik olarak anlatırım. `static` varsayılandır; `relative` elemanı yerinde kaydırır, `absolute` akıştan çıkarıp en yakın konumlu atayı baz alır, `fixed` viewport'a göre sabit kalır, `sticky` ise kaydırma eşiğine göre yapışır. Bunu en çok bir kartın köşesine rozet koymak ya da açılır menüyü konumlandırmak için kullanırım. Artısı, bir öğeyi akıştan bağımsız yerleştirebilmek; eksisi ise mutlak konumlu elemanların diğer içerikle örtüşüp erişilebilirliği bozabilmesi. Bu yüzden önce normal akışla denerim, konumlandırmayı gerçekten gerektiğinde kullanırım.",
+      "questions": [
+        {
+          "q": "relative ile absolute arasındaki temel fark nedir?",
+          "a": "`relative` elemanı normal akışta yerinde kalır, kapladığı alan korunur ve yalnızca görsel olarak kayar. `absolute` elemanı akıştan çıkarır, arkasında boşluk bırakmaz ve konumunu en yakın konumlu atayı baz alarak belirler."
+        },
+        {
+          "q": "sticky neden bazen çalışmaz?",
+          "a": "En sık neden, üst elemanlardan birinin `overflow` değerinin `hidden`, `auto` ya da `scroll` olmasıdır; yapışma beklenen kaydırma kapsayıcısında değil o ara kapsayıcıda hesaplanır. Bir de `top` gibi eşik değerinin verilmemesi yapışmayı engeller."
+        }
+      ],
+      "related": [
+        "css",
+        "z-index-ve-stacking-context",
+        "kutu-modeli",
+        "block-ve-inline-elemanlar"
+      ],
+      "quiz": [
+        {
+          "q": "position: relative ne yapar?",
+          "options": [
+            "Elemanı akıştan tamamen çıkarıp sayfanın köşesine sabitler",
+            "Yerinde bırakır, top ve left ile görsel olarak kaydırır",
+            "Elemanı her zaman viewport'a göre sabitler",
+            "Elemanın boyutunu kapsayıcısına göre otomatik ayarlar"
+          ],
+          "answer": 1,
+          "why": "relative elemanın kapladığı alan korunur. Kaydırma yalnızca görsel olarak uygulanır."
+        },
+        {
+          "q": "position: absolute bir elemanın baz aldığı yer neresidir?",
+          "options": [
+            "Her zaman sayfanın en üstündeki body elemanı",
+            "Her zaman tarayıcı penceresi (viewport)",
+            "En yakın konumlu ata; yoksa ilk kapsayıcı blok",
+            "Aynı seviyedeki kardeş elemanların sonu"
+          ],
+          "answer": 2,
+          "why": "Üst zincirde static olmayan bir ata yoksa, konum ilk kapsayıcı bloğa göre belirlenir. fixed ise viewport'a göre çalışır."
+        },
+        {
+          "q": "Sayfa kaydırılırken üstteki menünün ekranda sabit kalmasını istiyorsun. Hangisini yazarsın?",
+          "options": [
+            "position: absolute; top: 0; left: 0;",
+            "position: relative; top: 0; left: 0;",
+            "position: static; top: 0; left: 0;",
+            "position: fixed; top: 0; left: 0;"
+          ],
+          "answer": 3,
+          "why": "fixed elemanı viewport'a göre sabitler. absolute ise konumlu bir ata yoksa sayfayla birlikte kayar."
+        }
+      ]
+    },
+    {
+      "id": "z-index-ve-stacking-context",
+      "term": "z-index ve stacking context",
+      "aka": [
+        "Stacking context",
+        "Yığın bağlamı"
+      ],
+      "level": "orta",
+      "card": "z-index, konumlu elemanların üst üste binme sırasını belirler; ama değer yalnızca aynı stacking context içinde karşılaştırılır. Yeni bir bağlam, içindeki z-index değerlerini dışarıya karşı izole eder.",
+      "analogy": "Klasörlere konmuş belgeler gibi düşün. Her klasörün içinde kendi sıralaması vardır; iki klasördeki belge numaraları birbiriyle karşılaştırılmaz, önemli olan klasörlerin kendi yerleridir.",
+      "explain": "`z-index` bir elemanın öne ya da arkaya gelme sırasını belirler; yüksek değer daha önde durur. Ama bu özellik yalnızca `position` değeri `static` olmayan elemanlarda çalışır. `static` bir elemana verilen `z-index` sessizce yok sayılır.\n\nAsıl karmaşa, bazı CSS özelliklerinin tarayıcıda yeni bir **stacking context** oluşturmasından gelir. Bu bağlamın içindeki çocuklar yalnızca kendi bağlamları içinde sıralanır. Yani iç bir elemana `z-index: 9999` verseniz bile, dışarıdaki bağlamın sırası daha düşükse o eleman önüne geçemez.\n\nBu yüzden bir menü ya da modal \"en üstte değil\" gibi davranıyorsa, sorun çoğu zaman değerin büyüklüğünde değil, üst kapsayıcının oluşturduğu bağlamdadır.",
+      "technical": [
+        "`z-index` yalnızca konumlu elemanlarda (`relative`, `absolute`, `fixed`, `sticky`) ve flex ya da grid çocuklarında etkilidir.",
+        "Başlıca stacking context oluşturma durumları: kök eleman, `opacity` değeri 1'den küçük olan elemanlar, `transform`, `filter`, `isolation: isolate`, `position: fixed` ya da `sticky`, ve `z-index` değeri `auto` dışında olan konumlu elemanlar.",
+        "Bir bağlamın içinde boyama sırası; negatif z-index, sonra normal akış, sonra konumlu ve `z-index: 0`, en sonda pozitif z-index olacak şekildedir. Eşit değerlerde DOM sırası belirleyicidir.",
+        "Bir bağlam dışarıdan tek bir eleman gibi davranır; içindeki 9999 değeri dışarıdaki 2 değerini aşamaz.",
+        "`position` değeri olan ama `z-index: auto` taşıyan eleman yeni bir bağlam açmaz.",
+        "`transform`, `opacity` ya da `filter` gibi görsel özellikler, farkında olmadan bağlam açabilir; bir menünün arkada kalmasının en sık sebeplerindendir.",
+        "Modal ve açılır menülerde yaygın çözüm, yüksek z-index değerini sayfanın üst seviyesindeki bir kapsayıcıya (ör. `body` altına taşınan bir portal) taşımaktır.",
+        "`isolation: isolate` yalnızca bağlam oluşturmak için kullanılabilir; bir bileşeni `z-index` vermeden izole etmenin temiz yoludur."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ".kart {\n  position: relative;\n  z-index: 1;        /* kendi bağlamını oluşturur */\n}\n\n.menu {\n  position: absolute;\n  z-index: 9999;     /* yalnızca .kart bağlamı içinde yükselir */\n}\n\n.overlay {\n  position: fixed;\n  inset: 0;\n  z-index: 2;        /* kart bağlamının üstünde, kök bağlamda */\n}",
+        "note": "`.menu` 9999 olsa da `.kart` bağlamının içinde kalır; bu yüzden z-index 2 olan `.overlay` menünün üstüne çıkar."
+      },
+      "interview": "z-index'i konumlu elemanların üst üste binme sırasını belirleyen bir değer olarak anlatırım, ama asıl önemli kısmının stacking context olduğunu eklerim. Her yeni bağlam içindeki değerleri dışarıya karşı izole eder, bu yüzden büyük bir sayı yazmak her zaman işe yaramaz. Bir sorunla karşılaştığımda önce hangi üst elemanın bağlam açtığını kontrol ederim; sık suçlular `transform`, `opacity` ve `filter`dir. Bunun artısı, bileşenleri birbirinden bağımsız tutabilmek; eksisi ise hata ayıklamasının zorlaşması. Bu yüzden çözümü z-index'i büyütmekte değil, bağlamın yerini düzeltmekte ararım.",
+      "questions": [
+        {
+          "q": "z-index: 9999 yazmama rağmen bir eleman neden hep arkada kalıyor?",
+          "a": "Eleman büyük ihtimalle üst kapsayıcısının oluşturduğu bir stacking context içindedir. Bu bağlam dışarıda daha düşük bir sırada olduğu için içindeki değer dışarıya çıkamaz. Çözüm, bağlamı oluşturan özelliği (transform, opacity gibi) kaldırmak ya da elemanı üst seviyeye taşımaktır."
+        },
+        {
+          "q": "z-index hangi durumlarda etkili olur?",
+          "a": "Elemanın `position` değeri `static` olmamalı ya da elemanın flex veya grid konteynerinin çocuğu olmalıdır. Aksi halde verilen `z-index` sessizce yok sayılır."
+        }
+      ],
+      "related": [
+        "css-position",
+        "css-cascade-ve-miras",
+        "css",
+        "kutu-modeli"
+      ],
+      "quiz": [
+        {
+          "q": "z-index tek başına neden her zaman işe yaramaz?",
+          "options": [
+            "Yalnızca konumlu elemanda çalışır, bağlama bağlıdır",
+            "Yalnızca metnin renginde çalışır, boyutunda değil",
+            "Değerler yalnızca 0 ile 9 arasında kabul edilir",
+            "Yalnızca tarayıcının yazdırma modunda etkilidir"
+          ],
+          "answer": 0,
+          "why": "z-index değeri konum bağlamı ve stacking context içinde karşılaştırılır. Static elemanlarda sessizce yok sayılır."
+        },
+        {
+          "q": "Bir kartın içindeki z-index: 9999 değeri, dışarıdaki z-index: 2 değerli elemanın üstüne neden çıkamaz?",
+          "options": [
+            "Tarayıcı 9999 değerini çok büyük bulup yok sayar",
+            "Kart, transform ile yeni bir stacking context açmıştır",
+            "z-index yalnızca 100 değerine kadar çalışır",
+            "Kart static konumlu olduğu için z-index geçersizdir"
+          ],
+          "answer": 1,
+          "why": "Yeni bir bağlam, içindeki z-index değerlerini dışarıya karşı izole eder. Dışarıdan bakıldığında kart tek bir eleman gibi davranır."
+        },
+        {
+          "q": "Açılır menü, yanındaki bir kartın altında kalıyor. Önce neyi kontrol edersin?",
+          "options": [
+            "Menünün margin değerinin yüksek olup olmadığını",
+            "Menünün font-size değerinin küçük olup olmadığını",
+            "Üst elemanda opacity, transform veya filter var mı",
+            "Menüye verilen border renginin açık olup olmadığını"
+          ],
+          "answer": 2,
+          "why": "Bağlam dışarıdan tek bir eleman gibi davrandığı için, menünün z-index değeri bu bağlam dışına çıkamaz."
+        }
+      ]
+    },
+    {
+      "id": "pseudo-class-ve-pseudo-element",
+      "term": "Pseudo-class ve pseudo-element",
+      "aka": [
+        "Sahte sınıf",
+        "Sahte eleman"
+      ],
+      "level": "orta",
+      "card": "Pseudo-class (:hover, :focus-visible) elemanın bir durumunu seçer; pseudo-element (::before, ::placeholder) elemanın içinde HTML'de olmayan bir parçasını seçer. Tek iki nokta ile ayrılır.",
+      "analogy": "Bir kitabın sayfasını düşün. :hover, okurun fare ile üzerinde durduğu anı seçer; ::before ise sayfanın başına eklenmiş, metinde yazmayan bir etiket gibidir.",
+      "explain": "Pseudo-class, bir elemanın durumuna ya da konumuna göre seçim yapar. `:hover` fare üstündeyken, `:focus-visible` klavyeyle odaklanıldığında, `:nth-child(2)` ise kardeşleri arasında ikinci sırada olduğunda eşleşir. Tek iki nokta (`:`) ile yazılır.\n\nPseudo-element ise HTML'de hiç olmayan bir parçayı hedefler. `::before` ve `::after` ile elemanın içine sanki bir çocukmuş gibi içerik eklenebilir; `::placeholder` input'un ipucu metnini, `::selection` ise seçili metni stillendirir. Çift iki nokta (`::`) ile yazılır.\n\nİkisi sık karıştırılır, ama ayrım önemlidir: birincisi mevcut bir elemanın durumunu, ikincisi elemanın içindeki sanal bir parçayı seçer.",
+      "technical": [
+        "Pseudo-class, seçiciye sınıf (class) ile aynı özgüllük ağırlığını (0,1,0) katar.",
+        "Pseudo-element ise tip (element) ağırlığını (0,0,1) katar; özgüllük hesabında ayrı bir yerde durur.",
+        "`::before` ve `::after` yalnızca `content` özelliği tanımlıysa görünür; `content: \"\"` boş bir kutu oluşturmak için sık kullanılır.",
+        "`:focus-visible` çoğunlukla yalnızca klavye odağında görünür olur, `:focus` ise her odaklanmada tetiklenir; erişilebilirlik için `:focus-visible` tercih edilir.",
+        "`:is()` ve `:where()` birden fazla seçiciyi gruplamaya yarar; `:where()` özgüllüğe hiç katkı yapmaz, `:is()` ise içindeki en yüksek özgüllüğü alır.",
+        "`:has()` bir elemanın içinde belirli bir çocuk olup olmadığına göre üst elemanı seçebilir (ör. `div:has(img)`).",
+        "Form elemanlarında `:valid`, `:invalid`, `:checked`, `:disabled` gibi durumları tarayıcı kendisi yönetir.",
+        "Eski `:before` yazımı (tek iki nokta) hâlâ çalışır, ama modern kullanımda `::before` tercih edilir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "/* pseudo-class: elemanın durumuna göre */\n.buton:hover {\n  background: #1d4ed8;\n}\n\n.buton:focus-visible {\n  outline: 3px solid #93c5fd;\n}\n\n/* pseudo-element: HTML'de olmayan parça */\n.alinti::before {\n  content: \"» \";\n  color: #6b7280;\n}",
+        "note": "Buton fare üzerindeyken koyulaşır, klavyeyle odaklanınca halka görünür; alıntıya ise HTML'de olmayan bir işaret eklenir."
+      },
+      "interview": "Pseudo-class ile pseudo-element arasındaki farkı, birincisinin mevcut bir elemanın durumunu, ikincisinin ise elemanın içinde olmayan bir parçayı seçtiğini söyleyerek anlatırım. `:hover` ve `:focus-visible` birincisine, `::before` ve `::after` ikincisine örnektir. Pratik faydası, süslemek için gereksiz HTML eklememe imkân vermesi. Erişilebilirlik açısından `:focus` yerine `:focus-visible` kullanırım, çünkü klavye kullanıcısının odağını görünür tutarken fareyle tıklayanı rahatsız etmem. Eksisi ise `::before` içeriğinin ekran okuyucularda tutarlı okunmaması; bu yüzden anlamlı bilgiyi asla yalnızca pseudo-element ile taşımam.",
+      "questions": [
+        {
+          "q": "::before ile bir ikon eklemek, HTML'e eklemekten ne farklı?",
+          "a": "`::before` içeriği HTML'de değil CSS ile üretilir. Süsleyici işaretler için uygundur; ama anlamlı bir bilgi taşıyorsa ekran okuyucu tarafından güvenilir biçimde okunmaz. Bu yüzden anlamlı içerik HTML'de tutulmalıdır."
+        },
+        {
+          "q": ":is() ile :where() arasındaki fark nedir?",
+          "a": "İkisi de birden fazla seçiciyi gruplar. `:is()` içindeki en yüksek özgüllüğü alırken `:where()` her zaman sıfır özgüllük katar. Bu da `:where()`'i varsayılan stillerde, geçersiz kılmanın kolay olması gereken yerlerde kullanışlı kılar."
+        }
+      ],
+      "related": [
+        "css-secicileri-ve-ozgulluk",
+        "css",
+        "formlar-ve-dogrulama",
+        "erisilebilirlik"
+      ],
+      "quiz": [
+        {
+          "q": "Pseudo-class ile pseudo-element arasındaki temel fark nedir?",
+          "options": [
+            "Pseudo-class yalnızca JavaScript'te, pseudo-element CSS'te geçerli",
+            "İkisi de yalnızca form elemanlarında çalışır",
+            "Pseudo-element yalnızca tek iki nokta ile yazılır",
+            "Pseudo-class durumu, pseudo-element üretilmiş parçayı seçer"
+          ],
+          "answer": 3,
+          "why": "Pseudo-class :hover gibi durumlara, pseudo-element ::before gibi HTML'de olmayan parçalara uygulanır."
+        },
+        {
+          "q": "::before kuralında content özelliği neden gereklidir?",
+          "options": [
+            "content tanımlı değilse ::before oluşturulmaz",
+            "content yalnızca sayfa başlığını belirler",
+            "content, ::before öğesinin HTML'e yazılmasını sağlar",
+            "content olmadan ::before yalnızca yazdırmada görünür"
+          ],
+          "answer": 0,
+          "why": "::before ve ::after için content zorunludur. content: \"\" boş bir kutu oluşturmak için sıkça kullanılır."
+        },
+        {
+          "q": "Klavyeyle odaklanıldığında halka göstermek, fareyle tıklanınca göstermemek istiyorsun. Hangi seçiciyi kullanırsın?",
+          "options": [
+            ":focus-within",
+            ":focus-visible",
+            ":is(:hover, :active)",
+            ":where(:focus)"
+          ],
+          "answer": 1,
+          "why": ":focus-visible çoğunlukla yalnızca klavye odağında tetiklenir. :focus ise her odaklanmada tetiklenir."
+        }
+      ]
+    },
+    {
+      "id": "css-cascade-ve-miras",
+      "term": "CSS cascade ve miras",
+      "aka": [
+        "CSS cascade",
+        "CSS inheritance"
+      ],
+      "level": "orta",
+      "card": "Aynı elemana birden çok kural uygulandığında tarayıcının hangisini seçeceği cascade ile belirlenir; bazı özelliklerin üst elemandan kendiliğinden alınması ise mirastır.",
+      "analogy": "Bir şirkette genel yönetmelik vardır, bölüm müdürünün kararı ondan öne geçer, en özel ve en son verilen talimat kazanır. Üst birimin dil ya da genel kuralları ise çalışanlara kendiliğinden yayılır; bu da mirastır.",
+      "explain": "Bir elemanın rengi ya da yazı tipi için birden çok kural yazılabilir. Tarayıcı bunları **cascade** (kaskad) adı verilen bir sırayla çözer: önce kuralın kaynağına ve `!important` durumuna bakar, sonra **özgüllüğe** (specificity), en son olarak kuralların yazılış sırasına. Önce gelen ele geçirilir, en özel ve en sonda yazılan kazanır.\n\nHer kuralın elemana doğrudan yazılması gerekmez. `color`, `font-family`, `line-height` gibi bazı özellikler **miras** alınır: üst elemanda tanımlı değer, alt elemanda kural yazılmasa bile geçerlidir. `margin`, `padding`, `border`, `background` gibi özellikler ise miras alınmaz; her eleman kendi kutusunu kendisi belirler.\n\nBu iki mekanizmayı bilmek, \"neden bu renk uygulanmadı\" sorularının çoğunu çözer.",
+      "technical": [
+        "Çözüm sırası: önce origin ve `!important`, sonra özgüllük, en son kaynak sırası. Özgüllük yalnızca önem eşitse karşılaştırılır.",
+        "Satır içi `style` özgüllüğü, ID seçicisinden yüksektir; yine de `!important` her ikisini de geçer.",
+        "Özgüllük dört kademede düşünülür: satır içi, ID, sınıf-özellik-pseudo-class, element-pseudo-element.",
+        "`@layer` ile tanımlanan katmanlarda katman sırası özgüllükten önce gelir; katman dışındaki stiller ise katmanlı stillerin tümünün üstünde kazanır.",
+        "Miras alan özellikler arasında `color`, `font-*`, `line-height`, `text-align`, `visibility` ve `cursor` bulunur.",
+        "`inherit` üst elemanın değerini açıkça alır; `initial` özelliğin spesifikasyondaki başlangıç değerini verir; `unset` miras alan özellikte `inherit`, almayanda `initial` gibi davranır.",
+        "`revert` değeri, kuralın yaptığı değişikliği geri alıp tarayıcı (ya da kullanıcı) stilini geri getirir.",
+        "Her yere `!important` yazmak kaskadı kırar; sonraki değişiklikleri zorlaştırır ve gerçek sorunu gizler."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "/* miras: body'deki renk ve yazı tipi tüm metne yayılır */\nbody {\n  color: #1f2937;\n  font-family: system-ui, sans-serif;\n}\n\n/* özgüllük: .baslik (0,1,0), h2 (0,0,1)'den daha özgül */\nh2 {\n  color: #374151;\n}\n\n.baslik {\n  color: #2563eb;\n}",
+        "note": "`<h2 class=\"baslik\">` mavi görünür, çünkü sınıf seçicisi daha özgüldür; yazı tipi ise hiçbir kural yazılmadan body'den miras alınır."
+      },
+      "interview": "Cascade'i, aynı elemana birden çok kural geldiğinde tarayıcının karar sırasını anlatarak açıklarım: önce önem ve kaynak, sonra özgüllük, en son yazılış sırası. Miras ise `color` ve `font-family` gibi özelliklerin üst elemandan kendiliğinden geldiğini belirtir. Bir stil uygulanmadığında önce hangi kuralın kaybettiğini ve bunun miras mı, özgüllük mü olduğunu ayırt ederim. Bunu bilmek, `!important` yığmadan temiz bir stil yapısı kurmamı sağlar. Sınırı ise büyük projelerde özgüllük yarışının yine oluşabilmesi; bu yüzden düşük özgüllüklü sınıf seçicileri ve `@layer` kullanmaya yöneldim.",
+      "questions": [
+        {
+          "q": "Bir elemana aynı özellik için iki kural yazıldığında hangisi kazanır?",
+          "a": "Önce önem (`!important`) bakılır, sonra özgüllük, eşitse en son yazılan kural kazanır. Satır içi `style` ID seçicisinden daha özgüldür; `!important` ise her ikisini geçebilir."
+        },
+        {
+          "q": "Hangi özellikler miras alınır, hangileri alınmaz?",
+          "a": "Metinle ilgili özellikler (`color`, `font-*`, `line-height`, `text-align`) genelde miras alınır. `margin`, `padding`, `border`, `background` ve `width` gibi kutu özellikleri alınmaz; her eleman kendi kutusunu belirler."
+        }
+      ],
+      "related": [
+        "css-secicileri-ve-ozgulluk",
+        "css",
+        "css-degiskenleri",
+        "pseudo-class-ve-pseudo-element"
+      ],
+      "quiz": [
+        {
+          "q": "CSS cascade (kaskad) nedir?",
+          "options": [
+            "Üst elemandan çocuk elemana otomatik stil aktarımı",
+            "Stil dosyalarının sunucudan sırayla indirilmesi",
+            "Çakışan kurallar arasında kazananı belirleyen sıra",
+            "Bir öğenin tüm tanımlı kurallarının silinmesi"
+          ],
+          "answer": 2,
+          "why": "Cascade önem, özgüllük ve kaynak sırasıyla çakışmaları çözer. Üst elemandan stil alma ise miras (inheritance) ile olur."
+        },
+        {
+          "q": "Satır içi style özniteliği ile bir ID seçicisi aynı özelliği çakışık biçimde tanımlarsa (önem eşitken) hangisi kazanır?",
+          "options": [
+            "ID seçicisi, yani #id kuralı",
+            "Sınıf seçicisi, yani .sinif kuralı",
+            "Hangisi önce yazıldıysa o kazanır",
+            "Satır içi style özniteliği"
+          ],
+          "answer": 3,
+          "why": "Satır içi stil özgüllükte ID'nin üstündedir. Yalnızca !important bu sıralamayı değiştirebilir."
+        },
+        {
+          "q": "Bir bağlantının rengini açıkça üst elemandan almasını istiyorsun. Hangi değer bunu sağlar?",
+          "options": [
+            "color: inherit; (üst elemandan alır)",
+            "color: initial; (başlangıç değeri)",
+            "color: transparent; (görünmez)",
+            "color: none; (geçersiz değer)"
+          ],
+          "answer": 0,
+          "why": "inherit üst elemanın değerini açıkça alır. initial ise özelliğin başlangıç değerini kullanır."
+        }
+      ]
+    },
+    {
+      "id": "rem-ve-em-birimleri",
+      "term": "rem ve em birimleri",
+      "aka": [
+        "Root em (rem)",
+        "Em birimi"
+      ],
+      "level": "temel",
+      "card": "rem, kök elemanın (html) yazı boyutuna göre; em ise elemanın kendi yazı boyutuna göre ölçeklenen birimdir. İkisi de kullanıcının yazı boyutu tercihine uyum sağlar.",
+      "analogy": "rem, bir tarifin başında yazan sabit porsiyon ölçüsü gibidir; her yerde aynıdır. em ise bulunduğu tabağın boyutuna göre ayarlanan bir ölçü gibidir; hangi kapta olduğuna bağlıdır.",
+      "explain": "CSS'te `px` sabit bir boyuttur; kullanıcı tarayıcısında yazı boyutunu değiştirse bile değişmez. `rem` ve `em` ise yazı boyutuna bağlıdır; bu yüzden yazı büyütüldüğünde düzen orantılı olarak büyür.\n\n`rem`, kök elemanın (`html`) yazı boyutunu baz alır. Sayfa genelinde tutarlıdır: `2rem` her yerde aynı büyüklüktedir. `em` ise elemanın kendi yazı boyutuna göre hesaplanır. İç içe geçmiş elemanlarda `em` değerleri birbirini çarpabilir ve beklenmedik büyüklükler oluşabilir.\n\nBu nedenle başlık ve boşluk gibi genel ölçüleri `rem` ile, bileşen içindeki küçük ayarları `em` ile tanımlamak genelde daha öngörülebilirdir.",
+      "technical": [
+        "Tarayıcının varsayılan kök yazı boyutu genelde 16px'tir; `1rem` bu değere eşittir, `1.5rem` ise 24px eder.",
+        "`rem` yalnızca `html` (`:root`) elemanının `font-size` değerine bağlıdır; bu değeri değiştirmek tüm `rem` ölçülerini birlikte değiştirir.",
+        "`em` değeri `font-size` dışındaki özelliklerde elemanın kendi `font-size` değerine göre hesaplanır; `font-size` özelliğinde ise üst elemanın değeri baz alınır.",
+        "İç içe `em` kullanımında değerler katlanır: 1.2em içindeki 1.2em, toplamda 1.44em eder.",
+        "`px` tarayıcı yakınlaştırmasında ölçeklenir, ama kullanıcının varsayılan yazı boyutu tercihini yok sayar; `rem` ve `em` bu tercihe uyar.",
+        "`rem` ile tanımlanan `padding` ve `margin` de yazı boyutuyla orantılı büyür; böylece büyütülmüş metinde boşluklar da dengeyi korur.",
+        "Sabit `px` yükseklikli kutular büyüyen metni taşırabilir; yükseklik için çoğu zaman `min-height` daha güvenlidir.",
+        "`ch` bir karakterin genişliğini, `vw` ve `vh` ise viewport'un yüzdesini temel alan göreli birimlerdir; `rem` ile birlikte kullanılabilir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "html {\n  font-size: 100%;        /* tarayıcının yazı ayarı korunur */\n}\n\nh1 {\n  font-size: 2rem;        /* her yerde kök boyutunun iki katı */\n  margin-bottom: 0.5em;   /* h1'in kendi yazı boyutuna göre */\n}\n\n.uyari {\n  font-size: 0.875em;     /* üst elemanın yazı boyutuna göre */\n  padding: 0.5em 1em;     /* kendi yazı boyutuna göre */\n}",
+        "note": "`rem` sayfa genelinde tutarlı kalırken `em` bileşenin kendi yazı boyutuna göre ölçeklenir."
+      },
+      "interview": "rem ile em ayrımını, rem'in kök elemana, em'in ise kendi elemanın yazı boyutuna bağlı olduğunu söyleyerek anlatırım. Pratik tarafı erişilebilirlik: kullanıcı tarayıcısında yazı boyutunu değiştirdiğinde `px` ile tanımlanmış bir düzen orantılı büyümez, `rem` ile tanımlanmış olan büyür. Tipografi ve genel boşlukları rem ile tanımlarım, bileşen içi küçük ayarlarda em kullanırım. Artısı, sitenin kullanıcının tercihine uyması; eksisi ise iç içe em kullanıldığında değerlerin katlanıp beklenmedik büyüklükler vermesi. Bu yüzden iç içe elemanlarda em kullanımını sınırlarım.",
+      "questions": [
+        {
+          "q": "rem ile em arasındaki temel fark nedir?",
+          "a": "`rem` her zaman kök elemanın (`html`) yazı boyutuna bakar; `em` ise kullanıldığı elemanın kendi yazı boyutuna bakar. Bu yüzden `rem` sayfa genelinde tutarlı kalır, `em` ise bağlama göre değişir."
+        },
+        {
+          "q": "Neden px yerine rem tercih edilir?",
+          "a": "`rem`, kullanıcının tarayıcıdaki varsayılan yazı boyutu tercihini dikkate alır; `px` ise almaz. Bu sayede yazıyı büyütmesi gereken kullanıcının düzeni de orantılı büyür."
+        }
+      ],
+      "related": [
+        "css-custom-properties-ile-tema",
+        "erisilebilirlik",
+        "responsive-tasarim",
+        "kutu-modeli"
+      ],
+      "quiz": [
+        {
+          "q": "rem birimi neye göre ölçeklenir?",
+          "options": [
+            "Elemanın kendi yazı boyutuna göre",
+            "Kök elemanın (html) yazı boyutuna göre",
+            "Ekran genişliğinin yüzdesine göre",
+            "Üst elemanın yazı boyutuna göre"
+          ],
+          "answer": 1,
+          "why": "rem her yerde kök elemanın font-size değerini baz alır. em ise elemanın kendi yazı boyutuna göre hesaplanır."
+        },
+        {
+          "q": "İç içe iki elemanda her biri font-size: 1.2em olarak tanımlanmışsa iç elemanın toplam yazı boyutu nedir?",
+          "options": [
+            "1.4em (toplama)",
+            "2.4em (1.2 + 1.2)",
+            "1.44em (1.2 x 1.2)",
+            "1.2em (değişmez)"
+          ],
+          "answer": 2,
+          "why": "em değerleri katlanır: 1.2 x 1.2 = 1.44em. Bu yüzden iç içe em kullanımında dikkatli olmak gerekir."
+        },
+        {
+          "q": "Kullanıcı tarayıcısında varsayılan yazı boyutunu büyüttü. Düzenin orantılı büyümesini istiyorsun. Hangisini yaparsın?",
+          "options": [
+            "Yazı boyutlarını px ile sabitlemek",
+            "Her yazıya !important ile px değeri vermek",
+            "Yazı boyutunu yalnızca JavaScript ile sabit tutmak",
+            "Yazı boyutlarını ve boşlukları rem ile tanımlamak"
+          ],
+          "answer": 3,
+          "why": "rem, kullanıcının yazı boyutu tercihine uyar. px sabit kaldığı için kullanıcının tercihini yok sayar."
+        }
+      ]
+    },
+    {
+      "id": "mobile-first-yaklasim",
+      "term": "Mobile-first yaklaşım",
+      "aka": [
+        "Mobile-first",
+        "Mobil öncelikli tasarım"
+      ],
+      "level": "orta",
+      "card": "Stilleri önce en dar ekran için yazıp geniş ekranlar için min-width media query'leriyle üzerine ekleme yapma yaklaşımı. Temel CSS sade kalır, geçersiz kılma azalır.",
+      "analogy": "Bavul hazırlamak gibidir: önce zorunlu eşyaları koyarsın, ihtiyaç doğdukça üstüne eklersin. Her şeyi koyup sonra çıkarmak daha zahmetlidir.",
+      "explain": "Mobile-first, tasarıma en dar ekrandan başlayıp genişledikçe ekleme yapma yaklaşımıdır. Temel CSS telefonda çalışacak şekilde yazılır; tablet ve masaüstü için `@media (min-width: ...)` blokları ile katman katman eklenir.\n\nTersi, yani önce masaüstü düzenini yazıp küçük ekranda geçersiz kılmak, çoğu zaman fazla `max-width` ve sıfırlama kuralı doğurur. Ekranı küçük olan kullanıcı için gereksiz geçersiz kılmalarla uğraşmak, bakımı da zorlaştırır.\n\nBu bir kural değil, bir düşünme biçimidir: önce içeriğin en önemli kısmını belirlersin, ekran büyüdükçe ek düzen ve bilgi eklersin. Kırılma noktalarını da cihaz modeline değil, içeriğin bozulduğu genişliğe göre seçmek daha sağlıklıdır.",
+      "technical": [
+        "Temel stiller tek kolonlu, dikey akan bir düzen olarak yazılır; normal blok akışı ya da `flex-direction: column` çoğu zaman yeterlidir.",
+        "Kırılma noktaları `@media (min-width: 40em)` biçiminde yazılır; media query'lerde `em` tarayıcının varsayılan yazı boyutuna göre hesaplanır.",
+        "`min-width` ile yazılan kurallar ekran genişledikçe özellik ekler; `max-width` ile yazılanlar ekran daraldıkça özellik ekler.",
+        "Mobile-first'in asıl kazancı CSS'in okunabilirliği ve daha az geçersiz kılmadır; performans kazancı ayrıca ölçülmelidir.",
+        "Kırılma noktası cihaz modeline değil, içeriğin bozulduğu genişliğe göre seçilmelidir.",
+        "`viewport` meta etiketi olmadan mobil tarayıcı sayfayı masaüstü genişliğinde çizer ve media query'ler beklenen gibi çalışmaz.",
+        "Dokunma hedefleri yeterince büyük olmalıdır; WCAG 2.2 AA için minimum 24 x 24 CSS pikseli aranır.",
+        "Her yeni kırılma noktası bakım yükü demektir; sayıları mümkün olduğunca az tutmak gerekir."
+      ],
+      "example": {
+        "lang": "css",
+        "code": "/* temel: telefon (varsayılan) */\n.kart-listesi {\n  display: grid;\n  gap: 1rem;\n}\n\n/* tablet ve üstü: min-width ile ekleme */\n@media (min-width: 40em) {\n  .kart-listesi {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n/* masaüstü */\n@media (min-width: 64em) {\n  .kart-listesi {\n    grid-template-columns: repeat(3, 1fr);\n  }\n}",
+        "note": "Telefonda tek kolon olarak akar; ekran genişledikçe sütun sayısı artar ve hiçbir kural geri alınmaz."
+      },
+      "interview": "Mobile-first'i, tasarıma en küçük ekrandan başlayıp `min-width` ile üstüne eklemek olarak tanımlarım. Bunu seviyorum, çünkü içeriğin önceliğini baştan düşündürüyor ve masaüstü kuralını mobilde sıfırlama ihtiyacını azaltıyor. Uygulamada önce tek kolonlu bir akış yazar, sonra içeriğin bozulduğu genişlikte kırılma noktası eklerim. Artısı, CSS'in okunmasının ve bakımının kolaylaşması; eksisi ise masaüstü odaklı paydaşlarla çalışırken önceliklerin farklı olabilmesi. Bu yüzden tasarım başında hangi içeriğin mobilde mutlaka görünmesi gerektiğini netleştiririm.",
+      "questions": [
+        {
+          "q": "Mobile-first ile desktop-first arasındaki fark nedir?",
+          "a": "Mobile-first temel stilleri küçük ekrana yazıp `min-width` ile büyütür; desktop-first ise masaüstü stilini yazıp `max-width` ile küçültür. İkincisinde küçük ekran için geçersiz kılma ve sıfırlama kuralları birikir."
+        },
+        {
+          "q": "Viewport meta etiketi olmadan media query neden yanlış çalışır?",
+          "a": "Mobil tarayıcı sayfayı varsayılan olarak geniş bir sanal genişlikte çizip küçültür. Bu durumda `width` değerine bakan media query'ler telefonun gerçek genişliğini görmez ve beklenen kırılma noktası devreye girmez."
+        }
+      ],
+      "related": [
+        "media-query",
+        "responsive-tasarim",
+        "viewport-meta-etiketi",
+        "css-grid"
+      ],
+      "quiz": [
+        {
+          "q": "Mobile-first yaklaşım nasıl çalışır?",
+          "options": [
+            "Temel stil dar ekran için, geniş ekranlar min-width ile",
+            "Önce masaüstü düzeni yazılır, küçük ekranda max-width ile ezilir",
+            "Yalnızca mobil cihazlar için ayrı bir CSS dosyası yazılır",
+            "Tüm stiller JavaScript ile ekran genişliğine göre eklenir"
+          ],
+          "answer": 0,
+          "why": "Temel CSS sade kalır ve geniş ekranlar için yalnızca eklemeler yapılır. Tersi yaklaşım daha fazla geçersiz kılma gerektirir."
+        },
+        {
+          "q": "@media (min-width: 40em) kuralı hangi durumda uygulanır?",
+          "options": [
+            "Görünüm alanı 40em'den küçük olduğunda",
+            "Görünüm alanı en az 40em (640px) olduğunda",
+            "Görünüm alanı tam 40 piksel olduğunda",
+            "Genişlik ne olursa olsun her zaman"
+          ],
+          "answer": 1,
+          "why": "min-width bir alt sınır koyar. em, varsayılan 16px yazı boyutuna göre 640 piksele karşılık gelir."
+        },
+        {
+          "q": "Mobil öncelikli bir sayfada tablet için iki sütunlu bir ızgara istiyorsun. Hangisini yazarsın?",
+          "options": [
+            "@media (max-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }",
+            "@media print { .grid { grid-template-columns: 1fr 1fr; } }",
+            "@media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }",
+            "@media (prefers-color-scheme: dark) { .grid { grid-template-columns: 1fr 1fr; } }"
+          ],
+          "answer": 2,
+          "why": "min-width ile yazılan kural tablet ve daha geniş ekranlarda uygulanır. max-width olsaydı telefonlarda da iki sütun olurdu."
+        }
+      ]
+    },
+    {
+      "id": "css-custom-properties-ile-tema",
+      "term": "CSS Custom Properties ile tema",
+      "aka": [
+        "CSS variables",
+        "var()"
+      ],
+      "level": "orta",
+      "card": "--ad biçiminde tanımlanan ve var(--ad) ile kullanılan CSS değişkenleri, kaskadı izler. Renk ve boşluk değerleri tek yerden yönetilir; tema değişimi değerleri yeniden tanımlamaya indirgenir.",
+      "analogy": "Bir fotoğraf albümünde her sayfaya aynı çerçeveyi tek tek koymak yerine, çerçeveyi bir kez kapağa yazmak gibidir. Çerçeve değişince tüm sayfalar değişir.",
+      "explain": "CSS custom property'leri iki tire ile başlayan (`--ana-renk`) değişkenlerdir. Bir kez tanımlanır, `var(--ana-renk)` ile istenen yerde kullanılır. Renk, boşluk ve yazı tipi gibi tekrarlanan değerleri tek noktadan yönetmeyi sağlar.\n\nÖnemli fark, bu değişkenlerin **miras alınması ve kaskada uymasıdır**. `:root` içinde tanımlanan bir değer tüm sayfaya yayılır; bir bileşen seçicisinde tanımlanan değer yalnızca o bileşeni ve çocuklarını etkiler. `[data-theme='dark']` gibi bir seçicide yeniden tanımlanınca, o kapsamdaki tüm kullanımlar yeni değeri alır.\n\nBu sayede bir temayı, yalnızca değişkenlerin değerlerini değiştirerek kurmak mümkündür. JavaScript de `style.setProperty` ile değeri çalışma anında değiştirebilir.",
+      "technical": [
+        "Tanımlama `--ana-renk: #2563eb;`, kullanım `color: var(--ana-renk);` biçimindedir. İsim büyük-küçük harfe duyarlıdır.",
+        "`var(--ad, yedek)` ikinci parametreyle yedek değer verir; değişken tanımlı değilse yedek kullanılır.",
+        "Değişkenler miras alınır ve kaskada uyar; `:root` global, bir bileşen seçicisi ise yerel kapsam sağlar.",
+        "Değer tanımlandığı anda doğrulanmaz; kullanıldığı özellik için geçersiz kalırsa o özellik miras ya da başlangıç değerine döner.",
+        "`@media` koşullarında `var()` kullanılamaz; kırılma noktaları sabit değerle yazılır.",
+        "Değişkenler yalnızca değer kısmında kullanılabilir; özellik adı olarak kullanılamaz.",
+        "Tema değişiminde `prefers-color-scheme` medya sorgusu ya da bir `data-theme` özniteliği, değişkenleri yeniden tanımlamak için kullanılabilir.",
+        "Sass gibi ön işlemci değişkenlerinden farklı olarak CSS değişkenleri derleme zamanında değil, tarayıcıda çalışma anında çözülür."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ":root {\n  --yuzey: #ffffff;\n  --metin: #111827;\n  --ana: #2563eb;\n  --bosluk: 1rem;\n}\n\n[data-theme='dark'] {\n  --yuzey: #0f172a;\n  --metin: #e5e7eb;\n}\n\n.kart {\n  background: var(--yuzey);\n  color: var(--metin);\n  border: 1px solid var(--ana);\n  padding: var(--bosluk);\n}",
+        "note": "`.kart` kodu hiç değişmez; `data-theme='dark'` özniteliği eklenince değişkenler yeniden tanımlanır ve kart koyu temaya geçer."
+      },
+      "interview": "CSS custom property'lerini, renk ve boşluk gibi değerleri tek yerde tanımlayıp kaskadın izlediği bir sistem olarak anlatırım. Tema yapmanın en pratik yolu bu: değerleri `:root` içinde tanımlar, koyu tema için bir `data-theme` niteliğiyle aynı değişkenleri yeniden tanımlarım. Bileşenler `var()` kullandığı için kodları değişmez. Artısı, tema değişimini çalışma anında yapabilmek; eksisi ise `@media` koşullarında değişken kullanılamadığı için kırılma noktalarını sabit yazmak zorunda kalmak. Sass değişkeniyle karıştırılmaması için bu farkı her zaman belirtirim.",
+      "questions": [
+        {
+          "q": "CSS değişkeni ile Sass değişkeni arasındaki fark nedir?",
+          "a": "Sass değişkenleri derleme sırasında değerleriyle yerine konur ve çıktıda sabit kalır. CSS değişkenleri ise tarayıcıda çalışma anında çözülür, kaskada uyar ve JavaScript ile değiştirilebilir."
+        },
+        {
+          "q": "Bir değişken tanımlı değilse ne olur?",
+          "a": "`var(--ad, yedek)` kullanılıyorsa yedek değer uygulanır. Yedek verilmemişse özellik, miras alınabilen bir özellikse üst elemandan, değilse başlangıç (initial) değerinden çözülür."
+        }
+      ],
+      "related": [
+        "css-degiskenleri",
+        "css-cascade-ve-miras",
+        "css",
+        "rem-ve-em-birimleri"
+      ],
+      "quiz": [
+        {
+          "q": "CSS custom property ile Sass değişkeni arasındaki temel fark nedir?",
+          "options": [
+            "Sass değişkeni tarayıcıda, CSS değişkeni derlemede çalışır",
+            "İkisi de kaskada katılmaz ve miras alınmaz",
+            "CSS değişkenleri sayı, Sass değişkenleri renk tutar",
+            "Tarayıcıda çalışma zamanında yaşar, kaskada katılır"
+          ],
+          "answer": 3,
+          "why": "CSS değişkenleri tarayıcıda canlıdır ve miras alınır, JavaScript ile değiştirilebilir. Sass değişkenleri derleme aşamasında sabit değerlere dönüşür."
+        },
+        {
+          "q": "Bir CSS özel özelliği nerede kullanılabilir?",
+          "options": [
+            "Yalnızca değer kısmında kullanılır",
+            "Özellik adı olarak da kullanılabilir",
+            "Yalnızca @media koşulunun içinde kullanılır",
+            "Yalnızca :root seçicisinin içinde kullanılır"
+          ],
+          "answer": 0,
+          "why": "var() bir değer üretir; özelliğin adı yerine yazılamaz. Tanımlama ise :root gibi herhangi bir seçici altında yapılabilir."
+        },
+        {
+          "q": "Bir media query koşulunda kırılma noktasını bir değişkenle yazmak istiyorsun. Ne olur?",
+          "options": [
+            "Kırılma noktası var() ile yazılır, modern tarayıcılar destekler",
+            "Kırılma noktası değişkenle yazılamaz, sabit bir değer kullanılır",
+            "var() yalnızca @media print içinde çalışır",
+            "Değişken bir kez tanımlanınca her media koşulunda otomatik uygulanır"
+          ],
+          "answer": 1,
+          "why": "Media query koşulları var() kabul etmez. Kırılma noktaları bu yüzden sabit değerlerle yazılır."
+        }
+      ]
+    },
+    {
+      "id": "css-animasyon-ve-transition",
+      "term": "CSS animasyon ve transition",
+      "aka": [
+        "CSS animation",
+        "CSS transition",
+        "@keyframes"
+      ],
+      "level": "orta",
+      "card": "transition bir özelliğin değişimini belirli bir süreyle yumuşatır; animation ve @keyframes ise kendi başına çalışan, birden çok adımlı hareketler tanımlar. transform ve opacity ile yapılan hareket en akıcısıdır.",
+      "analogy": "Transition, kapının kendi ağırlığıyla yavaşça kapanması gibidir: durum değişince yumuşak bir geçiş olur. Animation ise önceden yazılmış bir sahneyi adım adım oynatmak gibidir; tetikleyici şart değildir.",
+      "explain": "CSS'te hareket iki şekilde kurulur. **transition**, bir özelliğin bir değerden diğerine geçişini yumuşatır: bir buton hover olduğunda rengi değişirse, eski ve yeni değer arasındaki ara değerler belirtilen süre boyunca hesaplanır. Bunun bir tetikleyicisi vardır: `:hover` ya da bir sınıfın eklenmesi gibi bir durum değişimi.\n\n**animation** ise `@keyframes` ile yazılan kareleri (0%, 50%, 100%) önceden tanımlar ve bir durum değişimi olmadan çalışabilir. Tekrar edebilir, yön değiştirebilir, son karede kalabilir. Dönen bir yükleme göstergesi ya da sürekli nabız atan bir simge animation ile yapılır.\n\nHer ikisinde de hangi özelliğin animasyonlandığı performansı belirler: `transform` ve `opacity` genelde akıcı çalışır; `width` ya da `top` gibi konumu ve boyutu değiştiren özellikler sayfanın yeniden düzenlenmesine yol açabilir.",
+      "technical": [
+        "Kısa yazım `transition: transform 300ms ease-out;` biçimindedir: özellik, süre, zamanlama fonksiyonu ve isteğe bağlı gecikme.",
+        "`transition: all` tüm özellikleri izler; beklenmedik geçişlere ve performans sorunlarına yol açabileceği için özellikleri açıkça yazmak daha güvenlidir.",
+        "`animation-fill-mode: forwards` son karedeki değerin kalmasını, `both` hem başlangıç hem bitiş karesinin uygulanmasını sağlar.",
+        "`animation-iteration-count: infinite` sonsuz tekrar verir; `animation-direction: alternate` her turda yönü değiştirir.",
+        "`transform` ve `opacity` çoğunlukla tarayıcının compositor aşamasında işlenir ve düzen (layout) ile boyamayı (paint) yeniden tetiklemez.",
+        "`width`, `height`, `top`, `left` ve `margin` gibi değerler düzen hesabını tetikleyebilir; animasyonda bunlardan kaçınılır.",
+        "`@media (prefers-reduced-motion: reduce)` ile hareket hassasiyeti olan kullanıcılar için animasyonlar azaltılmalı ya da kaldırılmalıdır.",
+        "Klasik yapıda `display` değeri transition ile animasyonlanmaz; gizleme-gösterme geçişleri için `opacity` ve `visibility` kullanılır."
+      ],
+      "example": {
+        "lang": "css",
+        "code": ".buton {\n  background: #2563eb;\n  transition: background-color 200ms ease-out, transform 200ms ease-out;\n}\n\n.buton:hover {\n  background: #1d4ed8;\n  transform: translateY(-2px);\n}\n\n@keyframes nabiz {\n  0%   { transform: scale(1);   opacity: 1; }\n  50%  { transform: scale(1.1); opacity: 0.7; }\n  100% { transform: scale(1);   opacity: 1; }\n}\n\n.yukleniyor {\n  animation: nabiz 1.2s ease-in-out infinite;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .yukleniyor {\n    animation: none;\n  }\n}",
+        "note": "Buton hover'da yumuşak değişir; yükleme simgesi sürekli nabız atar, ama hareket azaltma tercihi olan kullanıcıda durur."
+      },
+      "interview": "CSS'te hareketi iki araçla kurarım: durum değişiminde yumuşak geçiş için `transition`, kendi başına çalışan ya da tekrar eden hareketler için `@keyframes` ile `animation`. Hangi özelliği animasyonlayacağım performans açısından önemli; `transform` ve `opacity` ile çalıştığımda tarayıcının düzeni yeniden hesaplaması gerekmez. `prefers-reduced-motion` tercihini her zaman dikkate alırım, çünkü vestibüler rahatsızlığı olan kullanıcılar için animasyon gerçek bir erişilebilirlik sorunudur. Artısı, küçük etkileşimlerin akıcı görünmesi; eksisi ise fazla animasyonun dikkat dağıtması ve düşük donanımda takılmalar. Bu yüzden hareketi bilgi vermek için kullanırım, süs olarak değil.",
+      "questions": [
+        {
+          "q": "transition ile animation arasındaki fark nedir?",
+          "a": "`transition` iki durum arasında bir geçiş tanımlar ve `:hover` gibi bir tetikleyici gerektirir. `animation` ise `@keyframes` ile birden çok adımı tanımlar, tetikleyici olmadan başlayabilir, tekrar edebilir ve kendi zamanlamasıyla çalışır."
+        },
+        {
+          "q": "Neden width yerine transform ile animasyon yapılır?",
+          "a": "`width` gibi özellikler düzen hesabını yeniden tetikleyebilir ve her karede pahalı işlem yapılmasına yol açabilir. `transform` ve `opacity` ise çoğunlukla tarayıcının daha hafif bir aşamasında işlenir, bu da daha akıcı bir hareket sağlar."
+        }
+      ],
+      "related": [
+        "css",
+        "css-cascade-ve-miras",
+        "erisilebilirlik",
+        "critical-rendering-path"
+      ],
+      "quiz": [
+        {
+          "q": "transition ile animation arasındaki temel fark nedir?",
+          "options": [
+            "animation değişimi, transition çok adımlı hareketi tanımlar",
+            "transition yalnızca JavaScript ile, animation yalnızca CSS ile çalışır",
+            "transition değişimi yumuşatır, animation çok adımlı hareket tanımlar",
+            "İkisi de yalnızca :hover durumunda çalışır"
+          ],
+          "answer": 2,
+          "why": "transition iki durum arasındaki geçişi yönetir ve bir tetikleyici ister. animation kendi başına çalışabilir ve birden çok kare içerebilir."
+        },
+        {
+          "q": "Akıcı bir hareket için performans açısından hangisi tercih edilir?",
+          "options": [
+            "width ve height değerlerini animasyonlamak",
+            "top ve left değerleriyle konum değiştirmek",
+            "margin değerini her karede değiştirmek",
+            "transform ve opacity değerlerini animasyonlamak"
+          ],
+          "answer": 3,
+          "why": "transform ve opacity çoğunlukla düzen ve boyama aşamalarını tetiklemez. Diğerleri her karede yeniden hesap gerektirebilir."
+        },
+        {
+          "q": "Bir butonun yalnızca arka plan rengi hover'da yumuşak değişsin istiyorsun. En doğru yazım hangisi?",
+          "options": [
+            "transition: background-color 300ms ease;",
+            "transition: all 300ms ease-in-out;",
+            "animation: background-color 300ms ease;",
+            "transition: color 300ms ease-in-out;"
+          ],
+          "answer": 0,
+          "why": "Yalnızca ilgili özelliği yazmak beklenmeyen geçişleri önler. all tüm özellikleri izler, animation ise bu iş için gerekli değildir."
+        }
+      ]
+    },
+    {
+      "id": "viewport-meta-etiketi",
+      "term": "Viewport meta etiketi",
+      "aka": [
+        "Viewport meta tag",
+        "Viewport"
+      ],
+      "level": "temel",
+      "card": "`<meta name=\"viewport\">` etiketi mobil tarayıcıya sayfayı cihaz genişliğinde çizmesini söyler. Bu etiket olmadan responsive CSS mobilde beklendiği gibi çalışmaz.",
+      "analogy": "Bir fotoğrafı küçük bir ekranda göstermeden önce \"bu ekran kadar genişte çiz\" diye talimat vermek gibidir. Talimat yoksa tarayıcı önce geniş bir tuval hazırlar, sonra küçültür.",
+      "explain": "Mobil tarayıcılar, masaüstü siteleri sığdırabilmek için varsayılan olarak sayfayı geniş bir sanal ekranda çizer ve telefon ekranına küçültür. Tarayıcıya göre değişmekle birlikte bu sanal genişlik genelde 980 piksel civarındadır. Sonuç olarak yazılar küçük kalır ve sayfa uzaktan bakılmış gibi görünür.\n\n`viewport` meta etiketi bu davranışı değiştirir. `width=device-width` sanal genişliği cihazın gerçek genişliğine eşitler, `initial-scale=1` ise başlangıç yakınlaştırmasını 1 yapar. Böylece CSS'te yazdığın media query'ler gerçek ekran genişliğine göre çalışır.\n\nEtiket tek satırdır ama etkisi büyüktür. Eksikse responsive tasarımın emeği mobilde boşa gidebilir.",
+      "technical": [
+        "Yaygın doğru kullanım `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` biçimindedir ve `<head>` içinde yer alır.",
+        "`width=device-width` layout viewport genişliğini cihazın CSS piksel genişliğine eşitler.",
+        "`initial-scale=1` sayfanın ilk yakınlaştırma düzeyini 1 yapar; yani başlangıçta yakınlaştırma uygulanmaz.",
+        "`maximum-scale=1` ya da `user-scalable=no` kullanıcının yakınlaştırmasını engeller. Bu, düşük görüşlü kullanıcılar için ciddi bir erişilebilirlik sorunudur ve kullanılmamalıdır.",
+        "Etiket yalnızca tarayıcının viewport genişliğini etkiler; `@media (max-width: ...)` sorguları ve `vw` birimleri bu genişliğe göre hesaplanır.",
+        "Etiket eksikken media query'ler masaüstü genişliğine göre davranır ve sayfa mobilde küçük görünür.",
+        "Etiket `<head>` içinde yer almalıdır; sonradan JavaScript ile eklenmesi güvenilir değildir.",
+        "Viewport etiketi tek başına yatay taşmayı çözmez; sabit genişlikli elemanlar ayrıca düzeltilmelidir."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<!DOCTYPE html>\n<html lang=\"tr\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Örnek sayfa</title>\n  </head>\n  <body>\n    <h1>Merhaba</h1>\n  </body>\n</html>",
+        "note": "Etiket `head` içinde yer alır; telefonda sayfa cihaz genişliğinde çizilir ve media query'ler gerçek ekrana göre çalışır."
+      },
+      "interview": "Viewport meta etiketini, mobil tarayıcının sayfayı sanal bir masaüstü genişliğinde çizip küçültmesini engelleyen tek satırlık bir ayar olarak anlatırım. `width=device-width` ve `initial-scale=1` ile tarayıcıya cihazın gerçek genişliğini kullanmasını söylerim. Responsive CSS'in çalışması için bu bir ön koşuldur; yoksa telefonda media query'lerimin neden bozuk göründüğünü anlamak zorlaşır. Bunun dışında kullanıcının yakınlaştırmasını kapatan `maximum-scale` gibi değerlere karşıyım, çünkü bu erişilebilirliği ciddi biçimde zedeler. Eksisi, etiketin tek başına taşma sorununu çözmemesi; sabit genişlikli elemanları ayrıca kontrol etmem gerekir.",
+      "questions": [
+        {
+          "q": "Viewport meta etiketi olmadan media query telefonda neden doğru çalışmaz?",
+          "a": "Tarayıcı sayfayı geniş bir sanal genişlikte çizip küçülttüğü için `width` değerine bakan media query'ler telefonun gerçek genişliğini görmez. Etiket bu sanal genişliği cihaz genişliğine eşitleyerek media query'lerin beklenen kırılma noktasında çalışmasını sağlar."
+        },
+        {
+          "q": "maximum-scale=1 neden sakıncalıdır?",
+          "a": "Kullanıcının sayfayı yakınlaştırmasını engeller. Görme zorluğu olan kullanıcılar metni büyütemez; bu da WCAG'deki metni yeniden boyutlandırma (1.4.4) beklentisine aykırıdır."
+        }
+      ],
+      "related": [
+        "mobile-first-yaklasim",
+        "responsive-tasarim",
+        "media-query",
+        "erisilebilirlik"
+      ],
+      "quiz": [
+        {
+          "q": "Viewport meta etiketi ne yapar?",
+          "options": [
+            "Sayfanın arama motoru başlığını belirler",
+            "Mobil tarayıcıya sayfayı cihaz genişliğinde çizmesini söyler",
+            "Sayfayı otomatik olarak masaüstü çözünürlüğüne büyütür",
+            "Sayfadaki görsellerin boyutunu sıkıştırır"
+          ],
+          "answer": 1,
+          "why": "Etiket olmadan mobil tarayıcı sayfayı geniş bir sanal ekranda çizer. width=device-width bu davranışı değiştirir."
+        },
+        {
+          "q": "Kullanıcının yakınlaştırma yapabilmesi için viewport etiketinde hangi değerden kaçınılmalıdır?",
+          "options": [
+            "width=device-width (genişliği cihaza uyar)",
+            "initial-scale=1 (başlangıç ölçeği)",
+            "maximum-scale=1 (yakınlaştırmayı engeller)",
+            "width=device-width, initial-scale=1 (önerilen)"
+          ],
+          "answer": 2,
+          "why": "maximum-scale=1 ya da user-scalable=no yakınlaştırmayı engeller. Bu, düşük görüşlü kullanıcılar için ciddi bir erişilebilirlik sorunudur."
+        },
+        {
+          "q": "Mobilde sayfa masaüstü gibi küçük çiziliyor ve media query'ler çalışmıyor. `<head>` içine hangi etiketi eklersin?",
+          "options": [
+            "`<meta name=\"description\" content=\"Sayfa özeti, kısa bir metin\">`",
+            "`<meta name=\"robots\" content=\"index, follow, noarchive\">`",
+            "`<link rel=\"stylesheet\" href=\"stil.css\" media=\"print\">`",
+            "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`"
+          ],
+          "answer": 3,
+          "why": "Viewport etiketi mobil tarayıcının genişliği cihaza göre ayarlamasını sağlar. Diğer etiketler başka amaçlara hizmet eder."
+        }
+      ]
+    },
+    {
+      "id": "picture-ve-srcset",
+      "term": "picture ve srcset",
+      "aka": [
+        "Responsive images",
+        "picture element"
+      ],
+      "level": "orta",
+      "card": "srcset ile aynı görselin farklı boyut ya da yoğunluk sürümleri tanımlanır; picture ile ekran koşuluna ya da formata göre (AVIF, WebP) farklı kaynaklar sunulur. Tarayıcı en uygununu seçer.",
+      "analogy": "Bir restoranda aynı yemeğin küçük, orta ve büyük porsiyonları vardır. Açlığına ve masasına göre uygun olanı seçersin; tarayıcı da ekranına ve bağlantısına göre uygun görseli seçer.",
+      "explain": "Telefonda 400 piksel genişliğinde görünen bir görsel için masaüstünde 1600 piksellik bir dosya indirmek gereksizdir. `srcset` ve `sizes` ile aynı görselin birden çok sürümünü tanımlarsın; tarayıcı ekranına göre en uygununu seçer.\n\n`<picture>` ise farklı bir ihtiyacı karşılar: format seçimi ya da ekrana göre farklı kırpılmış görseller. İçindeki `<source>` öğelerinde `type` ile tarayıcının desteklediği bir format (AVIF, WebP) önce denenir; hiçbiri uymazsa son `<img>` yedek olarak kullanılır.\n\nHer iki durumda da `<img>` elemanı yer almalı ve `alt` metni taşımalıdır. `width` ve `height` vermek ise görsel yüklenmeden önce yer ayrılmasını sağlar ve sayfanın kaymasını (layout shift) önler.",
+      "technical": [
+        "`w` tanımlayıcısı dosyanın gerçek genişliğini (ör. `400w`) verir; `sizes` ise görselin tarayıcıda kaç piksel yer kaplayacağını söyler.",
+        "`x` tanımlayıcısı piksel yoğunluğu içindir (`1x`, `2x`); sabit boyutlu logo gibi görseller için uygundur.",
+        "`sizes` olmadan `w` tanımlayıcılı `srcset` doğru seçim yapamaz; tarayıcı varsayılan olarak görselin 100vw kadar yer kaplayacağını kabul eder.",
+        "`<picture>` içindeki `<source>` öğeleri sırayla değerlendirilir ve ilk uyan kazanır; bu yüzden daha modern format en üste yazılır.",
+        "`media` özniteliğiyle aynı `<picture>` içinde farklı ekranlara farklı kırpılmış görsel verilebilir (art direction).",
+        "`<img>` yedek görseli zorunludur; `<source>` öğeleri yalnızca kaynak önerisidir.",
+        "`loading=\"lazy\"` ekran dışındaki görselleri geç yükler; ilk ekranda görünen kritik görseli lazy yapmamak gerekir.",
+        "`width` ve `height` niteliklerini vermek tarayıcının yer ayırmasını sağlar ve layout shift'i azaltır; `alt=\"\"` ise görseli süs kabul edip ekran okuyucudan gizler."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<picture>\n  <source type=\"image/avif\"\n          srcset=\"urun-400.avif 400w, urun-800.avif 800w\"\n          sizes=\"(max-width: 600px) 100vw, 50vw\">\n  <source type=\"image/webp\"\n          srcset=\"urun-400.webp 400w, urun-800.webp 800w\"\n          sizes=\"(max-width: 600px) 100vw, 50vw\">\n  <img src=\"urun-800.jpg\"\n       srcset=\"urun-400.jpg 400w, urun-800.jpg 800w\"\n       sizes=\"(max-width: 600px) 100vw, 50vw\"\n       width=\"800\" height=\"600\"\n       loading=\"lazy\"\n       alt=\"Mavi seramik kupa\">\n</picture>",
+        "note": "Tarayıcı destekliyorsa önce AVIF, sonra WebP, en son JPG'yi seçer; genişliği ekran ve `sizes` kuralına göre belirler."
+      },
+      "interview": "Responsive görselde boyut ve formatı ayrı ele alırım. `srcset` ile aynı görselin farklı genişlik sürümlerini tanımlar, `sizes` ile görselin ekranda kaç piksel yer kaplayacağını söylerim; böylece mobilde gereksiz büyük dosya inmez. `<picture>` ile AVIF ya da WebP gibi daha hafif formatları öne alıp JPG'yi yedek olarak bırakırım. Her `<img>` için `width`, `height` ve anlamlı bir `alt` bulunmasına dikkat ederim. Artısı, sayfa ağırlığını ciddi biçimde düşürmesi; eksisi ise çok sayıda sürüm üretmenin ve depolamanın maliyeti. Bunu bir görsel işleme adımıyla otomatikleştirmeyi tercih ederim.",
+      "questions": [
+        {
+          "q": "srcset ile picture arasındaki fark nedir?",
+          "a": "`srcset`, tarayıcının aynı görselin farklı boyut ya da yoğunluk sürümleri arasından seçim yapmasını sağlar. `<picture>` ise `<source>` ile format ya da ekran koşuluna göre tamamen farklı kaynaklar sunmak için kullanılır."
+        },
+        {
+          "q": "sizes olmadan srcset kullanmak neden yetersizdir?",
+          "a": "`w` tanımlayıcıları yalnızca dosya genişliklerini verir; tarayıcının görselin ekranda kaç piksel yer kaplayacağını bilmesi için `sizes` gerekir. Bu bilgi yoksa varsayılan 100vw alınır ve gereksiz büyük bir dosya seçilebilir."
+        }
+      ],
+      "related": [
+        "image-formatlari-webp-avif",
+        "layout-shift-ve-reflow",
+        "erisilebilirlik",
+        "responsive-tasarim"
+      ],
+      "quiz": [
+        {
+          "q": "srcset ile picture arasındaki temel fark nedir?",
+          "options": [
+            "srcset görselin sürümlerini, picture koşula göre kaynağı seçer",
+            "srcset yalnızca video, picture yalnızca ses dosyaları içindir",
+            "İkisi de yalnızca CSS background özelliği için kullanılır",
+            "picture görseli sıkıştırır, srcset görseli yeniden boyutlandırır"
+          ],
+          "answer": 0,
+          "why": "srcset tarayıcıya aynı görselin farklı sürümlerini sunar. picture ise `<source>` öğeleriyle farklı kaynakları koşullara göre seçtirir."
+        },
+        {
+          "q": "srcset içinde 400w tanımlayıcısı ile sizes özniteliğinin görevi nedir?",
+          "options": [
+            "400w görselin piksel yoğunluğunu, sizes görselin rengini belirtir",
+            "400w dosya genişliğini, sizes yerleşim genişliğini belirtir",
+            "400w ve sizes ikisi de görselin tıklanma alanını belirler",
+            "400w yalnızca 2x ekranlar için, sizes yalnızca yazdırma için kullanılır"
+          ],
+          "answer": 1,
+          "why": "w tanımlayıcısı dosya genişliğidir; sizes ise tarayıcının hangi sürümü seçeceğine karar vermek için görselin yerleşim genişliğini bildirir."
+        },
+        {
+          "q": "Bir hero görselinin AVIF, WebP ve JPG sürümleri var. Modern formatı önceleyerek sunmak için hangi yapıyı kurarsın?",
+          "options": [
+            "img etiketine üç ayrı src özniteliği yazmak",
+            "Üç ayrı img etiketi yazıp CSS ile birini gizlemek",
+            "picture içinde AVIF ve WebP source, sonda img yedeği",
+            "picture içinde yalnızca JPG source, sonda img"
+          ],
+          "answer": 2,
+          "why": "source öğeleri sırayla değerlendirilir ve ilk uyan kazanır. Bu yüzden modern format en üste, JPG yedeği img içinde yer alır."
+        }
+      ]
+    },
+    {
+      "id": "html-form-elemanlari",
+      "term": "HTML form elemanları",
+      "aka": [
+        "Form controls",
+        "HTML form controls"
+      ],
+      "level": "temel",
+      "card": "form, input, select, textarea, button ve label gibi elemanlar kullanıcıdan veri toplar. Her kontrolün name ile gönderilmesi ve label ile bağlanması hem veriyi hem erişilebilirliği sağlar.",
+      "analogy": "Resmi bir form kâğıdı gibi düşün: her kutunun yanında ne istendiğini yazan bir etiket olur, kutular doldurulur, en sonda gönder düğmesine basılır. Etiket yoksa kutunun ne için olduğu belli olmaz.",
+      "explain": "Form elemanları kullanıcıdan bilgi almanın HTML yoludur. Kısa metin için `input`, çok satırlı metin için `textarea`, seçim listesi için `select` kullanılır. Tek seçim için `input type=\"radio\"`, çoklu seçim için `input type=\"checkbox\"` tercih edilir. Gönderme düğmesi ise `button` ya da `input type=\"submit\"` ile yapılır.\n\nHer kontrolün bir `name` niteliği olmalıdır; form gönderildiğinde veriler bu isimlerle anahtar-değer çiftleri olarak sunucuya gider. `name` olmayan bir alan gönderilmez.\n\nKontrolün anlamını belirleyen ise `label`'dır. `for` ile kontrolün `id`'sine bağlanan ya da içine alınan bir `label`, hem fareyle tıklamayı hem ekran okuyucu duyurusunu sağlar.",
+      "technical": [
+        "Gönderim yalnızca `form` içindeki, `name` niteliği olan ve devre dışı (`disabled`) olmayan kontrolleri kapsar.",
+        "`form` içindeki `button` elemanı `type` belirtilmezse `submit` davranır; yanlışlıkla sayfanın gönderilmesini önlemek için `type=\"button\"` açıkça yazılmalıdır.",
+        "Radio grubundaki tüm seçenekler aynı `name` değerini paylaşır; grup içinde aynı anda yalnızca biri seçilebilir.",
+        "Metin girişlerinde `value` ve `placeholder` farklı işlerdedir; `placeholder` alanın etiketi yerine geçmez, yazı yazıldığında kaybolur.",
+        "`required`, `minlength`, `pattern`, `min` ve `max` gibi nitelikler tarayıcının kendi doğrulamasını açar; yine de sunucu tarafında doğrulama zorunludur.",
+        "`type=\"email\"`, `type=\"number\"`, `type=\"date\"` gibi tipler mobilde uygun klavyeyi ya da seçiciyi gösterir.",
+        "`fieldset` ve `legend` birbiriyle ilişkili kontrolleri (ör. bir radio grubu) anlamlı biçimde gruplar.",
+        "`autocomplete` niteliği (ör. `autocomplete=\"email\"`) tarayıcının kayıtlı bilgiyi önermesini sağlar; `select` içinde `value` verilmezse `option`'ın metni gönderilir."
+      ],
+      "example": {
+        "lang": "html",
+        "code": "<form action=\"/abone\" method=\"post\">\n  <label for=\"eposta\">E-posta</label>\n  <input id=\"eposta\" name=\"eposta\" type=\"email\" required\n         autocomplete=\"email\">\n\n  <fieldset>\n    <legend>Bülten sıklığı</legend>\n    <input id=\"haftalik\" name=\"sikilik\" type=\"radio\" value=\"haftalik\" checked>\n    <label for=\"haftalik\">Haftalık</label>\n    <input id=\"aylik\" name=\"sikilik\" type=\"radio\" value=\"aylik\">\n    <label for=\"aylik\">Aylık</label>\n  </fieldset>\n\n  <button type=\"submit\">Abone ol</button>\n</form>",
+        "note": "`label` alanlarla bağlıdır, `required` boş gönderimi engeller; radio grubu aynı `name` ile tek seçim sunar."
+      },
+      "interview": "Form elemanlarını anlatırken üç şeye odaklanırım: doğru tip, bağlı etiket ve `name`. `input` tipini (`email`, `number`, `date`) doğru seçmek hem mobilde doğru klavyeyi açar hem tarayıcı doğrulamasını kolaylaştırır. Her alanı `label` ile `for` üzerinden bağlarım; placeholder'ı etiket yerine kullanmam. Doğrulama için `required` ve `pattern` gibi nitelikleri kullanırım, ama sunucu tarafında da kontrol ederim, çünkü istemci doğrulaması atlatılabilir. Artısı, az JavaScript ile sağlam bir temel form kurabilmek; eksisi ise tarayıcıların hata mesajı ve görünümünün farklılaşması. Bu yüzden stili sade tutar, hata metnini kendim yazarım.",
+      "questions": [
+        {
+          "q": "Placeholder ile label arasındaki fark nedir?",
+          "a": "`label` alanın ne istediğini kalıcı olarak tanımlar ve ekran okuyucuya bağlanır. `placeholder` ise alan boşken görünen bir ipucudur; yazı başlayınca kaybolur ve etiket yerine geçmez."
+        },
+        {
+          "q": "Form içindeki button'da type belirtilmezse ne olur?",
+          "a": "Varsayılan tip `submit` olduğu için tıklandığında form gönderilir. Formu göndermeden çalışması gereken düğmelerde `type=\"button\"` açıkça yazılmalıdır."
+        }
+      ],
+      "related": [
+        "formlar-ve-dogrulama",
+        "erisilebilirlik",
+        "aria",
+        "html"
+      ],
+      "quiz": [
+        {
+          "q": "Bir form kontrolünün değerinin sunucuya gönderilmesi için hangi nitelik zorunludur?",
+          "options": [
+            "id niteliği",
+            "placeholder niteliği",
+            "class niteliği",
+            "name niteliği"
+          ],
+          "answer": 3,
+          "why": "Gönderilen verideki anahtar name'dir. id sayfa içinde öğeyi bulmak için, class ise stil için kullanılır."
+        },
+        {
+          "q": "Bir form içindeki button öğesinin type niteliği belirtilmezse ne olur?",
+          "options": [
+            "submit gibi davranır ve formu gönderir",
+            "Hiçbir şey yapmaz, yalnızca stil için kullanılır",
+            "reset gibi davranır ve alanları temizler",
+            "Sayfayı yeniler ama veri göndermez"
+          ],
+          "answer": 0,
+          "why": "Varsayılan type değeri submit'tir. Form içinde yanlışlıkla gönderimi önlemek için type=\"button\" açıkça yazılmalıdır."
+        },
+        {
+          "q": "Kullanıcının birden çok ilgi alanı seçebilmesi gerekiyor. Hangisini kullanırsın?",
+          "options": [
+            "input type=\"radio\" öğeleriyle, aynı name değeriyle",
+            "input type=\"checkbox\" öğeleriyle",
+            "select öğesiyle, multiple olmadan",
+            "input type=\"button\" öğeleriyle"
+          ],
+          "answer": 1,
+          "why": "Checkbox birden çok seçime izin verir. Aynı name'li radio gruplarında yalnızca bir seçenek seçilebilir."
+        }
+      ]
+    }
+  ]
+}

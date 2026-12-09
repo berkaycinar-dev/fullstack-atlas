@@ -1,0 +1,1467 @@
+{
+  "category": "gercek-zamanli",
+  "title": "Gerçek zamanlı iletişim",
+  "terms": [
+    {
+      "id": "polling-ve-long-polling",
+      "term": "Polling ve long polling",
+      "aka": [
+        "Short polling",
+        "Long polling"
+      ],
+      "level": "temel",
+      "card": "İstemci belirli aralıklarla sunucuya “yeni veri var mı?” diye sorar (polling). Long polling'de sunucu yeni veri gelene ya da süre dolana kadar cevabı bekletir; istemci cevabı alınca hemen yeniden istek açar.",
+      "analogy": "Polling, siparişinizin durumunu öğrenmek için her beş dakikada bir kargo şirketini arayıp “paketim çıktı mı?” diye sormaya benzer. Long polling ise kargo şirketine “bir gelişme olunca arayın, o zamana kadar bekliyorum” demeniz gibidir.",
+      "explain": "Bir web uygulamasında sunucudaki bir şey değiştiğinde (yeni mesaj, sipariş durumu, bildirim) tarayıcının bunu öğrenmesi gerekir. HTTP'de sunucu, istemci bir istek atmadan konuşamaz; her zaman istemci sorar, sunucu cevap verir. Bu yüzden veriyi almanın en basit yolu, istemcinin düzenli aralıklarla sormasıdır.\n\nBu yönteme polling denir. Basit ve her yerde çalışır, ama yeni veri olmasa bile istek atıldığı için gereksiz trafik ve sunucu yükü oluşur; aralık kısaldıkça sorun büyür. Long polling bu israfı azaltır: istemci bir istek gönderir, sunucu yeni veri gelene ya da zaman aşımı dolana kadar cevabı tutar. Veri geldiğinde cevap döner ve istemci hemen yeni bir istek açar.\n\nİki yöntem de HTTP üzerinden çalışır ve tek yönlü bir düzendir: istemci sorar, sunucu cevaplar. Sık ve çift yönlü iletişim gerektiğinde WebSocket ya da SSE gibi daha uygun araçlara geçilir.",
+      "technical": [
+        "Polling: istemci `setInterval` ya da döngü ile sabit aralıklarla HTTP isteği atar. Yeni veri yoksa sunucu boş cevap döner, ama her istek tam HTTP başlıklarıyla gider.",
+        "Long polling: sunucu isteği hemen cevaplamaz; veri oluşana ya da zaman aşımına kadar bağlantıyı açık tutar. Cevap gelince istemci yeni istek açar.",
+        "Gecikme: Long polling'de veri, bir sonraki poll aralığını beklemeden cevapla birlikte gider. Polling'de gecikme en fazla aralık kadar olabilir.",
+        "Kaynak maliyeti: Long polling her bekleyen istek için bir bağlantıyı açık tutar. Çok sayıda kullanıcıda sunucunun eşzamanlı bağlantı kapasitesi ve belleği önemli hâle gelir.",
+        "Zaman aşımı: Proxy, load balancer ya da sunucu uzun süre cevapsız kalan istekleri kesebilir. Bu yüzden long polling'de süre sınırı tanımlanır ve istemci kesilince yeniden bağlanır.",
+        "Veri kaybı: Cevap ile yeni istek arasındaki kısa aralıkta gelen veri kaçabilir. Sunucu, istemcinin son aldığı kaydın id'sini ya da zaman damgasını isteğe göre takip etmelidir.",
+        "Kullanım: Sipariş durumu ya da bir arka plan işinin tamamlanmasını izlemek gibi seyrek güncellemeler için yeterlidir. Sık mesajlaşmada WebSocket daha verimlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "async function siparisDurumunuIzle(siparisId) {\n  try {\n    const res = await fetch(`/api/siparisler/${siparisId}/durum`);\n    const durum = await res.json();\n    console.log('Durum:', durum.metin);\n  } catch (err) {\n    console.error('İstek başarısız', err);\n  }\n  // Sonuç ne olursa olsun 5 saniye sonra tekrar sor\n  setTimeout(() => siparisDurumunuIzle(siparisId), 5000);\n}\n\nsiparisDurumunuIzle(42);",
+        "note": "Sabit aralıklı basit bir polling döngüsü; long polling'de bu istek sunucu tarafında veri gelene kadar bekletilir."
+      },
+      "interview": "Polling, istemcinin belirli aralıklarla sunucuya yeni veri olup olmadığını sormasıdır; HTTP'de sunucu kendiliğinden istemciye veri gönderemediği için en basit çözüm budur. Ancak yeni veri olmadığında da istek atıldığı için gereksiz trafik ve sunucu yükü oluşur. Long polling'de sunucu, yeni veri gelene ya da süre dolana kadar cevabı bekletir; böylece gecikme ve boş istek sayısı azalır. Bunun bedeli, her bekleyen istek için açık bir bağlantı tutmaktır, bu yüzden çok kullanıcıda kaynak maliyetini hesaba katarım. Tek yönlü ve seyrek güncellemeler için bu yöntemi, sık ve çift yönlü iletişimde ise WebSocket'i seçerim.",
+      "questions": [
+        {
+          "q": "Polling ile long polling arasındaki temel fark nedir?",
+          "a": "Polling'de istemci sabit aralıklarla istek atar ve çoğu zaman boş cevap alır. Long polling'de sunucu yeni veri gelene ya da zaman aşımına kadar cevabı bekletir; cevap gelince istemci hemen yeni istek açar. Böylece gecikme düşer ve gereksiz istek azalır."
+        },
+        {
+          "q": "Long polling ne zaman yetersiz kalır?",
+          "a": "Saniyede çok sayıda mesaj ya da sunucudan istemciye sürekli veri akışı gerektiğinde yetersiz kalır, çünkü her cevap yeni bir HTTP isteği demektir. Ayrıca her bekleyen istek bir bağlantı tutar; çok kullanıcıda sunucu kaynakları zorlanır. Bu durumda WebSocket ya da SSE daha uygundur."
+        },
+        {
+          "q": "Long polling'de veri kaybını nasıl önlersin?",
+          "a": "İstemci, son aldığı kaydın id'sini ya da zaman damgasını yeni isteğe ekler; sunucu bundan sonraki verileri gönderir. Böylece cevap ile yeni istek arasındaki boşlukta oluşan veri kaybı önlenir."
+        }
+      ],
+      "related": [
+        "http",
+        "websocket",
+        "server-sent-events",
+        "fetch-api",
+        "http-2-ve-http-3"
+      ],
+      "quiz": [
+        {
+          "q": "Long polling, klasik polling’den temel olarak nasıl ayrılır?",
+          "options": [
+            "Sunucu yeni veri gelene ya da süre dolana kadar cevabı bekletir",
+            "İstemci sunucuya WebSocket üzerinden sürekli mesaj gönderir",
+            "Sunucu veriyi istemciye bildirmeden kendiliğinden yazar",
+            "İstemci her isteği sabit aralık yerine rastgele aralıkla atar"
+          ],
+          "answer": 0,
+          "why": "Long polling’de istek, veri oluşana ya da zaman aşımına kadar açık kalır; böylece boş cevaplar ve gereksiz istekler azalır."
+        },
+        {
+          "q": "Long polling’de istemci bir cevap aldığında ne yapar?",
+          "options": [
+            "Bağlantıyı kapatıp bir sonraki poll aralığını bekler",
+            "Hemen yeni bir istek açar",
+            "Önceki isteğin cevabını sunucuya geri gönderir",
+            "Aynı bağlantı üzerinden ikinci bir istek ekler ve iki cevabı birleştirir"
+          ],
+          "answer": 1,
+          "why": "Sunucu bir sonraki veriyi beklemeye devam eder; istemci de her cevaptan sonra yeni bir istek açarak döngüyü sürdürür."
+        },
+        {
+          "q": "Yeni veri nadiren gelir ama bildirim birkaç saniyeden geç ulaşmamalı. Hangi yaklaşım daha uygundur?",
+          "options": [
+            "Sabit 5 dakikalık polling: gecikme en fazla birkaç saniye, sunucu yükü en düşük",
+            "Yalnızca sayfa yenilendiğinde veri çeken tek seferlik bir istek",
+            "Long polling: istek veri gelene kadar açık tutulur, boş istekler azalır",
+            "Her yarım saatte bir tüm sayfayı baştan yükleyen bir zamanlayıcı"
+          ],
+          "answer": 2,
+          "why": "Long polling veri geldiği anda cevap verdiği için hem gecikmeyi düşürür hem de boş istek sayısını azaltır."
+        }
+      ]
+    },
+    {
+      "id": "websocket",
+      "term": "WebSocket",
+      "aka": [
+        "WebSocket protokolü (RFC 6455)"
+      ],
+      "level": "orta",
+      "card": "WebSocket, tek bir TCP bağlantısı üzerinde istemci ile sunucu arasında iki yönlü ve sürekli açık bir kanal kuran protokoldür. Bağlantı normal bir HTTP isteğiyle başlar, sonra ws:// ya da wss:// üzerinden mesajlar akar.",
+      "analogy": "HTTP, her mektup için cevap beklediğiniz bir posta düzenine benzer. WebSocket ise iki kişinin açık bir telefon hattında konuşması gibidir: hat kapanana kadar iki taraf da istediği zaman konuşabilir.",
+      "explain": "Normal HTTP'de iletişim sıkı bir sıradadır: istemci istek atar, sunucu cevap verir. Sunucu, istemci bir şey istemeden konuşamaz. Sohbet, canlı skor ya da işbirlikli doküman gibi uygulamalar bu yüzden zorlanır.\n\nWebSocket bu kısıtı kaldırır. İstemci bir HTTP isteği gönderir ve `Upgrade` başlığıyla protokol değiştirmek ister. Sunucu kabul ederse `101 Switching Protocols` ile yanıt verir ve aynı TCP bağlantısı WebSocket'e dönüşür. Artık iki taraf da istediği zaman küçük mesajlar (frame) gönderebilir.\n\nBu kanal tam çift yönlüdür ve her mesajda HTTP başlıklarını tekrar göndermediği için küçük ve sık mesajlarda verimlidir. Ancak bağlantının kopması, yeniden bağlanma, ölçekleme ve kimlik doğrulama artık uygulamanın sorumluluğundadır; tarayıcı bağlantıyı kendiliğinden yeniden kurmaz.",
+      "technical": [
+        "Başlangıç: İstek `GET` ile gider ve `Upgrade: websocket`, `Connection: Upgrade`, `Sec-WebSocket-Key` ve `Sec-WebSocket-Version: 13` başlıklarını taşır. Sunucu `101 Switching Protocols` ile onaylar.",
+        "Şemalar: `ws://` şifrelenmemiş, `wss://` TLS üzerinden çalışır. Üretimde `wss://` kullanılır.",
+        "Mesajlar: Metin (UTF-8) ya da ikili (binary) frame olarak gider; her frame'de HTTP başlığı yoktur.",
+        "Ping/pong: Protokolde ping ve pong frame'leri bulunur. Tarayıcı ping'e pong ile otomatik cevap verir, ama tarayıcı API'si ping göndermeye izin vermez; kalp atışını uygulama mesajıyla ya da sunucu tarafında yaparsınız.",
+        "Yeniden bağlanma: Bağlantı koptuğunda `close` ya da `error` olayı tetiklenir. Artan bekleme süreleriyle yeniden bağlanma uygulama kodunda yazılır.",
+        "Ölçekleme: Her bağlantı sunucuda açık bir soket ve bellek tutar. Birden çok sunucu varsa, bir sunucudaki olayın diğerlerindeki kullanıcılara ulaşması için Redis gibi ortak bir pub/sub katmanı gerekir.",
+        "Proxy: Upgrade başlığının ara katmandan geçmesi gerekir (ör. Nginx'te `proxy_set_header Upgrade $http_upgrade`); aksi hâlde bağlantı kurulamaz.",
+        "Güvenlik: WebSocket CORS kurallarına doğrudan tabi değildir; sunucu bağlantının `Origin` başlığını kendisi kontrol etmelidir. Kimlik doğrulama için cookie ya da bağlantı kurulurken gönderilen token kullanılır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const socket = new WebSocket('wss://ornek.com/sohbet');\n\nsocket.addEventListener('open', () => {\n  socket.send(JSON.stringify({ tip: 'katil', oda: 'genel' }));\n});\n\nsocket.addEventListener('message', (event) => {\n  const mesaj = JSON.parse(event.data);\n  console.log('Gelen:', mesaj);\n});\n\nsocket.addEventListener('close', () => {\n  console.log('Bağlantı kapandı, yeniden bağlanmak uygulamanın işi');\n});",
+        "note": "Tarayıcıda WebSocket bağlantısı açar, bağlanınca mesaj gönderir, gelen mesajları dinler ve kopmayı yakalar."
+      },
+      "interview": "WebSocket, tek bir TCP bağlantısı üzerinde sunucu ve istemcinin istedikleri zaman mesaj gönderebildiği, sürekli açık bir kanaldır. Bağlantı normal bir HTTP isteğiyle başlar; sunucu `101 Switching Protocols` ile protokolü WebSocket'e yükseltir. Önemi, sohbet, canlı bildirim ya da işbirlikli düzenleme gibi düşük gecikmeli ve çift yönlü senaryolarda her mesaj için yeni HTTP isteği açmaya gerek kalmamasıdır. Artısı verimli ve hızlı olmasıdır; eksisi ise yeniden bağlanma, heartbeat, ölçekleme ve kimlik doğrulamayı kendimizin yapmasının gerekmesidir. Pratikte tek yönlü ve seyrek güncellemeler için SSE'yi, çift yönlü ve sık mesajlaşma için WebSocket'i seçerim.",
+      "questions": [
+        {
+          "q": "WebSocket ile HTTP arasındaki temel fark nedir?",
+          "a": "HTTP'de her iletişim, istemcinin başlattığı bir istek ve sunucunun cevabıdır. WebSocket'te bağlantı kurulduktan sonra iki taraf da istediği zaman mesaj gönderebilir. WebSocket başlangıçta HTTP ile el sıkışır, sonra aynı TCP bağlantısını protokol değiştirerek kullanır."
+        },
+        {
+          "q": "WebSocket bağlantısı koptuğunda ne olur?",
+          "a": "Tarayıcı `close` ya da `error` olayı tetikler ve bağlantı kendiliğinden yeniden kurulmaz. Uygulama, artan bekleme süreleriyle yeniden bağlanmayı ve kopma sırasında kaçan mesajların telafisini kendisi yazmalıdır. Sunucu tarafında ise ölü bağlantıların kaynakları temizlenmelidir."
+        },
+        {
+          "q": "WebSocket'i birden çok sunucuda nasıl ölçeklersin?",
+          "a": "Her kullanıcı bir sunucuya bağlıdır, bu yüzden bir sunucudaki olayın diğer sunuculardaki kullanıcılara ulaşması gerekir. Bunun için Redis pub/sub gibi ortak bir mesaj katmanı kullanılır; her sunucu ilgili kanala abone olup kendi bağlantılarına iletir. Load balancer'da Upgrade başlığının geçtiğinden de emin olunmalıdır."
+        }
+      ],
+      "related": [
+        "http",
+        "tcp-ve-udp",
+        "server-sent-events",
+        "stomp-ve-pub-sub",
+        "heartbeat"
+      ],
+      "quiz": [
+        {
+          "q": "WebSocket, normal HTTP isteklerinden hangi açıdan farklıdır?",
+          "options": [
+            "Her mesaj için yeni bir TCP bağlantısı açıp hemen kapatır",
+            "Yalnızca sunucudan istemciye veri akışına izin verir",
+            "Mesajları her zaman şifreli ve sıkıştırılmış biçimde zorunlu olarak taşır",
+            "Tek bir TCP bağlantısı üzerinde iki yönlü, sürekli açık bir kanal kurar"
+          ],
+          "answer": 3,
+          "why": "Bağlantı bir HTTP isteğiyle başlar, sonra kalıcı bir kanala dönüşür ve her iki taraf da istek beklemeden mesaj gönderebilir."
+        },
+        {
+          "q": "WebSocket el sıkışmasında istemci yükseltme isteğini hangi başlıklarla bildirir?",
+          "options": [
+            "Upgrade: websocket ve Connection: Upgrade başlıklarıyla",
+            "Content-Type: application/json ve Accept: text/html başlıklarıyla",
+            "Cache-Control: no-store ve Set-Cookie başlıklarıyla",
+            "Authorization: Basic ve Host: localhost başlıklarıyla"
+          ],
+          "answer": 0,
+          "why": "Sunucu kabul ederse 101 Switching Protocols ile yanıt verir ve aynı bağlantı üzerinde WebSocket mesajları akmaya başlar."
+        },
+        {
+          "q": "Bir sohbet uygulamasında kullanıcı Wi-Fi’dan mobil veriye geçince WebSocket bağlantısı kopuyor. Uygulama ne yapmalı?",
+          "options": [
+            "Sunucunun bağlantıyı kendisi yeniden kurmasını beklemeli",
+            "close ya da error olayını dinleyip gecikmeli olarak yeniden bağlanmalı",
+            "Tarayıcının WebSocket’i otomatik yeniden bağlamasına güvenip kod yazmamalı",
+            "Bağlantıyı açık bırakıp TCP’nin kopmayı bildirmesini beklemeli"
+          ],
+          "answer": 1,
+          "why": "WebSocket’te yeniden bağlanma uygulamanın sorumluluğundadır; tarayıcı bunu EventSource gibi kendisi yapmaz."
+        }
+      ]
+    },
+    {
+      "id": "server-sent-events",
+      "term": "Server-Sent Events (SSE)",
+      "aka": [
+        "Server-Sent Events",
+        "EventSource API"
+      ],
+      "level": "orta",
+      "card": "SSE, sunucunun tek bir HTTP bağlantısı üzerinden istemciye sürekli olay göndermesini sağlayan tek yönlü bir akıştır. Tarayıcının EventSource nesnesi bağlantı koptuğunda yeniden bağlanmayı kendisi dener.",
+      "analogy": "Canlı maç yayını gibidir: izleyici yayına bir kez bağlanır ve spikerin anlattıklarını dinler. Yorum yapmak isterse bunun için ayrı bir kanal kullanır.",
+      "explain": "Bazı uygulamalarda sunucunun istemciye bir şey bildirmesi yeterlidir: yeni bildirim, canlı skor, log akışı ya da ilerleme çubuğu. Bu tür tek yönlü akışlar için SSE, WebSocket'ten daha basit bir çözümdür. Tarayıcı normal bir HTTP isteği açar ve sunucu cevabı kapatmadan veri yazmaya devam eder.\n\nCevabın türü `text/event-stream` olur. Her olay `data:` satırıyla yazılır ve boş satırla biter. İstemci tarafında `EventSource` kullanılır. Bağlantı koparsa tarayıcı kendisi yeniden bağlanır ve son alınan `id` değerini `Last-Event-ID` başlığıyla gönderir; sunucu isterse bu noktadan sonraki olayları tekrar yollayabilir.\n\nSSE yalnızca metin taşır ve yalnızca sunucudan istemciye yönlüdür. İstemciden sunucuya veri göndermek için normal HTTP istekleri kullanılır. Çok yönlü ya da ikili veri gereken yerlerde WebSocket daha uygundur.",
+      "technical": [
+        "Başlık: Yanıt `Content-Type: text/event-stream` ile döner; `Cache-Control: no-cache` genelde eklenir.",
+        "Format: Her olay isteğe bağlı `event:` (olay adı), `id:` ve `data:` satırlarından oluşur; `retry:` ile yeniden bağlanma bekleme süresi milisaniye olarak verilebilir. Olaylar boş satırla ayrılır.",
+        "Kodlama: Akış UTF-8 metindir. İkili veri için uygun değildir; gerekirse metne (ör. base64) çevrilir ya da WebSocket kullanılır.",
+        "Otomatik yeniden bağlanma: `EventSource` kopunca yeniden bağlanır. Bu davranış API'nin kendisinde vardır; WebSocket'te ise uygulama yazar.",
+        "Last-Event-ID: Sunucu her olaya `id:` yazarsa yeniden bağlanmada istemci son id'yi gönderir ve sunucu kaldığı yerden devam edebilir.",
+        "Bağlantı sınırı: HTTP/1.1'de tarayıcılar aynı alan adı için sınırlı sayıda eşzamanlı bağlantıya izin verir ve her SSE açık bir bağlantı tutar. Birden çok sekmede bu sınıra takılmamak için HTTP/2 önerilir.",
+        "Proxy tamponlaması: Nginx gibi reverse proxy'ler yanıtı biriktirip toptan gönderebilir ve olayları geciktirir. Bu yüzden SSE yolunda buffering kapatılır (Nginx'te `proxy_buffering off`).",
+        "Kaynak temizliği: İstemci ayrıldığında sunucu `req.on('close')` gibi bir olayla zamanlayıcıları ve abonelikleri temizlemelidir.",
+        "Kimlik doğrulama: EventSource özel başlık eklemeye izin vermez. Bu nedenle cookie kullanılır; token'ı URL'e koymak loglarda kalabileceği için önerilmez."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "app.get('/olaylar', (req, res) => {\n  res.setHeader('Content-Type', 'text/event-stream');\n  res.setHeader('Cache-Control', 'no-cache');\n  res.flushHeaders();\n\n  let sayac = 0;\n  const zamanlayici = setInterval(() => {\n    sayac += 1;\n    res.write(`id: ${sayac}\\n`);\n    res.write(`data: ${JSON.stringify({ sayac })}\\n\\n`);\n  }, 1000);\n\n  req.on('close', () => clearInterval(zamanlayici));\n});",
+        "note": "Express'te bir SSE endpoint'i; her saniye id ve data içeren bir olay yazar, istemci kapanınca zamanlayıcıyı temizler. İstemci tarafında `new EventSource('/olaylar')` kullanılır."
+      },
+      "interview": "Server-Sent Events, sunucunun tek bir HTTP bağlantısı üzerinden istemciye sürekli olay göndermesini sağlayan tek yönlü bir akıştır. Tarayıcı `EventSource` ile bağlanır, sunucu `text/event-stream` türünde cevabı açık tutup `data:` satırları yazar. Önemi, bildirim, canlı skor ve log akışı gibi sunucudan istemciye ihtiyaçlarda WebSocket'ten daha basit olması ve kopmada tarayıcının yeniden bağlanmayı kendisinin yapmasıdır. Eksisi, yalnızca metin taşıması ve tek yönlü olmasıdır; istemciden sunucuya veri için ayrı HTTP istekleri gerekir. Ayrıca reverse proxy'de buffering'i kapatmayı ve `Last-Event-ID` ile kaçan olayları yeniden göndermeyi unutmam.",
+      "questions": [
+        {
+          "q": "SSE ile WebSocket arasında ne zaman SSE seçersin?",
+          "a": "Veri yalnızca sunucudan istemciye akıyorsa, örneğin bildirimler ya da canlı skor için SSE seçerim. Normal HTTP üzerinde çalışır, yeniden bağlanmayı tarayıcı kendisi yapar ve ara katmanlarla uyumu genelde iyidir. İstemciden sık mesaj ya da ikili veri gerekiyorsa WebSocket daha uygundur."
+        },
+        {
+          "q": "EventSource koptuğunda ne olur ve veri kaybı nasıl önlenir?",
+          "a": "Tarayıcı, sunucunun `retry` ile belirttiği süre sonra (belirtilmediyse tarayıcının varsayılan süresi) otomatik yeniden bağlanır ve son alınan `id` değerini `Last-Event-ID` başlığıyla gönderir. Sunucu bu id'den sonrasını yeniden gönderirse kaçan olaylar telafi edilir. Bunun için her olaya id yazılmalı ve olay geçmişi bir yerde tutulmalıdır."
+        },
+        {
+          "q": "SSE'de olaylar neden gecikir ya da hiç gelmez?",
+          "a": "Reverse proxy yanıtı biriktirip toptan gönderiyorsa olaylar gecikir; Nginx'te `proxy_buffering off` gerekir. HTTP/1.1'de tarayıcının aynı alan adı için bağlantı sınırına takılmak yeni akışların açılmasını engelleyebilir. Ayrıca sunucunun yanıtı `text/event-stream` olarak gönderdiğini kontrol etmek gerekir."
+        }
+      ],
+      "related": [
+        "websocket",
+        "http",
+        "polling-ve-long-polling",
+        "http-2-ve-http-3",
+        "reverse-proxy"
+      ],
+      "quiz": [
+        {
+          "q": "SSE, WebSocket’ten temel olarak nasıl ayrılır?",
+          "options": [
+            "İki yönlü ve ikili veri için tasarlanmış bir protokoldür",
+            "Her olay için yeni bir TCP bağlantısı açan bir yöntemdir",
+            "Sunucudan istemciye tek yönlü olay akışıdır, düz HTTP ile çalışır",
+            "Kopan bağlantıyı hiçbir zaman otomatik olarak yeniden kurmaz; her kopmada sayfanın yeniden yüklenmesi gerekir"
+          ],
+          "answer": 2,
+          "why": "Tek yön yeterli olduğunda SSE daha sade kalır ve mevcut HTTP altyapısıyla uyumlu çalışır."
+        },
+        {
+          "q": "Bağlantı koptuktan sonra EventSource yeniden bağlanırken kaçan olayları almak için istemci neyi gönderir?",
+          "options": [
+            "Tüm olay geçmişini baştan istemek için parametresiz, boş gövdeli bir istek",
+            "Sunucunun IP adresini ve port numarasını",
+            "Olayların event: adlarının tamamını",
+            "Son alınan olayın id değerini, Last-Event-ID başlığıyla"
+          ],
+          "answer": 3,
+          "why": "Sunucu her olaya id yazıyorsa istemci son id’yi gönderir ve sunucu kaldığı yerden devam eder."
+        },
+        {
+          "q": "Bir borsa uygulaması sunucudan sürekli fiyat güncellemesi alıyor, istemci sunucuya sık mesaj göndermiyor. Hangi yapı seçilir?",
+          "options": [
+            "SSE: tek yönlü akış, HTTP altyapısı ve yeniden bağlanma hazır gelir",
+            "WebRTC veri kanalı: sunucuyu tamamen devre dışı bırakıp doğrudan bağlantı kurar",
+            "Her 10 ms’de bir sayfa yenileme: en güncel veri için en basit yol",
+            "Ham TCP soketi: tarayıcı içinde doğrudan açılır ve HTTP gerekmez"
+          ],
+          "answer": 0,
+          "why": "İhtiyaç tek yönlü olduğunda SSE, WebSocket’ten daha az karmaşıktır ve Last-Event-ID ile kopmalardan sonra veri kaybı önlenir."
+        }
+      ]
+    },
+    {
+      "id": "stomp-ve-pub-sub",
+      "term": "STOMP ve pub/sub",
+      "aka": [
+        "Simple Text Oriented Messaging Protocol",
+        "Publish/Subscribe"
+      ],
+      "level": "ileri",
+      "card": "STOMP, mesajlaşma için CONNECT, SUBSCRIBE, SEND gibi komutlarla çalışan metin tabanlı bir protokoldür. Pub/sub ise yayıncının mesajı bir konuya bırakıp aboneleri bilmeden dağıttığı desendir.",
+      "analogy": "Pub/sub bir gazete aboneliğine benzer: gazeteci kimin okuduğunu bilmez, abone de kendi ilgilendiği bölüme bakar. Dağıtımı yapan bayi ise aracı (broker) gibidir. STOMP, bu dağıtımda kullanılan ortak form ve konuşma kurallarıdır.",
+      "explain": "Aynı olayla ilgilenen birçok istemciye (yeni sipariş, sohbet odası mesajı, fiyat güncellemesi) tek tek bağlanıp mesaj göndermek zordur. Pub/sub deseninde yayıncı (publisher) mesajı bir konuya (topic) yayınlar; bu konuya abone olan (subscriber) herkes mesajı alır. Yayıncı alıcıları bilmez, alıcı da yayıncıyı bilmez; aradaki aracı (broker) dağıtımı yapar.\n\nSTOMP (Simple Text Oriented Messaging Protocol) bu mesajlaşmayı tanımlayan basit, metin tabanlı bir protokoldür. İstemci `CONNECT` ile bağlanır, `SUBSCRIBE` ile bir hedefe abone olur, `SEND` ile mesaj gönderir; broker abonelere `MESSAGE` frame'i iletir. Genellikle WebSocket üzerinde taşınır; böylece tarayıcı ile broker arasında ortak bir dil oluşur.\n\nSpring, RabbitMQ (STOMP eklentisiyle) ve ActiveMQ gibi sistemler STOMP'u destekler. Tarayıcıda `@stomp/stompjs` gibi kütüphaneler kullanılır. Sunucu bir olayı yayınladığında, o konuya bağlı tüm istemciler otomatik olarak haberdar olur.",
+      "technical": [
+        "Frame yapısı: Her STOMP mesajı bir komut satırı (ör. `SEND`), `destination:/topic/x` gibi başlıklar, boş satır ve gövdeden oluşur; sonu NULL karakteriyle (`^@`) biter.",
+        "Komutlar: İstemciden: CONNECT, SEND, SUBSCRIBE, UNSUBSCRIBE, ACK, NACK, DISCONNECT. Sunucudan: CONNECTED, MESSAGE, RECEIPT, ERROR.",
+        "Hedef adları: `/topic/...` genelde yayın (her abone alır), `/queue/...` genelde kuyruk (mesajı bir tüketici alır). Bu adlandırma broker'a göre değişebilir.",
+        "Pub/sub ile kuyruk farkı: Pub/sub'da mesaj konuya abone olan herkese gider. Kuyrukta mesajı bekleyen tüketicilerden yalnızca biri alır.",
+        "Ayrışma (decoupling): Yayıncı, alıcıların sayısını ya da adresini bilmez. Yeni bir abone eklemek yayıncının kodunu değiştirmez.",
+        "Kayıp riski: Abone o an bağlı değilse normal pub/sub mesajı kaçırır. Kalıcılık gerekiyorsa kalıcı abonelik ya da kuyruk ve ACK mekanizması kullanılır.",
+        "Heartbeat: STOMP, CONNECT frame'indeki `heart-beat` başlığıyla iki yönlü kalp atışı aralığını pazarlık eder.",
+        "Yetkilendirme: Hangi konuya kimin abone olabileceği broker tarafında kontrol edilmelidir; aksi hâlde bir kullanıcı başkasının kanalını dinleyebilir.",
+        "Ölçekleme: Abone sayısı çok arttığında tek bir broker darboğaz olabilir; dağıtık broker ve yatay ölçekleme gerekir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { Client } from '@stomp/stompjs';\n\nconst client = new Client({\n  brokerURL: 'wss://ornek.com/ws',\n  onConnect: () => {\n    client.subscribe('/topic/siparisler', (mesaj) => {\n      console.log('Yeni sipariş:', JSON.parse(mesaj.body));\n    });\n  },\n});\n\nclient.activate();",
+        "note": "STOMP istemcisi broker'a bağlanır ve /topic/siparisler konusuna abone olur; o konuya gelen her mesajın gövdesini okur."
+      },
+      "interview": "STOMP, WebSocket gibi bir kanal üzerinde çalışan, mesajlaşma için metin tabanlı bir protokoldür; CONNECT, SUBSCRIBE ve SEND gibi komutlarla bağlantı kurulur, abonelik yapılır ve mesaj gönderilir. Pub/sub ise bir yayıncının mesajı bir konuya bırakıp aboneleri bilmeden dağıttığı desendir; gönderici ile alıcı birbirinden ayrışır. Önemi, yeni sipariş, sohbet odası ya da fiyat güncellemesi gibi olayları çok sayıda alıcıya dağıtırken sistemin esnek kalmasıdır. Artısı yeni abone eklemenin mevcut kodu değiştirmemesi; eksisi ise abone o an bağlı değilse mesajı kaçırabilmesi ve broker'ın darboğaz olabilmesidir. Konu bazında yetkilendirmeyi de broker tarafında kontrol ederim.",
+      "questions": [
+        {
+          "q": "Pub/sub ile kuyruk (queue) arasındaki fark nedir?",
+          "a": "Pub/sub'da bir mesaj, o konuya abone olan tüm aboneler tarafından alınır. Kuyrukta ise mesaj bekleyen tüketicilerden yalnızca biri tarafından işlenir. Bu yüzden bildirim ve yayın için pub/sub, iş dağıtımı ve yük paylaşımı için kuyruk uygundur."
+        },
+        {
+          "q": "STOMP neden doğrudan WebSocket yerine kullanılır?",
+          "a": "WebSocket yalnızca mesaj kanalı sağlar; mesajın hangi konuya gideceği, abonelik ve kimlik doğrulama gibi kurallar tanımlamaz. STOMP bu kuralları standart komutlarla tanımlar, böylece istemci ile broker aynı dili konuşur. Her uygulamanın kendi mesaj protokolünü icat etmesi gerekmez."
+        },
+        {
+          "q": "Bir abone mesajı kaçırırsa ne yaparsın?",
+          "a": "Mesajın önemine göre kalıcı bir kuyruk ya da kalıcı abonelik kullanırım; broker abone çevrimdışıyken mesajı saklar. Tüketici işini bitirince ACK gönderir, böylece işlenmeyen mesaj tekrar teslim edilebilir. Tekrar teslim edilen mesajın ikinci kez zarar vermemesi için işlemleri idempotent yazarım."
+        }
+      ],
+      "related": [
+        "websocket",
+        "mesaj-kuyrugu",
+        "event-driven-mimari",
+        "i-dempotency",
+        "rol-tabanli-yetki"
+      ],
+      "quiz": [
+        {
+          "q": "Pub/sub deseninde yayıncı mesajı kime gönderir?",
+          "options": [
+            "Her aboneye tek tek, adreslerini bilerek doğrudan gönderir",
+            "Bir konuya (topic) bırakır; abonelerin kimliğini ve sayısını bilmez",
+            "Mesajı kuyruğa koyar ve yalnızca bir tüketicinin almasını sağlar",
+            "Broker’ı atlayıp doğrudan abonenin bağlantısına yazar"
+          ],
+          "answer": 1,
+          "why": "Yayıncı ile aboneler birbirinden ayrılır; yeni bir abone eklemek yayıncının kodunu değiştirmez."
+        },
+        {
+          "q": "STOMP’ta /topic ve /queue hedefleri arasındaki temel fark nedir?",
+          "options": [
+            "/topic yalnızca metin, /queue yalnızca ikili veri taşır",
+            "/queue herkese yayın yapar, /topic yalnızca oturum açmış kullanıcılara gider",
+            "/topic genelde herkese yayın yapar, /queue mesajı tek bir tüketiciye verir",
+            "İkisi de tek abone alır, aralarındaki fark yalnızca adlandırmadır"
+          ],
+          "answer": 2,
+          "why": "Hedef adları broker’a göre değişebilir; genel model, konuda herkesin, kuyrukta tek tüketicinin mesajı almasıdır."
+        },
+        {
+          "q": "Her siparişin yalnızca bir worker tarafından işlenmesi gerekiyor. Hangi hedef tipi uygundur?",
+          "options": [
+            "Konu (/topic): her worker siparişi alır ve kendi filtresini uygular",
+            "Konu (/topic): broker mükerrer işlemi otomatik olarak engeller",
+            "Her worker için ayrı bir konu: sipariş her konuya ayrı ayrı yazılır",
+            "Kuyruk (/queue): mesajı bekleyen worker’lardan biri alır"
+          ],
+          "answer": 3,
+          "why": "Kuyruk iş dağıtımı için tasarlanmıştır; konu ise herkesin aynı mesajı görmesi gereken durumlarda kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "heartbeat",
+      "term": "Heartbeat",
+      "aka": [
+        "Kalp atışı"
+      ],
+      "level": "orta",
+      "card": "Heartbeat, bağlantının hâlâ canlı olup olmadığını kontrol etmek için karşı tarafa periyodik gönderilen küçük bir sinyaldir. Cevap gelmezse bağlantı kopmuş sayılır, kapatılır ve gerekirse yeniden kurulur.",
+      "analogy": "Telefonda konuşurken ara sıra “Hâlâ orada mısın?” demeniz gibidir. Cevap gelirse hat açıktır; sessizlik uzarsa aramayı kesip yeniden aramak gerekir.",
+      "explain": "Bir WebSocket ya da uzun süren bağlantıda iki taraf da uzun süre sessiz kalabilir. Sorun şu ki, ağ koptuğunda (Wi-Fi değişimi, mobil ağda kopma, ağ kablosunun çıkması) taraflar bunu hemen fark etmeyebilir. Sunucu, istemcinin hâlâ orada olduğunu sanmaya devam eder ve bu yüzden kaynakları boşuna tutar.\n\nHeartbeat bu sorunu çözer: taraflardan biri belirli aralıklarla küçük bir “hâlâ buradayım” mesajı gönderir. Karşı taraf cevap verirse bağlantı canlıdır. Belirli bir süre cevap gelmezse bağlantı ölü kabul edilir, kapatılır ve gerekirse yeniden kurulur.\n\nHeartbeat ayrıca ara katmanlar için de faydalıdır. Bazı proxy ve load balancer'lar uzun süre veri akmayan bağlantıları boşta kalmış sayıp keser. Düzenli küçük mesajlar bağlantıyı açık tutar. Yani heartbeat hem kopmayı erken tespit etmeyi hem de bağlantının boşta kalarak kesilmesini önlemeyi sağlar.",
+      "technical": [
+        "Neden gerekli: TCP, bağlantı koptuğunda karşı tarafa hemen haber vermez. Veri gönderilene kadar “yarım açık” (half-open) bir bağlantı fark edilmeden kalabilir.",
+        "WebSocket'te: Protokolde ping/pong frame'leri vardır. Tarayıcı ping'e pong ile otomatik cevap verir; ama tarayıcı API'si ping göndermediği için istemci tarafı kalp atışını genelde uygulama mesajıyla yapar.",
+        "Zaman aşımı mantığı: Gönderme aralığı ile “cevap bekleme süresi” birlikte düşünülür. Cevap bu süre içinde gelmezse bağlantı kapatılır.",
+        "Sunucu tarafı: Her bağlantı için son cevap zamanı ya da “pong bekleniyor” bayrağı tutulur. Süre dolunca bağlantı sonlandırılır ve abonelikler, zamanlayıcılar gibi kaynaklar temizlenir.",
+        "STOMP'ta: CONNECT ve CONNECTED frame'lerindeki `heart-beat` başlığıyla iki taraf kalp atışı aralığını pazarlık eder.",
+        "Ara katmanlar: Boşta kalma zaman aşımı olan proxy ve load balancer'lar veri akmayan bağlantıyı keser. Heartbeat aralığı bu zaman aşımından kısa tutulmalıdır.",
+        "Denge: Aralık çok kısa olursa trafik ve mobil cihazda pil tüketimi artar; çok uzun olursa kopma geç fark edilir.",
+        "Yeniden bağlanma: Heartbeat kopmayı tespit eder, ama yeniden bağlanma ve kaçan mesajların telafisi uygulamanın sorumluluğundadır; artan bekleme süreleriyle (backoff) yapılır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const { WebSocketServer } = require('ws');\nconst wss = new WebSocketServer({ port: 8080 });\n\nwss.on('connection', (ws) => {\n  ws.isAlive = true;\n  ws.on('pong', () => {\n    ws.isAlive = true;\n  });\n});\n\nconst interval = setInterval(() => {\n  wss.clients.forEach((ws) => {\n    if (ws.isAlive === false) return ws.terminate();\n    ws.isAlive = false;\n    ws.ping();\n  });\n}, 30000);\n\nwss.on('close', () => clearInterval(interval));",
+        "note": "ws kütüphanesiyle sunucu tarafı heartbeat: periyodik olarak ping gönderilir, bir önceki turdan beri pong gelmeyen bağlantılar kapatılır."
+      },
+      "interview": "Heartbeat, bağlantının hâlâ canlı olduğunu doğrulamak için karşı tarafa periyodik gönderilen küçük bir kontrol mesajıdır. Gerekmesinin nedeni, ağ koptuğunda TCP bağlantısının bir süre açık görünebilmesi, yani yarım açık bağlantı oluşabilmesidir. Heartbeat ile kopma erken fark edilir ve sunucu ölü bağlantının abonelik ve bellek gibi kaynaklarını boşa tutmaz. WebSocket'te bu iş ping/pong frame'leriyle, STOMP'ta ise `heart-beat` başlığıyla yapılır. Ayrıca bazı proxy'ler boşta kalan bağlantıyı keser; heartbeat bunu da önler. Eksisi trafik ve pil maliyetidir, bu yüzden aralığı dengeli seçerim.",
+      "questions": [
+        {
+          "q": "TCP zaten bağlantıyı kontrol etmiyor mu, heartbeat neden gerekli?",
+          "a": "TCP, bağlantı koptuğunda karşı tarafa hemen bildirim yapmaz; veri gönderilmediği sürece kopma uzun süre fark edilmeyebilir. TCP keepalive vardır ama varsayılan olarak çok uzun aralıklarla çalışır ve uygulama katmanında kontrol sağlamaz. Heartbeat, uygulama seviyesinde düzenli kontrol yaparak ölü bağlantıyı daha kısa sürede tespit eder."
+        },
+        {
+          "q": "Heartbeat aralığını nasıl seçersin?",
+          "a": "Aralığı, kopmanın ne kadar hızlı fark edilmesi gerektiği ile trafik ve pil maliyeti arasında dengelerim. Yolda olabilecek proxy ya da load balancer'ın boşta kalma zaman aşımından kısa tutarım. Mobil istemcilerde pil ve veri tüketimi önemli olduğu için aralık daha dikkatli seçilir."
+        },
+        {
+          "q": "Sunucu bir istemcinin öldüğünü nasıl anlar?",
+          "a": "Sunucu her bağlantı için son cevap zamanını ya da “pong bekleniyor” bayrağını tutar. Periyodik olarak ping gönderir ve bir sonraki turda pong gelmemişse bağlantıyı sonlandırır. Bu sırada bağlantıya bağlı abonelikler ve diğer kaynaklar temizlenir."
+        }
+      ],
+      "related": [
+        "websocket",
+        "tcp-ve-udp",
+        "reverse-proxy",
+        "stomp-ve-pub-sub",
+        "server-sent-events"
+      ],
+      "quiz": [
+        {
+          "q": "Heartbeat mekanizmasının temel amacı nedir?",
+          "options": [
+            "Bağlantının hâlâ canlı olduğunu periyodik sinyalle denetlemek",
+            "Mesaj içeriğini sıkıştırarak bant genişliğini azaltmak",
+            "Mesajların sırasını sekans numarasıyla garanti altına alıp kayıpları yeniden göndermek",
+            "Sunucu yükünü istemciler arasında eşit dağıtmak"
+          ],
+          "answer": 0,
+          "why": "Sinyal gelmezse bağlantı kopmuş sayılır; kapatılıp gerekirse yeniden kurulur."
+        },
+        {
+          "q": "TCP, karşı taraf sessizce koptuğunda neden hemen fark etmez?",
+          "options": [
+            "TCP her bağlantıda RST paketini sürekli gönderdiği için kopma gizlenir",
+            "Varsayılan olarak, veri gönderilmeden kopma TCP düzeyinde bildirilmez",
+            "TCP şifreleme kullandığı için kopsa bile bağlantı açık görünür",
+            "TCP üç yönlü el sıkışmayı yalnızca başlangıçta yaptığı için bağlantı açık sanılır"
+          ],
+          "answer": 1,
+          "why": "Yarım açık (half-open) bağlantı fark edilmeden kalabilir; heartbeat bu sessiz kopmayı düzenli bir sinyalle yakalar."
+        },
+        {
+          "q": "Sunucu her bağlantı için son cevap zamanını tutuyor. Bir istemci belirlenen süre içinde cevap vermezse ne yapılmalı?",
+          "options": [
+            "Bağlantı açık tutulur, çünkü TCP kopmayı zaten kendiliğinden bildirir",
+            "Sunucu yalnızca bir uyarı mesajı gönderir ve bağlantıyı açık bırakır",
+            "Bağlantı kapatılır, abonelikler ve zamanlayıcılar temizlenir",
+            "Sunucu tüm odaları kapatır ve diğer istemcilerin bağlantılarını da düşürür"
+          ],
+          "answer": 2,
+          "why": "Ölü bağlantının kaynakları bellekte kalırsa sunucu zamanla şişer; zaman aşımı bu kaynakları geri verir."
+        }
+      ]
+    },
+    {
+      "id": "socket-io",
+      "term": "Socket.IO",
+      "aka": [
+        "Socket.IO kütüphanesi"
+      ],
+      "level": "orta",
+      "card": "Node.js ile istemci arasında olay tabanlı, çift yönlü iletişim sağlayan kütüphane. WebSocket üzerine kuruludur ama kendi protokolünü kullanır; iki tarafta da Socket.IO gerekir.",
+      "analogy": "Telsiz sistemine benzer: herkes bir kanala bağlanır, olaylar kanal adıyla gönderilir ve bağlantı koparsa telsiz otomatik olarak yeniden bağlanmaya çalışır.",
+      "explain": "Tarayıcı ile sunucu arasında sürekli açık bir bağlantı, sohbet, canlı skor ya da bildirim gibi yerlerde işe yarar. Ham WebSocket bunu sağlar, ama bağlantı koptuğunda yeniden bağlanmayı, odalara ayırmayı ve mesajları olay adlarıyla yönetmeyi kendin yazmak zorunda kalırsın.\n\nSocket.IO bu eksikleri tamamlayan bir kütüphanedir. Bağlantı kurulamazsa ya da WebSocket kullanılamazsa long polling'e geri döner, kopan bağlantıyı otomatik olarak yeniden kurar ve `socket.emit('olay', veri)` ile `socket.on('olay', ...)` gibi basit bir API sunar.\n\nBedeli, protokolün standart WebSocket'ten farklı olmasıdır. Socket.IO istemcisi olmadan bu sunucuya bağlanılamaz; farklı dillerden ya da saf WebSocket istemcilerinden kullanacaksan bu bir kısıt olur.",
+      "technical": [
+        "Bağlantı önce HTTP long polling ile kurulabilir, uygun olduğunda WebSocket'e yükseltilir (upgrade). `transports: ['websocket']` ayarıyla yalnızca WebSocket zorlanabilir.",
+        "Mesajlar olay adıyla gönderilir: `socket.emit('olay', veri)`; karşı taraf `socket.on('olay', ...)` ile dinler.",
+        "Socket.IO kendi paket protokolünü kullanır; ham WebSocket istemcisi ile doğrudan konuşamaz.",
+        "Otomatik yeniden bağlanma vardır; varsayılanda gecikme üstel artar ve `reconnectionDelayMax` ile bir üst sınır konur.",
+        "`io.to(oda).emit(...)` ile belirli bir odadaki istemcilere, `namespace` ile ayrı mantıksal kanallara yayın yapılabilir.",
+        "Acknowledgement (callback) desteği vardır: `emit` çağrısına bir callback verilirse karşı taraf cevap döndüğünde istemci sonucu alır.",
+        "Birden çok sunucu varsa olaylar sunucular arasında dağıtılmalıdır; bunun için `@socket.io/redis-adapter` gibi bir adapter kullanılır.",
+        "Long polling açıksa birden çok sunucuda aynı istemcinin istekleri aynı sunucuya gitmelidir; bunun için sticky session gerekir.",
+        "Varsayılan olarak mesajlar kalıcı değildir; sunucu kapanırsa ya da istemci çevrimdışıysa kaybolabilir. Teslim garantisi için ayrı bir mekanizma gerekir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// sunucu.js\nimport { Server } from 'socket.io';\n\nconst io = new Server(3000, { cors: { origin: '*' } });\n\nio.on('connection', (socket) => {\n  socket.on('mesaj', (metin) => {\n    io.emit('mesaj', metin); // bağlı tüm istemcilere yayınla\n  });\n});\n\n// istemci.js\nimport { io as baglan } from 'socket.io-client';\n\nconst socket = baglan('http://localhost:3000');\nsocket.on('mesaj', (metin) => console.log(metin));\nsocket.emit('mesaj', 'Merhaba');",
+        "note": "Sunucu gelen mesajı bağlı tüm istemcilere yayınlar; istemci aynı olay adıyla hem gönderir hem dinler."
+      },
+      "interview": "Socket.IO, Node.js tarafında gerçek zamanlı olay akışı gerektiğinde kullandığım kütüphanedir. WebSocket'in üstüne kurulu olmakla birlikte kendi protokolünü kullandığı için ham WebSocket istemcisiyle konuşamaz. Bağlantı koptuğunda otomatik yeniden bağlanma, oda ve namespace gibi yapıları hazır getirir. Yatay ölçeklemede olayları sunucular arasında dağıtmak için Redis adapter kullanır, sticky session'ı da ayarlarım. Eksisi dil ve protokol bağımlılığıdır; yalnızca web ve Node ile çalışıyorsam en pratik seçimdir, farklı dillerden bağlanacak bir sistemde ise standart WebSocket ya da MQTT daha uygun olur.",
+      "questions": [
+        {
+          "q": "Socket.IO ile düz WebSocket arasındaki fark nedir?",
+          "a": "Socket.IO WebSocket'in üstüne kurulu bir katmandır; yeniden bağlanma, oda, namespace, acknowledgement ve long polling'e geri düşme gibi özellikleri hazır sunar. Ancak kendi paket protokolünü kullandığı için iki tarafta da Socket.IO olmalıdır."
+        },
+        {
+          "q": "Socket.IO birden fazla sunucuda nasıl çalışır?",
+          "a": "Her sunucu yalnızca kendi bağlantılarını bildiği için bir sunucudaki bir odaya yapılan yayın diğerlerine ulaşmaz. Redis adapter gibi bir mekanizma olayları sunucular arasında dağıtır. Long polling kullanılıyorsa aynı istemcinin istekleri aynı sunucuya gitmeli, bu da sticky session ile sağlanır."
+        }
+      ],
+      "related": [
+        "websocket",
+        "odalar-ve-kanallar-rooms",
+        "websocket-olcekleme-ve-sticky-session",
+        "reconnect-ve-exponential-backoff"
+      ],
+      "quiz": [
+        {
+          "q": "Socket.IO nedir?",
+          "options": [
+            "HTTP/2 üzerinde veri sıkıştıran bağımsız bir sunucu çatısı",
+            "Ham WebSocket istemcilerinin doğrudan kullandığı, ek kütüphane gerektirmeyen standart bir protokol",
+            "Redis’in yerine geçen, mesajları kalıcı tutan bir kuyruk sistemi",
+            "WebSocket üzerine kurulu, olay tabanlı bir Node.js kütüphanesi"
+          ],
+          "answer": 3,
+          "why": "Kendi paket protokolünü kullandığı için iki tarafta da Socket.IO gerekir; ham WebSocket istemcisi ile doğrudan konuşamaz."
+        },
+        {
+          "q": "Socket.IO istemcisini yalnızca WebSocket taşımasını kullanacak şekilde nasıl ayarlarsın?",
+          "options": [
+            "transports: ['websocket'] seçeneğiyle",
+            "protocol: 'ws-only' seçeneğiyle",
+            "websocket: true ve mode: 'ws' seçenekleriyle",
+            "transport: 'socket' seçeneğiyle"
+          ],
+          "answer": 0,
+          "why": "Varsayılan olarak Socket.IO önce long polling ile başlayabilir; transports listesi ile yalnızca WebSocket zorlanır."
+        },
+        {
+          "q": "Sohbet odasındaki herkese, gönderen dahil, mesaj yayınlamak istiyorsun. Hangi kod doğrudur?",
+          "options": [
+            "socket.to('oda').emit('mesaj', veri)",
+            "io.to('oda').emit('mesaj', veri)",
+            "socket.emit('mesaj', veri)",
+            "socket.broadcast.emit('mesaj', veri)"
+          ],
+          "answer": 1,
+          "why": "io.to(oda) odadaki tüm soketlere gönderir; socket.to gönderen hariç yayın yapar, socket.broadcast ise odayı hedeflemez."
+        }
+      ]
+    },
+    {
+      "id": "webrtc",
+      "term": "WebRTC",
+      "aka": [
+        "Web Real-Time Communication",
+        "Web Gerçek Zamanlı İletişim"
+      ],
+      "level": "ileri",
+      "card": "Tarayıcılar arasında ses, görüntü ve veri aktaran, mümkün olduğunda sunucuyu medya yolunun dışında tutan standart. Bağlantıyı kurmak için ayrı bir sinyalleşme kanalı gerekir.",
+      "analogy": "İki kişi ortak bir tanıdık üzerinden numara alışverişi yapar; konuşmaları bundan sonra doğrudan, aracı olmadan gerçekleşir.",
+      "explain": "WebRTC, tarayıcılar arasında ses, görüntü ve veri (`RTCDataChannel`) taşıyan bir API ve protokoller bütünüdür. Amaç, büyük medya trafiğini sunucudan geçirmeden iki uç arasında doğrudan akıtmaktır. Bu sayede gecikme düşer ve sunucu bant genişliği harcanmaz.\n\nDoğrudan bağlantı her zaman kurulamaz, çünkü istemciler NAT ve güvenlik duvarlarının arkasında olabilir. Bu yüzden STUN sunucusu istemcinin genel adresini öğrenmesini sağlar; doğrudan yol bulunamazsa TURN sunucusu trafiği röle eder.\n\nBağlantıyı kurmak için iki taraf birbirine teklif (SDP offer), cevap (answer) ve ICE adaylarını göndermelidir. WebRTC bu değişimin nasıl taşınacağını tanımlamaz; bunu genellikle WebSocket ile yapılan bir sinyalleşme sunucusu üstlenir.",
+      "technical": [
+        "Offer/answer modeli: arayan taraf `RTCPeerConnection` ile bir SDP teklifi üretir, karşı taraf bir SDP cevabı ile yanıt verir.",
+        "ICE, en uygun yolu bulmak için aday adresleri (host, srflx, relay) dener; her adayı karşı tarafa iletmek gerekir.",
+        "STUN, istemcinin NAT arkasındaki genel adresini öğrenmesine yarar. Doğrudan bağlantı kurulamazsa TURN sunucusu medya trafiğini aktarır.",
+        "Ses ve görüntü SRTP, veri kanalı SCTP üzerinden DTLS ile şifrelenir; şifreleme WebRTC'de zorunludur.",
+        "Sinyalleşme (SDP ve ICE adaylarının değişimi) WebRTC standardının parçası değildir; genellikle WebSocket ile yapılır.",
+        "TURN trafiği sunucudan geçtiği için bant genişliği maliyeti doğurur; zor ağlarda bağlantıların önemli bir kısmı TURN'e düşebilir.",
+        "Grup görüşmelerinde her katılımcı için ayrı eşler bağlantısı (mesh) katılımcı sayısıyla hızla büyür; bu nedenle SFU gibi medya sunucuları tercih edilir.",
+        "`getUserMedia` ile kamera ve mikrofon istenir; bu API yalnızca HTTPS ya da localhost üzerinde çalışır.",
+        "Ağ kalitesine göre paket kaybı ve jitter ortaya çıkabilir; ses ve görüntü kodekleri bunu bir ölçüde tolere eder."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const signaling = new WebSocket('wss://ornek.com/sinyal'); // örnek sinyal kanalı\nconst pc = new RTCPeerConnection({\n  iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],\n});\n\n// Bulunan her ICE adayını karşı tarafa sinyal kanalıyla gönder\npc.onicecandidate = (e) => {\n  if (e.candidate) signaling.send(JSON.stringify({ aday: e.candidate }));\n};\n\n// Arayan taraf: teklifi (offer) oluştur ve gönder\nconst offer = await pc.createOffer();\nawait pc.setLocalDescription(offer);\nsignaling.send(JSON.stringify({ sdp: pc.localDescription }));",
+        "note": "Sinyal kanalı WebRTC'nin dışındadır; teklif ve ICE adayları bu kanaldan karşı tarafa taşınır."
+      },
+      "interview": "WebRTC, tarayıcılar arasında ses, görüntü ve veri aktaran, sunucuyu medya yolunun dışında tutmayı hedefleyen bir standarttır. Bağlantıyı kurmak için iki taraf SDP teklifi ve cevabını ile ICE adaylarını bir sinyal kanalı üzerinden değiştirir. NAT arkasındaki istemcilerin adreslerini STUN ile öğrenir, doğrudan yol kurulamazsa TURN ile trafiği aktarırım. Avantajı düşük gecikme ve sunucu bant genişliğinden tasarruftur; dezavantajı NAT ve güvenlik duvarları yüzünden her zaman doğrudan bağlantı çıkmaması ve TURN maliyetidir. Grup görüşmelerinde mesh yerine SFU kullanmayı tercih ederim.",
+      "questions": [
+        {
+          "q": "STUN ve TURN arasındaki fark nedir?",
+          "a": "STUN, istemcinin NAT arkasındaki genel adresini öğrenmesine yarar ve medya trafiği sunucudan geçmez. TURN ise doğrudan bağlantı kurulamadığında medya trafiğini sunucu üzerinden röle eder. TURN daha pahalı olduğu için önce doğrudan yollar denenir."
+        },
+        {
+          "q": "WebRTC için neden bir sinyalleşme sunucusu gerekir?",
+          "a": "İki tarayıcı birbirini bulup bağlantı parametrelerini (SDP ve ICE adayları) değiştirmek zorundadır, ama bunu yapacak standart bir kanal yoktur. Bu bilgiler bir sunucu üzerinden taşınmalıdır. WebRTC standardı sinyalleşmeyi uygulamaya bırakır."
+        }
+      ],
+      "related": [
+        "websocket",
+        "https-ve-tls",
+        "nat",
+        "websocket-olcekleme-ve-sticky-session"
+      ],
+      "quiz": [
+        {
+          "q": "WebRTC’de sinyalleşme (SDP ve ICE adaylarının değişimi) kimin sorumluluğundadır?",
+          "options": [
+            "Tarayıcının; standart gereği otomatik olarak sunucu üzerinden yapılır",
+            "TURN sunucusunun; medya ile aynı kanaldan iletilir",
+            "Uygulamanın; genelde WebSocket gibi ayrı bir kanal ile yapılır",
+            "STUN sunucusunun; adayları toplayıp karşı tarafa kendisi iletir"
+          ],
+          "answer": 2,
+          "why": "WebRTC standardı sinyalleşmeyi tanımlamaz; hangi kanalın kullanılacağı uygulamaya bırakılır."
+        },
+        {
+          "q": "Doğrudan bağlantı kurulamadığında WebRTC medya trafiğini hangi bileşen aktarır?",
+          "options": [
+            "STUN sunucusu, istemcinin genel adresini öğrenip trafiği yönlendirir",
+            "Sinyalleşme sunucusu, SDP tekliflerini medya yoluna ekler",
+            "Tarayıcının yerel önbelleği, paketleri yerel ağda yeniden yönlendirir",
+            "TURN sunucusu, medya trafiğini aktararak bağlantıyı sağlar"
+          ],
+          "answer": 3,
+          "why": "STUN yalnızca genel adresi öğrenmeye yarar; medya aktarımı gerekiyorsa TURN devreye girer ve bant genişliği maliyeti doğurur."
+        },
+        {
+          "q": "Görüntülü görüşme uygulamasında bazı kurumsal ağlarda bağlantı kurulamıyor. En olası çözüm nedir?",
+          "options": [
+            "TURN sunucusu eklemek; medya trafiği sunucu üzerinden aktarılır",
+            "WebRTC yerine SSE kullanmak; akış tek yönlü olduğu için bağlantı kurulur",
+            "Ses ve görüntüyü şifresiz göndermek; el sıkışma hızlanır ve sorun çözülür",
+            "Her karşı tarafa yalnızca ham IP adresi yazmak; NAT otomatik olarak aşılır"
+          ],
+          "answer": 0,
+          "why": "Doğrudan yol kurulamayınca medya TURN üzerinden akar; WebRTC şifrelemeyi zorunlu tuttuğu için şifresiz çözüm geçersizdir."
+        }
+      ]
+    },
+    {
+      "id": "presence-cevrimici-durumu",
+      "term": "Presence (çevrimiçi durumu)",
+      "aka": [
+        "Presence",
+        "Çevrimiçi durumu",
+        "Online durumu"
+      ],
+      "level": "orta",
+      "card": "Bir kullanıcının o an bağlı ve aktif olup olmadığını, heartbeat ve zaman aşımı ile takip eden mekanizma. Bağlantı koptuğunda durum zamanında düşürülür.",
+      "analogy": "Ofiste giriş kartı okutmaya benzer: kart okutulduğu sürece içeride sayılırsın, bir süre okutulmazsa \"dışarıda\" kaydı düşer. Ama gerçekten çıktığın anı bilmez, yalnızca sessizliği görür.",
+      "explain": "Presence, bir kullanıcının şu anda bağlı ve aktif olup olmadığını takip etmektir. Bağlantı açıldığında kullanıcıyı çevrimiçi işaretlemek kolaydır; zor olan, bağlantı koptuğunda ne yapılacağıdır.\n\nBağlantı koptuğunda kullanıcıyı hemen çevrimdışı yapmak hatalı olur. Mobil ağda ya da kısa bir Wi-Fi kesintisinde bağlantı birkaç saniyede geri gelebilir ve durum sürekli titrer. Sekme kapanması ya da telefonun uykuya geçmesi de sunucuya temiz bir haber vermeyebilir.\n\nBu yüzden istemci periyodik heartbeat gönderir ve sunucu belirli bir süre sinyal alamazsa kullanıcıyı çevrimdışı sayar. Durum kesin değil, yaklaşık bir bilgidir; arayüzde buna uygun bir dil kullanmak gerekir.",
+      "technical": [
+        "Her bağlantı için bir kayıt tutulur: bağlantı açıldığında kullanıcı ile bağlantı eşlenir, kapanınca kayıt silinir.",
+        "Heartbeat: istemci belirli aralıklarla (ör. 20-30 saniye) ping gönderir; sunucu son görülme zamanını günceller. Aralık, kullanılan proxy ve load balancer'ların zaman aşımına göre seçilir.",
+        "Zaman aşımı süresi heartbeat aralığından belirgin biçimde uzun tutulur; birkaç paket kaybı çevrimdışı sanılmaya yol açmamalıdır.",
+        "Sekme kapanması ya da cihazın uykuya geçmesi temiz bir kapanış olmadan bağlantıyı koparabilir; durum ancak zaman aşımıyla düşer.",
+        "Birden çok sunucuda her sunucu yalnızca kendi bağlantılarını bilir; kullanıcı durumunu sunucular arasında paylaşmak için Redis gibi ortak bir depo kullanılır.",
+        "Durum değişimi tüm kullanıcılara değil, yalnızca ilgili kişilere (arkadaş listesi, aynı oda) yayınlanmalıdır; aksi halde yoğun trafik oluşur.",
+        "Aynı kullanıcının birden çok sekmesi olabilir; kullanıcı yalnızca son bağlantısı da kapandığında çevrimdışı sayılmalıdır, bu yüzden bağlantı sayacı tutulur.",
+        "\"Son görülme\" bilgisi kullanıcının gizlilik ayarlarına bağlı olmalı ve gereksiz yere ifşa edilmemelidir.",
+        "Sayaç artır/azalt işlemleri yarış koşulu üretebilir; Redis `INCR` ve `DECR` gibi atomik işlemler kullanılır. Yine de sayaç zamanla kayabilir, bu yüzden periyodik yeniden hesaplama düşünülür."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { Server } from 'socket.io';\n\nconst io = new Server(3000);\n// Son görülme zamanı: kullanıcıId -> timestamp\nconst sonGorulme = new Map();\nconst ZAMAN_ASIMI = 30_000; // 30 sn\n\nio.on('connection', (socket) => {\n  const kullanici = socket.handshake.auth.kullaniciId;\n  sonGorulme.set(kullanici, Date.now());\n  socket.on('ping', () => sonGorulme.set(kullanici, Date.now()));\n});\n\n// Süresi dolanları çevrimdışı say\nsetInterval(() => {\n  for (const [kullanici, zaman] of sonGorulme) {\n    if (Date.now() - zaman > ZAMAN_ASIMI) {\n      sonGorulme.delete(kullanici);\n      console.log(`${kullanici} çevrimdışı`);\n    }\n  }\n}, 10_000);",
+        "note": "Tek sunucu ve tek bağlantılı kullanıcı varsayan basit bir örnek; istemci `ping` olayını periyodik olarak göndermelidir."
+      },
+      "interview": "Presence, bir kullanıcının o an bağlı ve aktif olup olmadığını takip etmektir. Bağlantı açıldığında kullanıcıyı çevrimiçi işaretlerim, ama bağlantı koptuğunda hemen çevrimdışı yapmam; ağ kısa süre kesilebilir ve sekme kapanması sunucuya haber vermeyebilir. Bunun yerine istemciden periyodik heartbeat alır, belirli bir süre sessizlik olursa çevrimdışı sayarım. Ölçekte kullanıcı durumunu Redis gibi ortak bir depoda tutar, çoklu sekme için bağlantı sayacı kullanırım. Eksisi, durumun her zaman kesin olmamasıdır; bu yüzden arayüzde \"son görülme\" gibi yaklaşık bir bilgi göstermek daha dürüsttür.",
+      "questions": [
+        {
+          "q": "Neden bağlantı koptuğunda kullanıcıyı hemen çevrimdışı yapmıyoruz?",
+          "a": "Mobil ağda ya da kısa bir kesintide bağlantı birkaç saniyede geri gelebilir. Hemen çevrimdışı yapmak yanlış ve titreyen bir durum üretir. Bu yüzden zaman aşımı kullanılır ve sunucu belirli bir süre heartbeat alamazsa durumu düşürür."
+        },
+        {
+          "q": "Bir kullanıcının iki sekmesi açıksa presence nasıl tutulur?",
+          "a": "Her bağlantı ayrı kayıt olarak sayılır ve kullanıcının aktif bağlantı sayısı tutulur. Sayı sıfıra düşmedikçe kullanıcı çevrimiçi kalır. Sayaç kayabileceği için zaman aşımıyla birlikte kullanılır."
+        }
+      ],
+      "related": [
+        "heartbeat",
+        "pub-sub-ve-broker-redis",
+        "reconnect-ve-exponential-backoff",
+        "socket-io"
+      ],
+      "quiz": [
+        {
+          "q": "Presence sisteminde bir kullanıcının çevrimdışı sayılması genelde nasıl olur?",
+          "options": [
+            "Kullanıcı IP adresini değiştirdiğinde sunucu durumu hemen çevrimdışı yapar",
+            "Heartbeat gelmez ve zaman aşımı dolar, durum sunucuda düşürülür",
+            "İstemcinin kapanırken gönderdiği “offline” mesajı her zaman ulaşır, zaman aşımı gerekmez",
+            "Veritabanındaki son giriş tarihi her gün sıfırlandığında kullanıcı çevrimdışı sayılır"
+          ],
+          "answer": 1,
+          "why": "Sekme kapanması ya da cihazın uykuya geçmesi temiz bir kapanış üretmeyebilir; bu yüzden durum ancak zaman aşımıyla düşer."
+        },
+        {
+          "q": "Birden çok sunucu çalışırken bir kullanıcının genel çevrimiçi durumunu doğru göstermek için ne gerekir?",
+          "options": [
+            "Her sunucunun yalnızca kendi bağlantılarını tutup diğerlerini hiç sorgulamaması",
+            "Kullanıcının her sunucuya ayrı ayrı bağlanıp durumunu bildirmesi",
+            "Durum bilgisini sunucular arasında paylaşan ortak bir depo (ör. Redis)",
+            "Durum bilgisinin yalnızca istemci tarafında saklanması ve sunucuya gönderilmemesi"
+          ],
+          "answer": 2,
+          "why": "Her sunucu yalnızca kendi bağlantılarını bildiği için ortak bir depo olmadan kullanıcının diğer sunucudaki durumu görünmez."
+        },
+        {
+          "q": "Mobil uygulamada kullanıcı tünelden çıkınca kısa süre çevrimdışı, sonra tekrar çevrimiçi görünüyor. Ne yapılmalı?",
+          "options": [
+            "Heartbeat aralığını birkaç milisaniyeye düşürmek ve her pakette durumu değiştirmek",
+            "Bağlantı koptuğu anda kullanıcıyı kalıcı olarak çevrimdışı işaretlemek",
+            "Çevrimiçi durumunu yalnızca sayfa yüklenirken bir kez kontrol etmek",
+            "Zaman aşımını heartbeat aralığından belirgin biçimde uzun tutmak"
+          ],
+          "answer": 3,
+          "why": "Birkaç paket kaybı çevrimdışı sanılmaya yol açmamalıdır; zaman aşımı kısa kopmaları tolere edecek kadar uzun tutulur."
+        }
+      ]
+    },
+    {
+      "id": "reconnect-ve-exponential-backoff",
+      "term": "Reconnect ve exponential backoff",
+      "aka": [
+        "Üstel geri çekilme",
+        "Exponential backoff"
+      ],
+      "level": "orta",
+      "card": "Bağlantı koptuğunda istemcinin yeniden denemeleri giderek uzatması ve rastgelelik (jitter) eklemesi. Sunucuyu aşırı yüklemeden tekrar bağlanmanın yoludur.",
+      "analogy": "Kapıya bir kez vurup cevap yoksa, her seferinde biraz daha seyrek vurmaya benzer. Herkes aynı anda vursa kapı kalabalığa dönüşür; bu yüzden her vuruşa biraz rastgele bekleme eklenir.",
+      "explain": "Bağlantı koptuğunda hemen ve sürekli yeniden denemek, sunucu sorun yaşıyorsa işleri daha da kötüleştirir. Binlerce istemci aynı anda yeniden bağlanmaya çalışırsa sunucu toparlanamadan tekrar çöker. Buna thundering herd denir.\n\nExponential backoff, her denemede bekleme süresini katlayarak artırır ve belirli bir üst sınırda tutar. Sunucuya nefes aldırır, istemcinin de gereksiz yere uzun süre beklemesini önler.\n\nJitter, bekleme sürelerine rastgelelik ekler. Böylece kopan istemciler aynı anda denemez ve yeniden bağlanma dalgaları dağılır. Yalnızca tekrar bağlanmak yetmez; kopma süresince kaçan olayların nasıl telafi edileceği de ayrıca tasarlanmalıdır.",
+      "technical": [
+        "Formül: `bekleme = min(taban * 2^deneme, ustSinir)`. Taban 1 sn, üst sınır 30 sn ise bekleme sırasıyla 1, 2, 4, 8, 16, 30 ve 30 sn olur.",
+        "Tam jitter: bekleme, 0 ile hesaplanan değer arasında rastgele seçilir. Eşit jitter ise yarısı sabit, yarısı rastgele bir bekleme kullanır.",
+        "Thundering herd: sunucu yeniden başladığında tüm istemciler aynı anda bağlanırsa sunucu tekrar aşırı yüklenir; jitter bu yükü zamana yayar.",
+        "Yalnızca geçici hatalarda (ağ kopması, 5xx, 429 gibi) tekrar denenir. 401 gibi kalıcı hatalarda döngü durdurulmalı ve kullanıcı bilgilendirilmelidir.",
+        "Maksimum deneme sayısı ya da toplam süre sınırı konur; sınır aşılınca kullanıcıya bağlanamadığı bilgisi gösterilir.",
+        "Başarılı bağlantıdan sonra deneme sayacı sıfırlanmalıdır; aksi halde kısa bir kesintiden sonra bile uzun beklemeler kalır.",
+        "Tarayıcının `online` ve `offline` olayları yeniden bağlanma kararına yardımcı olur, ama ağın gerçekten çalıştığını garanti etmez.",
+        "Yeniden bağlanınca kaçan olaylar için son alınan mesajın id'si ya da zaman damgası gönderilir ve aradaki veri sunucudan çekilir.",
+        "Socket.IO bu mantığı varsayılan olarak içerir (gecikme artışı ve jitter dahil); üst sınır ve jitter oranı gibi değerler uygulamaya göre ayarlanmalıdır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "function baglan(deneme = 0) {\n  const ws = new WebSocket('wss://ornek.com/ws');\n\n  ws.onopen = () => {\n    deneme = 0; // başarılı bağlantıda sayacı sıfırla\n  };\n\n  ws.onclose = () => {\n    const taban = 1000;      // 1 sn\n    const ustSinir = 30000;  // 30 sn\n    const ust = Math.min(ustSinir, taban * 2 ** deneme);\n    const bekleme = Math.random() * ust; // tam jitter\n    setTimeout(() => baglan(deneme + 1), bekleme);\n  };\n}\n\nbaglan();",
+        "note": "Bekleme süresi her başarısız denemede katlanır, üst sınırda sabitlenir ve tam jitter ile dağıtılır."
+      },
+      "interview": "Bağlantı koptuğunda yeniden bağlanmayı exponential backoff ile yaparım. Her denemede bekleme süresini katlayarak artırır, bir üst sınırda tutar ve rastgele jitter eklerim. Böylece sunucu bir anda yeniden açıldığında tüm istemcilerin aynı anda saldırmasını, yani thundering herd sorununu önlerim. Başarılı bağlantıda sayacı sıfırlar, kalıcı hatalarda ise döngüyü durdururum. Eksisi, kullanıcıya bağlantının neden gecikmekte olduğunu göstermek ve kaçan olayları yeniden senkronize etmek gerektirmesidir; bu kısmı genelde ayrıca tasarlarım.",
+      "questions": [
+        {
+          "q": "Neden sabit aralıkla yeniden bağlanmak yerine üstel artış kullanılır?",
+          "a": "Sabit aralık, sunucu düştüğünde binlerce istemcinin aynı anda bağlanmasına yol açar ve sunucu toparlanamaz. Üstel artış deneme sıklığını düşürür, jitter ise denemeleri zamana yayar. Böylece sunucu kademeli olarak ayağa kalkabilir."
+        },
+        {
+          "q": "Jitter neden gereklidir?",
+          "a": "Aynı anda kopan istemciler aynı üstel bekleme sürelerini kullanırsa yeniden bağlanma dalgaları senkronize olur. Rastgele bir bileşen bu dalgaları dağıtır. Tam jitter, bekleme süresini 0 ile hesaplanan değer arasından seçer."
+        }
+      ],
+      "related": [
+        "websocket",
+        "heartbeat",
+        "retry-ve-timeout",
+        "mesaj-siralama-ve-teslim-garantisi"
+      ],
+      "quiz": [
+        {
+          "q": "Exponential backoff ile yeniden bağlanma aralığı nasıl hesaplanır?",
+          "options": [
+            "Deneme sayısına göre üstel artar ve üst sınırla kesilir",
+            "Her denemede sabit bir süre eklenir ve üst sınır tanımlanmaz",
+            "Bekleme süresi her denemede yarıya iner ve sıfıra yaklaşır",
+            "Bekleme süresi ilk denemede rastgele seçilir ve sonra hiç değişmez"
+          ],
+          "answer": 0,
+          "why": "Taban 1 sn ve üst sınır 30 sn ise bekleme sırasıyla 1, 2, 4, 8, 16 ve 30 saniye olur."
+        },
+        {
+          "q": "Yeniden bağlanma beklemesine jitter (rastgelelik) eklenmesinin temel amacı nedir?",
+          "options": [
+            "Her denemede bekleme süresini uzatarak sunucunun kendini toparlamasını garanti etmek",
+            "Yeniden bağlanan istemcileri zamana yayarak sunucunun aynı anda aşırı yüklenmesini önlemek.",
+            "Bağlantı kopmasını önceden tespit edip denemeyi tamamen iptal etmek",
+            "Kalıcı hatalarda, örneğin 401 durumunda, denemeleri sürdürmek için rastgele bekleme seçmek"
+          ],
+          "answer": 1,
+          "why": "Sunucu yeniden başladığında tüm istemciler aynı anda bağlanırsa thundering herd oluşur; jitter bu yükü zamana yayar."
+        },
+        {
+          "q": "Sunucu 401 Unauthorized yanıtı dönüyor. İstemci ne yapmalı?",
+          "options": [
+            "Üstel bekleme ile sonsuza kadar denemeli, belki yetki sonradan açılır",
+            "Bir saniye sonra yeniden denemeli ve bekleme süresini her seferinde sıfırlamalı",
+            "Denemeyi durdurup kullanıcıyı bilgilendirmeli, çünkü hata kalıcıdır",
+            "Bekleme süresini her denemede iki katına çıkarıp üst sınıra kadar sürdürmeli"
+          ],
+          "answer": 2,
+          "why": "Yalnızca geçici hatalarda (ağ kopması, 5xx, 429) tekrar denenir; 401 gibi kalıcı hatalarda döngü durdurulur."
+        }
+      ]
+    },
+    {
+      "id": "mesaj-siralama-ve-teslim-garantisi",
+      "term": "Mesaj sıralama ve teslim garantisi",
+      "aka": [
+        "Message ordering",
+        "At-most-once",
+        "At-least-once",
+        "Exactly-once"
+      ],
+      "level": "orta",
+      "card": "Mesajların sırasının ve kaç kez teslim edileceğinin sözleşmesi. Ağ tekrar denemesi yüzünden çoğu sistem en az bir kez teslim eder ve tekrarları tekilleştirir.",
+      "analogy": "Taahhütlü posta gibi: teslim edildiğinden emin olursun ama aynı koli iki kez gelebilir. Sıra önemliyse her koliye numara yazılır ve alıcı numaraya göre açar.",
+      "explain": "Ağ güvenilir değildir: paketler kaybolabilir, gecikebilir ya da farklı sırayla ulaşabilir. Gönderen bir mesajın alındığını (ack) göremezse onu yeniden gönderir; bu durumda alıcı aynı mesajı iki kez görebilir.\n\nTeslim garantisi üç şekilde tanımlanır. At-most-once en fazla bir kez teslim eder, kaybolabilir. At-least-once kaybolmaz ama tekrar edebilir. Exactly-once uçtan uca gerçek anlamda sağlanması zor bir hedeftir; pratikte at-least-once ile idempotent işleme birleştirilerek yaklaşılır.\n\nSıralama için her mesaja artan bir sekans numarası verilir ve alıcı eksik numarayı fark ederse bekler ya da yeniden ister. Bu, tek bir kaynaktan gelen mesajlar için işe yarar; birçok kaynak arasında küresel bir sıra kurmak ise pahalıdır.",
+      "technical": [
+        "At-most-once: gönder ve unut. En hızlısıdır ama kayıp olabilir; anlık konum gibi son değerin önemli olduğu verilerde kabul edilebilir.",
+        "At-least-once: ack gelmezse mesaj yeniden gönderilir. Kayıp olmaz, ancak tekrar teslim edilebilir.",
+        "Exactly-once: ağ düzeyinde garanti etmek zordur; pratikte at-least-once ile mesaj id'sine dayalı tekilleştirme birleştirilir.",
+        "Sıralama: her mesaja artan bir sekans numarası verilir; alıcı eksik numarayı görürse bekler ya da geri ister.",
+        "Sıralama yalnızca tek üretici ve tek kanal (partition) içinde garanti edilir; birden çok kaynak arasında global sıra maliyetlidir.",
+        "Tekilleştirme: alıcı son işlenen mesaj id'lerini belirli bir süre saklar; aynı id tekrar gelirse işlem yapılmaz.",
+        "Ack zaman aşımı ve yeniden deneme süreleri yük altında gereksiz tekrarlara yol açabilir; bu yüzden üstel geri çekilme ile birlikte düşünülür.",
+        "Ara depolama (kalıcı kuyruk ya da log) yoksa sunucu çöktüğünde bekleyen mesajlar kaybolur; teslim garantisinin parçası budur.",
+        "WebSocket bir bağlantı içinde TCP sayesinde sıralı ve kayıpsız görünür; ama bağlantı koptuğunda uygulama katmanı yine kayıp yaşayabilir, bu yüzden uygulama ack'i gerekir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const islenen = new Set(); // son işlenen mesaj id'leri (gerçek sistemde kalıcı depo)\n\nsocket.on('siparis', (mesaj, ack) => {\n  // Aynı id tekrar gelirse yeniden işleme; yalnızca onayı tekrarla\n  if (!islenen.has(mesaj.id)) {\n    siparisIsle(mesaj); // kendi iş mantığın\n    islenen.add(mesaj.id);\n  }\n  ack({ durum: 'tamam', id: mesaj.id });\n});",
+        "note": "Tekrar gelen mesaj ikinci kez işlenmez, yalnızca onay tekrar döner. Bellekteki Set örneği için yeterlidir; gerçek sistemde kalıcı bir depo kullanılır."
+      },
+      "interview": "Mesaj teslimi için ağın güvenilmez olduğunu baz alırım, bu yüzden pratikte at-least-once teslim ederim: alıcı ack göndermezse gönderici tekrar dener. Tekrarların zararsız olması için her mesaja benzersiz bir id verir ve alıcıda idempotent işleme yaparım. Sıralama gerekiyorsa mesajları bir kanal ya da partition içinde sekans numarasıyla takip ederim; sistem genelinde global sıra ise maliyetlidir. Exactly-once'ı uçtan uca garanti etmeye çalışmam, çünkü genelde at-least-once ile tekilleştirme daha sağlam sonuç verir. Eksisi, tekilleştirme için id'leri bir süre saklamanın ek depolama ve karmaşıklık getirmesidir.",
+      "questions": [
+        {
+          "q": "Exactly-once teslim neden zordur?",
+          "a": "Gönderen bir mesajı gönderdikten sonra ack alamazsa mesajın alıcıya ulaşıp ulaşmadığını bilemez. Tekrar göndermek tekrar işlemeye, göndermemek kayba yol açar. Bu yüzden exactly-once genelde at-least-once ile idempotent işlemenin birleşimi olarak gerçekleştirilir."
+        },
+        {
+          "q": "Mesajların sırası ne zaman korunur?",
+          "a": "Sıra, tek bir üreticiden tek bir kanala giden mesajlar için sekans numarasıyla korunur. Birden çok üretici ya da partition arasında global bir sıra kurmak gecikme ve maliyet getirir. Çoğu gerçek zamanlı uygulamada yalnızca ilgili nesnenin olayları sıralı tutulur."
+        }
+      ],
+      "related": [
+        "websocket",
+        "reconnect-ve-exponential-backoff",
+        "idempotency-key",
+        "retry-ve-timeout"
+      ],
+      "quiz": [
+        {
+          "q": "At-least-once teslim yönteminde bir mesaj ne zaman yeniden gönderilir?",
+          "options": [
+            "Alıcı mesajı işledikten sonra kendiliğinden tekrar ister",
+            "Sıralama numarasında bir boşluk görüldüğünde hemen",
+            "Her saniye, bağlantı açık olduğu sürece",
+            "Onay (ack) gelmezse"
+          ],
+          "answer": 3,
+          "why": "Kayıp olmaz; ama ack geç geldiğinde mesaj iki kez işlenebilir, bu yüzden tekilleştirme gerekir."
+        },
+        {
+          "q": "Alıcı tekilleştirme (deduplication) yaparken neyi saklar?",
+          "options": [
+            "Son işlenen mesaj id’lerini belirli bir süre boyunca saklar",
+            "Her mesajın tam içeriğini sonsuza kadar diskte tutar",
+            "Yalnızca alınan toplam mesaj sayısını bir sayaçta tutar",
+            "Gönderenin IP adresini ve zaman damgasını yalnızca bellekte tutar"
+          ],
+          "answer": 0,
+          "why": "Aynı id ikinci kez geldiğinde mesaj yeniden işlenmez; alıcı yalnızca onay gönderir."
+        },
+        {
+          "q": "Bir ödeme servisinde çift ücretlendirme riski istenmiyor. Hangi kombinasyon uygundur?",
+          "options": [
+            "At-most-once teslim, çünkü mesaj asla tekrar gönderilmez ve sorun kalmaz",
+            "At-least-once teslim ile mesaj id’sine dayalı tekilleştirme",
+            "Ağ düzeyinde exactly-once garantisi, ek bir tekilleştirme gerekmez",
+            "Sıralama numarası olmadan at-least-once, çünkü tekrar sırayı bozar"
+          ],
+          "answer": 1,
+          "why": "Kayıp olmaması için tekrar gönderim gerekir; tekrarların tek işlem olması için de id tabanlı tekilleştirme eklenir."
+        }
+      ]
+    },
+    {
+      "id": "pub-sub-ve-broker-redis",
+      "term": "Pub/Sub ve broker (Redis)",
+      "aka": [
+        "Publish/Subscribe",
+        "Redis Pub/Sub",
+        "Message broker"
+      ],
+      "level": "orta",
+      "card": "Yayıncının mesajı bir kanala gönderdiği, o kanala abone olan herkesin mesajı aldığı model. Redis Pub/Sub bunu hafif bir broker ile sağlar; mesajlar kalıcı değildir.",
+      "analogy": "Radyo yayını gibi: yayıncı bir frekansa yayın yapar ve o frekansı açan herkes duyar. Radyoyu o an açmamış biri yayını sonradan geri dinleyemez.",
+      "explain": "Pub/Sub modelinde gönderici alıcıyı tanımaz; mesaj bir kanal adına gönderilir ve o kanala abone olan herkese iletilir. Bu, bir olayı birçok alıcıya yaymanın basit yoludur.\n\nBirden çok sunucu çalışırken bir sunucudaki olayın diğer sunucudaki bağlı kullanıcılara da ulaşması gerekir. Redis gibi bir broker bu sunucular arasında köprü olur: bir sunucu kanala yayınlar, diğerleri aboneyse kendi bağlı istemcilerine iletir.\n\nRedis Pub/Sub hızlıdır, ama mesajları saklamaz. Abone değilsen ya da bağlantın o an koptuysa mesajı kaçırırsın. Kayıp kabul edilemeyen akışlarda Redis Streams ya da bir mesaj kuyruğu daha uygundur.",
+      "technical": [
+        "`PUBLISH kanal mesaj` ile yayın yapılır, `SUBSCRIBE kanal` ile dinlenir; `PSUBSCRIBE` ile desen (ör. `oda:*`) üzerinden abonelik alınır.",
+        "Redis Pub/Sub mesajları diske yazmaz; abone olmayan ya da bağlantısı kopuk istemci mesajı sonradan göremez.",
+        "Subscribe moduna geçen bağlantı sınırlı komut kabul eder; normal komutlar ve yayın için ayrı bir bağlantı açılır.",
+        "Yayın, her aboneye ayrı ayrı gönderilir; abone sayısı arttıkça ağ trafiği ve CPU yükü artar.",
+        "Socket.IO'nun Redis adapter'ı bu mekanizmayı kullanır: her sunucu olayı kanala yayınlar, diğer sunucular alıp kendi bağlı istemcilerine iletir.",
+        "Redis Streams (`XADD`, `XREAD`) mesajları kalıcı tutar ve tüketici grupları sunar; kayıp kabul edilemeyen akışlar için daha uygundur.",
+        "Kanal adlarını istemcilerin serbestçe seçmesine izin vermek güvenlik riskidir; hangi kanala abone olunabileceği sunucu tarafında denetlenmelidir.",
+        "Redis komutları tek iş parçacığında işlenir; büyük yayınlar ve yavaş aboneler diğer işlemleri de yavaşlatabilir.",
+        "`client-output-buffer-limit pubsub` aşılırsa Redis yavaş aboneyi bağlantıdan koparır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import Redis from 'ioredis';\n\nconst yayinci = new Redis();\nconst abone = new Redis(); // subscribe modundaki bağlantı ayrı olmalı\n\nawait abone.subscribe('sohbet:genel');\nabone.on('message', (kanal, mesaj) => {\n  console.log(`[${kanal}] ${mesaj}`);\n});\n\n// Herhangi bir sunucudan yayın\nawait yayinci.publish('sohbet:genel', 'Merhaba');",
+        "note": "İki ayrı bağlantı kullanılır, çünkü subscribe moduna geçen bağlantı başka komutları çalıştıramaz."
+      },
+      "interview": "Pub/Sub, bir olayı bir kanal üzerinden birden çok aboneye yaymanın basit yoludur; gönderen alıcıyı bilmez. Çok sunuculu bir Socket.IO kurulumunda Redis'i broker olarak kullanırım: bir sunucu olayı yayınlar, diğerleri kendi bağlı istemcilerine iletir. Hızlı ve basittir, ama mesajlar kalıcı değildir; abone olmayan ya da kopuk bir istemci mesajı kaçırır. Bu yüzden kayıp kabul edilemeyen akışlarda Redis Streams ya da bir mesaj kuyruğu tercih ederim. Eksisi, yavaş abonelerin bellek tüketmesidir; bu yüzden output buffer sınırını izlerim.",
+      "questions": [
+        {
+          "q": "Redis Pub/Sub ile Redis Streams arasındaki fark nedir?",
+          "a": "Pub/Sub mesajları anlık yayınlar ve saklamaz; abone değilsen mesajı kaçırırsın. Streams mesajları kalıcı bir log olarak tutar, tüketici grupları ve yeniden okuma sunar. Kayıp kabul edilemeyen işler için Streams daha uygundur."
+        },
+        {
+          "q": "Neden Pub/Sub için ayrı bir Redis bağlantısı gerekir?",
+          "a": "Subscribe moduna geçen bağlantı yalnızca abonelik ve sınırlı birkaç komut kabul eder. Normal komutlar ve publish için ayrı bir bağlantı kullanılır. Bu yüzden abonelik ve yayın bağlantıları ayrılır."
+        }
+      ],
+      "related": [
+        "websocket-olcekleme-ve-sticky-session",
+        "socket-io",
+        "odalar-ve-kanallar-rooms",
+        "stomp-ve-pub-sub"
+      ],
+      "quiz": [
+        {
+          "q": "Redis Pub/Sub’da abone olmayan ya da bağlantısı kopuk bir istemci, yayınlanmış mesajı sonradan görebilir mi?",
+          "options": [
+            "Evet; Redis son mesajları bellekte bir süre tutar",
+            "Evet; bağlantı yeniden kurulunca kaçan mesajlar otomatik gönderilir",
+            "Hayır; mesajlar diske yazılmaz ve sonradan okunamaz",
+            "Evet; PSUBSCRIBE ile geçmiş mesajlar da alınabilir"
+          ],
+          "answer": 2,
+          "why": "Kalıcılık gerekiyorsa Redis Streams (XADD, XREAD) ve tüketici grupları kullanılır."
+        },
+        {
+          "q": "Redis’te bir bağlantı subscribe moduna geçtiğinde ne olur?",
+          "options": [
+            "Tüm Redis komutları çalışır, tek bağlantı her iş için yeterlidir",
+            "Mesajlar yalnızca bu bağlantıya yazılabilir ve PUBLISH de burada kullanılır",
+            "Bağlantı kalıcı olarak kapanır ve aynı bağlantı bir daha açılamaz",
+            "Yalnızca sınırlı komutlar çalışır; normal işlemler için ayrı bağlantı açılır"
+          ],
+          "answer": 3,
+          "why": "Subscribe modundaki bağlantı yalnızca dinleme komutlarını kabul eder; yayın ve diğer işlemler için normal bir bağlantı gerekir."
+        },
+        {
+          "q": "Socket.IO’yu birden çok sunucuda çalıştırıyorsun; bir sunucudaki kullanıcının mesajı diğer sunuculardaki kullanıcılara ulaşmıyor. Ne eksik?",
+          "options": [
+            "Redis adapter gibi bir yayın mekanizması ile sunucular arası dağıtım",
+            "Her sunucuda ayrı bir namespace tanımlanması, mesajlar namespace’e göre bölünür",
+            "Her istemcinin ayrı bir HTTP sunucusuna bağlanması, böylece yük dengelenir",
+            "Mesajların yalnızca istemci tarafında yeniden gönderilmesi, sunucular devreye girmez"
+          ],
+          "answer": 0,
+          "why": "Socket.IO’nun Redis adapter’ı olayları kanala yayınlar; diğer sunucular bunları alıp kendi bağlı istemcilerine iletir."
+        }
+      ]
+    },
+    {
+      "id": "odalar-ve-kanallar-rooms",
+      "term": "Odalar ve kanallar (rooms)",
+      "aka": [
+        "Rooms",
+        "Channels"
+      ],
+      "level": "temel",
+      "card": "Bağlı istemcileri bir konuya ya da gruba göre ayırıp mesajı yalnızca o gruba yayınlama yöntemi. Herkese değil, ilgilenene gönderirsin.",
+      "analogy": "Apartmanda duyuruyu tüm binaya değil, yalnızca üçüncü kat sakinlerine iletmek gibi. Katlar birbirinden habersizdir, ama her kişiye ayrı ayrı haber vermek gerekmez.",
+      "explain": "Sohbet uygulamasında her konuşma ayrı bir odadır. Bir mesaj gönderildiğinde yalnızca o odadaki kullanıcılar bunu almalıdır. Oda, bağlı istemcileri bir kümeye ayıran mantıksal bir gruptur; bir kullanıcı birden çok odaya katılabilir.\n\nOdalar çoğunlukla sunucunun belleğinde tutulur. Sunucu yeniden başlarsa oda üyelikleri kaybolur ve istemcilerin tekrar katılması gerekir. Bu yüzden katılma işlemi, bağlantı her yeniden kurulduğunda yeniden yapılır.\n\nGüvenlik açısından, bir odaya katılma kararı sunucu tarafında verilmelidir. İstemcinin istediği her odaya girebilmesi, başkasının sohbetini dinlemesine yol açar.",
+      "technical": [
+        "Socket.IO'da `socket.join('oda')` ile katılım, `socket.leave('oda')` ile ayrılma yapılır; her soketin kendi id'siyle adlandırılmış bir odası da vardır.",
+        "`io.to('oda').emit(...)` odadaki herkese yayınlar; `socket.to('oda').emit(...)` ise gönderen hariç diğerlerine gönderir.",
+        "Odaya katılma, kimlik doğrulamasından sonra ve sunucu tarafında kontrol edilmelidir; istemcinin girmek istediği odayı doğrudan seçmesine izin verilmez.",
+        "Oda üyeliği her sunucunun belleğinde tutulur; birden çok sunucuda yayınlar Redis adapter ile tüm sunuculara dağıtılır.",
+        "Bir istemci birden çok odaya katılabilir. `io.to(['a', 'b'])` çağrısında Socket.IO aynı istemciye mesajı yalnızca bir kez gönderir.",
+        "Oda sayısı arttıkça her oda için tutulan kayıtlar bellekte büyür; boş odalar kendiliğinden silinir ama yine de izlenmelidir.",
+        "Oda adı ile kullanıcı kimliği çakışmasın diye önek kullanılır (ör. `sohbet:7`, `kullanici:42`).",
+        "Namespace (`io.of('/yonetim')`) ayrı bir bağlantı ve middleware kapsamı sağlar; oda ise aynı bağlantı içindeki mantıksal gruptur.",
+        "Aktif odalar ve üye sayıları `io.sockets.adapter.rooms` üzerinden izlenebilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "io.on('connection', (socket) => {\n  // Kullanıcı sohbet odasına katılır\n  socket.on('odaya-katil', (odaId) => {\n    socket.join(`sohbet:${odaId}`);\n  });\n\n  // Mesaj yalnızca aynı odadakilere gider (gönderen dahil)\n  socket.on('mesaj', ({ odaId, metin }) => {\n    io.to(`sohbet:${odaId}`).emit('mesaj', { metin });\n  });\n});",
+        "note": "Örnekte yetki kontrolü yoktur; gerçek uygulamada odaya katılmadan önce erişim doğrulanır."
+      },
+      "interview": "Oda, bağlı istemcileri bir konuya göre gruplamaktır ve bir mesajı yalnızca o gruba yayınlamamı sağlar. Socket.IO'da `socket.join` ile katılım, `io.to(oda).emit` ile yayın yaparım. Katılımı kimlik doğrulamasından sonra ve sunucu tarafında kontrol ederim; istemcinin istediği odaya doğrudan girmesine izin vermem. Çok sunuculu kurulumda oda yayınlarını Redis adapter ile tüm sunuculara dağıtırım. Eksisi, oda üyeliğinin sunucu belleğinde tutulması ve sunucu yeniden başladığında istemcilerin yeniden katılmasının gerekmesidir; bunu istemci tarafında otomatik yaparım.",
+      "questions": [
+        {
+          "q": "Oda ile namespace arasındaki fark nedir?",
+          "a": "Namespace ayrı bir iletişim kanalıdır ve kendi middleware'ini ve kimlik doğrulamasını ayrı tanımlayabilir (ör. `/yonetim`). Oda ise bir namespace içinde istemcileri gruplayan mantıksal bir kümedir. Namespace daha üst düzey bir ayrımdır, oda yayın hedeflemek için kullanılır."
+        },
+        {
+          "q": "Bir mesajı odadaki herkese, gönderen hariç nasıl gönderirsin?",
+          "a": "`socket.to(oda).emit(...)` gönderen soket hariç odadaki diğerlerine iletir. `io.to(oda).emit(...)` ise gönderen dahil herkese gönderir. Sohbette kendi mesajını zaten ekranda gösterdiğin için genelde ilk yöntem tercih edilir."
+        }
+      ],
+      "related": [
+        "socket-io",
+        "pub-sub-ve-broker-redis",
+        "presence-cevrimici-durumu",
+        "websocket"
+      ],
+      "quiz": [
+        {
+          "q": "Socket.IO’da socket.join('oda') ne yapar?",
+          "options": [
+            "Odadaki geçmiş mesajları bu bağlantıya sonradan gönderir",
+            "Bağlantıyı adı verilen odaya üye yapar",
+            "Bağlantının kullanıcı kimliğini oda adına göre değiştirir",
+            "Odayı yeni bir sunucu süreci olarak başlatır"
+          ],
+          "answer": 1,
+          "why": "Odaya katılmak yalnızca üyelik ekler; sonraki io.to(oda) yayınları bu bağlantıya da ulaşır."
+        },
+        {
+          "q": "socket.to('oda').emit(...) ile io.to('oda').emit(...) arasındaki fark nedir?",
+          "options": [
+            "socket.to yalnızca gönderene, io.to ise yalnızca diğerlerine gönderir",
+            "İkisi aynı davranır; yalnızca okunabilirlik için farklı yazılırlar",
+            "socket.to gönderen hariç diğerlerine, io.to odadaki herkese gönderir",
+            "socket.to herkese gönderir, io.to ise yalnızca odayı kuran kişiye gönderir"
+          ],
+          "answer": 2,
+          "why": "Gönderenin de mesajı alması gerekiyorsa io.to; yalnızca diğer katılımcılara gitmesi isteniyorsa socket.to kullanılır."
+        },
+        {
+          "q": "Bir istemci gönderdiği oda adıyla başka bir odaya katılabiliyor. Bu nasıl önlenir?",
+          "options": [
+            "İstemcinin gönderdiği oda adı şifrelendiği için ek bir kontrol gerekmez",
+            "Oda adları uzun ve rastgele olduğu için tahmin edilemez, ayrıca kontrol gerekmez",
+            "Odaya katılma isteği yalnızca tarayıcıdan geldiğinde kabul edilir",
+            "Oda katılımı kimlik doğrulamasından sonra, sunucu tarafında ayrıca kontrol edilir"
+          ],
+          "answer": 3,
+          "why": "Oda seçimi istemciye bırakılırsa yetkisiz istemci hedef odaya girebilir; sunucu hangi odaya katılabileceğine karar vermelidir."
+        }
+      ]
+    },
+    {
+      "id": "backpressure",
+      "term": "Backpressure",
+      "aka": [
+        "Geri basınç",
+        "Akış kontrolü (flow control)"
+      ],
+      "level": "ileri",
+      "card": "Üretici hızı tüketicinin işleme hızını aştığında, tüketicinin üreticiye yavaşlamasını bildirmesi. Bildirim yapılmazsa bellek taşar ve sistem çöker.",
+      "analogy": "Üst kattan aşağıya su akıtan bir hortum gibi. Alt kattaki kova doluyorsa musluk kısılmalıdır; yoksa taşan su halıyı ıslatır. Kovanın dolduğunu alt kat üst kata söylemelidir.",
+      "explain": "Sunucu veriyi istemciye istemciden daha hızlı gönderirse aradaki tampon büyür. Bellek artar, gecikme artar ve sonunda süreç çöker. Bu durumu fark etmek genellikle yük altında mümkün olur, o zamana kadar sorun görünmez.\n\nBackpressure, tüketicinin \"şimdilik daha fazla gönderme\" diyebilmesidir. Node.js stream'lerinde bu bilgi `write()` dönüş değeri ve `drain` olayıyla iletilir; tarayıcıda ise WebSocket'in tamponundaki bekleyen veri izlenir.\n\nYavaş istemci için bir politika seçmek gerekir: bağlantıyı kapatmak, eski mesajları atmak ya da yalnızca son değeri göndermek. Bu seçim veri kaybı anlamına gelebilir, bu yüzden iş kararıdır, teknik bir ayrıntı değildir.",
+      "technical": [
+        "Node.js'te `stream.write()` `false` dönerse tampon dolmuştur; `drain` olayı gelene kadar yeni yazma beklenmelidir.",
+        "Tarayıcıdaki WebSocket nesnesinin `bufferedAmount` özelliği, henüz gönderilmemiş byte sayısını verir; üretici bunu izleyerek hızını düşürebilir.",
+        "Tampon sınırsız bırakılırsa bellek sızıntısı gibi davranır; her bağlantı için bir üst sınır (bayt ya da mesaj sayısı) konulmalıdır.",
+        "Yavaş istemci için politika seçilmelidir: bağlantıyı kapat, eski mesajları at ya da yalnızca en son durumu gönder.",
+        "Konum ya da skor gibi \"son değer\" tipi veriler için birleştirme (coalescing) etkilidir; her güncelleme yerine en son değer gönderilir.",
+        "Kuyruk dolduğunda hangi mesajın atılacağı (en eski ya da en yeni) veri bütünlüğünü etkiler; hangi verinin kabul edilebilir kayıp olduğu iş kararıdır.",
+        "TCP penceresi ağ düzeyinde bir akış kontrolü yapar, ama uygulama tamponu TCP'den bağımsız olarak büyüyebilir.",
+        "Web Streams API'si `pull` tabanlı tüketim ile, Reactive Streams ise talep (demand) sinyali ile geri basıncı standart hâle getirir.",
+        "Sorun genellikle ancak bellek ve gecikme metrikleri izlenirse fark edilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Tarayıcı tarafı: tampon dolmadan göndermeyi durdur\nconst MAKS_TAMPON = 1_000_000; // yaklaşık 1 MB\n\nfunction guvenliGonder(ws, veri) {\n  if (ws.bufferedAmount > MAKS_TAMPON) {\n    return false; // yavaşla: bu veriyi atla ya da daha sonra tekrar dene\n  }\n  ws.send(veri);\n  return true;\n}",
+        "note": "Tampon eşiği aşıldığında yeni veri gönderilmez ve çağıran taraf karar verir; atılan verinin ne olacağı uygulamaya bağlıdır."
+      },
+      "interview": "Backpressure, tüketici yavaşsa üreticinin hızını düşürmesini sağlayan mekanizmadır. Gerçek zamanlı sistemde sunucu hızlı üretirken yavaş bir istemci varsa tampon büyür, bellek ve gecikme artar. Node.js stream'lerinde `write` dönüş değerine ve `drain` olayına bakarak yazmayı durdururum; tarayıcıda ise `bufferedAmount` ile gönderilmemiş veriyi izlerim. Tampona bir üst sınır koyar, yavaş istemci için de bir politika seçerim: bağlantıyı kapatmak, eski mesajları atmak ya da yalnızca son değeri göndermek. Eksisi, bu kararların veri kaybı anlamına gelebilmesi ve sorunun genelde yük altında fark edilmesidir.",
+      "questions": [
+        {
+          "q": "Tampon sınırsız bırakılırsa ne olur?",
+          "a": "Üretici tüketiciden hızlıysa veri bellekte birikir. Bellek tükenince süreç çöker ya da çöp toplayıcı baskısı yüzünden her şey yavaşlar. Bu yüzden her bağlantı için bir sınır ve taşma durumunda bir politika olmalıdır."
+        },
+        {
+          "q": "Yavaş bir istemci için hangi stratejiler seçilebilir?",
+          "a": "Bağlantıyı kapatmak en sert seçenektir ama ana sunucuyu korur. Eski mesajları atmak gecikmeyi sınırlar, ama veri kaybettirir. Yalnızca son değeri göndermek, konum ya da skor gibi güncel durumu taşıyan veriler için iyi çalışır."
+        }
+      ],
+      "related": [
+        "websocket",
+        "stream-ve-buffer",
+        "mesaj-siralama-ve-teslim-garantisi",
+        "event-loop-node-js"
+      ],
+      "quiz": [
+        {
+          "q": "Backpressure’ın temel amacı nedir?",
+          "options": [
+            "Tüketici hızı düştüğünde üreticiye yavaşlaması gerektiğini bildirmek",
+            "Üreticinin her mesajı tüketiciye birden fazla kez göndermesini sağlamak",
+            "Tüketicinin sınırsız bellek tutarak hızlı üreticiyi bekletmesini sağlamak",
+            "Bağlantıları tamamen kapatıp kuyruğu boşaltmak"
+          ],
+          "answer": 0,
+          "why": "Bildirim yapılmazsa tampon taşar, bellek tükenir ve sistem çöker."
+        },
+        {
+          "q": "Node.js’te stream.write() false döndüğünde ne yapılmalı?",
+          "options": [
+            "Aynı veri hemen tekrar yazılmalı, çünkü false yalnızca bir uyarıdır",
+            "drain olayı gelene kadar yeni yazma işlemleri beklemeli",
+            "Tamponu temizlemek için stream kapatılıp yeniden açılmalı",
+            "Yazma sürdürülmeli, çünkü tampon sınırı otomatik olarak artar"
+          ],
+          "answer": 1,
+          "why": "false tamponun dolduğunu gösterir; drain olayı tampon boşaldığında gelir."
+        },
+        {
+          "q": "Sunucu saniyede yüzlerce konum güncellemesi gönderiyor ve yavaş bir istemcinin tamponu şişiyor. En uygun yaklaşım nedir?",
+          "options": [
+            "Tüm güncellemeleri kuyrukta sınırsız bırakmak, en sonunda hepsi yetişir",
+            "Yavaş istemciye her güncellemeyi iki kez göndermek, kayıp olmasın",
+            "Yalnızca en son değeri göndermek (coalescing) ve tampona bir üst sınır koymak",
+            "Her güncellemede bağlantıyı yeniden kurmak, böylece eski tampon temizlenir"
+          ],
+          "answer": 2,
+          "why": "Konum gibi son değerin önemli olduğu verilerde ara güncellemeleri atmak hem belleği korur hem de istemciyi en güncel durumda tutar."
+        }
+      ]
+    },
+    {
+      "id": "operational-transformation-ve-crdt",
+      "term": "Operational Transformation ve CRDT",
+      "aka": [
+        "OT",
+        "CRDT",
+        "Conflict-free Replicated Data Type"
+      ],
+      "level": "ileri",
+      "card": "Birden çok kullanıcının aynı belgeyi eşzamanlı düzenlemesinde çakışmaları çözen iki yaklaşım. OT işlemleri dönüştürür; CRDT veriyi birleştirilebilir bir yapıda tutar.",
+      "analogy": "Ortak bir kağıda aynı anda iki kişinin yazması gibi. Biri başa bir kelime eklediyse diğerinin yazdığı yer kayar; OT bu kaymayı hesaplar, CRDT ise her öğeye benzersiz bir kimlik verip sıralamayı kimliklerle çözer.",
+      "explain": "Aynı metne iki kişi aynı anda yazarsa çakışma olur: biri başa karakter eklediğinde diğerinin pozisyon numarası kayar. Naif çözüm olan \"son yazan kazanır\" yaklaşımı, bir kullanıcının değişikliğini tamamen siler; bu kabul edilebilir değildir.\n\nOperational Transformation (OT), her işlemi diğer eşzamanlı işlemlere göre dönüştürerek uygular. Klasik kolaboratif editörlerde kullanılan bu yöntem merkezi bir sunucuyu sıra belirleyici olarak kullanır, ama dönüşüm kurallarını doğru yazmak zordur.\n\nCRDT (Conflict-free Replicated Data Type) ise veri yapısını, işlemler hangi sırayla gelirse gelsin aynı sonuca yakınsayacak biçimde tasarlar. Merkezi bir sunucuya bağımlılık azalır, ama silinen kayıtların izleri tutulduğu için veri zamanla büyür.",
+      "technical": [
+        "Çakışma, aynı konuma eşzamanlı yapılan iki işlemde ortaya çıkar; iki kişi aynı pozisyona farklı karakter eklerse ikisinin de pozisyonu kayar.",
+        "OT'de her işlem, \"transform\" fonksiyonuyla eşzamanlı diğer işlemlere göre düzeltilerek uygulanır.",
+        "OT'nin zor kısmı yakınsama (convergence) kurallarını sağlamaktır; hatalı bir dönüşüm farklı istemcilerde farklı belgeler üretir.",
+        "OT genelde merkezi bir sunucuyu işlemlerin sıralayıcısı olarak kullanır; bu da sunucu bağımlılığı doğurur.",
+        "CRDT'de her öğe benzersiz bir kimlik taşır (ör. düğüm id'si + sayaç). Birleştirme (merge) işlemi değişme, birleşme ve tekrar edilebilirlik özelliklerini sağlar.",
+        "Durum tabanlı (state-based) CRDT'lerde tüm durum, işlem tabanlı (op-based) CRDT'lerde işlemler gönderilir; op-based olanlar işlemlerin nedensel sırada ve kopyasız teslimini bekler.",
+        "CRDT'de silinen öğeler \"tombstone\" olarak tutulur; uzun ömürlü belgelerde veri büyür ve çöp toplama zorlaşır.",
+        "Ekleme ile silme çakıştığında hangisinin kazanacağı (add-wins ya da remove-wins) tasarımda açıkça seçilmelidir.",
+        "Yjs ve Automerge gibi kütüphaneler hazır CRDT sunar; sıfırdan OT yazmak genelde önerilmez."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// G-Counter: her düğüm kendi sayacını artırır, birleştirmede her düğüm için maksimum alınır\nclass GCounter {\n  constructor(dugumId) { this.dugumId = dugumId; this.sayaclar = {}; } // { dugumId: sayi }\n  artir() {\n    this.sayaclar[this.dugumId] = (this.sayaclar[this.dugumId] ?? 0) + 1;\n  }\n  deger() {\n    return Object.values(this.sayaclar).reduce((a, b) => a + b, 0);\n  }\n  birlestir(diger) {\n    for (const [id, sayi] of Object.entries(diger.sayaclar)) {\n      this.sayaclar[id] = Math.max(this.sayaclar[id] ?? 0, sayi);\n    }\n  }\n}\n\nconst a = new GCounter('A');\nconst b = new GCounter('B');\na.artir(); a.artir();\nb.artir();\na.birlestir(b);\nb.birlestir(a);\nconsole.log(a.deger(), b.deger()); // 3 3",
+        "note": "İki düğüm farklı sırada işlem yapsa da birleştirme sonunda aynı değere ulaşır; merkezi bir sunucu gerekmez."
+      },
+      "interview": "OT ve CRDT, birden çok kişinin aynı belgeyi düzenlediği durumlarda çakışmayı çözen iki yaklaşımdır. OT'de her işlemi, diğer eşzamanlı işlemlere göre pozisyonunu düzelterek uygularım; klasik kolaboratif editörlerin dayandığı yöntem budur, ama dönüşüm kurallarını doğru yazmak zordur. CRDT'de veri yapısını, işlemler hangi sırayla gelirse gelsin aynı sonuca yakınsayacak şekilde tasarlarım; bu da merkezi sunucuya bağımlılığı azaltır. Pratikte kendi OT'mi yazmak yerine Yjs ya da Automerge gibi kütüphaneleri tercih ederim. Eksisi, CRDT'nin silinen kayıtları tombstone olarak tutması ve bellek büyümesidir.",
+      "questions": [
+        {
+          "q": "\"Son yazan kazanır\" yaklaşımı neden yetersizdir?",
+          "a": "Metin düzenlemede iki kişinin farklı yerlere yazdığı değişikliklerden biri tamamen silinebilir ve kullanıcı kendi yazdığını kaybeder. Eşzamanlı düzenlemede her değişikliğin korunması gerektiği için OT ya da CRDT gerekir."
+        },
+        {
+          "q": "CRDT merkezi bir sunucu olmadan nasıl çalışabilir?",
+          "a": "Birleştirme işlemi değişme, birleşme ve tekrar edilebilirlik özelliklerini sağlar. Bu sayede düğümler işlemleri farklı sırada ya da tekrarlı alsa bile sonunda aynı durumu hesaplar. Bu nedenle sırayı belirleyecek merkezi bir sunucuya ihtiyaç duyulmaz."
+        }
+      ],
+      "related": [
+        "mesaj-siralama-ve-teslim-garantisi",
+        "odalar-ve-kanallar-rooms",
+        "websocket",
+        "cap-ve-tutarlilik-modelleri"
+      ],
+      "quiz": [
+        {
+          "q": "OT ile CRDT arasındaki temel fark nedir?",
+          "options": [
+            "OT her öğeye benzersiz kimlik verir; CRDT işlemleri sunucuda sıraya koyar",
+            "OT yalnızca tek kullanıcılı belgelerde çalışır; CRDT çok kullanıcılıdır",
+            "İkisi de işlemleri merkezi bir sunucuda sıraya koyar ve geri almayı sağlar",
+            "OT işlemleri eşzamanlı dönüştürür; CRDT veriyi birleştirilebilir bir yapıda tutar"
+          ],
+          "answer": 3,
+          "why": "OT’de çakışma işlem dönüşümüyle, CRDT’de ise birleştirme fonksiyonunun özellikleriyle çözülür."
+        },
+        {
+          "q": "CRDT birleştirme (merge) işleminin sağlaması gereken temel özellikler hangileridir?",
+          "options": [
+            "Değişme (commutativity), birleşme (associativity) ve tekrar edilebilirlik (idempotency)",
+            "Sıralı teslim, tek sunucu onayı, işlemlerin geri alınabilmesi ve her değişikliğin kilitlenmesi",
+            "Kilit kullanımı, sıra numarası ve zaman aşımı yönetimi",
+            "Sunucu yeniden başlatıldığında oturumun korunması ve şifreleme"
+          ],
+          "answer": 0,
+          "why": "Bu üç özellik sayesinde işlemlerin sırası ve tekrarı sonucu bozmaz; farklı istemciler aynı duruma yakınsar."
+        },
+        {
+          "q": "Bir ekip belgesinde OT kullanılıyor ve dönüşüm kuralları yanlış yazılmış. Ne olur?",
+          "options": [
+            "Belge hiçbir istemcide değişmez, işlemler otomatik olarak reddedilir",
+            "Farklı istemcilerde farklı belge durumları oluşur ve yakınsama sağlanamaz",
+            "Sunucu tüm işlemleri otomatik olarak geri alır ve hatayı düzeltir",
+            "Sorun yalnızca performansı etkiler, belge içeriği her zaman doğru kalır"
+          ],
+          "answer": 1,
+          "why": "OT’nin zor kısmı yakınsamayı sağlamaktır; hatalı bir dönüşüm sessizce farklı belgeler üretebilir."
+        }
+      ]
+    },
+    {
+      "id": "push-bildirimleri",
+      "term": "Push bildirimleri",
+      "aka": [
+        "Push notification",
+        "Web Push",
+        "FCM",
+        "APNs"
+      ],
+      "level": "temel",
+      "card": "Uygulama kapalıyken ya da arka plandayken, işletim sistemi veya tarayıcı servisi üzerinden kullanıcının cihazına gönderilen bildirim. Açık bir bağlantı gerektirmez.",
+      "analogy": "Apartman kapıcısının kapınıza bıraktığı not gibi: siz evde değilken de iletilir ve döndüğünüzde görürsünüz. Notu kapıcı, yani işletim sistemi ya da tarayıcı servisi, sizin adınıza taşır.",
+      "explain": "Uygulama kapalıyken WebSocket bağlantısı zaten kopmuştur, bu yüzden sunucu doğrudan istemciye ulaşamaz. Bildirimler bu nedenle platformun kendi servisi üzerinden gider: Android'de FCM, iOS'ta APNs, web'de Push API ve Web Push protokolü.\n\nAkış şöyledir: uygulama platformdan bir token ya da tarayıcıdan bir `PushSubscription` alır ve bunu sunucuya kaydeder. Sunucu bildirimi platform servisine gönderir, platform da cihaza iletir. Bu zincirde ağ, pil tasarrufu ve izin ayarları gibi pek çok etken devrededir.\n\nİletim garanti edilmez. Cihaz çevrimdışıysa platform mesajı bir süre saklayabilir, sonra düşürebilir. Bu yüzden kritik bilgi bildirime bağlanmaz; uygulama açıldığında sunucudan çekilir.",
+      "technical": [
+        "Token ya da abonelik kaydı sunucuda tutulur; bildirim gönderilirken bu kayıt kullanılır.",
+        "Web Push'ta istek, abonelik uç noktasına (endpoint) VAPID anahtarlarıyla imzalanarak gönderilir ve bildirim içeriği şifrelenir.",
+        "Bildirim iletimi garanti edilmez; cihaz kapalıysa platform mesajı TTL süresi kadar saklar, sonra düşürür.",
+        "Kullanıcı izni olmadan bildirim gösterilemez; web'de izin `Notification.requestPermission()` ile istenir ve genelde bir kullanıcı etkileşiminden sonra istenmelidir.",
+        "Geçersiz token'lar (uygulama kaldırılmış, abonelik iptal edilmiş) platformdan hata olarak döner; sunucu bu kayıtları silmelidir.",
+        "Payload boyutu sınırlıdır; büyük içerik bildirimle taşınmaz, uygulama açıldığında çekilir.",
+        "Ses, titreşim, öncelik ve TTL gibi ayarlar platforma göre değişir; iOS'ta arka planda sessiz bildirimlere sistem sınırları uygulanır.",
+        "Uygulama açıksa WebSocket daha uygundur; push yalnızca uygulama kapalıyken ya da arka plandayken yedek kanal olarak kullanılır.",
+        "Kilit ekranında görünen metin mahremiyet açısından hassas olmamalıdır; içerik yerine kısa bir uyarı ve uygulama içi detay tercih edilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Sunucu tarafı (Node.js, web-push kütüphanesi)\nimport webpush from 'web-push';\n\nwebpush.setVapidDetails(\n  'mailto:destek@ornek.com',\n  process.env.VAPID_PUBLIC_KEY,\n  process.env.VAPID_PRIVATE_KEY\n);\n\n// abonelik: istemcinin tarayıcıda pushManager.subscribe() ile aldığı nesne\nexport async function bildirimGonder(abonelik, baslik) {\n  await webpush.sendNotification(abonelik, JSON.stringify({ baslik }));\n}",
+        "note": "Sunucu aboneliği kaydeder ve gönderir; aboneliği tarayıcı üretir. Anahtarlar ortam değişkeninden okunur, koda yazılmaz."
+      },
+      "interview": "Push bildirimini, uygulama kapalıyken ya da arka plandayken kullanıcıya ulaşmak için kullanırım. Açık bir WebSocket bağlantısı olmadığı için bildirimi platformun servisi (FCM, APNs ya da Web Push) üzerinden iletirim. Sunucu cihaz kaydını tutar, bildirimi ilgili servise gönderir ve geçersiz token'ları temizler. Garanti vermez; cihaz çevrimdışıysa mesaj düşebilir, bu yüzden kritik bilgi için bildirime güvenmem, uygulama açıldığında veriyi çekerim. Eksisi izin gereksinimi, platform farkları ve payload sınırlarıdır; bu yüzden bildirimi küçük ve yeniden çekilebilir tutarım.",
+      "questions": [
+        {
+          "q": "Push bildirimi ile WebSocket mesajı nasıl ayrılır?",
+          "a": "WebSocket yalnızca uygulama açık ve bağlıyken çalışır, veri anlıktır ve iki yönlüdür. Push, uygulama kapalıyken de platform servisi üzerinden ulaşır, ama teslimi daha az kontrol edilebilir. Gerçek zamanlı akışta WebSocket asıl kanal, push ise yedek kanaldır."
+        },
+        {
+          "q": "Bildirim gönderildi ama kullanıcı görmedi, bu nasıl önlenir?",
+          "a": "Tam olarak önlenemez; platform cihaza ulaştıramazsa mesaj düşebilir. Bu yüzden kritik bilgi bildirime bağlanmaz, uygulama açıldığında sunucudan çekilir. Bildirim yalnızca dikkat çekmek için kullanılır."
+        }
+      ],
+      "related": [
+        "websocket",
+        "mesaj-siralama-ve-teslim-garantisi",
+        "mqtt",
+        "reconnect-ve-exponential-backoff"
+      ],
+      "quiz": [
+        {
+          "q": "Push bildirimi, uygulama kapalıyken nasıl ulaşır?",
+          "options": [
+            "Uygulama arka planda sürekli açık bir WebSocket tutarak sunucudan gelen bildirimi anında alır ve işler",
+            "Sunucu cihaza doğrudan SMS gönderir ve kullanıcının onayı beklenmez",
+            "İşletim sistemi ya da tarayıcı servisi üzerinden cihaza iletilir; açık bağlantı gerekmez",
+            "Kullanıcı uygulamayı açtığında bekleyen tüm bildirimler topluca gelir"
+          ],
+          "answer": 2,
+          "why": "Platform servisi mesajı cihaza iletir; bu yüzden uygulamanın çalışıyor ya da bağlı olması gerekmez."
+        },
+        {
+          "q": "Web Push isteği abonelik uç noktasına gönderilirken hangi anahtarlarla imzalanır?",
+          "options": [
+            "SSH anahtarlarıyla",
+            "OAuth istemci sırrıyla",
+            "TLS sertifikasının özel anahtarıyla",
+            "VAPID anahtarlarıyla"
+          ],
+          "answer": 3,
+          "why": "VAPID, sunucunun kimliğini kanıtlar; bildirim içeriği de abonelik anahtarlarıyla şifrelenir."
+        },
+        {
+          "q": "Kullanıcı uygulamayı kaldırdı ama sunucu hâlâ onun token’ına bildirim göndermeye çalışıyor. Platform hata döndürünce ne yapılmalı?",
+          "options": [
+            "Geçersiz token kaydı sunucudan silinmeli",
+            "Token saklanmaya devam etmeli, çünkü kullanıcı uygulamayı geri yükleyebilir",
+            "Aynı bildirim tüm kullanıcılara yeniden gönderilmeli",
+            "Bildirim her beş dakikada bir, sonsuza kadar tekrarlanmalı"
+          ],
+          "answer": 0,
+          "why": "Geçersiz token’a gönderim boşa çalışır ve kaynak harcar; platformun döndürdüğü hata kaydın temizlenmesi için bir sinyaldir."
+        }
+      ]
+    },
+    {
+      "id": "mqtt",
+      "term": "MQTT",
+      "aka": [
+        "Message Queuing Telemetry Transport"
+      ],
+      "level": "orta",
+      "card": "Düşük bant genişliği ve kararsız ağlar için tasarlanmış, konu (topic) tabanlı hafif bir yayın/abone protokolü. IoT cihazlarında yaygındır ve TCP üzerinde çalışır.",
+      "analogy": "Köy anons sistemi gibi: herkes ilgilendiği konuyu seçip dinler, anonsu yapan kişi kimin dinlediğini bilmez. Anonsu bir aracı (broker) iletir.",
+      "explain": "MQTT, az enerji tüketen cihazlar ve zayıf ağlar için tasarlanmış hafif bir protokoldür. Paket başlığı çok küçüktür, bu yüzden sensör gibi sık veri gönderen cihazlar için uygundur. Standart bir HTTP isteği yerine sürekli açık bir bağlantı üzerinden çalışır.\n\nMimari merkezde bir broker'a dayanır. Cihazlar ya da uygulamalar broker'a bağlanır, belirli bir konu (topic) altına yayın yapar veya o konuya abone olur. Konu adları `ev/oda1/sicaklik` gibi hiyerarşiktir ve `+` ile `#` joker karakterleriyle toplu abonelik yapılabilir.\n\nTeslim güvencesi QoS seviyeleriyle seçilir: QoS 0 en fazla bir kez, QoS 1 en az bir kez, QoS 2 tam bir kez teslim eder. Tarayıcılarda MQTT genelde WebSocket üzerinden kullanılır.",
+      "technical": [
+        "Konu hiyerarşisi `/` ile ayrılır; `+` tek seviyeyi, `#` çoklu seviyeyi temsil eden joker karakterdir (`ev/+/sicaklik`, `ev/#`).",
+        "QoS 0: en fazla bir kez, kayıp olabilir. QoS 1: en az bir kez, tekrar olabilir. QoS 2: tam bir kez, dört adımlı el sıkışma nedeniyle daha yavaştır.",
+        "Retained mesaj: broker konunun son mesajını saklar; yeni abone bağlandığında son durumu hemen alır (ör. cihazın son durumu).",
+        "Last Will (LWT): istemci beklenmedik biçimde koparsa broker, bağlantı sırasında tanımlanan mesajı yayınlar; cihazın çevrimdışı olduğu böyle anlaşılır.",
+        "Keep alive: istemci belirli aralıklarla ping gönderir; ping gelmezse broker bağlantıyı ölü sayar ve LWT tetiklenir.",
+        "Kalıcı oturum ile broker, kopan abonenin kaçırdığı QoS 1 ve QoS 2 mesajlarını saklayabilir.",
+        "Mosquitto, EMQX ve HiveMQ gibi brokerlar yaygındır; kümeleme ve ölçek özellikleri broker'a göre değişir.",
+        "TLS üzerinden MQTTS (genelde 8883 portu) ve kullanıcı adı/parola ya da sertifika ile kimlik doğrulama yapılmalıdır; 1883 portu şifresizdir.",
+        "Protokol payload formatını tanımlamaz; JSON ya da Protobuf gibi bir format uygulamaya bırakılır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "import { connect } from 'mqtt';\n\nconst istemci = connect('mqtts://broker.ornek.com:8883', {\n  clientId: 'sensor-42',\n  will: { topic: 'cihaz/sensor-42/durum', payload: 'cevrimdisi', qos: 1, retain: true },\n});\n\nistemci.on('connect', () => {\n  istemci.subscribe('ev/+/sicaklik', { qos: 1 });\n  istemci.publish('cihaz/sensor-42/durum', 'cevrimici', { qos: 1, retain: true });\n});\n\nistemci.on('message', (topic, mesaj) => {\n  console.log(topic, mesaj.toString());\n});",
+        "note": "Last Will ve retained bayrağı, cihazın çevrimdışılık ve son durum bilgisini broker'da tutar."
+      },
+      "interview": "MQTT, düşük bant genişliği ve kararsız ağlar için tasarlanmış, konu tabanlı hafif bir yayın/abone protokolüdür. Cihazlar bir broker'a bağlanır, belirli konulara yayın yapar ya da abone olur. QoS seviyesini mesajın önemine göre seçerim: sık telemetri için QoS 0 yeterli olabilir, komutlar için QoS 1 tercih ederim. Last Will ve retained mesajları cihazın çevrimdışılık durumunu izlemek için kullanırım. Kısıtlı cihazlar ve IoT senaryolarında WebSocket'ten daha uygun bulurum. Eksisi, broker'ın ek bir altyapı olması ve QoS 2'nin performans maliyetidir; TLS ve kimlik doğrulamayı da ayrıca yapılandırmak gerekir.",
+      "questions": [
+        {
+          "q": "QoS 0, 1 ve 2 arasında nasıl seçim yaparsın?",
+          "a": "QoS 0 en hafifidir ve kayıp kabul edilebilen sık telemetri için uygundur. QoS 1 kaybı önler, ama tekrar teslim olabilir; çoğu komut için yeterlidir. QoS 2 tam bir kez teslim sağlar, ama dört adımlı el sıkışma nedeniyle daha yavaş ve pahalıdır."
+        },
+        {
+          "q": "Last Will ne işe yarar?",
+          "a": "İstemci bağlantıyı düzgün kapatmadan koparsa broker, bağlanırken tanımlanan will mesajını ilgili konuya yayınlar. Bu sayede cihazın çevrimdışı olduğu diğer sistemlere otomatik bildirilir. Keep alive süresi aşıldığında tetiklenir."
+        }
+      ],
+      "related": [
+        "websocket",
+        "polling-ve-long-polling",
+        "pub-sub-ve-broker-redis",
+        "presence-cevrimici-durumu"
+      ],
+      "quiz": [
+        {
+          "q": "MQTT hangi tür ihtiyaçlar için tasarlanmıştır?",
+          "options": [
+            "Büyük dosyaların yüksek hızda aktarımı için HTTP’nin yerine geçen protokol",
+            "Düşük bant genişliğine uygun, hafif, konu tabanlı yayın ve abonelik modeli.",
+            "Tarayıcılar arasında doğrudan ses ve görüntü aktarımı",
+            "Veritabanı sorgularını dağıtık sunucular arasında eşzamanlı çalıştırma"
+          ],
+          "answer": 1,
+          "why": "Hafif başlık yapısı, keep alive ve Last Will gibi özellikler IoT cihazları için uygundur."
+        },
+        {
+          "q": "MQTT’de QoS 1 hangi teslim garantisini verir?",
+          "options": [
+            "En fazla bir kez; mesaj kaybolabilir",
+            "Tam bir kez; dört adımlı el sıkışmayla",
+            "En az bir kez; mesaj tekrar teslim edilebilir",
+            "Hiç tekrar etmez; sıra ve teslim birlikte garanti edilir"
+          ],
+          "answer": 2,
+          "why": "QoS 0 en fazla bir kez, QoS 2 tam bir kez teslim eder; QoS 1 kaybı önler ama tekrarı kabul eder."
+        },
+        {
+          "q": "Bir sensör ağında bir sensör aniden kopuyor ve sistemin bunu fark etmesi gerekiyor. Hangi MQTT özelliği kullanılır?",
+          "options": [
+            "Retained mesaj: broker sensörün son durumunu saklar, kopmayı ise bildirmez ve sonraki aboneye son değeri iletir",
+            "QoS 2: her mesajın tam bir kez gelmesi kopmayı otomatik olarak bildirir",
+            "Joker karakter (#): tüm konuları dinleyerek kopmayı tespit eder",
+            "Last Will (LWT): beklenmedik kopmada broker önceden tanımlı mesajı yayınlar"
+          ],
+          "answer": 3,
+          "why": "İstemci beklenmedik biçimde koptuğunda broker LWT mesajını yayınlar; cihazın çevrimdışı olduğu böyle anlaşılır."
+        }
+      ]
+    },
+    {
+      "id": "websocket-olcekleme-ve-sticky-session",
+      "term": "WebSocket ölçekleme ve sticky session",
+      "aka": [
+        "Sticky session",
+        "Session affinity"
+      ],
+      "level": "ileri",
+      "card": "WebSocket bağlantısı sunucuya kalıcı bağlıdır. Birden çok sunucuda bağlantıyı tutarlı yönlendirmek (sticky session) ve olayları sunucular arasında yaymak gerekir.",
+      "analogy": "Restoranda garsonun masayı hep aynı kişiye bırakması gibi: sipariş her zaman aynı garsona gider. Garson değişirse ya da yeni garsonlar eklenirse, masanın bilgisinin herkese ulaşması gerekir.",
+      "explain": "Tek sunucuda WebSocket kurmak kolaydır. Birden çok sunucuya geçildiğinde load balancer istekleri farklı sunuculara dağıtır. WebSocket el sıkışması (upgrade) tamamlandıktan sonra bağlantı tek bir sunucudadır; ama long polling gibi her biri ayrı HTTP isteği olan yapılarda istekler farklı sunuculara giderse oturum bilinmez hâle gelir.\n\nSticky session, bir istemciyi cookie ya da IP hash ile hep aynı sunucuya yönlendirir. Ancak bu tek başına yetmez: bir sunucu düştüğünde bağlantılar kopar ve istemciler yeniden bağlanır. Ayrıca bir sunucudaki kullanıcıya giden olayın diğer sunuculardaki kullanıcılara ulaşması için sunucular arası bir yayın mekanizması gerekir.\n\nÖlçek sınırları da vardır. Her açık bağlantı sunucuda bellek ve dosya tanımlayıcısı (file descriptor) tüketir; işletim sistemi limitleri bu yüzden ayarlanır.",
+      "technical": [
+        "WebSocket, ilk HTTP isteğinde `Upgrade: websocket` başlığıyla başlar; sonrası kalıcı bir TCP bağlantısıdır ve yük dengeleyici bunu her mesajda yeniden yönlendirmez.",
+        "Load balancer'ın WebSocket'i desteklemesi gerekir: upgrade başlıklarının iletilmesi ve uzun boşta kalma (idle) zaman aşımı ayarlanmalıdır.",
+        "Sticky session cookie tabanlı ya da kaynak IP hash ile yapılır. NAT arkasında çok kullanıcı aynı IP'den göründüğü için IP hash dengesizlik yaratabilir.",
+        "Socket.IO'da yalnızca WebSocket transport kullanılırsa sticky session şart değildir; long polling açıksa gereklidir.",
+        "Sunucu sürüm güncellemesi ya da yeniden başlatma ile kapanırken bağlı istemciler kopar; graceful shutdown ile yeni bağlantı kabulü durdurulur, mevcut bağlantılar düzgünce kapatılır.",
+        "Sunucu başına eşzamanlı bağlantı sayısı dosya tanımlayıcı limiti (ulimit) ve bellekle sınırlanır.",
+        "Oda ya da kullanıcıya giden olayın doğru sunucuya ulaşması için Redis adapter ya da benzeri bir pub/sub kullanılır.",
+        "Yalnızca round robin, bağlantı sayısı dengesiz olduğunda yetersiz kalabilir; sunucu yükü ya da bağlantı sayısı gibi metrikler dikkate alınabilir.",
+        "Deploy sırasında tüm istemcilerin aynı anda yeniden bağlanması (reconnect storm) yaşanabilir; üstel geri çekilme ve jitter bunu azaltır."
+      ],
+      "example": {
+        "lang": "nginx",
+        "code": "upstream socket_sunucular {\n    ip_hash;               # basit sticky: aynı IP aynı sunucuya gider\n    server 10.0.0.1:3000;\n    server 10.0.0.2:3000;\n}\n\nserver {\n    listen 80;\n\n    location /socket.io/ {\n        proxy_pass http://socket_sunucular;\n        proxy_http_version 1.1;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection \"upgrade\";\n        proxy_set_header Host $host;\n        proxy_read_timeout 3600s;\n    }\n}",
+        "note": "Upgrade ve Connection başlıkları WebSocket el sıkışması için iletilir; ip_hash istemciyi aynı sunucuya yönlendirir ve uzun okuma zaman aşımı bağlantının kesilmesini önler."
+      },
+      "interview": "Tek sunucuda WebSocket basittir; birden çok sunucuya geçtiğimde iki sorunla uğraşırım. Birincisi bağlantıyı tutarlı tutmaktır: upgrade'ten sonra bağlantı tek sunucuya bağlıdır, load balancer'ı buna göre ayarlar ve gerekiyorsa sticky session kullanırım. İkincisi, bir sunucudaki kullanıcıya giden olayın diğer sunuculardaki kullanıcılara da ulaşmasıdır; bunu Redis adapter ile sağlarım. Deploy sırasında bağlantıların aynı anda kopmaması için graceful shutdown ve jitter'lı yeniden bağlanma uygularım. Eksisi, sticky session'ın yük dengesini bozabilmesi ve sunucu kaybında bağlantıların yeniden kurulmasının gerekmesidir.",
+      "questions": [
+        {
+          "q": "Sticky session olmadan Socket.IO long polling neden bozulur?",
+          "a": "Long polling birden çok ayrı HTTP isteğinden oluşur. El sıkışması bir sunucuda, sonraki istekler başka bir sunucuya giderse o sunucu oturumu tanımaz ve istekler reddedilir. Sticky session aynı istemciyi aynı sunucuya yönlendirerek bu sorunu çözer."
+        },
+        {
+          "q": "IP hash neden her zaman iyi bir sticky yöntemi değildir?",
+          "a": "Ofis ya da mobil operatör NAT'ında binlerce kullanıcı aynı genel IP'den çıkabilir; hepsi tek sunucuya yönlenir ve dengesizlik oluşur. Cookie tabanlı sticky session bu durumda daha dengelidir, ama cookie desteklemeyen istemcilerde işe yaramaz."
+        }
+      ],
+      "related": [
+        "websocket",
+        "socket-io",
+        "pub-sub-ve-broker-redis",
+        "graceful-shutdown"
+      ],
+      "quiz": [
+        {
+          "q": "Sticky session’ın temel amacı nedir?",
+          "options": [
+            "İstemcinin isteklerini bağlantı durumu korunsun diye hep aynı sunucuya yönlendirmek",
+            "Her istemciyi en az yüklü sunucuya yönlendirerek yükü eşitlemek ve sunucu sayısını otomatik ayarlamak",
+            "Sunucular arasında olayları otomatik olarak kopyalamak",
+            "Şifreli bağlantıyı sunucu yerine yük dengeleyicide sonlandırmak"
+          ],
+          "answer": 0,
+          "why": "Bağlantı durumu tek bir sunucuda tutulduğunda (ör. long polling) istekler aynı sunucuya gitmelidir."
+        },
+        {
+          "q": "Sticky session cookie yerine kaynak IP hash ile yapılırsa hangi sorun çıkabilir?",
+          "options": [
+            "IP hash, WebSocket upgrade başlığını bozar ve bağlantı hiç açılmaz",
+            "NAT arkasındaki çok sayıda kullanıcı aynı IP’den göründüğü için yük dengesiz dağılır",
+            "Sunucular IP adresini değiştirdiğinde tüm bağlantılar otomatik olarak kopar ve yeniden kurulmaz",
+            "IP hash şifrelenmiş trafiği çözer ve ek bir güvenlik açığı oluşturur"
+          ],
+          "answer": 1,
+          "why": "NAT arkasında çok kullanıcı tek IP’den göründüğünde hepsi aynı sunucuya düşebilir; cookie tabanlı yöntem bu dengesizliği azaltır."
+        },
+        {
+          "q": "Bağlı kullanıcılar kopmadan bir WebSocket sunucusunu güncellemek istiyorsun. Hangi yaklaşım uygundur?",
+          "options": [
+            "Sunucuyu anında kapatıp bütün istemcileri aynı anda yeniden bağlamak",
+            "Sunucu çalışırken yalnızca kod değişikliğini diske yazmak",
+            "Graceful shutdown: yeni bağlantı almayı kesip istemcilere yeniden bağlanma süresi tanımak",
+            "Bağlı istemcileri tek tek HTTP 301 ile başka bir sunucuya yönlendirmek ve her birinin oturumunu elle taşımak"
+          ],
+          "answer": 2,
+          "why": "Kontrollü kapanma, kopmaları ve ani bir yeniden bağlanma dalgasını azaltır."
+        }
+      ]
+    },
+    {
+      "id": "gercek-zamanli-mimari-secimi",
+      "term": "Gerçek zamanlı mimari seçimi",
+      "aka": [],
+      "level": "ileri",
+      "card": "Polling, SSE, WebSocket, WebRTC ve push arasında ihtiyaca göre seçim yapmak. Yön, gecikme, ölçek, tarayıcı desteği ve işletme maliyeti birlikte değerlendirilir.",
+      "analogy": "Mahallede haber taşımaya benzer: her gün gazete okumak (polling), kapıya gelen haberciyi beklemek (SSE), iki kişinin telsizle konuşması (WebSocket), iki kişinin doğrudan görüşmesi (WebRTC). Hangisinin seçileceği, kimin kiminle ne sıklıkla konuştuğuna bağlıdır.",
+      "explain": "Doğru araç, önce veri akışının yönüne ve sıklığına bakılarak seçilir. Veri yalnızca sunucudan istemciye akıyorsa SSE yeterlidir. Hem istemciden hem sunucudan sık mesaj gidiyorsa WebSocket gerekir. İki kullanıcı arasında medya ya da doğrudan veri akıyorsa WebRTC düşünülür.\n\nBunun yanında ek sorular vardır. Uygulama kapalıyken de haber ulaşmalı mı? Cevap evetse push bildirimi gerekir. Cihazlar bir IoT ağındaysa MQTT daha uygundur. Veri seyrek değişiyorsa ve birkaç saniyelik gecikme kabul ediliyorsa polling hâlâ en basit ve sağlam yoldur.\n\nEn önemli ilke, en basit yeterli çözümü seçmektir. Her seçimin operasyonel maliyeti vardır: bağlantı yönetimi, yeniden bağlanma, ölçekleme ve izleme. Gereksiz yere WebRTC ya da CRDT eklemek, kazandırdığından fazla karmaşıklık getirir.",
+      "technical": [
+        "Yön: tek yönlü sunucudan istemciye akış için SSE, çift yönlü ve sık mesaj için WebSocket, cihazlar arası medya için WebRTC uygundur.",
+        "Gecikme: polling'de gecikme poll aralığına bağlıdır; WebSocket ve SSE'de olay anlık iletilir; WebRTC en düşük gecikmeyi verir.",
+        "Ölçek: WebSocket ve SSE her istemci için açık bağlantı tutar, bağlantı sayısı ve bellek planlanmalıdır. Polling ise sürekli kısa istekler üretir ve yükü sorgu sayısıyla büyütür.",
+        "Tarayıcı ve ağ: SSE düz HTTP üzerinden çalıştığı için proxy ve HTTP/2 ile uyumludur; WebSocket bazı kurumsal proxy'lerde sorun çıkarabilir.",
+        "Yeniden bağlanma: SSE'de EventSource otomatik yeniden bağlanır ve `Last-Event-ID` ile kaçan olayları isteyebilir; WebSocket'te bu mantık uygulama tarafında yazılır.",
+        "Uygulama kapalıyken haber için push ya da platform bildirimi gerekir; açık bağlantılı kanallar bunu sağlayamaz.",
+        "Karmaşıklık: polling en az kurulum gerektirir, WebRTC ise STUN/TURN ve sinyalleşme ile en fazlasını. Seçim bu maliyeti hesaba katmalıdır.",
+        "Veri birleştirme: yoğun eşzamanlı düzenleme için OT ya da CRDT gerekir; basit durum yayını için bu katmana ihtiyaç yoktur.",
+        "Mimari kararlar kullanıcı ve veri hacmi büyüdükçe değişebilir (ör. SSE'den WebSocket'e geçiş); seçimin gerekçesi yazılı tutulmalıdır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Tek yönlü yayın için SSE: sunucu tarafı (Node.js, http modülü)\nimport { createServer } from 'node:http';\n\ncreateServer((req, res) => {\n  if (req.url !== '/olaylar') {\n    res.writeHead(404).end();\n    return;\n  }\n  res.writeHead(200, {\n    'Content-Type': 'text/event-stream',\n    'Cache-Control': 'no-cache',\n    Connection: 'keep-alive',\n  });\n  const timer = setInterval(() => {\n    res.write(`data: ${JSON.stringify({ zaman: Date.now() })}\\n\\n`);\n  }, 2000);\n  req.on('close', () => clearInterval(timer));\n}).listen(3000);",
+        "note": "Tarayıcıda `new EventSource('/olaylar')` yeterlidir; bağlantı kopunca EventSource kendi yeniden bağlanır."
+      },
+      "interview": "Gerçek zamanlı mimari seçiminde önce veri yönüne ve sıklığına bakarım: tek yönlü bildirim için SSE, çift yönlü ve sık mesaj için WebSocket, cihazlar arası medya için WebRTC yeterlidir. Uygulama kapalıyken de ulaşılması gerekiyorsa push'u, IoT ortamıysam MQTT'yi eklerim. Ölçek tarafında açık bağlantı sayısını ve sunucular arası yayını hesaba katarım. En önemli ilkem en basit yeterli çözümü seçmektir; gerçekten gerekmiyorsa WebRTC ya da CRDT karmaşıklık getirir. Eksisi, her seçimin operasyonel maliyetinin olmasıdır: bağlantı yönetimi, yeniden bağlanma ve izleme. Bu yüzden kararı ilk aşamada yazılı olarak gerekçelendiririm.",
+      "questions": [
+        {
+          "q": "Polling ne zaman hâlâ doğru seçimdir?",
+          "a": "Veri seyrek değişiyorsa ya da birkaç saniyelik gecikme kabul ediliyorsa polling en basit ve sağlam yöntemdir. Kısıtlı ağlarda ve eski altyapıda da çalışır. Sık ve anlık veri gerektiğinde ise gereksiz istek yükü nedeniyle SSE ya da WebSocket tercih edilir."
+        },
+        {
+          "q": "SSE ile WebSocket arasındaki temel karar nedir?",
+          "a": "Veri yalnızca sunucudan istemciye akıyorsa SSE daha basittir; HTTP üzerinde çalışır ve yeniden bağlanma desteği tarayıcıda yerleşiktir. İstemciden de sık mesaj gönderilecekse WebSocket gerekir. Yani veri yönü ilk karar kriteridir."
+        }
+      ],
+      "related": [
+        "server-sent-events",
+        "websocket",
+        "polling-ve-long-polling",
+        "push-bildirimleri"
+      ],
+      "quiz": [
+        {
+          "q": "Sunucudan istemciye sürekli akış gerekiyor, istemci sunucuya nadiren mesaj gönderiyor ve kurulum basit olsun. Hangi teknoloji önerilir?",
+          "options": [
+            "WebRTC, sunucu olmadan medya ve veri kanalı kurar",
+            "STOMP, CONNECT ve SEND komutlarını tarayıcıda yerel olarak işler",
+            "Ham TCP soketi, tarayıcıdan doğrudan açılarak akış sağlar",
+            "SSE, düz HTTP üzerinden tek yönlü akış sağlar"
+          ],
+          "answer": 3,
+          "why": "Tek yön ve düz HTTP yeterliyse SSE daha az altyapı ve karmaşıklık gerektirir."
+        },
+        {
+          "q": "Gecikme ve yön açısından polling ile WebSocket arasındaki temel fark nedir?",
+          "options": [
+            "Polling’de gecikme poll aralığına bağlıdır; WebSocket’te olay anlık iletilir",
+            "Polling anlıktır; WebSocket’te gecikme her zaman otuz saniyedir",
+            "İkisi de aynı gecikmeye sahiptir; fark yalnızca kullanılan dilde ve kütüphanede görülür",
+            "WebSocket yalnızca tek yönlüdür; polling ise hiç gecikme yaratmaz"
+          ],
+          "answer": 0,
+          "why": "Polling’de olay bir sonraki sorguya kadar bekler; push tabanlı yöntemler olayı geldiği anda iletir."
+        },
+        {
+          "q": "Bir uygulamada sık çift yönlü mesajlaşma var ve tarayıcılar arasında sesli görüşme de isteniyor. Doğru mimari seçim nedir?",
+          "options": [
+            "İkisi de SSE ile yapılır, çünkü SSE iki yönlü çalışır ve ses taşır",
+            "Mesajlaşma için WebSocket, sesli görüşme için WebRTC ayrı ayrı kullanılır",
+            "Tümü polling ile yapılır ve gecikmenin önemsiz olduğu varsayılır",
+            "Tüm trafik tek bir HTTP yanıtında toplanır ve sunucu akışı kapatılır"
+          ],
+          "answer": 1,
+          "why": "Mesajlaşma sunucu üzerinden çift yönlü akar; cihazlar arası medya için WebRTC gecikmeyi ve sunucu yükünü azaltır."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1828 @@
+{
+  "category": "mimari-olcekleme",
+  "title": "Mimari ve ölçekleme",
+  "terms": [
+    {
+      "id": "monolit",
+      "term": "Monolit",
+      "aka": [
+        "Monolithic architecture"
+      ],
+      "level": "temel",
+      "card": "Monolit, uygulamanın tüm özelliklerinin tek bir kod tabanında, tek bir birim olarak derlenip dağıtıldığı mimaridir. Başlangıç için sade ve hızlıdır; büyüdükçe değişiklik ve ölçekleme zorlaşabilir.",
+      "analogy": "Her şeyin tek bir binada olduğu bir alışveriş merkezi düşünün. Mutfak, kasa ve depo aynı çatı altındadır; yönetmek kolaydır, ama bir bölümü yenilemek bütün binayı etkileyebilir.",
+      "explain": "Bir uygulamayı ilk yazdığınızda en kolay yol her şeyi tek projede tutmaktır: kullanıcı yönetimi, sipariş, ödeme ve bildirim aynı kod tabanında, aynı veritabanını kullanarak çalışır. Bu geliştirmeyi, test etmeyi ve dağıtmayı basitleştirir. Tek bir uygulamayı tek bir sunucuya kurarsınız ve bir sorun olduğunda nerede arayacağınız bellidir.\n\nUygulama büyüdükçe sorunlar belirir. Küçük bir değişiklik bile tüm uygulamanın yeniden derlenip dağıtılmasını gerektirir. Bir ekibin hatası diğer ekiplerin çalışmasını bozabilir. Yalnızca yoğun kullanılan bir özelliği ölçeklemek için de tüm uygulamayı kopyalamak zorunda kalırsınız.\n\nBu yüzden monolit kötü bir mimari değildir. Doğru yerde kullanıldığında çoğu zaman en iyi seçimdir. Önemli olan, sınırları net, modülleri ayrık bir monolit (modüler monolit) tasarlamaktır. Böylece gerektiğinde parçaları ayırmak mümkün olur.",
+      "technical": [
+        "Tek bir deploy birimidir: kod, tek bir süreç ya da tek bir artifact olarak dağıtılır.",
+        "Genellikle tek bir veritabanı kullanılır; tablolar arasında JOIN ve ACID transaction'ları doğrudan yapılabilir.",
+        "Bileşenler arası iletişim bellek içi fonksiyon çağrısıyla olur; ağ gecikmesi ve ağ hatası yoktur.",
+        "Ölçekleme genellikle yataydır: uygulamanın kopyaları bir yük dengeleyicinin arkasında çalışır. Ama tüm uygulama birlikte kopyalanır.",
+        "Modüler monolitte modüller arası bağımlılıklar kurallarla sınırlandırılır; örneğin bir modül başka modülün tablolarına doğrudan yazmaz.",
+        "Sık hata: her şeyin birbirine sıkı bağlanması, yani 'büyük çamur topu' (big ball of mud). Zamanla her değişiklik riskli hâle gelir.",
+        "Başlangıç maliyeti düşüktür: tek repo, tek pipeline ve tek ortam ile küçük ekipler hızlı ilerler.",
+        "Bir kritik hata (ör. bellek sızıntısı) tüm uygulamayı aynı anda düşürebilir."
+      ],
+      "example": null,
+      "interview": "Monolit, bir uygulamanın tüm bileşenlerinin tek bir kod tabanında ve tek bir birim olarak dağıtıldığı mimariyi anlatır. Nasıl çalıştığını anlatırken, bileşenler arası çağrıların bellek içinde fonksiyon çağrısı olduğunu ve genellikle tek bir veritabanı kullanıldığını söylerdim. Bunun en büyük avantajı geliştirme, test ve dağıtımın basit olması ve tutarlı transaction'lara izin vermesidir. Dezavantajı ise uygulama büyüdükçe değişikliklerin ve ölçeklemenin zorlaşmasıdır. Bu yüzden önce modüler bir monolitle başlar, ihtiyaç doğduğunda parçaları ayırmayı tercih ederdim.",
+      "questions": [
+        {
+          "q": "Monolit ile mikroservis arasındaki temel fark nedir?",
+          "a": "Monolitte tüm uygulama tek bir birim olarak derlenir ve dağıtılır; bileşenler bellek içinde konuşur. Mikroservislerde her servis bağımsız dağıtılır ve servisler ağ üzerinden haberleşir. Mikroservis ekip bağımsızlığı ve ayrı ölçekleme sağlar, ama dağıtık sistem karmaşıklığını da getirir."
+        },
+        {
+          "q": "Monolit ne zaman tercih edilir?",
+          "a": "Ekip küçükken, ürün henüz netleşmemişken ya da gereksinimler hızlı değişirken monolit genellikle en hızlı ve en az riskli yoldur. Tek bir deploy, tek bir veritabanı ve kolay hata ayıklama erken aşamada ciddi bir avantajdır. Büyüme ve ekip sayısı arttığında sınırlar yeniden değerlendirilir."
+        },
+        {
+          "q": "Modüler monolit nedir?",
+          "a": "Tek bir deploy birimi olmayı sürdüren, ama içindeki modülleri net sınırlarla ayrılmış uygulamadır. Modüller birbirinin iç tablolarına doğrudan dokunmaz, yalnızca tanımlı arayüzler üzerinden konuşur. Böylece ileride bir modülü mikroservise dönüştürmek daha kolay olur."
+        }
+      ],
+      "related": [
+        "mikroservis",
+        "katmanli-mimari",
+        "yatay-ve-dikey-olcekleme",
+        "stateless-servis"
+      ],
+      "quiz": [
+        {
+          "q": "Monolit mimaride bir uygulama nasıl dağıtılır?",
+          "options": [
+            "Her özellik ayrı bir servis olarak, kendi veritabanıyla dağıtılır.",
+            "Bileşenler ağ üzerinden HTTP ile haberleşen bağımsız süreçler olarak çalışır.",
+            "Tüm özellikler tek bir kod tabanında, tek bir birim olarak derlenip dağıtılır.",
+            "Yalnızca yoğun kullanılan modüller ayrı sunucuya alınarak dağıtılır."
+          ],
+          "answer": 2,
+          "why": "Monolitin tanımı tek kod tabanı ve tek deploy birimidir. Diğer seçenekler mikroservis ya da dağıtık yapıları anlatır."
+        },
+        {
+          "q": "Bir monolitte modüller arası çağrı nasıl gerçekleşir?",
+          "options": [
+            "Ağ üzerinden HTTP istekleriyle, her çağrıda ağ gecikmesi hesaba katılarak.",
+            "Bellek içi fonksiyon çağrısıyla; ağ gecikmesi ve ağ hatası yoktur.",
+            "Mesaj kuyruğu üzerinden, asenkron olarak işlenerek.",
+            "Her modül kendi veritabanına yazıp olayları yayınlayarak."
+          ],
+          "answer": 1,
+          "why": "Tek süreçte çalışan bileşenler birbirini doğrudan fonksiyon çağrısıyla kullanır, bu yüzden ağ katmanı yoktur. Ağ tabanlı seçenekler mikroservis yapısına aittir."
+        },
+        {
+          "q": "Yeni kurulan küçük bir ekip ilk ürününü hızla çıkarmak istiyor ve ürünün kapsamı henüz net değil. Hangisi mantıklı bir başlangıçtır?",
+          "options": [
+            "Baştan her servisi ayrı bir mikroservis olarak tasarlamak.",
+            "Ölçekleme sorunu çıkmadan trafiği ayrı bir veri deposuna dağıtmak.",
+            "Ölçekleme sorunu çıkmadan trafiği ayrı bir veri deposuna dağıtmak; okuma ve yazma yükünü ayrı kaynaklara bölmek.",
+            "Tek repo ve tek deploy birimiyle, modüller arasında net sınırlar tutan bir monolit kurmak."
+          ],
+          "answer": 3,
+          "why": "Başlangıçta monolit düşük maliyetli ve hızlıdır; sınırları net tutarsanız ihtiyaç doğduğunda parçalamak mümkün olur. Erken mikroservis kurmak karmaşıklık ekler."
+        }
+      ]
+    },
+    {
+      "id": "mikroservis",
+      "term": "Mikroservis",
+      "aka": [
+        "Microservices",
+        "Microservice architecture"
+      ],
+      "level": "orta",
+      "card": "Mikroservis, uygulamayı her biri tek bir iş yeteneğine odaklanan, bağımsız dağıtılabilen küçük servislere bölme yaklaşımıdır. Servisler ağ üzerinden, genellikle HTTP ya da mesajlaşma ile haberleşir.",
+      "analogy": "Bir alışveriş merkezi yerine şehirdeki bağımsız dükkânları düşünün: ekmekçi, kasap, manav. Her biri kendi işine bakar, ihtiyaç olduğunda birbirine haber verir. Bir dükkân kapansa diğerleri açık kalır.",
+      "explain": "Mikroservis yaklaşımında uygulama, iş alanına göre ayrılmış birkaç bağımsız servise bölünür. Örneğin kullanıcı, sipariş, ödeme ve bildirim ayrı servisler olabilir. Her servisin kendi kodu, kendi deploy süreci ve mümkünse kendi veritabanı vardır.\n\nBunun kazancı şudur: ekipler birbirini beklemeden çalışabilir ve bir servisin yoğunluğunu diğerlerinden bağımsız olarak ölçekleyebilirsiniz. Ödeme servisinde bir değişiklik yapmak için tüm uygulamayı yeniden yayınlamanız gerekmez.\n\nBedeli ise karmaşıklıktır. Servisler arası çağrılar ağ üzerinden olduğu için gecikme ve hata riski artar. Bir işlem birden fazla servise yayıldığında tutarlılığı sağlamak zorlaşır. Loglama, izleme ve servis keşfi gibi altyapı ihtiyaçları da büyür. Bu yüzden küçük bir ekip ve basit bir uygulama için çoğu zaman gereksiz bir yüktür.",
+      "technical": [
+        "Servisler teknik katmana değil, iş yeteneğine (bounded context) göre ayrılır: sipariş, ödeme gibi.",
+        "Her servis bağımsız deploy edilir ve ideal olarak kendi veritabanına sahiptir (database per service).",
+        "İletişim senkron (HTTP/REST, gRPC) ya da asenkron (mesaj kuyruğu, event) olabilir.",
+        "Ağ çağrıları başarısız olabilir; timeout, retry ve circuit breaker gibi desenler gerekir.",
+        "Birden fazla servise yayılan işlemlerde tek bir ACID transaction kullanılamaz; Saga gibi desenlerle tutarlılık sağlanır.",
+        "Servis keşfi (service discovery), API sözleşmeleri ve merkezi loglama/izleme (gözlemlenebilirlik) zorunlu hâle gelir.",
+        "Sık hata: her şeyi ayrı servis yapmak (aşırı parçalanma) ya da servisleri birbirine sıkı bağlı tutmak. Bu durumda monolitin sorunlarını ağ gecikmesiyle birlikte yaşarsınız.",
+        "Conway yasası: sistemin yapısı çoğu zaman ekiplerin iletişim yapısını yansıtır; servis sınırları ekip sınırlarıyla birlikte düşünülmelidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Sipariş servisi, ödeme servisini HTTP ile çağırır\nasync function siparisOde(siparisId, tutar) {\n  const yanit = await fetch('http://odeme-servisi:3001/odemeler', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ siparisId, tutar }),\n  });\n  if (!yanit.ok) {\n    throw new Error(`Ödeme başarısız: ${yanit.status}`);\n  }\n  return yanit.json();\n}",
+        "note": "Servisler arası çağrı bir HTTP isteğidir; hata durumu (ağ ya da HTTP hatası) ayrıca ele alınmalıdır."
+      },
+      "interview": "Mikroservis, uygulamayı iş yeteneklerine göre ayrılmış, bağımsız dağıtılabilen küçük servislere bölme yaklaşımıdır. Servisler birbirleriyle HTTP ya da mesaj kuyruğu üzerinden konuşur ve genellikle kendi veritabanlarına sahiptir. Avantajı, ekiplerin bağımsız çalışabilmesi ve her servisin ihtiyacına göre ölçeklenebilmesidir. Eksisi ise ağ hatalarını, dağıtık tutarlılığı ve izlemeyi yönetmenin ek karmaşıklık getirmesidir. Bu yüzden ben önce monolitle başlar, sınırlar netleşip ekip büyüdüğünde servis ayırmayı tercih ederdim.",
+      "questions": [
+        {
+          "q": "Mikroservis mimarisi neden her zaman doğru seçim değildir?",
+          "a": "Mikroservisler ağ çağrıları, dağıtık veri tutarlılığı, izleme ve altyapı yönetimi gibi ek karmaşıklık getirir. Küçük bir ekip ve basit bir uygulama için bu maliyet faydasından büyük olabilir. Ekip ve ölçek büyüdükçe bu yatırım anlamlı hâle gelir."
+        },
+        {
+          "q": "Bir işlem birden fazla servise yayılırsa tutarlılık nasıl sağlanır?",
+          "a": "Tek bir veritabanı transaction'ı kullanılamaz. Bunun yerine Saga gibi desenlerle her servis kendi adımını yapar; bir adım başarısız olursa önceki adımlar telafi edici işlemlerle geri alınır. Bu yaklaşım nihai tutarlılık (eventual consistency) anlayışını gerektirir."
+        },
+        {
+          "q": "Servisler arası iletişimde hangi koruma mekanizmaları kullanılır?",
+          "a": "Timeout, sınırlı sayıda retry (artan bekleme süreleriyle) ve circuit breaker en yaygın korumalardır. Bu sayede bir servisin yavaşlığı tüm sistemi aşağı çekmez. Ayrıca idempotent işlemler, tekrar eden isteklerin güvenle yeniden denenmesini sağlar."
+        }
+      ],
+      "related": [
+        "monolit",
+        "event-driven-mimari",
+        "mesaj-kuyrugu",
+        "tekil-hata-noktasi"
+      ],
+      "quiz": [
+        {
+          "q": "Mikroservis yaklaşımında servisler hangi ölçüte göre ayrılır?",
+          "options": [
+            "Teknik katmanlara göre: biri veritabanı, biri API katmanı olarak.",
+            "İş yeteneğine göre: sipariş, ödeme gibi bağımsız bir alanı kapsayarak.",
+            "Kullanılan programlama diline göre, her dil için ayrı bir servis olarak.",
+            "Her endpoint'e ayrı bir servis atanarak, ekip yapısına bakılmadan."
+          ],
+          "answer": 1,
+          "why": "Servis sınırları iş yeteneğine (bounded context) göre çizilir; teknik katmanlara göre bölmek servisler arası sıkı bağımlılık yaratır."
+        },
+        {
+          "q": "Bir işlem birden fazla mikroservise yayıldığında tutarlılık nasıl sağlanır?",
+          "options": [
+            "Tüm servisler tek bir ACID transaction ile birlikte commit edilir.",
+            "Veritabanları ortak bir tablo üzerinden otomatik olarak senkronize olur; her servis aynı tabloyu okuyup yazarak tutarlı kalır.",
+            "Tek bir ACID transaction kullanılamaz; Saga gibi desenlerle adım adım tutarlılık sağlanır.",
+            "Servisler sırayla çalışır ve hata olursa tüm işlem baştan başlatılır."
+          ],
+          "answer": 2,
+          "why": "Her servisin kendi veritabanı olduğu için tek transaction kullanılamaz; Saga gibi desenler, her adımın telafi (compensation) akışıyla tutarlılığı korur."
+        },
+        {
+          "q": "Üç kişilik bir ekip tek bir ürünü geliştiriyor ve çoğu değişiklik birden fazla özelliği aynı anda etkiliyor. Hangisi daha uygun bir seçimdir?",
+          "options": [
+            "Modüler bir yapıyı tek deploy birimi olarak sürdürmek, mikroservise geçmemek.",
+            "Her küçük özelliği ayrı servis yapıp her değişiklikte ayrı deploy almak.",
+            "Her servise ayrı ekip ve ayrı veritabanı verip hemen bölünmek.",
+            "Servisler arasında senkron HTTP çağrılarıyla her özelliği birbirine bağlamak."
+          ],
+          "answer": 0,
+          "why": "Küçük ekip ve sıkı bağlı değişiklikler mikroservisin yönetim yükünü haklı çıkarmaz. Mikroservis, ekip ve sınır olgunluğu geldiğinde anlamlıdır."
+        }
+      ]
+    },
+    {
+      "id": "onbellekleme",
+      "term": "Önbellekleme (caching)",
+      "aka": [
+        "Caching",
+        "Cache"
+      ],
+      "level": "orta",
+      "card": "Önbellekleme, sık kullanılan veriyi daha hızlı erişilen bir yerde saklayarak yavaş kaynağa (veritabanı, dış API) gelen tekrarlı istekleri azaltma tekniğidir. Doğru yerde kullanılınca gecikmeyi ciddi ölçüde düşürür.",
+      "analogy": "Kütüphanede en çok okunan kitapları ön rafta tutmak gibidir. Her seferinde depoya gitmek yerine sık istenen kitabı elinizin altında bulursunuz. Ama ön raftaki kitap eskiyse, güncelini depodan almanız gerekir.",
+      "explain": "Bir web uygulaması her istekte veritabanına gidip aynı veriyi sorguluyorsa, veritabanı gereksiz yere yorulur ve kullanıcı beklemek zorunda kalır. Önbellek, bu tekrarlı işi azaltmak için sonucu bir kere hesaplayıp hızlı bir yerde saklar. Sonraki istekler bu kopyadan cevaplanır.\n\nAsıl zorluk, önbellekteki verinin ne zaman eski (stale) olacağını bilmektir. Bir ürünün fiyatı değiştiğinde önbellekte eski fiyat kalırsa kullanıcı yanlış bilgi görür. Bu yüzden önbellek kayıtlarına genellikle bir geçerlilik süresi (TTL) verilir ve veri değiştiğinde önbellek temizlenir ya da güncellenir.\n\nÖnbellek farklı katmanlarda bulunabilir: tarayıcıda, CDN'de, uygulama belleğinde ya da Redis gibi ayrı bir önbellek sunucusunda. Hangisinin kullanılacağı, verinin ne sıklıkla değiştiğine ve paylaşılıp paylaşılmadığına bağlıdır.",
+      "technical": [
+        "Cache hit: istenen veri önbellekte bulunur ve hızlıca döner. Cache miss: bulunamaz; kaynaktan alınıp önbelleğe yazılır.",
+        "Cache-aside (lazy loading) en yaygın desendir: uygulama önce önbelleğe bakar, yoksa veritabanından alıp önbelleğe koyar.",
+        "TTL (time to live) süre dolunca kaydı geçersiz kılar; eski veri riskini sınırlar.",
+        "Önbellek geçersiz kılma (cache invalidation) zor problemlerden biridir: veri değiştiğinde ilgili kayıtlar silinmeli ya da güncellenmelidir.",
+        "Katmanlar: tarayıcı önbelleği (Cache-Control header'ları), CDN, uygulama içi bellek, dağıtık önbellek (ör. Redis).",
+        "Sık hata: sık değişen veriyi önbelleğe almak ya da kullanıcıya özel veriyi paylaşılan önbellekte tutmak (veri sızıntısı riski).",
+        "Cache stampede: bir anahtarın süresi dolduğunda çok sayıda istek aynı anda veritabanına giderse yük ani artar; kilit (lock) ya da erken yenileme ile azaltılır.",
+        "Önbellek kalıcı veri deposu değildir; kaybolabilir. Uygulama önbellek olmadan da doğru çalışabilmelidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const onbellek = new Map();\nconst SURE_MS = 60 * 1000; // 1 dakika\n\nasync function kullaniciGetir(id, veritabaniSorgusu) {\n  const kayit = onbellek.get(id);\n  if (kayit && Date.now() < kayit.bitis) {\n    return kayit.veri; // önbellekten hızlı dönüş\n  }\n  const veri = await veritabaniSorgusu(id); // yavaş kaynak\n  onbellek.set(id, { veri, bitis: Date.now() + SURE_MS });\n  return veri;\n}",
+        "note": "Cache-aside deseni: önce önbelleğe bakılır, yoksa kaynaktan alınıp TTL ile saklanır."
+      },
+      "interview": "Önbellekleme, sık okunan ve nadiren değişen veriyi yavaş kaynaktan bir kere alıp hızlı bir yerde saklama tekniğidir. Nasıl çalıştığını anlatırken önce önbelleğe bakıldığını, yoksa veritabanından alınıp yazıldığını ve bir TTL ile geçerlilik süresinin tanımlandığını söylerdim. Önemi, veritabanı yükünü ve yanıt süresini ciddi ölçüde düşürmesidir. Eksisi ise eski veri riskidir; önbellek ile kaynak arasındaki tutarlılığı yönetmek zorunda kalırsınız. Bu yüzden önbelleğe neyi, ne kadar süreyle koyacağımı verinin değişim sıklığına göre belirlerdim.",
+      "questions": [
+        {
+          "q": "Cache-aside deseni nasıl çalışır?",
+          "a": "Uygulama önce önbelleğe bakar. Veri varsa (cache hit) doğrudan döner; yoksa (cache miss) veritabanından okur, önbelleğe yazar ve sonucu döndürür. Bu yaklaşımla yalnızca gerçekten istenen veriler önbelleğe girer."
+        },
+        {
+          "q": "Önbellekteki veri eski kalırsa ne yapılır?",
+          "a": "Her kayda bir TTL verilerek eski verinin en fazla bu süre kadar kalması sağlanır. Kritik verilerde ise veri değiştiğinde ilgili önbellek anahtarı silinir ya da güncellenir. Hangi yaklaşımın seçileceği, tutarlılık gereksinimine bağlıdır."
+        },
+        {
+          "q": "Önbellek kullanmanın riskleri nelerdir?",
+          "a": "Eski veri göstermek, önbellek sunucusu düştüğünde ani yük artışı ve kullanıcıya özel verinin yanlış paylaşılması başlıca risklerdir. Önbellek kalıcı bir kaynak olmadığı için uygulamanın önbellek olmadan da doğru çalışabilmesi önemlidir."
+        }
+      ],
+      "related": [
+        "cdn",
+        "tarayici-onbellegi-ve-cache-control",
+        "anahtar-deger-deposu",
+        "veritabani-olcekleme"
+      ],
+      "quiz": [
+        {
+          "q": "Önbellekleme (caching) ne işe yarar?",
+          "options": [
+            "Verinin kalıcı olarak yedeklenip tek bir yerde arşivlenmesini sağlar.",
+            "Verinin şifrelenerek ağ üzerinden daha güvenli taşınmasını sağlar.",
+            "Veritabanındaki tabloların JOIN ile birbirine bağlanmasını hızlandırır; sorgu planını ve indeks kullanımını otomatik iyileştirir.",
+            "Sık kullanılan veriyi hızlı erişilen bir yerde tutup yavaş kaynağa giden tekrarlı istekleri azaltır."
+          ],
+          "answer": 3,
+          "why": "Önbellek, yavaş kaynağa gelen tekrarlı okumaları azaltarak gecikmeyi düşürür. Kalıcı depolama değildir; kaybolabilir."
+        },
+        {
+          "q": "Cache-aside (lazy loading) deseninde bir okuma isteği nasıl işlenir?",
+          "options": [
+            "Önce önbelleğe bakılır; yoksa veritabanından alınıp önbelleğe yazılır.",
+            "Önce veritabanına yazılır, ardından önbellek her zaman silinir.",
+            "Veri doğrudan önbelleğe yazılır ve veritabanına hiç uğramaz.",
+            "İstek hem önbelleğe hem veritabanına aynı anda gönderilir, hızlı olan döner."
+          ],
+          "answer": 0,
+          "why": "Cache-aside'da uygulama önbelleği ilk kontrol eder (hit), yoksa kaynağa gidip sonucu önbelleğe koyar (miss). Diğer seçenekler yazma akışlarını ya da yanlış bir okuma akışını anlatır."
+        },
+        {
+          "q": "Bir e-ticaret sitesinde ürün fiyatı sık değişiyor ve yanlış fiyat göstermek kabul edilemez. Sepet ise kullanıcıya özeldir. Hangisi doğru yaklaşımdır?",
+          "options": [
+            "Fiyatı uzun TTL ile paylaşılan önbellekte tutmak ve sepeti de aynı önbellekte, tüm kullanıcılar için ortak bir anahtarla saklamak.",
+            "Hem fiyatı hem sepeti tarayıcıda süresiz olarak saklamak.",
+            "Fiyat için kısa TTL ya da değişimde geçersiz kılma kullanmak; kullanıcıya özel sepeti paylaşılan önbellekte tutmamak.",
+            "Fiyatı yalnızca her sunucunun kendi belleğinde tutup değişince yenilemeden bırakmak."
+          ],
+          "answer": 2,
+          "why": "Sık değişen veri için kısa TTL ya da invalidation gerekir; kullanıcıya özel veriyi paylaşılan önbellekte tutmak veri sızıntısı riskidir."
+        }
+      ]
+    },
+    {
+      "id": "yuk-dengeleme",
+      "term": "Yük dengeleme (load balancing)",
+      "aka": [
+        "Load balancing",
+        "Load balancer"
+      ],
+      "level": "orta",
+      "card": "Yük dengeleme, gelen istekleri birden fazla sunucuya dağıtarak tek bir sunucunun aşırı yüklenmesini önleyen mekanizmadır. Bir sunucu çökerse trafik sağlıklı olanlara yönlendirilir.",
+      "analogy": "Tek gişe yerine birden fazla gişe açan ve sırayı en boş gişeye yönlendiren bir görevli gibidir. Hiçbir gişe aşırı kalabalık olmaz; bir gişe kapanırsa sıra diğerlerine yönlenir.",
+      "explain": "Kullanıcı sayısı arttığında tek bir sunucu bütün istekleri karşılayamaz. Çözümlerden biri aynı uygulamanın birkaç kopyasını çalıştırmaktır. Ama kullanıcılar hangi kopyaya gideceğini bilemez; bu iş yük dengeleyiciye (load balancer) bırakılır.\n\nYük dengeleyici, istemci ile sunucular arasında durur ve her gelen isteği bir kurala göre bir sunucuya iletir. En basit kural sırayla dağıtmaktır (round robin). Daha akıllı yaklaşımlarda en az bağlantısı olan sunucu seçilir.\n\nYük dengeleyici ayrıca sağlık kontrolü yapar. Yanıt vermeyen bir sunucuyu havuzdan çıkarır, böylece kullanıcılar hatalı sunucuya yönlendirilmez. Sistem, tek bir sunucunun arızasına karşı daha dayanıklı olur.",
+      "technical": [
+        "Katman 4 (TCP/UDP) ya da katman 7 (HTTP) seviyesinde çalışabilir; katman 7, istek içeriğine (path, header) bakarak yönlendirme yapabilir.",
+        "Yaygın algoritmalar: round robin, least connections (en az bağlantı), IP hash (aynı istemciyi aynı sunucuya yönlendirme), ağırlıklı dağıtım.",
+        "Sağlık kontrolü (health check): sunucular belirli aralıklarla kontrol edilir; yanıt vermeyenler havuzdan çıkarılır.",
+        "Yük dengeleyici de tek bir nokta olabilir; bu yüzden genellikle yedekli kurulur.",
+        "Oturum sorunu: kullanıcının durumu tek bir sunucuda tutuluyorsa istekler farklı sunuculara gidince oturum kaybolabilir. Çözüm stateless tasarım ya da ortak oturum deposudur.",
+        "TLS sonlandırma (TLS termination) yük dengeleyicide yapılabilir; böylece sunucuların şifreleme yükü azalır.",
+        "Nginx, HAProxy ve bulut sağlayıcılarının yönetilen yük dengeleyicileri yaygın araçlardır.",
+        "Yatay ölçeklemenin temel parçasıdır: yeni sunucu eklendiğinde yük dengeleyici onu havuza dahil eder."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const sunucular = ['sunucu-1:3000', 'sunucu-2:3000', 'sunucu-3:3000'];\nlet sira = 0;\n\nfunction sonrakiSunucu() {\n  const secilen = sunucular[sira];\n  sira = (sira + 1) % sunucular.length; // sırayla döner\n  return secilen;\n}\n\nconsole.log(sonrakiSunucu()); // sunucu-1:3000\nconsole.log(sonrakiSunucu()); // sunucu-2:3000",
+        "note": "Round robin mantığı: istekler sunucu listesinde sırayla dağıtılır ve liste sonunda başa dönülür."
+      },
+      "interview": "Yük dengeleme, gelen istekleri birden fazla sunucu arasında dağıtan bir mekanizmadır ve bunu genellikle istemci ile sunucular arasında duran bir yük dengeleyici yapar. Nasıl çalıştığını anlatırken, round robin ya da en az bağlantı gibi bir kuralla isteklerin yönlendirildiğini ve sağlık kontrolü ile çalışmayan sunucuların havuzdan çıkarıldığını söylerdim. Önemi, yükü paylaştırmak ve bir sunucu çöktüğünde sistemin ayakta kalmasını sağlamaktır. Eksisi ise yük dengeleyicinin de yedekli kurulması gerektiği ve oturum yönetiminin dikkat istemesidir. Bu yüzden uygulamayı baştan stateless tasarlar, sağlık kontrolünü de ayarlardım.",
+      "questions": [
+        {
+          "q": "Round robin ile en az bağlantı algoritması arasındaki fark nedir?",
+          "a": "Round robin istekleri sırayla, sunucunun o anki durumuna bakmadan dağıtır. En az bağlantı algoritması ise o anda en az aktif bağlantısı olan sunucuya yönlendirir. İstekler farklı sürelerde sürdüğünde, en az bağlantı genellikle daha dengeli bir yük sağlar."
+        },
+        {
+          "q": "Kullanıcının oturumu sunucular arasında nasıl korunur?",
+          "a": "Oturum verisi tek bir sunucunun belleğinde tutulursa, sonraki istek başka bir sunucuya gittiğinde oturum kaybolur. Bunun için oturum verisi ortak bir depoda (ör. Redis) tutulabilir ya da uygulama stateless tasarlanarak durum istemci tarafında (ör. JWT ile) taşınabilir."
+        },
+        {
+          "q": "Yük dengeleyici bir sunucuyu neden çalışmıyor sayar?",
+          "a": "Sağlık kontrolü (health check) belirli aralıklarla sunucuya istek gönderip yanıtına bakar. Yanıt vermeyen ya da hata dönen sunucu havuzdan çıkarılır; düzeldiğinde tekrar eklenir. Böylece kullanıcılar çalışmayan sunucuya yönlendirilmez."
+        }
+      ],
+      "related": [
+        "yatay-ve-dikey-olcekleme",
+        "stateless-servis",
+        "tekil-hata-noktasi",
+        "reverse-proxy"
+      ],
+      "quiz": [
+        {
+          "q": "Katman 4 ve katman 7 yük dengeleme arasındaki temel fark nedir?",
+          "options": [
+            "Katman 4 istek içeriğine (path, header) bakarak yönlendirir, katman 7 bakmaz.",
+            "Katman 7 istek içeriğine (path, header) bakabilir; katman 4 bağlantı ve paket düzeyinde çalışır.",
+            "Katman 4 yalnızca UDP ile, katman 7 yalnızca TCP ile çalışır.",
+            "İkisi de yalnızca round robin algoritmasını destekler; aralarında fark yoktur, yalnızca kurulum adımları farklıdır."
+          ],
+          "answer": 1,
+          "why": "Katman 7 HTTP içeriğini okuyabildiği için path ya da header'a göre yönlendirme yapabilir. Katman 4 TCP/UDP düzeyinde çalışır."
+        },
+        {
+          "q": "Bir sunucu yanıt vermemeye başladığında yük dengeleyici nasıl davranır?",
+          "options": [
+            "Sunucuyu kapatıp veritabanından silinmesini ister.",
+            "İstekleri o sunucuya yönlendirmeye devam eder; kullanıcı tekrar dener, sunucunun kendiliğinden toparlanması beklenir.",
+            "Her isteği iki kez gönderir ve ilk yanıtı bekler.",
+            "Health check ile sağlıksız sunucuyu havuzdan çıkarır, istekleri sağlıklı olanlara yönlendirir."
+          ],
+          "answer": 3,
+          "why": "Periyodik health check ile yanıt vermeyen sunucular havuzdan çıkarılır. Bu, yük dengelemenin güvenilirlik tarafının temelidir."
+        },
+        {
+          "q": "Kullanıcının oturumu sunucunun belleğinde tutuluyor ve yük dengeleyici round robin kullanıyor. Kullanıcı her istekte farklı bir sunucuya gidince oturumu kayboluyor. En doğru çözüm hangisidir?",
+          "options": [
+            "Oturumu paylaşılan bir depoda (ör. Redis) tutmak ya da servisi stateless yapmak.",
+            "Round robin yerine tüm istekleri her zaman tek bir sunucuya yönlendirmek.",
+            "Oturum süresini sonsuz yapmak, böylece sunucu değişse de kayıt silinmez.",
+            "Her sayfa yüklemesinde kullanıcıyı yeniden giriş ekranına yönlendirmek."
+          ],
+          "answer": 0,
+          "why": "Durumu paylaşılan bir depoya taşımak ya da servisi stateless yapmak, herhangi bir sunucunun isteği işleyebilmesini sağlar. Diğerleri sorunu gizler ya da kullanıcı deneyimini bozar."
+        }
+      ]
+    },
+    {
+      "id": "yatay-ve-dikey-olcekleme",
+      "term": "Yatay ve dikey ölçekleme",
+      "aka": [
+        "Horizontal scaling (scale out)",
+        "Vertical scaling (scale up)"
+      ],
+      "level": "temel",
+      "card": "Dikey ölçekleme, bir sunucunun donanımını (CPU, RAM) güçlendirmektir. Yatay ölçekleme ise aynı türden yeni sunucular ekleyip yükü aralarında paylaştırmaktır.",
+      "analogy": "Dikey ölçekleme, tek bir mutfağa daha büyük bir ocak ve daha çok tezgâh eklemektir. Yatay ölçekleme ise aynı tarifle çalışan birkaç şube açmaktır. İlkinin bir tavanı vardır; ikincisi daha esnek ama koordinasyon ister.",
+      "explain": "Uygulama yavaşladığında ilk akla gelen şey daha güçlü bir sunucu almaktır. Bu dikey ölçeklemedir: makinenin işlemcisini, belleğini ya da diskini büyütürsünüz. Kod değiştirmeden uygulanabildiği için kolaydır, ama bir noktadan sonra daha büyük bir makine bulmak zor ve pahalı hâle gelir. Ayrıca tek bir makine hâlâ tek bir hata noktasıdır.\n\nYatay ölçeklemede ise aynı uygulamanın birden fazla kopyasını çalıştırır ve önüne bir yük dengeleyici koyarsınız. Kapasiteyi ihtiyaca göre artırıp azaltabilirsiniz ve bir kopya çökse diğerleri hizmet vermeye devam eder.\n\nBunun bedeli, uygulamanın kopyalara dağıtılabilecek şekilde tasarlanmasıdır. Oturum verisi, dosya yüklemeleri ve veritabanı gibi paylaşılan kaynaklar dikkatle yönetilmelidir.",
+      "technical": [
+        "Dikey ölçekleme (scale up): daha güçlü CPU, daha fazla RAM ya da daha hızlı disk. Uygulama tarafında çoğu zaman değişiklik gerekmez.",
+        "Dikey ölçeklemenin fiziksel ve maliyet sınırı vardır; belirli bir noktadan sonra daha büyük makine bulmak zor ve pahalıdır.",
+        "Yatay ölçekleme (scale out): aynı uygulamanın kopyaları eklenir ve önlerine bir yük dengeleyici konur.",
+        "Yatay ölçekleme için uygulamanın stateless olması ya da durumun paylaşılan bir depoda tutulması gerekir.",
+        "Dikey ölçekleme tek hata noktasını (SPOF) ortadan kaldırmaz; yatay ölçekleme yedeklilik sağlar ama karmaşıklık getirir.",
+        "Yatay ölçeklemede çoğu zaman veritabanı darboğaz olur; okuma replikaları ya da sharding gerekebilir.",
+        "Otomatik ölçekleme (auto scaling): yük bir eşiği aşınca sunucu sayısı otomatik artırılır, düşünce azaltılır.",
+        "Sunucu sayısı arttıkça veritabanı bağlantı sayısı gibi paylaşılan kaynakların limiti de hesaba katılmalıdır."
+      ],
+      "example": null,
+      "interview": "Dikey ölçekleme, bir sunucunun kaynaklarını artırmak; yatay ölçekleme ise aynı uygulamadan yeni kopyalar ekleyip yükü paylaştırmaktır. Dikey ölçeklemenin avantajı kod değişikliği gerektirmemesi, ama bir tavanı ve tek hata noktasını korumasıdır. Yatay ölçekleme daha esnek ve yedekli olsa da uygulamanın stateless tasarlanmasını ve veritabanının da ölçeklenmesini gerektirir. Ben önce basit ve dikey ölçeklemenin yeterli olduğu yerde kalır, ihtiyaç arttığında yatay ölçeklemeye geçerdim. Bu geçişte oturum yönetimi ve paylaşılan dosya depolama ilk bakacağım konular olurdu.",
+      "questions": [
+        {
+          "q": "Ne zaman dikey, ne zaman yatay ölçekleme tercih edilir?",
+          "a": "Trafik düşük ve sistem basitse, dikey ölçekleme hızlı ve düşük maliyetli bir çözümdür. Hata toleransı, kesintisiz hizmet ya da yükün tek makinenin kapasitesini aşması gibi durumlarda yatay ölçekleme tercih edilir. Genellikle ikisi birlikte kullanılır."
+        },
+        {
+          "q": "Yatay ölçeklemenin ön koşulu nedir?",
+          "a": "Uygulamanın durumu (oturum, geçici veri) sunucu belleğinde tutmaması gerekir; yani stateless olmalıdır. Durum paylaşılan bir depoda ya da istemci tarafında tutulmalıdır. Aksi halde istekler farklı kopyalara gittiğinde veri kaybolur ya da tutarsızlaşır."
+        },
+        {
+          "q": "Veritabanı yatay ölçeklendiğinde neden zorlaşır?",
+          "a": "Veritabanı veriyi tutarlı biçimde saklamak zorundadır. Birden fazla kopyaya ya da parçaya bölündüğünde yazma tutarlılığı, veri dağılımı ve birleştirme (JOIN) gibi sorgular karmaşıklaşır. Bu yüzden önce okuma replikaları, gerekirse sonra sharding gibi adımlar uygulanır."
+        }
+      ],
+      "related": [
+        "yuk-dengeleme",
+        "stateless-servis",
+        "veritabani-olcekleme",
+        "monolit"
+      ],
+      "quiz": [
+        {
+          "q": "Dikey ölçekleme (scale up) nedir?",
+          "options": [
+            "Aynı uygulamanın yeni kopyalarını ekleyip önlerine yük dengeleyici koymaktır.",
+            "Uygulamayı mikroservislere bölüp her servisi ayrı makinede çalıştırmaktır.",
+            "Bir sunucunun CPU, RAM ya da disk gibi donanımını güçlendirmektir.",
+            "Veritabanını birden fazla parçaya bölüp her parçayı ayrı sunucuya koymaktır."
+          ],
+          "answer": 2,
+          "why": "Dikey ölçeklemede tek makine güçlendirilir. Yeni makine ekleyip yükü paylaştırmak yatay ölçeklemedir."
+        },
+        {
+          "q": "Yatay ölçeklemenin sorunsuz çalışması için uygulamanın hangi özelliği önemlidir?",
+          "options": [
+            "Stateless olması ya da durumun paylaşılan bir depoda tutulması.",
+            "Tüm verinin tek bir sunucunun belleğinde tutulması.",
+            "Her isteğin kalıcı olarak aynı sunucuya bağlanmasının zorunlu olması.",
+            "Sunucuların birbirine sıkı bağlı ve aynı anda yeniden başlatılması gerekmesi."
+          ],
+          "answer": 0,
+          "why": "Durum sunucuda tutuluyorsa istek herhangi bir kopyaya gidemez. Stateless tasarım ya da paylaşılan durum deposu, kopyaların birbirinin yerine geçmesini sağlar."
+        },
+        {
+          "q": "Trafik gün içinde çok dalgalanıyor, gece neredeyse boş. Maliyet ve esneklik açısından hangi yaklaşım daha uygundur?",
+          "options": [
+            "Sunucuyu en büyük boyutta sabit tutup gece de aynı şekilde çalıştırmak.",
+            "Otomatik ölçekleme ile yük eşiği aşılınca sunucu sayısını artırıp düşünce azaltmak.",
+            "Her gün sunucuyu elle yeniden kurup kapasiteyi değiştirmek.",
+            "Uygulamayı gece saatlerinde tamamen kapatıp gündüz yeniden açmak."
+          ],
+          "answer": 1,
+          "why": "Otomatik ölçekleme kapasiteyi talebe göre ayarlar; sabit büyük kapasite gece boşa harcanır, elle yönetim ise yavaş ve hataya açıktır."
+        }
+      ]
+    },
+    {
+      "id": "mesaj-kuyrugu",
+      "term": "Mesaj kuyruğu",
+      "aka": [
+        "Message queue",
+        "Message broker"
+      ],
+      "level": "orta",
+      "card": "Mesaj kuyruğu, servisler arasında gönderilen mesajları geçici olarak saklayıp üreticiden bağımsız biçimde tüketiciye ileten bir ara katmandır. İşleri asenkron yapmayı ve ani yük artışlarını yumuşatmayı sağlar.",
+      "analogy": "Restoranda siparişlerin mutfağa asılması gibidir. Garson siparişi bırakıp başka müşteriye geçer, aşçılar sırayla işler. Mutfak yoğunsa siparişler birikir ama kaybolmaz.",
+      "explain": "Bir kullanıcı kayıt olduğunda hoş geldin e-postası göndermek, raporu hazırlamak ya da görseli küçültmek gibi işler kullanıcıyı beklettmeye gerek yoktur. Bu işler bir mesaj olarak kuyruğa bırakılır ve bir işçi (consumer) bunları kendi hızında alıp işler.\n\nBu yapı iki şey sağlar. Birincisi, kullanıcı isteği hemen yanıtlanır; ağır iş arka planda yapılır. İkincisi, ani trafik artışında mesajlar kuyrukta birikir ve sistem bunları sakin bir hızda eritir. İşçi geçici olarak kapalı olsa bile mesaj kaybolmaz.\n\nKuyruğun bir bedeli de vardır. Mesaj iki kez işlenebilir, sıra değişebilir ve kuyruk büyüyüp fark edilmeden sistemi yavaşlatabilir. Bu yüzden işlemlerin tekrara dayanıklı yazılması ve kuyruk boyunun izlenmesi gerekir.",
+      "technical": [
+        "Üretici (producer) mesajı kuyruğa yazar, tüketici (consumer) okuyup işler. İkisi birbirini beklemek zorunda değildir.",
+        "Ani trafikte mesajlar birikir ve tüketici kendi hızında işler; bu, yükün yumuşatılması (load leveling) anlamına gelir.",
+        "Acknowledgement (ack): tüketici işi bitirince onay gönderir. Onay gelmezse mesaj yeniden teslim edilebilir.",
+        "At-least-once teslim en yaygın garantidir: mesaj en az bir kez teslim edilir, yani aynı mesaj iki kez gelebilir. İşlemler idempotent yazılmalıdır.",
+        "Dead letter queue (DLQ): belirli denemelerden sonra da işlenemeyen mesajlar ayrı bir kuyruğa alınır ve incelenir.",
+        "Sıralama ve tekrar garantileri araca göre değişir; RabbitMQ, Apache Kafka, Amazon SQS ve Redis Streams farklı modeller sunar.",
+        "Kuyruk boyunu izlemek önemlidir; tüketici yavaşlarsa birikme fark edilmeden büyüyebilir.",
+        "Mesaj kuyruğu ile doğrudan HTTP çağrısı arasında fark vardır: kuyrukta alıcının çalışması şart değildir, HTTP çağrısında ise alıcı yanıt verene kadar çağıran bekler."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Basit kuyruk mantığı: üretici ekler, tüketici en eskiyi alır (FIFO)\nconst kuyruk = [];\n\nfunction gorevEkle(gorev) {\n  kuyruk.push(gorev); // üretici hemen döner\n}\n\nfunction sonrakiGorevi(calistir) {\n  const gorev = kuyruk.shift(); // tüketici en eskiyi alır\n  if (gorev) {\n    calistir(gorev);\n  }\n}\n\ngorevEkle({ tur: 'eposta', alici: 'ali@ornek.com' });\nsonrakiGorevi((g) => console.log('Gönderiliyor:', g.alici));",
+        "note": "Bu örnek yalnızca FIFO sırasını gösterir; gerçek kuyrukta kalıcılık, ack ve yeniden teslim vardır."
+      },
+      "interview": "Mesaj kuyruğu, servisler arasında mesajları geçici olarak saklayan ve üreticiyi tüketiciden ayıran bir ara katmandır. Nasıl çalıştığını anlatırken üreticinin mesajı kuyruğa bıraktığını, tüketicinin bunu kendi hızında aldığını ve işi bitirince onay gönderdiğini söylerdim. Önemi, ağır ya da yavaş işleri asenkron yapmak ve trafik artışlarını yumuşatmaktır. Eksisi ise mesajların iki kez işlenebilmesi, yani işlemlerin idempotent yazılması gerekliliğidir. Bu yüzden kuyruğa aldığım her işte tekrara dayanıklılığı ve başarısız mesajlar için dead letter queue'yu baştan düşünürdüm.",
+      "questions": [
+        {
+          "q": "Mesaj kuyruğu ile doğrudan HTTP çağrısı arasındaki fark nedir?",
+          "a": "HTTP çağrısında istemci yanıt gelene kadar bekler ve alıcı çalışmıyorsa istek başarısız olur. Mesaj kuyruğunda üretici mesajı bırakıp devam eder; alıcı sonra kendi hızında işler ve alıcı geçici olarak kapalıysa mesaj kuyrukta bekler. Bu gevşek bağlılık (loose coupling) sağlar."
+        },
+        {
+          "q": "Bir mesaj iki kez işlenirse ne olur?",
+          "a": "At-least-once teslimde bu mümkündür. Bu yüzden tüketici işlemi idempotent yapılmalıdır; örneğin mesajın benzersiz bir kimliği saklanır ve daha önce işlenmişse atlanır. Böylece aynı mesajın tekrarı yan etki yaratmaz."
+        },
+        {
+          "q": "Kuyrukta işlenemeyen mesajlarla ne yapılır?",
+          "a": "Belirli bir deneme sayısından sonra mesaj dead letter queue'ya taşınır. Böylece bozuk bir mesaj sürekli tekrar denenerek diğer mesajları engellemez ve sonradan incelenip düzeltilebilir."
+        }
+      ],
+      "related": [
+        "event-driven-mimari",
+        "arka-plan-isleri",
+        "i-dempotency",
+        "mikroservis"
+      ],
+      "quiz": [
+        {
+          "q": "Mesaj kuyruğu neden kullanılır?",
+          "options": [
+            "Mesajları kalıcı olarak arşivleyip raporlamak için.",
+            "Servislerin birbirini senkron olarak beklemesini zorunlu kılmak için.",
+            "Her mesajın tek bir sunucuda sabit bir sırayla işlenmesini her koşulda garanti etmek için.",
+            "Servisler arası işleri asenkron yapmak ve ani yük artışlarını yumuşatmak için."
+          ],
+          "answer": 3,
+          "why": "Kuyruk üreticiyi tüketiciden ayırır; işler birikip tüketici kendi hızında çalışır. Sıra ve teslim garantisi ise araca göre değişir."
+        },
+        {
+          "q": "At-least-once teslim garantisinde ne olabilir?",
+          "options": [
+            "Mesaj hiçbir zaman iki kez gelmez, en fazla bir kez işlenir.",
+            "Aynı mesaj iki kez gelebilir; bu yüzden işlemler idempotent yazılmalıdır.",
+            "Mesaj tüketiciye ulaşmazsa üretici sonsuza kadar bekler.",
+            "Mesajlar her zaman gönderildiği sırayla tüketilir; bu tek başına garanti edilir."
+          ],
+          "answer": 1,
+          "why": "At-least-once'ta onay gelmezse mesaj yeniden teslim edilir, yani tekrar olabilir. İdempotent işlem bu tekrarın zarar vermesini önler."
+        },
+        {
+          "q": "Bir sipariş servisi, ödeme servisine mesaj gönderiyor. Ödeme servisi bakım nedeniyle on dakika kapalı. Mesaj kuyruğu kullanılıyorsa ne olur?",
+          "options": [
+            "Sipariş servisi bekler; ödeme servisi açılana kadar sipariş oluşturulamaz ve mesaj gönderilmez.",
+            "Mesajlar kaybolur, bu yüzden sipariş servisi her siparişi iki kez gönderir.",
+            "Mesajlar kuyrukta birikir; ödeme servisi açılınca kendi hızında işler.",
+            "Kuyruk mesajları ödeme servisine doğrudan iletir ve kapalı olsa bile teslim eder."
+          ],
+          "answer": 2,
+          "why": "Kuyruk, alıcı kapalıyken de mesajları saklar. Doğrudan HTTP çağrısında ise alıcı kapalıysa çağıran hata alır."
+        }
+      ]
+    },
+    {
+      "id": "event-driven-mimari",
+      "term": "Event-driven mimari",
+      "aka": [
+        "Event-driven architecture",
+        "EDA"
+      ],
+      "level": "orta",
+      "card": "Event-driven mimaride bileşenler birbirini doğrudan çağırmak yerine, sistemde bir şey olduğunda yayılan olaylar (event) üzerinden haberleşir. Bu, bileşenleri gevşek bağlı ve ölçeklenebilir kılar.",
+      "analogy": "Bir haber ajansına benzer: olay olduğunda yayın yapılır ve ilgilenen herkes dinler. Haberi yazan kimin okuyacağını bilmez; yeni bir abone eklemek yayıncıyı değiştirmez.",
+      "explain": "Bir sipariş verildiğinde stok düşülmeli, kullanıcıya bildirim gitmeli, raporlara kayıt yazılmalı. Bunları sipariş servisinin tek tek çağırması, her yeni ihtiyaçta onun kodunu değiştirmek anlamına gelir. Event-driven yaklaşımda sipariş servisi yalnızca 'SiparisOlusturuldu' olayını yayınlar. Bu olayı dinleyen servisler kendi işlerini kendileri yapar.\n\nBu yapının kazancı gevşek bağlılıktır. Yeni bir tüketici eklemek için üretici tarafında değişiklik gerekmez. Ayrıca üretici, tüketicilerin işini beklemeden devam eder; ağır işler asenkron yürür.\n\nBedeli ise görünürlüktür. Bir işlemin hangi olaylarla hangi servislerde nasıl ilerlediğini takip etmek zordur. Olaylar tekrar edebilir ya da farklı sırada gelebilir; sistem bir süre sonra tutarlı hâle gelir, ama anlık tutarlılık garanti edilmez. Bu yüzden izleme ve loglama baştan planlanmalıdır.",
+      "technical": [
+        "Event, geçmişte olmuş bir olayın kaydıdır (ör. 'SiparisOlusturuldu'). Command ise yapılması istenen bir işi anlatır (ör. 'OdemeAl').",
+        "Üretici (producer) olayı yayınlar; tüketiciler (consumer) ilgilendikleri olaylara abone olur. Bu yapıya pub/sub denir.",
+        "Gevşek bağlılık: yeni bir tüketici eklemek için üretici kodu değişmez.",
+        "Asenkron işleme: olayı yayınlayan, sonucu beklemeden devam eder; yan etkiler ayrı tüketicilerde yapılır.",
+        "Nihai tutarlılık (eventual consistency): sistemin parçaları bir süre sonra tutarlı hâle gelir; anlık tutarlılık garanti edilmez.",
+        "Olaylar tekrar gelebilir ya da sırası karışabilir; tüketiciler idempotent yazılmalıdır.",
+        "Event sourcing ile birlikte kullanılabilir: durum, olayların sırayla kaydedildiği bir günlükten türetilir.",
+        "Sık hata: her şeyi olaya dönüştürüp akışı izlenemez hâle getirmek. Korelasyon kimliği (correlation id) ve tracing olmadan hata ayıklamak çok zorlaşır."
+      ],
+      "example": null,
+      "interview": "Event-driven mimari, bileşenlerin birbirini doğrudan çağırmak yerine olaylar üzerinden haberleştiği bir yaklaşımdır. Nasıl çalıştığını anlatırken, bir servisin 'sipariş oluşturuldu' gibi bir olay yayınladığını ve ilgilenen servislerin bunu kendi hızlarında işlediğini söylerdim. Önemi, servisleri birbirine sıkı bağlamadan yeni özellik eklemeyi kolaylaştırması ve ağır işleri asenkron yapabilmesidir. Eksisi ise akışın takibinin zorlaşması ve nihai tutarlılıkla yaşamak zorunda olunmasıdır. Bu yüzden her olaya bir korelasyon kimliği ekler, izlemeyi baştan planlardım.",
+      "questions": [
+        {
+          "q": "Event ile command arasındaki fark nedir?",
+          "a": "Command bir işin yapılmasını ister ve genellikle tek bir alıcıya yöneliktir (ör. 'OdemeAl'). Event ise bir şeyin olduğunu bildirir ve birden fazla tüketici tarafından dinlenebilir (ör. 'OdemeAlindi'). Event'i yayınlayan, tüketicilerin ne yaptığını bilmek zorunda değildir."
+        },
+        {
+          "q": "Event-driven mimarinin temel zorluğu nedir?",
+          "a": "Akış dağınık olduğu için bir işlemin tamamını takip etmek zordur. Tekrar eden ya da sırası karışan olaylar ve nihai tutarlılık, hata ayıklamayı ve testi güçleştirir. Bu nedenle izleme (tracing) ve korelasyon kimliği gibi araçlar önemlidir."
+        },
+        {
+          "q": "Event-driven yapı hangi durumlarda uygundur?",
+          "a": "Birden fazla bağımsız tepki gerektiren, sonucu anında beklenmeyen ve ölçek isteyen işlerde uygundur; örneğin sipariş sonrası bildirim, stok ve raporlama. Kullanıcının anında yanıt beklediği basit akışlarda ise senkron çağrı daha sade ve yeterlidir."
+        }
+      ],
+      "related": [
+        "mesaj-kuyrugu",
+        "mikroservis",
+        "stomp-ve-pub-sub",
+        "gozlemlenebilirlik"
+      ],
+      "quiz": [
+        {
+          "q": "Event ile command arasındaki fark nedir?",
+          "options": [
+            "Command geçmişte olmuş bir olayı, event ise yapılması istenen bir işi anlatır.",
+            "İkisi aynıdır; yalnızca farklı mesaj kuyruklarında kullanıldıklarında adları değişir.",
+            "Event geçmişte olmuş bir olayın kaydıdır (SiparisOlusturuldu); command yapılması istenen bir işi anlatır (OdemeAl).",
+            "Command yalnızca senkron çağrılarda, event yalnızca asenkron çağrılarda kullanılan bir yapıdır; seçim yalnızca iletişim biçimine göre yapılır."
+          ],
+          "answer": 2,
+          "why": "Event geçmiş bir olguyu kaydeder ve birden fazla tüketici dinleyebilir; command ise belirli bir servisten bir iş ister."
+        },
+        {
+          "q": "Event-driven mimaride yeni bir tüketici (consumer) eklemek istediğinizde ne yapmanız gerekir?",
+          "options": [
+            "Üretici kodunu her yeni tüketici için yeniden yazmanız gerekir.",
+            "Tüm tüketicileri tek bir sıraya almak için merkezi bir koordinatör kurmanız gerekir.",
+            "Üretici kodunu değiştirip olayı her tüketiciye ayrı ayrı göndermeniz gerekir.",
+            "Yeni tüketici ilgilendiği olaylara abone olur; üretici kodu değişmez."
+          ],
+          "answer": 3,
+          "why": "Pub/sub yapısında üretici ile tüketici birbirini tanımaz. Bu gevşek bağlılık, yeni tüketici eklemeyi üretici tarafında bir değişiklik olmadan mümkün kılar."
+        },
+        {
+          "q": "Bir sipariş oluşturulduğunda stok, bildirim ve raporlama servislerinin de haberdar olması gerekiyor. Sipariş servisi yalnızca 'SiparisOlusturuldu' olayını yayınlıyor. Bu yapının doğal bir sonucu hangisidir?",
+          "options": [
+            "Diğer servisler olayı kendi zamanlarında işler; anlık değil nihai tutarlılık beklenir.",
+            "Sipariş servisi, her servisin işlemini bitirmesini beklemek zorunda kalır.",
+            "Stok servisi, olay gelmeden önce siparişi onaylamak zorundadır.",
+            "Olay tek bir kez gelir; bu yüzden tüketicilerin tekrar işlemesine gerek yoktur."
+          ],
+          "answer": 0,
+          "why": "Event-driven yapıda yan etkiler asenkron tüketicilerde işlenir; sistem bir süre sonra tutarlı hâle gelir. Olayların tekrar gelebileceği de hesaba katılmalıdır."
+        }
+      ]
+    },
+    {
+      "id": "stateless-servis",
+      "term": "Stateless servis",
+      "aka": [
+        "Stateless service",
+        "Durumsuz servis"
+      ],
+      "level": "orta",
+      "card": "Stateless servis, bir isteği işlerken önceki isteklerden kalan bilgiyi sunucuda tutmayan servistir. Her istek gerekli bilgiyi kendi içinde taşıdığı için istekler herhangi bir sunucuya gidebilir.",
+      "analogy": "Bankada istediğiniz gişeye gidebilirsiniz; gişe sizi hatırlamaz, gerekli belgeler sizin elinizdedir. Gişeler birbirinin yerini alabildiği için kuyruk hızla eriyor.",
+      "explain": "Bir web uygulamasında kullanıcının giriş yaptığı bilgisi sunucunun belleğinde tutulursa, sonraki isteğin de aynı sunucuya gitmesi gerekir. Bu durumda sunucu 'durumlu' (stateful) olur ve yük dengeleyici isteği sağlıklı biçimde dağıtamaz.\n\nStateless tasarımda ise sunucu her isteği bağımsız işler. Kimlik bilgisi bir token ile istekte taşınır, sunucu bu token'ı doğrular ve işini yapar. Sonuç olarak aynı uygulamanın on kopyası aynı anda çalışabilir ve istek hangisine giderse gitsin sonuç değişmez.\n\nBu, ölçeklemenin temel koşuludur. Bir kopya çökse ya da yeniden başlatılsa kullanıcının oturumu kaybolmaz, çünkü durum sunucuda değildir. Durum ortadan kalkmaz, yalnızca yer değiştirir: istemciye, paylaşılan bir önbelleğe ya da veritabanına taşınır.",
+      "technical": [
+        "Stateless servis, istekler arası kullanıcı durumunu (oturum, sepet gibi) kendi belleğinde ve yerel diskinde tutmaz.",
+        "Durum istemcide (ör. JWT token, imzalı cookie) taşınır ya da paylaşılan bir depoda (Redis, veritabanı) tutulur.",
+        "Her istek herhangi bir kopyaya gidebildiği için yatay ölçekleme ve yük dengeleme kolaylaşır.",
+        "Sunucu yeniden başlatılsa ya da değiştirilse de kullanıcı oturumu korunur, çünkü durum sunucuda değildir.",
+        "Stateless olmak uygulamanın hiç durumu olmadığı anlamına gelmez; durum dışarı taşınır.",
+        "Sticky session (kullanıcıyı belirli bir sunucuya yapıştırma) durumlu yapının bir çözümüdür; yük dengesini bozar ve sunucu çökerse oturumu kaybettirir.",
+        "Sık hata: oturum verisini sunucunun belleğinde ya da yerel bir dosyada tutmak. Kopya sayısı arttıkça veriler tutarsızlaşır.",
+        "Önbellek ve kuyruk gibi bileşenler durumludur; stateless servisler bunlara dışarıdan, paylaşılan bir kaynak olarak erişir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Durum sunucuda değil, istekteki token'da taşınır\nconst jwt = require('jsonwebtoken');\n\nfunction profilGetir(req, res) {\n  const token = req.headers.authorization?.split(' ')[1];\n  try {\n    const kullanici = jwt.verify(token, process.env.JWT_SECRET);\n    res.json({ id: kullanici.id });\n  } catch {\n    res.status(401).json({ hata: 'Geçersiz token' });\n  }\n}",
+        "note": "Token imzası doğrulanarak kimlik belirlenir; sunucu oturum tablosunda ya da belleğinde bir kayıt aramaz."
+      },
+      "interview": "Stateless servis, istekler arasında kullanıcı durumunu sunucuda tutmayan servistir. Nasıl çalıştığını anlatırken, her isteğin gerekli kimlik bilgisini token gibi bir yapıyla taşıdığını ve sunucunun bunu doğrulayıp işlediğini söylerdim. Önemi, her istekin herhangi bir kopyaya gidebilmesi ve bu sayede yatay ölçeklemenin ve yük dengelemenin kolaylaşmasıdır. Eksisi ise durumun ortadan kalkmadığı, başka yerlere (istemci, önbellek ya da veritabanı) taşındığı için mimarinin bir yerde karmaşıklığa dönüşmesidir. Bu yüzden oturum verisini ne zaman token'da, ne zaman paylaşılan bir depoda tutacağımı baştan kararlaştırırdım.",
+      "questions": [
+        {
+          "q": "Stateless servis neden ölçeklemeyi kolaylaştırır?",
+          "a": "Her istek herhangi bir kopyada işlenebildiği için yeni sunucu eklemek yeterlidir; yük dengeleyici istekleri aralarında serbestçe dağıtır. Sunucuya bağlı bir oturum olmadığından bir kopya çöktüğünde kullanıcı başka bir kopyaya yönlenip işine devam edebilir."
+        },
+        {
+          "q": "Durumlu bir servisi stateless yapmak için durum nereye taşınır?",
+          "a": "Oturum gibi durum ya istemciye (imzalı bir JWT ya da cookie gibi) ya da paylaşılan bir depoya (Redis, veritabanı) taşınır. Seçim, güvenlik ve veri büyüklüğü gereksinimlerine bağlıdır; hassas veriler istemciye konmamalıdır."
+        },
+        {
+          "q": "Sticky session'ın sakıncası nedir?",
+          "a": "Kullanıcıyı belirli bir sunucuya bağladığı için yük dengesi bozulabilir ve sunucu çökerse o kullanıcının oturumu kaybolur. Ayrıca sunucu eklemek ya da değiştirmek daha karmaşık hâle gelir."
+        }
+      ],
+      "related": [
+        "yuk-dengeleme",
+        "yatay-ve-dikey-olcekleme",
+        "session-tabanli-auth",
+        "jwt"
+      ],
+      "quiz": [
+        {
+          "q": "Stateless bir servis hakkında hangisi doğrudur?",
+          "options": [
+            "Uygulamanın hiç durumu (state) olmaz; tüm kullanıcı verileri, oturumlar ve geçici bilgiler sunucu belleğinde ya da yerel diskte tutulur ve istekler arasında korunur.",
+            "İstekler arası kullanıcı durumunu sunucu belleğinde ya da yerel diskte tutmaz; durum istemcide ya da paylaşılan bir depoda taşınır.",
+            "Sunucu yalnızca tek bir kullanıcıya hizmet verdiğinde stateless olabilir.",
+            "Veritabanı kullanmayan her servis otomatik olarak stateless'tır."
+          ],
+          "answer": 1,
+          "why": "Stateless olmak durum olmadığı anlamına gelmez; durum dışarı taşınır. Bu yüzden her istek herhangi bir kopyaya gidebilir."
+        },
+        {
+          "q": "Durumlu (stateful) bir servis yatay olarak ölçeklenirken hangi sorun ortaya çıkar?",
+          "options": [
+            "Yük dengeleyici tüm istekleri otomatik olarak tek bir sunucuya gönderemez; istekler kopyalar arasında dağıtılsa da oturum yerel bellekte kalmaz ve sorun çıkmaz.",
+            "Ağ gecikmesi sıfıra düşer ve sunucular boşta kalır.",
+            "Kullanıcının oturumu bir kopyada olduğu için diğer kopyalara giden istekler oturumu bulamaz.",
+            "Veritabanı bağlantı limiti her yeni sunucuyla otomatik olarak sıfırlanır."
+          ],
+          "answer": 2,
+          "why": "Durum sunucuya bağlı olduğunda istek hangi kopyaya giderse gitsin oturum tutarlı şekilde bulunamaz. Bu yüzden durum paylaşılan bir depoya taşınır."
+        },
+        {
+          "q": "Bir ekip oturum bilgisini her sunucunun yerel belleğinde tutuyor ve üç kopya çalıştırıyor. Kullanıcılar bazen oturumdan çıkmış gibi oluyor. Hangisi sorunu doğru çözer?",
+          "options": [
+            "Sunucu sayısını bire indirip oturumu yerel bellekte tutmaya devam etmek; ölçekleme yerine tek sunucunun kapasitesini artırmak.",
+            "Her istekte kullanıcının şifresini yeniden sormak.",
+            "Oturum verisini her isteğe otomatik olarak yerel diske yazmak.",
+            "Oturumu paylaşılan bir depoda (ör. Redis) tutmak; sunucular durumu kendisi saklamasın."
+          ],
+          "answer": 3,
+          "why": "Paylaşılan oturum deposu, her kopyanın aynı oturumu okumasını sağlar ve servisi stateless yapar. Sunucu sayısını düşürmek sorunu gizler, ölçeklemeyi de engeller."
+        }
+      ]
+    },
+    {
+      "id": "veritabani-olcekleme",
+      "term": "Veritabanı ölçekleme",
+      "aka": [
+        "Database scaling"
+      ],
+      "level": "ileri",
+      "card": "Veritabanı ölçekleme, veritabanının artan okuma ve yazma yükünü karşılamak için kullanılan tekniklerdir. Başlıcaları sorgu ve indeks iyileştirme, okuma replikaları, önbellekleme ve sharding'dir.",
+      "analogy": "Tek bir kayıt defteri olan bir kütüphaneyi düşünün. Okuyucular çoğalınca defterin kopyalarını birkaç masaya koyarsınız (replika). Kayıt sayısı çok arttığında ise defteri farklı salonlara bölersiniz (sharding).",
+      "explain": "Çoğu uygulamada darboğaz veritabanıdır. Uygulama sunucusunu kopyalamak kolaydır; ama veri tek bir yerde tutulur ve istekler sonunda oraya gelir. Yük arttığında önce yavaş sorguları, eksik indeksleri ve gereksiz sorguları düzeltmek gerekir. Bu yetmezse ölçekleme adımlarına geçilir.\n\nİlk büyük adım genellikle okuma yükünü dağıtmaktır. Replikalar ana veritabanının kopyalarıdır; okuma sorguları replikalara yönlendirilir, yazmalar hâlâ ana veritabanına gider. Böylece okuma ağırlıklı uygulamalar ciddi ölçüde rahatlar. Ancak replikalar birkaç saniye geride kalabilir; yeni yazılan veri hemen görünmeyebilir.\n\nVeri ve yazma yükü çok büyüdüğünde sharding gerekir. Veri birden fazla veritabanı sunucusuna bölünür ve her parça kendi verisini tutar. Bu güçlü bir çözümdür ama sorguları, transaction'ları ve birleştirmeleri karmaşıklaştırır. Bu yüzden sharding, diğer adımlar tükendikten sonra başvurulan son çaredir.",
+      "technical": [
+        "Önce ölçmek gerekir: yavaş sorgular, eksik indeksler ve N+1 sorgu sorunu çoğu zaman ölçeklemeden önce çözülmelidir.",
+        "Okuma replikaları: yazmalar ana (primary) veritabanına, okumalar replikalara yönlenir. Replikasyon gecikmesi (replication lag) nedeniyle yeni veri replikada hemen görünmeyebilir.",
+        "Bağlantı havuzu (connection pool) veritabanı bağlantı sayısını sınırlar; uygulama sunucusu sayısı arttıkça toplam bağlantı limiti aşılabilir.",
+        "Önbellekleme ile sık okunan veriler veritabanına hiç gitmeden döner.",
+        "Bölümleme (partitioning): tek veritabanı içinde tablo parçalara ayrılır (ör. tarihe göre). Sharding: veri birden fazla veritabanı sunucusuna dağıtılır.",
+        "Shard anahtarı (shard key) seçimi kritiktir; kötü seçilirse veri ve yük dengesiz dağılır ve tek bir shard sıcak nokta (hot shard) olur.",
+        "Birden fazla shard'a yayılan JOIN ve transaction'lar zorlaşır; bazen bunlar uygulama katmanında çözülür.",
+        "Dikey ölçekleme (daha güçlü makine) çoğu zaman en basit ilk adımdır ve sharding'den önce denenmelidir."
+      ],
+      "example": null,
+      "interview": "Veritabanı ölçekleme, veritabanının artan yükünü karşılamak için uygulanan yöntemlerin genel adıdır. Nasıl ilerlediğimi anlatırken önce sorguları ve indeksleri iyileştirdiğimi, ardından okuma yükünü replikalara yönlendirdiğimi, veri büyürse sharding ile veriyi parçaladığımı söylerdim. Önemi, uygulama sunucularını kopyalamanın kolay olmasına karşın darboğazın çoğu zaman veritabanı olmasıdır. Eksisi, replika gecikmesi ve sharding'in sorgu ile transaction karmaşıklığıdır. Bu yüzden önce basit adımları, en son sharding'i düşünürdüm.",
+      "questions": [
+        {
+          "q": "Okuma replikası kullanırken nelere dikkat edilmelidir?",
+          "a": "Replikalar ana veritabanındaki değişiklikleri biraz geriden alır; bu gecikme yüzünden yeni yazılan veri bir süre replikada görünmeyebilir. Yazmadan hemen sonra okunması gereken veriler (ör. kullanıcının az önce yaptığı profil güncellemesi) ana veritabanından okunmalıdır."
+        },
+        {
+          "q": "Shard anahtarı nasıl seçilir?",
+          "a": "Shard anahtarı verinin ve yükün eşit dağılmasını sağlamalı ve sık kullanılan sorgularda yer almalıdır. Kötü seçilen bir anahtar yükün tek bir shard'a toplanmasına (hot shard) yol açar. Örneğin kullanıcı kimliği çoğu sorguda kullanılıyorsa iyi bir adaydır."
+        },
+        {
+          "q": "Sharding neden son çare olarak görülür?",
+          "a": "Veri birden fazla sunucuya bölündüğü için shard'lar arası JOIN, transaction ve yeniden dengeleme işleri karmaşıklaşır. Uygulama kodu da hangi verinin hangi shard'da olduğunu bilmek zorunda kalır. Bu yüzden önce indeks, önbellek, replika ve dikey ölçekleme denenir."
+        }
+      ],
+      "related": [
+        "replikasyon-ve-sharding",
+        "i-ndeks",
+        "onbellekleme",
+        "cap-teoremi"
+      ],
+      "quiz": [
+        {
+          "q": "Okuma replikası kullanılan bir sistemde yazma ve okuma istekleri nasıl yönlendirilir?",
+          "options": [
+            "Yazma ve okuma ikisi de replikaya gider; ana veritabanı yalnızca yedek olarak tutulur.",
+            "Yazmalar ana (primary) veritabanına, okumalar replikalara yönlendirilir.",
+            "Okumalar ana veritabanına, yazmalar rastgele bir replikaya yönlendirilir.",
+            "Yazma ve okuma ayrımı yapılmaz; sorgular sırayla her iki sunucuya dönüşümlü gider."
+          ],
+          "answer": 1,
+          "why": "Replikalar yalnızca okuma yükünü taşır; yazmalar tek bir ana veritabanında toplanır. Yazmaların replikaya dağıtılması veri tutarsızlığına yol açar."
+        },
+        {
+          "q": "Okuma replikasından okunan bir veri neden hemen güncel olmayabilir?",
+          "options": [
+            "Replikalar her zaman ana veritabanından önce güncellenir.",
+            "Replikalar yalnızca gece çalışan bir yedekleme ile senkronize olur.",
+            "Okuma sorgusu replikada indeksi kullanamadığı için eski sonuç döner ve sorgu her zaman ana veritabanına yönlendirilerek düzeltilir.",
+            "Replikasyon gecikmesi (replication lag) nedeniyle yazılan veri replikaya biraz geç ulaşır."
+          ],
+          "answer": 3,
+          "why": "Replikasyon asenkron ilerler; ana veritabanındaki yazma replikaya belirli bir gecikmeyle yansır. Bu yüzden yazdıktan hemen sonra okunan veri eski görünebilir."
+        },
+        {
+          "q": "Bir uygulamada veritabanı yavaşlıyor. Sorgular incelenmemiş ve indeksler kontrol edilmemiş. Hangisi ilk adım olmalıdır?",
+          "options": [
+            "Yavaş sorguları ölçüp eksik indeksleri ve N+1 sorgu sorunlarını bulmak.",
+            "Hemen sharding'e geçip veriyi onlarca veritabanına dağıtmak.",
+            "Veritabanı bağlantı havuzunu kaldırıp her istekte yeni bağlantı açmak.",
+            "Tüm veritabanını yeni bir shard anahtarıyla baştan tasarlamak."
+          ],
+          "answer": 0,
+          "why": "Ölçeklemeden önce sorgu ve indeks sorunları çözülmelidir; bunlar çoğu zaman ucuz ve etkili iyileştirmelerdir. Sharding ciddi karmaşıklık getirir."
+        }
+      ]
+    },
+    {
+      "id": "tekil-hata-noktasi",
+      "term": "Tekil hata noktası (SPOF)",
+      "aka": [
+        "Single Point of Failure",
+        "SPOF"
+      ],
+      "level": "orta",
+      "card": "Tekil hata noktası (SPOF), arızası tüm sistemi durduran ve yedeği bulunmayan bileşendir. Bu bileşen çökerse sistemin geri kalanı çalışsa bile hizmet kesilir.",
+      "analogy": "Bir apartmanın tek asansörü gibidir. Asansör bozulursa bütün katlar etkilenir; yedek bir merdiven ya da ikinci bir asansör olsaydı sorun tek bir noktada kalmazdı.",
+      "explain": "Bir sistem, bir parçası çöktüğünde bütün hizmeti durduracak kadar tek bir bileşene bağlıysa orada bir SPOF vardır. Örneğin tek bir veritabanı sunucusu, tek bir yük dengeleyici ya da tek bir sunucu üzerinde çalışan bir servis bu türdendir. Kullanıcılar açısından sorunun kaynağı önemli değildir; site açılmıyorsa sistem güvenilir değildir.\n\nSPOF'u bulmak için bileşenler arasındaki bağımlılıklara bakılır: hangi parça çökerse hangi servisler çalışmaz hâle gelir? Bu soru, çoğu zaman gözden kaçan parçaları da ortaya çıkarır. Yük dengeleyici ve DNS gibi altyapı bileşenleri sık sık unutulur.\n\nÇözüm yedekliliktir (redundancy). Kritik bileşenin birden fazla kopyası farklı makinelerde ya da farklı bölgelerde çalışır ve biri düştüğünde diğeri devralır. Ancak yedek kopya tek başına yeterli değildir; devralma (failover) mekanizmasının gerçekten çalıştığı test edilmelidir.",
+      "technical": [
+        "SPOF, sistemde yedeği olmayan ve arızası tüm sistemi durduran bileşendir. Tek bir veritabanı, tek bir yük dengeleyici ya da tek bir DNS sağlayıcısı tipik örneklerdir.",
+        "Tespit için bağımlılık haritası çıkarılır: her bileşenin çökmesinin hangi servisleri etkilediğine bakılır.",
+        "Çözüm yedekliliktir: kritik bileşenin birden fazla kopyası farklı makinelerde ya da bölgelerde çalışır.",
+        "Aktif-pasif yapıda yedek beklemededir ve arıza durumunda devreye girer (failover). Aktif-aktif yapıda tüm kopyalar trafik alır.",
+        "Yedeklilik tek başına yetmez: failover mekanizması düzenli test edilmelidir; yedek de aynı hatadan etkileniyorsa sorun çözülmemiştir.",
+        "Yük dengeleyici, DNS ve veritabanı sık gözden kaçan SPOF'lardır.",
+        "Yedekleme (backup) ile yedeklilik (redundancy) farklıdır: yedek, veriyi silinme ve bozulmaya karşı geri dönülebilir hâlde tutar; yedeklilik ise hizmetin kesintisiz sürmesini sağlar.",
+        "Kritik sistemlerde tüm bir bölgenin (region) düşmesi de düşünülür ve farklı coğrafi bölgelere yayılma planlanır."
+      ],
+      "example": null,
+      "interview": "Tekil hata noktası, arızası tüm sistemi durduran ve yedeği olmayan bileşeni anlatır. Nasıl tespit edildiğini anlatırken, her bileşenin çökmesinin hangi servisleri etkilediğine bakarak bağımlılıkları çıkaracağımı söylerdim. Önemi, kullanıcıya görünen kesintilerin büyük çoğunluğunun tek bir bileşene bağlı olmasıdır. Çözüm olarak kritik bileşenleri yedekli kurar ve arıza durumunda devreye giren mekanizmayı ayrıca test ederdim. Eksisi ise yedekliliğin maliyet ve karmaşıklık getirmesidir; bu yüzden her şeyi değil, sistemin kritik parçalarını yedeklerdim.",
+      "questions": [
+        {
+          "q": "Yedeklilik her zaman SPOF'u çözer mi?",
+          "a": "Hayır. Yedek bileşen olsa bile arıza durumunda devreye girme mekanizması (failover) çalışmazsa ya da yedek aynı hatadan etkilenirse sorun çözülmemiş olur. Yedek kopyaların farklı altyapıda bulunması ve düzenli test edilmesi gerekir."
+        },
+        {
+          "q": "Aktif-pasif ile aktif-aktif yapı arasındaki fark nedir?",
+          "a": "Aktif-pasif yapıda bir kopya trafik alır, diğeri arıza olana kadar bekler. Aktif-aktif yapıda tüm kopyalar aynı anda trafik alır; kapasite daha iyi kullanılır, ama veri tutarlılığı ve trafik yönlendirme daha karmaşık olur."
+        },
+        {
+          "q": "Yedekleme (backup) ile yedeklilik (redundancy) aynı şey midir?",
+          "a": "Değildir. Yedeklilik, bir bileşenin çalışan kopyalarının bulunmasıyla hizmetin kesintisiz sürmesini sağlar. Yedekleme ise verinin geçmiş bir kopyasını alarak silinme ya da bozulmaya karşı geri dönüş imkânı verir."
+        }
+      ],
+      "related": [
+        "yuk-dengeleme",
+        "veritabani-olcekleme",
+        "mikroservis",
+        "replikasyon-ve-sharding"
+      ],
+      "quiz": [
+        {
+          "q": "SPOF (tekil hata noktası) ne anlama gelir?",
+          "options": [
+            "Sistemde en çok kullanılan, performansı en yüksek bileşendir.",
+            "Yalnızca veri kaybına yol açan, ama hizmeti kesmeyen bileşendir.",
+            "Arızası tüm sistemi durduran ve yedeği bulunmayan bileşendir.",
+            "Birden fazla kopyası olduğu için yük dengeleyicinin dağıttığı bileşendir."
+          ],
+          "answer": 2,
+          "why": "SPOF'un tanımı yedeksizlik ve tüm sistemi etkileyen arızadır. Yedeklilik, SPOF'u ortadan kaldıran çözümdür."
+        },
+        {
+          "q": "Aktif-pasif yedeklilikte bir arıza olduğunda ne olur?",
+          "options": [
+            "Pasif yedek beklemede kalır ve aktif bileşen arızalanınca devreye girer (failover).",
+            "Tüm kopyalar aynı anda trafik alır ve yük otomatik olarak paylaşılır.",
+            "Pasif yedek her isteği kopyalayıp aktif bileşene geri gönderir.",
+            "Aktif bileşen hiç arızalanmaz; yedek yalnızca yedekleme için kullanılır."
+          ],
+          "answer": 0,
+          "why": "Aktif-pasifte yedek normal çalışmada trafik almaz ve arıza anında devreye girer. Tüm kopyaların trafik aldığı model aktif-aktiftir."
+        },
+        {
+          "q": "Bir ekip yedek veritabanı kurdu ama failover'ı hiç test etmedi. Ana veritabanı çöktüğünde yedek devreye girmedi. Hangi yorum en doğrudur?",
+          "options": [
+            "Yedeklilik kurulduğu için sistem zaten dayanıklıdır; test gerekmez.",
+            "Yedeklilik tek başına yetmez; failover düzenli test edilmeden sorun çözülmüş sayılmaz.",
+            "Yedek veritabanı yazılmaz; yalnızca okuma için kullanıldığı sürece bu hata olmaz.",
+            "Sorun yalnızca yük dengeleyicide olabilir; veritabanı hiçbir zaman SPOF değildir."
+          ],
+          "answer": 1,
+          "why": "Failover mekanizması ve yedeğin kendisi de test edilmelidir. Kurulu ama çalışmayan bir yedek, koruma sağlamaz."
+        }
+      ]
+    },
+    {
+      "id": "sistem-tasarimi-mulakati-nasil-yapilir",
+      "term": "Sistem tasarımı mülakatı nasıl yapılır",
+      "aka": [
+        "System design interview"
+      ],
+      "level": "orta",
+      "card": "Sistem tasarımı mülakatında amaç, belirsiz bir problemi netleştirip gereksinimlerden yola çıkarak ölçeklenebilir bir mimari kurmaktır. Mülakatçı tek doğru cevaptan çok, düşünme sürecinin açıklığına bakar.",
+      "analogy": "Bir mimarın ev projesi çizmeden önce ailenin kaç kişi olduğunu, bütçeyi ve ihtiyaçları öğrenmesi gibidir. Önce soruları sorar, sonra taslağı çizer ve seçtiği her çözümü gerekçelendirir.",
+      "explain": "Sistem tasarımı mülakatlarında genellikle 'bir URL kısaltma servisi tasarlayın' ya da 'bir mesajlaşma uygulaması kurun' gibi geniş bir soru sorulur. Soru bilerek belirsizdir. Mülakatçı tek bir doğru şema değil, adayın belirsizliği nasıl yönettiğini ve ödünleşimleri (trade-off) nasıl tartıştığını görmek ister.\n\nİyi bir yaklaşım adım adım ilerler. Önce gereksinimleri netleştirin: hangi işlevler gerekli, kaç kullanıcı var, gecikme ve tutarlılık ne kadar önemli. Sonra trafik ve veri boyutu için kaba bir hesap yapın. Ardından istemci, API, servisler, veritabanı ve önbellek gibi yüksek seviyeli bileşenleri çizin. En sonda darboğazı bulup ölçekleme kararlarını tartışın.\n\nHer kararın yanında neden seçtiğinizi ve alternatifin neden elendiğini söyleyin. Sessiz kalmak ya da tek bir çözümü dogma gibi savunmak zayıf bir işarettir. Düşüncenizi sesli ilerletin ve konuşmayı mülakatçıyla birlikte kurun.",
+      "technical": [
+        "Gereksinim toplama: fonksiyonel gereksinimler (ne yapılacak) ile fonksiyonel olmayanlar (ölçek, gecikme, kullanılabilirlik, tutarlılık) ayrı ayrı konuşulur.",
+        "Kaba tahmin (back-of-the-envelope): günlük kullanıcı, istek sayısı ve veri boyutu gibi değerler varsayımlarla tahmin edilir ve varsayımlar açıkça söylenir.",
+        "Yüksek seviyeli tasarım: istemci, yük dengeleyici, servisler, veritabanı, önbellek ve kuyruk gibi bileşenler ve aralarındaki akış çizilir.",
+        "Veri modeli ve API: ana varlıklar, alanlar ve temel endpoint ya da işlemler belirlenir.",
+        "Darboğaz analizi: hangi bileşenin ilk zorlanacağı bulunur (ör. tek veritabanı) ve önbellek, replika, kuyruk ya da yatay ölçekleme gibi çözümler tartışılır.",
+        "Trade-off'lar açıkça söylenir: tutarlılık ile gecikme, maliyet ile yedeklilik, basitlik ile esneklik arasındaki ikilemler.",
+        "Sık hata: gereksinim sormadan çizime başlamak, daha önce detaya (ör. bir tablonun indeksine) dalmak ve tek bir bileşeni tüm çözüm gibi anlatmak.",
+        "Sonunda özet yapılır: alınan kararlar, bilinen sınırlar ve gelecekte neyin değişebileceği kısaca anlatılır."
+      ],
+      "example": null,
+      "interview": "Sistem tasarımı mülakatında ben önce soruyu netleştirmek için gereksinimleri ve ölçeği sorarım; kaç kullanıcı, hangi gecikme beklentisi ve hangi tutarlılık seviyesi gerektiğini konuşurum. Sonra kaba bir kapasite tahminiyle başlar, istemci, API, servisler, veritabanı ve önbellekten oluşan yüksek seviyeli bir taslak çizerim. Ardından en zayıf halkayı, çoğu zaman veritabanını bulur ve replika, önbellek ya da kuyruk gibi çözümleri trade-off'larıyla tartışırım. Bunun önemi, mülakatçıya bir mühendis gibi düşündüğümü göstermesidir. Eksisi ise süre sınırlı olduğu için düşünceyi yapılandırılmış ve sesli biçimde ilerletmek gerekmesidir.",
+      "questions": [
+        {
+          "q": "Sistem tasarımı mülakatında ilk ne yapılmalı?",
+          "a": "Soruyu hemen çözmeye çalışmak yerine gereksinimleri netleştirmek gerekir. Fonksiyonel gereksinimler, kullanıcı sayısı, veri boyutu, gecikme ve tutarlılık beklentisi sorulmalı ve varsayımlar yazılmalıdır. Bu adım, sonraki tasarım kararlarının dayanağını oluşturur."
+        },
+        {
+          "q": "Darboğaz nasıl bulunur?",
+          "a": "İsteğin yolunu baştan sona takip ederek her bileşenin yükünü ve arızasının etkisini düşünürsünüz. Tek veritabanı, tek yük dengeleyici ya da senkron çağrı zincirleri genellikle ilk şüphelilerdir. Bulunan darboğaz için önbellek, replika, kuyruk ya da yatay ölçekleme tartışılır."
+        },
+        {
+          "q": "Mülakatta bir çözümü neden seçtiğinizi nasıl gösterirsiniz?",
+          "a": "Her kararın yanında alternatifini ve neden elendiğini söylersiniz. Örneğin 'tutarlılık kritikse senkron yazma, gecikme önemliyse kuyrukla asenkron yazma' gibi bir ödünleşim ifadesi kullanılır. Bu, ezberlenmiş bir şema değil, mühendislik düşüncesini gösterir."
+        }
+      ],
+      "related": [
+        "monolit",
+        "mikroservis",
+        "veritabani-olcekleme",
+        "tekil-hata-noktasi"
+      ],
+      "quiz": [
+        {
+          "q": "Sistem tasarımı mülakatında ilk adım genellikle nedir?",
+          "options": [
+            "Hemen bir veritabanı şeması çizip tablo indekslerini, sorgu planlarını ve yedekleme stratejisini tartışmaya başlamak.",
+            "Tek bir bileşeni (ör. önbellek) seçip tüm çözümü onun üzerine kurmak.",
+            "Gereksinimleri netleştirmek: fonksiyonel ve fonksiyonel olmayan gereksinimleri ayırmak.",
+            "Mülakatçıya çözümü sormadan kod yazmaya başlamak."
+          ],
+          "answer": 2,
+          "why": "Gereksinimler netleşmeden tasarım yapılırsa belirsiz varsayımlar üzerine kurulan bir çözüm ortaya çıkar. Ölçek ve tutarlılık beklentisi de bu aşamada konuşulur."
+        },
+        {
+          "q": "Kaba tahmin (back-of-the-envelope) neden yapılır?",
+          "options": [
+            "Sistemin tam maliyetini ve kesin kapasitesini, canlıya almadan önce tüm ayrıntılarıyla ölçüp kesinleştirmek için yapılır.",
+            "Günlük kullanıcı, istek sayısı ve veri boyutunu varsayımla tahmin edip ölçek kararlarını yönlendirmek için.",
+            "Mülakatçının cevabı doğrulamasını engellemek için.",
+            "Veritabanı şemasını otomatik üretmek için."
+          ],
+          "answer": 1,
+          "why": "Kaba tahmin, darboğazın nerede olacağına karar vermeyi sağlar. Değerler kesin değildir; varsayımların açıkça söylenmesi beklenir."
+        },
+        {
+          "q": "Bir aday önerdiği çözümde bir bileşenin çöktüğünde sistemin nasıl davranacağını ve hangi trade-off'u seçtiğini açıklamıyor. Hangisi eksik kalmıştır?",
+          "options": [
+            "Veri modelinin tüm alanlarının ezbere yazılması.",
+            "Çizimde kullanılan ok yönlerinin renklendirilmesi.",
+            "Her bileşen için kesin bir sunucu sayısının belirtilmesi.",
+            "Trade-off'ların ve arıza davranışının açıklanması."
+          ],
+          "answer": 3,
+          "why": "Mülakatta değerlendirilen şey, kararların gerekçesi ve sınırlarının konuşulmasıdır. Ezber ya da çizim ayrıntıları ikinci planda kalır."
+        }
+      ]
+    },
+    {
+      "id": "cap-ve-tutarlilik-modelleri",
+      "term": "CAP ve tutarlılık modelleri",
+      "aka": [
+        "CAP teoremi",
+        "Consistency, Availability, Partition tolerance"
+      ],
+      "level": "ileri",
+      "card": "Ağ bölünmesi olduğunda tutarlılık ile erişilebilirlik arasında seçim yapmak zorunda kalındığını söyleyen teorem. Tutarlılık modelleri ise okumaların ne kadar güncel olacağını tanımlar.",
+      "analogy": "İki şubesi olan bir bankada aralarındaki hat koptuğunda iki seçenek vardır: ya şubelerden biri işlemi durdurur ya da her şube kendi kaydıyla işlem yapar. İkisi aynı anda hem her zaman cevap veren hem de her zaman aynı bakiyeyi gösteren bir çözüm değildir.",
+      "explain": "Tek bir sunucuda çalışan bir veritabanı, verinin her okumada doğru olmasını kolayca sağlar. Veri birden çok sunucuya kopyalandığında ise kopyalar arasındaki ağ bağlantısı kopabilir. CAP teoremi tam bu durumu anlatır: bölünme olduğunda sistem ya tutarlılığı ya da erişilebilirliği seçmek zorundadır.\n\nBurada **P** (partition tolerance) bir tercih değildir. Dağıtık sistemde ağ hataları kaçınılmazdır; asıl karar C ile A arasındadır. Tutarlı kalmayı seçen sistem bölünme sırasında bazı istekleri reddeder. Erişilebilir kalmayı seçen sistem ise farklı kopyalarda farklı değerler görünmesine izin verir.\n\nGerçek hayatta sistemler tek bir etiketle sınıflanmaz. Bir bankanın bakiyesi için tutarlılık, bir ürünün beğeni sayısı için erişilebilirlik daha önemlidir. Bu yüzden tutarlılık seviyesi veriye göre seçilir.",
+      "technical": [
+        "**C** (consistency), ACID'deki tutarlılıktan farklıdır: tüm düğümlerin bir yazmadan sonra aynı değeri görmesi anlamına gelir (linearizability).",
+        "**A** (availability): çalışan her düğümün, hata olmadan bir cevap döndürmesidir; cevabın en güncel olması şart değildir.",
+        "CP sistemler bölünmede yanıt vermeyi keser (ör. etcd, ZooKeeper); AP sistemler eski veri döndürse bile yanıt verir (ör. Cassandra, Dynamo tarzı sistemler).",
+        "**Eventual consistency**: yeni yazma durduğunda tüm kopyalar bir süre sonra aynı değere yakınsar; o süre içinde okumalar eski değeri görebilir.",
+        "Quorum: N kopyada yazma W, okuma R onayıyla tamamlanır. R + W > N olduğunda okuma ve yazma kümeleri en az bir ortak kopyada kesişir, bu da güncel değeri görme şansını artırır.",
+        "PACELC: bölünme yokken bile gecikme (latency) ile tutarlılık arasında bir takas vardır; CAP'in tamamlayıcısı bu ayrımdır.",
+        "Tutarlılık seviyeleri arasında read-your-writes, monotonic read ve causal consistency gibi ara modeller de vardır."
+      ],
+      "example": null,
+      "interview": "CAP teoremi, bir dağıtık sistemde ağ bölünmesi olduğunda tutarlılık ile erişilebilirlikten birini seçmek zorunda kalındığını söyler. Bölünme kaçınılmaz olduğu için gerçek tercih C ile A arasındadır. Bunu anlatırken tutarlılığın ACID'deki anlamından farklı olduğunu, tüm düğümlerin aynı değeri görmesi anlamına geldiğini belirtirim. Pratikte her sistem sabit bir CP ya da AP değildir; bir bankada bakiye için tutarlılık, bir beğeni sayacında erişilebilirlik öncelik alır. Ben de her özellik için iş gereksinimine bakarak tutarlılık seviyesini seçerim.",
+      "questions": [
+        {
+          "q": "CAP teoreminde neden P bir seçenek değildir?",
+          "a": "Dağıtık sistemde ağ üzerindeki çağrılar kaybolabilir, gecikebilir ya da bölünebilir. Bu bir tercih değil gerçekliktir. Bu yüzden asıl karar, bölünme sırasında yanıt verilip verilmeyeceğidir: tutarlılık mı, erişilebilirlik mi."
+        },
+        {
+          "q": "Eventual consistency her zaman kötü müdür?",
+          "a": "Hayır. Bir beğeni sayısının birkaç saniye geç güncellenmesi kullanıcıya zarar vermez; buna karşılık sistem her zaman yanıt verir. Bakiye gibi durumlarda ise güçlü tutarlılık gerekir. Tutarlılık modeli veriye göre seçilmelidir."
+        }
+      ],
+      "related": [
+        "consistent-hashing",
+        "veritabani-olcekleme",
+        "read-replica-ve-write-ayrimi",
+        "saga-deseni"
+      ],
+      "quiz": [
+        {
+          "q": "CAP teoremine göre ağ bölünmesi (partition) olduğunda sistem neyi seçmek zorunda kalır?",
+          "options": [
+            "Tutarlılık ile gecikme arasında.",
+            "Dayanıklılık (durability) ile performans arasında.",
+            "Yedeklilik ile maliyet arasında.",
+            "Tutarlılık ile erişilebilirlik arasında."
+          ],
+          "answer": 3,
+          "why": "Bölünme sırasında bir düğüm eski veriyle yanıt verip erişilebilir kalabilir ya da yanıtı kesip tutarlılığı koruyabilir; ikisini aynı anda sağlayamaz."
+        },
+        {
+          "q": "Quorum'da N kopya, yazma için W ve okuma için R onayı var. R + W > N olduğunda ne anlama gelir?",
+          "options": [
+            "Okuma ve yazma kümeleri en az bir ortak kopyada kesişir; güncel değeri görme şansı artar.",
+            "Her okuma ve yazma tüm kopyaların onayını gerektirir; bu yüzden daha hızlıdır.",
+            "Okumalar ve yazmalar birbirinden bağımsızdır; kesişim gerekmez.",
+            "Yazma yalnızca bir kopyaya yapılır ve okuma hiçbir zaman eski değeri görmez."
+          ],
+          "answer": 0,
+          "why": "Kümelerin kesişmesi, en az bir kopyada yeni yazılmış değerin okunmasını sağlar. Bu, güncel değer için bir garanti üretir ama gecikme maliyeti vardır."
+        },
+        {
+          "q": "Bir bankacılık uygulaması bakiye bilgisinin her zaman güncel olmasını istiyor; ağ bölünse bile yanlış bakiye gösterilmemeli. Hangi tercih daha uygundur?",
+          "options": [
+            "AP sistem seçip eski bakiyeyi gösterip sonra düzeltmek.",
+            "Eventual consistency ile birkaç saniyelik gecikmeyi kabul etmek; bakiyeyi her zaman önbellekten ve sürüm numarasıyla okumak.",
+            "Bölünmede yanıt vermeyi kesen, tutarlılığı öne alan CP tarzı bir tercih yapmak.",
+            "Bakiyeyi yalnızca önbellekte tutup süresiz TTL vermek."
+          ],
+          "answer": 2,
+          "why": "Bu senaryoda yanlış veri göstermek kabul edilemez; hizmeti geçici olarak kesmek CP tercihidir. Eventual consistency ve AP, eski veri görülebilmesine izin verir."
+        }
+      ]
+    },
+    {
+      "id": "circuit-breaker",
+      "term": "Circuit breaker",
+      "aka": [
+        "Devre kesici",
+        "Circuit breaker pattern"
+      ],
+      "level": "orta",
+      "card": "Bir bağımlı servis sürekli hata verdiğinde çağrıları kısa süreliğine kesen ve hızlı hata dönen koruma deseni. Hatalı servisin çöküşünü çağıran tarafa yaymayı önler.",
+      "analogy": "Evin elektrik panosundaki sigorta gibidir. Kısa devre olduğunda akımı keser; sorun giderilince sigortayı tekrar açarak akımı yeniden verirsiniz. Her cihazın ayrı ayrı yanmasını engeller.",
+      "explain": "Bir servis çöktüğünde, ona bağlı diğer servisler her istekte uzun süre bekler ve kendi kaynaklarını (thread, bağlantı) tüketir. Sorun kısa sürede tüm sisteme yayılır. Circuit breaker, çağrıların ne zaman durdurulacağına karar veren bir sayaçtır.\n\nHatalar belli bir eşiği geçtiğinde devre açılır ve çağrılar gitmeden reddedilir. Bu sayede çağıran taraf hemen bir hata alır, hatta bir yedek yanıta geçebilir. Belirli bir süre sonra devre yarı açık duruma geçer ve birkaç deneme çağrısı yapılır.",
+      "technical": [
+        "Üç durum vardır: **Closed** (çağrılar geçer, hatalar sayılır), **Open** (çağrılar hemen reddedilir), **Half-Open** (sınırlı sayıda deneme çağrısına izin verilir).",
+        "Açılma eşiği ardışık hata sayısı ya da belirli bir pencerede hata oranıdır (ör. son 20 çağrının yarısından fazlası başarısız).",
+        "Open durumu belirli bir bekleme süresi sonunda Half-Open'a geçer; deneme başarılıysa Closed'a, başarısızsa tekrar Open'a döner.",
+        "Açıkken dönen hızlı hata, çağıran tarafın thread ve bağlantılarını boşa harcamasını engeller.",
+        "Timeout olmadan devre etkisizdir: yavaş ama hata vermeyen çağrılar sayılmazsa devre hiç açılmayabilir.",
+        "Her bağımlılık için ayrı bir breaker kullanılmalıdır; tek bir ortak breaker, sağlıklı bir endpoint'in de reddedilmesine yol açar.",
+        "Durum değişiklikleri metrik ve log olarak izlenmelidir; sessizce açık kalan devre bir sorunu gizler.",
+        "Fallback (önbellekteki eski veri ya da varsayılan yanıt) ile birlikte kullanıldığında kullanıcı deneyimi korunur."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class CircuitBreaker {\n  constructor(fn, { esik = 3, bekleme = 5000 } = {}) {\n    Object.assign(this, { fn, esik, bekleme, hata: 0, durum: 'CLOSED', acilmaZamani: 0 });\n  }\n  async cagir(...args) {\n    if (this.durum === 'OPEN') {\n      if (Date.now() - this.acilmaZamani < this.bekleme) {\n        throw new Error('Devre açık: çağrı reddedildi');\n      }\n      this.durum = 'HALF_OPEN';\n    }\n    try {\n      const sonuc = await this.fn(...args);\n      this.hata = 0;\n      this.durum = 'CLOSED';\n      return sonuc;\n    } catch (err) {\n      if (++this.hata >= this.esik || this.durum === 'HALF_OPEN') {\n        this.durum = 'OPEN';\n        this.acilmaZamani = Date.now();\n      }\n      throw err;\n    }\n  }\n}",
+        "note": "Üst üste üç hatadan sonra devreyi açar, beş saniye çağrıları hemen reddeder, ardından tek bir deneme yapar. Bu bir örnek uygulamadır; üretimde eşzamanlı deneme sayısı da sınırlanır."
+      },
+      "interview": "Circuit breaker, bağımlı bir servis sürekli hata verdiğinde çağrıları geçici olarak kesen bir koruma desenidir. Üç durumu vardır: Closed'da çağrılar geçer, hatalar sayılır; eşik aşılınca Open'a geçer ve çağrılar hemen reddedilir; bekleme süresi sonunda Half-Open ile birkaç deneme yapılır. Bunun neden önemli olduğunu, çöken bir servisin çağıran servisleri de kaynak tüketerek çökertmesini engellemesiyle açıklarım. Eksisi, eşik ve bekleme süresinin doğru ayarlanması gerektiğidir; çok hassas bir devre gereksiz yere açılır. Ben genellikle bunu timeout ve fallback ile birlikte kullanırım.",
+      "questions": [
+        {
+          "q": "Circuit breaker ile retry arasındaki fark nedir?",
+          "a": "Retry tek bir çağrının başarısını yeniden denemeyle artırmaya çalışır. Circuit breaker ise bağımlılık sağlıksızken çağrıların hiç gitmemesini sağlayarak sistemi korur. Bağımlılık çökükken retry'lar yükü katlayabilir; breaker bu yükü keser."
+        },
+        {
+          "q": "Half-Open durumu neden gereklidir?",
+          "a": "Open'dan doğrudan Closed'a dönmek, servis henüz toparlanmamışken tüm trafiği yeniden göndermek anlamına gelir. Half-Open birkaç deneme çağrısıyla servisin durumunu sınar. Deneme başarılıysa devre kapanır, değilse yeniden açılır."
+        }
+      ],
+      "related": [
+        "retry-ve-timeout",
+        "tekil-hata-noktasi",
+        "mikroservis",
+        "api-gateway-ve-bff"
+      ],
+      "quiz": [
+        {
+          "q": "Circuit breaker Open durumundayken çağrılara ne olur?",
+          "options": [
+            "Çağrılar geçer ve hatalar ayrı bir kuyrukta biriktirilir.",
+            "Çağrılar hemen reddedilir ve hızlı hata döner.",
+            "Her çağrı üç kez tekrar denenir ve sonuç beklenir.",
+            "Yalnızca belirli bir kullanıcının çağrıları geçer, diğerleri beklemeye alınır."
+          ],
+          "answer": 1,
+          "why": "Open durumunda devre çağrıyı hiç göndermez ve hızlı hata döner. Bu, çağıran tarafın thread ve bağlantılarını boşa harcamasını engeller."
+        },
+        {
+          "q": "Half-Open durumundaki bir devre hangi koşulda Closed durumuna döner?",
+          "options": [
+            "İlk başarısız çağrıdan hemen sonra.",
+            "Bekleme süresi dolduğu anda, deneme sonucuna bakılmaksızın.",
+            "Sınırlı sayıdaki deneme çağrısı başarılı olduğunda.",
+            "Hatalı servisin yöneticisi tarafından elle onaylandığında."
+          ],
+          "answer": 2,
+          "why": "Half-Open, servisin toparlanıp toparlanmadığını sınırlı denemelerle test eder. Deneme başarılıysa Closed'a, başarısızsa tekrar Open'a döner."
+        },
+        {
+          "q": "Bir ödeme sağlayıcısı yavaşladı ve her çağrı 30 saniye bekliyor, ama hata dönmüyor. Circuit breaker eklenmiş olmasına rağmen devre hiç açılmıyor. En olası neden hangisidir?",
+          "options": [
+            "Çağrılara timeout tanımlanmamış; yavaş ama hata vermeyen çağrılar hata sayılmıyor.",
+            "Devre her bağımlılık için ayrı olduğu için diğer servisler etkilenmiyor.",
+            "Half-Open durumunda çağrılara sınırsız deneme izni verildi.",
+            "Circuit breaker yalnızca HTTP 500 hatalarını izler, ağ hataları ayrıca işlenir."
+          ],
+          "answer": 0,
+          "why": "Devre hata oranına bakar; timeout yoksa çağrılar hata olarak sayılmaz ve devre açılmaz. Yavaşlık için de süre sınırı (timeout) şarttır."
+        }
+      ]
+    },
+    {
+      "id": "retry-ve-timeout",
+      "term": "Retry ve timeout",
+      "aka": [
+        "Yeniden deneme",
+        "Zaman aşımı",
+        "Retry with backoff"
+      ],
+      "level": "orta",
+      "card": "Başarısız bir çağrıyı sınırlı sayıda ve artan aralıklarla yeniden denemek (retry) ve her çağrıya üst bir süre sınırı koymak (timeout). İkisi birlikte geçici hataları tolere eder.",
+      "analogy": "Telefonda karşı taraf açmadığında hemen kapatmak da, bir saat boyunca aramaya devam etmek de doğru değildir. Birkaç kez, aralıklarla ve makul bir süre sonunda vazgeçmek gerekir.",
+      "explain": "Dağıtık sistemde bir istek, ağ hatası, yoğun bir servis ya da kısa süreli kesinti yüzünden başarısız olabilir. Böyle geçici hataların çoğu birkaç saniye sonra kendiliğinden düzelir. Retry bu durumda isteği bir kez daha göndererek kullanıcıyı korur.\n\nAncak her hata tekrarlanmamalıdır. Bir 404 ya da 400 yanıtı tekrar denenirse sonuç değişmez. Timeout ise bir çağrının sonsuza kadar beklemesini engeller; bekleyen her istek bağlantı ve thread tüketir.\n\nRetry'ı doğru yapmak için üstel geri çekilme (exponential backoff) ve jitter kullanılır. Böylece tüm istemciler aynı anda yeniden denemez.",
+      "technical": [
+        "Timeout yoksa bir çağrı süresiz bekleyebilir ve bağlantı havuzu tükenir. Her dış çağrıya mutlaka timeout konur.",
+        "Yalnızca geçici hatalar tekrarlanır: 408, 429, 502, 503, 504 ve ağ hataları. 400 ve 404 gibi kalıcı hatalar tekrarlanmaz.",
+        "Üstel geri çekilme: bekleme süresi her denemede katlanır (ör. 200 ms, 400 ms, 800 ms).",
+        "Jitter: bekleme süresine rastgelelik eklenir; aksi halde tüm istemciler aynı anda tekrar deneyip sunucuya yeniden yük bindirir (thundering herd).",
+        "Deneme sayısı sınırlıdır; sonsuz retry, toparlanmaya çalışan servisin üzerine yükü katlar.",
+        "Yan etkisi olan işlemler (ör. ödeme) için retry tek başına güvenli değildir; idempotency key ile birlikte kullanılır.",
+        "Toplam süre bütçesi düşünülmelidir: deneme sayısı çarpı timeout, çağıran tarafın kendi süre sınırını aşmamalıdır.",
+        "Yanıtta Retry-After başlığı varsa (ör. 429 ya da 503), sunucunun bildirdiği süre esas alınır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "async function guvenliIstek(url, { deneme = 3, zamanAsimi = 2000 } = {}) {\n  for (let i = 0; i <= deneme; i++) {\n    try {\n      const res = await fetch(url, { signal: AbortSignal.timeout(zamanAsimi) });\n      if (res.ok || ![408, 429, 502, 503, 504].includes(res.status)) {\n        return res; // başarılı ya da tekrarlanmaması gereken bir hata\n      }\n    } catch (err) {\n      if (i === deneme) throw err; // ağ hatası ya da zaman aşımı\n    }\n    if (i === deneme) break;\n    const bekleme = 200 * 2 ** i;\n    const jitter = Math.random() * bekleme;\n    await new Promise((r) => setTimeout(r, bekleme + jitter));\n  }\n  throw new Error('Tüm denemeler başarısız');\n}",
+        "note": "Geçici hatalarda üstel artan ve rastgele eklenen aralıklarla en fazla üç kez yeniden dener; her deneme iki saniyelik bir süre sınırı taşır."
+      },
+      "interview": "Retry, geçici hatalarda bir çağrıyı yeniden denemektir; timeout ise bir çağrının ne kadar bekleyebileceğine üst sınır koyar. İkisini birlikte kullanırım, çünkü timeout olmadan retry sonsuz beklemeye dönüşebilir. Yalnızca 503 ya da 504 gibi geçici hataları tekrarlarım ve her denemede bekleme süresini üstel olarak artırıp rastgelelik eklerim. Bunun nedeni, tüm istemcilerin aynı anda yeniden denemesinin toparlanmakta olan servisi tekrar çökertebilmesidir. Yan etkisi olan işlemlerde ise idempotency key olmadan retry yapmam.",
+      "questions": [
+        {
+          "q": "Her hatada retry yapmak neden yanlıştır?",
+          "a": "Kalıcı hatalar (400, 404) tekrarla düzelmez ve boşuna yük getirir. Geçici hatalarda bile sabit aralıklı ve sınırsız retry, toparlanmakta olan servise aynı anda yük bindirir. Bu yüzden yalnızca geçici hataları, üstel geri çekilme ve jitter ile sınırlı sayıda denerim."
+        },
+        {
+          "q": "Ödeme gibi yan etkisi olan bir isteği nasıl tekrar edersin?",
+          "a": "Doğrudan tekrar etmek çift ödemeye yol açabilir. İstemci bir idempotency key gönderir; sunucu aynı anahtarla gelen isteği ikinci kez işlemez ve önceki sonucu döner. Böylece retry güvenli hâle gelir."
+        }
+      ],
+      "related": [
+        "circuit-breaker",
+        "yuk-dengeleme",
+        "mesaj-kuyrugu",
+        "saga-deseni"
+      ],
+      "quiz": [
+        {
+          "q": "Bir dış çağrıya neden timeout konur?",
+          "options": [
+            "Başarılı çağrıların sonucunu önbelleğe alıp tekrar eden çağrıları hiç yapmamak için, yanıt süresini ve hata oranını sürekli ölçmek.",
+            "Sunucuya gelen istek sayısını sınırlamak için.",
+            "Retry sayısını otomatik olarak artırmak için.",
+            "Yanıt gelmeyen bir çağrının süresiz beklemesini önleyip bağlantı havuzunun tükenmesini engellemek için."
+          ],
+          "answer": 3,
+          "why": "Timeout yoksa bekleyen çağrılar bağlantı ve thread'leri tutar; zamanla havuz tükenir. İstek sınırlama (rate limit) ise başka bir mekanizmadır."
+        },
+        {
+          "q": "Hangi hata türünde retry yapmak genellikle mantıklıdır?",
+          "options": [
+            "400 Bad Request ve 404 Not Found gibi kalıcı hatalarda.",
+            "503 Service Unavailable ya da ağ hatası gibi geçici hatalarda.",
+            "Tüm 4xx ve 5xx hatalarında, hata kodu ne olursa olsun.",
+            "Yalnızca başarılı yanıtlar gecikirse, yanıt kodundan bağımsız olarak."
+          ],
+          "answer": 1,
+          "why": "Geçici hatalar birkaç saniye sonra düzelebilir; kalıcı hatalar ise aynı isteğin tekrarıyla düzelmez. Kalıcı hataları tekrarlamak yalnızca yük bindirir."
+        },
+        {
+          "q": "Bir ödeme isteği ağ hatası aldı ve retry ile tekrar gönderilecek. Hangisi doğru yaklaşımdır?",
+          "options": [
+            "Retry her zaman güvenlidir; ödeme ikinci kez de başarılı olsa sorun olmaz.",
+            "Retry yapılmaz; ödeme isteği ilk denemede başarısız olduysa tekrar gönderilmez.",
+            "Her denemede aynı idempotency key kullanılır, böylece sunucu mükerrer ödemeyi tanır.",
+            "Her denemede farklı bir ödeme kimliği üretilir, böylece sunucu her seferinde yeni işlem olarak görür."
+          ],
+          "answer": 2,
+          "why": "Yan etkisi olan işlemlerde retry, idempotency key ile birlikte kullanılmalıdır. Aksi halde ağ hatası yüzünden çift çekim olabilir."
+        }
+      ]
+    },
+    {
+      "id": "saga-deseni",
+      "term": "Saga deseni",
+      "aka": [
+        "Saga pattern",
+        "Saga"
+      ],
+      "level": "ileri",
+      "card": "Birden çok servise yayılan bir işlemi, her adımı yerel bir transaction olan bir dizi hâline getiren ve hata anında telafi (compensating) adımlarıyla geri alan desen.",
+      "analogy": "Bir seyahat planlaması düşünün: uçuş alındı, sonra otel tutulamadı. Uçuş biletini iptal etmek, tüm planı tek bir transaction gibi geri almanın yoludur. Her adım kendi kuralıyla tamamlanmış, sonra kendi iptaliyle geri alınmıştır.",
+      "explain": "Tek bir veritabanında yapılan işlemleri ACID transaction ile topluca geri alabilirsiniz. Sipariş, stok, ödeme ve kargo ayrı servislerdeyse bu mümkün değildir. Her servisin kendi veritabanı vardır ve aralarında tek bir transaction yoktur.\n\nSaga, işlemi adımlara böler. Her adım kendi servisinde yerel olarak commit edilir. Bir adım başarısız olursa, daha önce tamamlanmış adımlar için telafi işlemleri çalıştırılır: ödeme iade edilir, stok serbest bırakılır.\n\nBedeli, sistemin ara durumlarda görünmesidir. Ödeme alındı ama sipariş henüz onaylanmadı gibi bir an olabilir. Bu yüzden ara durumları ve telafi adımlarını baştan tasarlamak gerekir.",
+      "technical": [
+        "Dağıtık ortamda tek bir ACID transaction birden çok servisi kapsayamaz; iki aşamalı commit (2PC) ise kilit tutması ve koordinatör arızası nedeniyle çoğu zaman tercih edilmez.",
+        "Her adım kendi servisinde yerel transaction olarak commit eder; adım başarılıysa bir sonraki adıma geçilir.",
+        "Telafi, rollback değildir: iş anlamında geri alır (ör. iade, iptal), ancak geçmişteki kayıt silinmez; iptal izi kalır.",
+        "İki koordinasyon türü vardır: **choreography** (servisler event'lerle birbirini tetikler) ve **orchestration** (merkezi bir orkestratör adımları yönetir).",
+        "Saga'nın ara durumları diğer kullanıcılara görünür olabilir; bu bir okuma tutarsızlığı kaynağıdır ve ekranda ya da iş kurallarında dikkate alınmalıdır.",
+        "Telafi adımları idempotent olmalıdır, çünkü ağ hatası nedeniyle tekrar çalıştırılabilirler.",
+        "Saga'nın durumu kalıcı olarak saklanmalıdır; süreç çökerse kaldığı adımdan devam edebilmelidir.",
+        "Sık hata: telafi adımının hata verdiğinde ne olacağı düşünülmemesi. Bu adımlar da retry ve izleme ile yönetilmelidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "async function siparisSaga(siparis) {\n  const tamamlanan = [];\n  const adimlar = [\n    { ileri: () => stok.ayir(siparis), geri: () => stok.serbestBirak(siparis) },\n    { ileri: () => odeme.tahsil(siparis), geri: () => odeme.iade(siparis) },\n    { ileri: () => kargo.olustur(siparis), geri: () => kargo.iptal(siparis) },\n  ];\n\n  try {\n    for (const adim of adimlar) {\n      await adim.ileri();\n      tamamlanan.push(adim);\n    }\n  } catch (err) {\n    for (const adim of tamamlanan.reverse()) {\n      await adim.geri(); // ters sırada telafi\n    }\n    throw err;\n  }\n}",
+        "note": "Bir adım başarısız olursa önceki adımlar ters sırada geri alınır; gerçek sistemde telafi adımları da kalıcı olarak kaydedilir ve yeniden denenir."
+      },
+      "interview": "Saga, birden çok servise yayılan bir işlemi yerel transaction'ların bir dizisine bölen ve hata durumunda telafi adımlarıyla geri alan bir desendir. Dağıtık sistemde tek bir ACID transaction tüm servisleri kapsayamadığı için bu yaklaşımı kullanırım. Her adım kendi veritabanında commit olur, bir adım başarısız olursa önceki adımlar için iade ya da iptal çalıştırılır. Bu yaklaşımın bedeli, sistemin ara durumlarının görünür olması ve geri almanın tam bir rollback olmamasıdır. Bu yüzden saga durumunu kalıcı saklar ve telafi adımlarını idempotent yazarım.",
+      "questions": [
+        {
+          "q": "Saga ile 2PC arasındaki fark nedir?",
+          "a": "2PC, tüm katılımcılar hazır olana kadar kilit tutan senkron bir protokoldür; koordinatör çökerse sistem bloke olabilir. Saga kilit tutmaz, her adımı yerel olarak commit eder ve hata durumunda telafi eder. Bunun bedeli, ara durumların görünür olması ve geri almanın tam olmamasıdır."
+        },
+        {
+          "q": "Orchestration ile choreography nasıl seçilir?",
+          "a": "Adım sayısı az ve akış basitse choreography yeterlidir; servisler event'lerle birbirine tepki verir. Adımlar çoğaldıkça ve akışı takip etmek zorlaştıkça merkezi bir orkestratör süreç durumunu tek yerde görmeyi sağlar. Bunun maliyeti, orkestratörün bağımlılık noktası olmasıdır."
+        }
+      ],
+      "related": [
+        "mesaj-kuyrugu",
+        "event-driven-mimari",
+        "outbox-deseni",
+        "cqrs-ve-event-sourcing"
+      ],
+      "quiz": [
+        {
+          "q": "Saga deseninde telafi (compensating) adımı nedir?",
+          "options": [
+            "Başarılı bir adımın iş anlamındaki etkisini geri alan işlem; ör. iade ya da iptal.",
+            "Veritabanındaki kaydı fiziksel olarak silen ROLLBACK komutu.",
+            "Tüm servislerin aynı anda kilitlenip commit yapması.",
+            "Adım başarısız olduğunda sistemi yeniden başlatan ve önceki tüm adımları otomatik olarak tekrar çalıştıran bir mekanizma."
+          ],
+          "answer": 0,
+          "why": "Dağıtık ortamda geçmiş commit'ler geri alınamaz; bunun yerine iş anlamında bir karşı işlem yapılır. Kayıt silinmez, iptal izi kalır."
+        },
+        {
+          "q": "Saga'da choreography ile orchestration arasındaki fark nedir?",
+          "options": [
+            "Choreography'de tek bir merkezi komut, orchestration'da olaylar adımları tetikler.",
+            "İkisinde de adımlar paralel çalışır ve koordinasyon gerekmez.",
+            "Choreography yalnızca senkron HTTP ile, orchestration yalnızca kuyruklarla çalışır; iki yaklaşım da merkezi bir koordinatör kullanmaz.",
+            "Choreography'de servisler event'lerle birbirini tetikler; orchestration'da merkezi bir orkestratör adımları yönetir."
+          ],
+          "answer": 3,
+          "why": "Choreography'de merkezi kontrol yoktur; her servis olaylara tepki verir. Orchestration'da ise tek bir yönetici adımların sırasını takip eder."
+        },
+        {
+          "q": "Bir siparişte stok ayrıldı, ödeme alındı, ama kargo servisi hata verdi. Saga telafi mantığıyla ne yapılmalı?",
+          "options": [
+            "Stok ve ödeme kayıtlarını veritabanından fiziksel olarak silmek.",
+            "Ödemeyi iade edip stoğu serbest bırakan telafi adımlarını çalıştırmak.",
+            "Sipariş durumunu değiştirmeden bırakıp müşteriye hiçbir bilgi vermemek.",
+            "Tüm adımları 2PC ile geri sarmak için tüm servisleri yeniden başlatmak."
+          ],
+          "answer": 1,
+          "why": "Saga'da başarılı adımlar, bir sonraki adım başarısız olunca iş anlamında geri alınır. Ödeme iadesi ve stok serbest bırakma tipik telafi adımlarıdır."
+        }
+      ]
+    },
+    {
+      "id": "api-gateway-ve-bff",
+      "term": "API gateway ve BFF",
+      "aka": [
+        "API Gateway",
+        "Backend for Frontend",
+        "BFF"
+      ],
+      "level": "orta",
+      "card": "API gateway, istemciler için tek giriş noktasıdır ve yönlendirme, kimlik doğrulama, rate limit gibi ortak işleri üstlenir. BFF ise her istemci türü için ayrı yazılmış arka uç katmanıdır.",
+      "analogy": "Büyük bir alışveriş merkezinin resepsiyonu gibi düşünün. Ziyaretçi tek kapıdan girer, kimliği orada kontrol edilir ve doğru kata yönlendirilir. BFF ise her kat için ayrı bir danışma masası kurmaktır: VIP misafirle genel ziyaretçiye aynı bilgiyi aynı biçimde vermezsiniz.",
+      "explain": "Mikroservis mimarisinde bir ekran birden çok servisten veri toplar. İstemcinin her servisin adresini bilmesi, her birinde ayrı kimlik doğrulama yapması ve yanıtları kendi başına birleştirmesi karmaşıktır. API gateway bu karmaşayı tek bir giriş noktasında toplar.\n\nGateway yönlendirme dışında ortak kesitsel işleri de üstlenir: TLS sonlandırma, token doğrulama, rate limit ve loglama. Her servise bu kodu tekrar yazmak yerine bir kez gateway'de çalışır.\n\nBFF (Backend for Frontend) ise bir adım ileri gider. Web ve mobil istemcilerin ihtiyaçları farklıdır; mobil daha az veri ister, web daha zengin bir yanıt bekler. Her istemci türü için ayrı bir BFF, yanıtı o istemcinin ihtiyacına göre şekillendirir.",
+      "technical": [
+        "Gateway, istekleri yola (path) ya da header'a göre doğru servise yönlendirir; ters proxy (reverse proxy) gibi çalışır.",
+        "Kesitsel işler gateway'de bir kez yapılır: TLS sonlandırma, JWT doğrulama, rate limit ve merkezi loglama.",
+        "Gateway tek giriş noktası olduğu için darboğaz ve tekil hata noktası olabilir; yatay ölçeklenmeli ve birden çok örnekle çalışmalıdır.",
+        "Gateway ince kalmalıdır: yönlendirme, dönüşüm ve ortak politikalar dışında iş kuralı taşımamalıdır; aksi hâlde yeni bir monolit olur.",
+        "BFF, istemci başına bir API katmanıdır; yanıt alanlarını ve sayfalamayı o istemcinin ekranına göre belirler.",
+        "Gateway'den arka uç servislere giden çağrılarda timeout ve circuit breaker tanımlanmalıdır; aksi hâlde yavaş bir servis tüm girişi yavaşlatır.",
+        "BFF ve genel gateway her zaman ayrı katman olmak zorunda değildir; birçok sistemde BFF gateway'in arkasında, istemci türü başına konumlanır. Hangi düzenin kullanılacağı sisteme göre değişir."
+      ],
+      "example": null,
+      "interview": "API gateway, istemcilerle arka uç servisler arasında tek giriş noktası olarak çalışan ve ortak işleri üstlenen bir katmandır. Yönlendirme, kimlik doğrulama, rate limit ve loglama gibi işleri her servise tekrar yazmamak için orada toplarım. BFF ise her istemci türü için ayrı bir arka uç katmanıdır; web ve mobilin ihtiyaç duyduğu veri farklı olduğu için yanıtı her istemciye göre şekillendirir. Gateway'in bir darboğaz olabileceğini ve iş mantığını taşımaması gerektiğini de her zaman hatırlatırım. Bu iki kavramın birlikte kullanılması, genel API'yi sade tutarken istemci ekiplerine bağımsızlık sağlar.",
+      "questions": [
+        {
+          "q": "API gateway ile load balancer arasındaki fark nedir?",
+          "a": "Load balancer trafiği aynı servisin kopyaları arasında dağıtır ve genellikle ağ ya da uygulama seviyesinde çalışır. API gateway ise farklı servislere yönlendirir ve kimlik doğrulama, rate limit gibi uygulama düzeyi işleri yapar. Pratikte ikisi birlikte kullanılabilir."
+        },
+        {
+          "q": "Neden BFF kullanırsın?",
+          "a": "Mobil ve web istemcileri farklı veri ve yanıt boyutlarına ihtiyaç duyar. Tek bir genel API'ye bu farkları eklemek onu şişirir. BFF her istemci için yanıtı şekillendirir; böylece genel API sade kalır ve istemci ekipleri kendi ihtiyaçlarını bağımsız yönetir."
+        }
+      ],
+      "related": [
+        "mikroservis",
+        "circuit-breaker",
+        "service-discovery",
+        "tekil-hata-noktasi"
+      ],
+      "quiz": [
+        {
+          "q": "API gateway'in temel işi nedir?",
+          "options": [
+            "Her istemci türü için ayrı bir arka uç katmanı yazmak; her katman kendi kimlik doğrulama ve yönlendirme mantığını ayrıca taşımak zorunda kalır.",
+            "Servislerin ağ adreslerini kayıt defterinde tutmak.",
+            "İstemciler için tek giriş noktası olup yönlendirme, kimlik doğrulama ve rate limit gibi ortak işleri üstlenmek.",
+            "Veritabanı sorgularını önbelleğe alıp replikalara dağıtmak."
+          ],
+          "answer": 2,
+          "why": "Gateway, kesitsel (cross-cutting) işleri tek noktada toplayan giriş katmanıdır. İstemciye özel ekran verisini ise BFF hazırlar."
+        },
+        {
+          "q": "API gateway'e hangi iş konulmamalıdır?",
+          "options": [
+            "Ağır iş kuralları ve domain mantığı taşımak; gateway ince kalmalıdır.",
+            "TLS sonlandırma ve JWT doğrulamasını tek noktada yapmak.",
+            "İstekleri path ya da header'a göre doğru servise yönlendirmek; her servis için ayrı bir yük dengeleyici tanımlamak.",
+            "Merkezi loglama ve rate limit uygulamak."
+          ],
+          "answer": 0,
+          "why": "İş kuralları gateway'e girdiğinde yeni bir monolit oluşur ve her değişiklik gateway'i etkiler. Diğer seçenekler gateway'in doğal görevleridir."
+        },
+        {
+          "q": "Mobil ve web istemcileri aynı servisleri kullanıyor, ama mobil daha az veri istiyor ve sayfalama farklı. Hangi yaklaşım bu ihtiyacı en iyi karşılar?",
+          "options": [
+            "Tek bir genel API'yi tüm istemcilere aynen açıp filtrelemeyi istemciye bırakmak; her istemcinin kendi veri ihtiyacını kendisi ayıklaması yeterlidir.",
+            "Veritabanına istemci türüne göre ayrı şemalar eklemek.",
+            "Yük dengeleyicinin algoritmasını IP hash'e çevirmek.",
+            "İstemci başına ayrı bir BFF katmanı kurmak; yanıt alanlarını ve sayfalamayı o istemciye göre belirlemek."
+          ],
+          "answer": 3,
+          "why": "BFF, her istemcinin ihtiyacına göre yanıtı şekillendirir. Bu sayede mobil ve web aynı servisi kullanırken birbirinin ihtiyaçlarını bozmaz."
+        }
+      ]
+    },
+    {
+      "id": "service-discovery",
+      "term": "Service discovery",
+      "aka": [
+        "Servis keşfi",
+        "Service registry"
+      ],
+      "level": "orta",
+      "card": "Servislerin ağ adreslerinin sabit olmadığı ortamlarda, bir servisin çalışan örneklerini bulup onlara yönlendirmeyi sağlayan mekanizma. Bu bilgiyi servis kayıt defteri (registry) tutar.",
+      "analogy": "Taşınan bir arkadaşınızı aradığınızda eski numarası çalmaz; telefon rehberine ya da ortak bir kayıt listesine bakarsınız. Servis discovery de adresi bu kayıt defterinden alır.",
+      "explain": "Eskiden sunucuların IP adresleri sabitti ve yapılandırma dosyasına yazılırdı. Bugün konteynerler ve otomatik ölçekleme sayesinde bir servisin örnekleri sürekli açılıp kapanır ve her birinin adresi değişebilir. Adresi elle yazmak artık çalışmaz.\n\nService discovery çözümünde her servis açıldığında adresini bir kayıt defterine yazar, kapanırken kaydını siler. Çağıran taraf servis adını verir, kayıt defteri o an sağlıklı olan adresleri döner.\n\nKayıt defterinin doğruluğu sağlık kontrolüne bağlıdır. Yanıt vermeyen bir örnek listeden çıkarılmalıdır; aksi halde çağrılar çöken bir adrese gider.",
+      "technical": [
+        "İki model vardır: **client-side discovery** (istemci kayıt defterini sorgular ve bir örnek seçer) ve **server-side discovery** (bir yük dengeleyici ya da router adresi çözer, istemci tek bir adrese bağlanır).",
+        "Kayıt (registration): servis başlarken adresini kayıt defterine yazar; kapanırken ya da kapanmadan önce kaydını siler.",
+        "Sağlık kontrolü (health check) ya da heartbeat/TTL ile yanıt vermeyen örnekler kayıt listesinden çıkarılır.",
+        "Kubernetes'te Service nesnesi ve DNS tabanlı keşif bu işi yapar; Consul ve etcd gibi araçlar da aynı amaçla kullanılır.",
+        "Kayıt defteri sistemin kritik bileşenidir; yüksek erişilebilir kurulmalı ve kendisi de kümelenmelidir.",
+        "Önbelleğe alınan adresler eskiyebilir; istemci bağlantı hatasında yeniden sorgu yapmalı ve farklı bir örneği denemelidir.",
+        "Çökmüş bir servis kayıt defterinde bir süre kalabilir; bu gecikme yüzünden kısa bir hata penceresi kaçınılmazdır, bu yüzden retry ve timeout birlikte kullanılır."
+      ],
+      "example": null,
+      "interview": "Service discovery, çalışan servis örneklerinin adreslerinin dinamik olarak bulunmasını sağlayan mekanizmadır. Konteyner ve otomatik ölçekleme ortamında IP adresleri sürekli değiştiği için sabit adres kullanmak mümkün değildir. Servisler açılırken kayıt defterine yazılır, sağlık kontrolüyle çalışmayanlar listeden çıkarılır ve çağıranlar oradan adres alır. Bunu Kubernetes'in kendi mekanizmasında ya da Consul gibi bir araçla kurarım. Kayıt defterinin kendisinin de yüksek erişilebilir olması gerektiğini ve kayıtların bir süre gecikmeli güncellenebileceğini her zaman hesaba katarım.",
+      "questions": [
+        {
+          "q": "Client-side ve server-side discovery arasındaki fark nedir?",
+          "a": "Client-side modelde çağıran servis kayıt defterini sorgular ve bir örnek seçer; bu esnektir ama her istemciye mantık ekler. Server-side modelde bir yük dengeleyici ya da router adresi çözer, istemci tek bir adrese bağlanır. Kubernetes gibi ortamlar ikinci modeli tercih eder."
+        },
+        {
+          "q": "Kayıt defterinde bir servis çökerse ne olur?",
+          "a": "Sağlık kontrolü ya da TTL ile o örnek kayıttan düşürülür. Ancak bu bir gecikmeyle olur ve o aralıkta çağrılar çöken örneğe gidebilir. Bu yüzden istemcide timeout ve retry ile başka bir örneğe yönlendirme yapılır."
+        }
+      ],
+      "related": [
+        "stateless-servis",
+        "yuk-dengeleme",
+        "mikroservis",
+        "api-gateway-ve-bff"
+      ],
+      "quiz": [
+        {
+          "q": "Service discovery'de kayıt defterinin (registry) görevi nedir?",
+          "options": [
+            "Servislerin kaynak kodunu sürüm bazında saklamak.",
+            "Çalışan servis örneklerinin adreslerini tutup istemcilerin onları bulmasını sağlamak.",
+            "Kullanıcıların oturum bilgilerini şifreli olarak, birden fazla sunucuda eşzamanlı tutmak ve süresi dolunca temizlemek.",
+            "Her isteğin yanıt süresini ölçüp raporlamak."
+          ],
+          "answer": 1,
+          "why": "Adresler dinamik olduğunda istemci sabit bir adres bilemez. Kayıt defteri, o anda çalışan örneklerin listesini tutar."
+        },
+        {
+          "q": "Client-side discovery ile server-side discovery arasındaki fark nedir?",
+          "options": [
+            "Client-side'da adres çözme bir yük dengeleyicide, server-side'da istemcide yapılır; her iki yaklaşımda da kayıt defteri yalnızca yük dengeleyici tarafından okunur ve yönetilir.",
+            "İkisinde de istemci kayıt defterini doğrudan okumaz; fark yoktur.",
+            "Client-side'da istemci kayıt defterini sorgulayıp bir örnek seçer; server-side'da bir router adresi çözer ve istemci tek adrese bağlanır.",
+            "Client-side yalnızca Kubernetes'te, server-side yalnızca bulutta çalışır."
+          ],
+          "answer": 2,
+          "why": "İki model de amacı aynı yapar; fark, adres seçiminin istemcide mi yoksa ara katmanda mı yapıldığıdır. Kubernetes ise iki modeli de destekleyebilir."
+        },
+        {
+          "q": "Bir servis örneği çöktü ama kayıt defterinden hemen silinmedi. İstemci o adrese gidip bağlantı hatası aldı. Ne yapılmalı?",
+          "options": [
+            "İstemci çöken adrese sonsuz kez bağlanmaya devam etmeli, servis geri gelir.",
+            "İstemci kayıt defterini yeniden sorgulayıp farklı bir örneği denemeli; retry ve timeout birlikte kullanılmalı.",
+            "Kayıt defterindeki tüm adresler silinip servis yeniden deploy edilmeli; bu sayede eski ve çalışmayan örnekler ortamdan tamamen temizlenir.",
+            "Yük dengeleyicinin sağlık kontrolü devre dışı bırakılmalı."
+          ],
+          "answer": 1,
+          "why": "Kayıt defterindeki gecikme kaçınılmazdır; önbellekteki adres eskiyebilir. İstemcinin yeniden sorgu yapıp farklı bir örneği denemesi, hata penceresini kapatır."
+        }
+      ]
+    },
+    {
+      "id": "cqrs-ve-event-sourcing",
+      "term": "CQRS ve event sourcing",
+      "aka": [
+        "CQRS",
+        "Event sourcing",
+        "Command Query Responsibility Segregation"
+      ],
+      "level": "ileri",
+      "card": "CQRS yazma (komut) ve okuma (sorgu) modellerini ayırır; event sourcing ise durumu değiştiren olayların kaydını tutup mevcut durumu bu olaylardan yeniden hesaplar.",
+      "analogy": "Banka hesap dökümü gibidir. Bakiye, hesaba geçmiş tüm hareketlerin toplamıdır ve hareketler silinmez. Kasiyer işlemi kaydeder, rapor ise ayrı bir ekranda okunur.",
+      "explain": "Çoğu uygulamada aynı model hem veriyi yazmak hem de okumak için kullanılır. Okuma tarafında liste, filtre ve raporlar gerekir; yazma tarafında ise iş kurallarını doğrulamak gerekir. İki ihtiyaç farklı biçimlerde şekillenebilir, bu yüzden tek modelde uzlaşmak zorlaşır.\n\nCQRS bu ayrımı yapar: komutlar durumu değiştirir, sorgular veriyi okur ve yan etki üretmez. Okuma modeli, sorgu için optimize edilmiş ayrı bir yapıda tutulabilir.\n\nEvent sourcing ise yazma tarafında durumu tutmak yerine her değişikliği bir olay olarak kaydeder. Mevcut durum, olayların tekrar oynatılmasıyla (replay) bulunur. Bu yaklaşım denetim izi ve geçmişe dönük sorgular için çok değerlidir.",
+      "technical": [
+        "Komut (command) durumu değiştirir ve genelde sadece onay döner; sorgu (query) veriyi okur ve durumu değiştirmez.",
+        "Okuma modeli ayrı bir veritabanında, sorgu için denormalize edilmiş biçimde tutulabilir (ör. arama indeksi, raporlama tablosu).",
+        "Okuma modeli genelde eventual consistent'tir: yazmadan hemen sonra okuma eski veriyi görebilir.",
+        "Event sourcing'de olaylar append-only kaydedilir; güncelleme ya da silme yapılmaz.",
+        "Çok sayıda olayda yeniden hesaplamayı hızlandırmak için belirli aralıklarla **snapshot** alınır; yeniden oynatma snapshot'tan devam eder.",
+        "Olay şeması zamanla değişir; eski olayların yeni kodla okunabilmesi için versiyonlama ve upcasting gerekir.",
+        "Kişisel veri silme gereksinimleri (ör. GDPR) event sourcing'de zordur; kişisel veri şifrelenerek ve anahtar silinerek yönetilebilir.",
+        "Her modül için gereksizdir: karmaşıklık ve öğrenme maliyeti yüksektir, basit CRUD'nin yettiği yerde kullanılmamalıdır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const olaylar = [\n  { tip: 'HesapAcildi', tutar: 0 },\n  { tip: 'ParaYatirildi', tutar: 500 },\n  { tip: 'ParaCekildi', tutar: 120 },\n];\n\nfunction bakiyeHesapla(olaylar) {\n  return olaylar.reduce((bakiye, olay) => {\n    switch (olay.tip) {\n      case 'ParaYatirildi': return bakiye + olay.tutar;\n      case 'ParaCekildi':   return bakiye - olay.tutar;\n      default:              return bakiye;\n    }\n  }, 0);\n}\n\nconsole.log(bakiyeHesapla(olaylar)); // 380",
+        "note": "Bakiye hiçbir yerde saklanmaz; her sorguda olay geçmişinden yeniden hesaplanır."
+      },
+      "interview": "CQRS, yazma ve okuma modellerini ayıran; event sourcing ise durumu değiştiren olayların kaydını tutup mevcut durumu bu olaylardan türeten bir yaklaşımdır. Bunları, okuma ve yazma ihtiyaçları çok farklıysa ya da denetim izi gerekiyorsa kullanırım. Örneğin bir bankada bakiye, hareket geçmişinin toplamı olarak hesaplanır ve her hareket silinmeden tutulur. CQRS'te okuma modeli eventual consistent olabildiği için bunu kullanıcıya bildirmek gerekir. Bunun bedeli, olay şemalarının versiyonlanması ve sistemin karmaşıklığının artmasıdır, bu yüzden her yerde kullanmam.",
+      "questions": [
+        {
+          "q": "CQRS her zaman event sourcing ile mi kullanılır?",
+          "a": "Hayır. İkisi bağımsız kavramlardır. CQRS yalnızca okuma ve yazma modellerini ayırır ve event sourcing olmadan da uygulanabilir. Event sourcing ise durumu olay geçmişinden türetir. Birlikte kullanıldıklarında olaylar okuma modelini besler."
+        },
+        {
+          "q": "Event sourcing'in en büyük zorluğu nedir?",
+          "a": "Olay şemaları zamanla değişir ve eski olayların yeni kodla okunabilmesi gerekir; buna versiyonlama ve upcasting denir. Uzun geçmişte yeniden oynatma yavaşlar, bu da snapshot ile çözülür. Ayrıca geçmişteki veriyi silmek ya da değiştirmek zordur."
+        }
+      ],
+      "related": [
+        "event-driven-mimari",
+        "outbox-deseni",
+        "read-replica-ve-write-ayrimi",
+        "saga-deseni"
+      ],
+      "quiz": [
+        {
+          "q": "CQRS'in temel fikri nedir?",
+          "options": [
+            "Okuma ve yazma için aynı modeli kullanıp veriyi tek bir tabloda tutmak.",
+            "Yazma (komut) ve okuma (sorgu) modellerini birbirinden ayırmak.",
+            "Tüm sorguları yalnızca önbellekten karşılamak ve yazmaları kapatmak.",
+            "Her olayı silinmeyecek şekilde kaydedip durumu yalnızca olaylardan hesaplamak."
+          ],
+          "answer": 1,
+          "why": "CQRS, komut ve sorgu tarafını ayrı modellerle yönetir. Olayları saklayıp durumu yeniden hesaplamak ise event sourcing'in fikridir; ikisi birlikte kullanılabilir ama aynı şey değildir."
+        },
+        {
+          "q": "Event sourcing'de yanlış kaydedilmiş bir veriyi düzeltmek için nasıl bir yol izlenir?",
+          "options": [
+            "Mevcut olayın üzerine yazılır ve eski değer tamamen silinir.",
+            "Olay tablosundan ilgili satır silinip yeni değerle tekrar eklenir.",
+            "Düzeltme için yeni bir olay eklenir; geçmiş olaylar değiştirilmez.",
+            "Doğrudan durum tablosu güncellenir ve olay kaydı olduğu gibi bırakılır."
+          ],
+          "answer": 2,
+          "why": "Olaylar append-only tutulur; geçmiş değiştirilmez. Düzeltme, yeni bir düzeltme olayı olarak kaydedilir ve durum bu olaylardan yeniden hesaplanır."
+        },
+        {
+          "q": "Bir e-ticaret sitesinde sipariş yazımı yoğun, ama ürün arama ve raporlama çok daha fazla okuma yapıyor. Hangi yaklaşım mantıklıdır?",
+          "options": [
+            "Yazma ve okuma için aynı normalize tabloyu zorlamak ve yalnızca indeksleri artırmak.",
+            "Arama için ayrı bir okuma modeli kurmak, ama okuma modelinin yazmadan hemen sonra her zaman güncel olmasını zorunlu tutmak; bunun için yazma ve okuma aynı transaction içinde ilerlemeli.",
+            "Tüm okumaları yazma veritabanında tutup arama için ayrı bir indeks kurmamak.",
+            "Okuma ve yazma modellerini ayırıp okuma modelini denormalize, ayrı bir veri deposunda tutmak; okuma modelinin eventual consistent olabileceğini kabul etmek."
+          ],
+          "answer": 3,
+          "why": "CQRS ile okuma modeli sorguya göre şekillenir ve ayrı bir depoda tutulur. Bu model genelde gecikmeli güncellenir; bu kabul edilmezse ayrım bir anlam taşımaz."
+        }
+      ]
+    },
+    {
+      "id": "consistent-hashing",
+      "term": "Consistent hashing",
+      "aka": [
+        "Tutarlı hashleme"
+      ],
+      "level": "ileri",
+      "card": "Anahtarları sunuculara bir halka (ring) üzerinde eşleyen hash yöntemi. Sunucu eklenip çıkarıldığında yalnızca komşu anahtarlar taşınır, tüm veri yeniden dağıtılmaz.",
+      "analogy": "Yuvarlak bir masada oturan kişiler düşünün. Masaya yeni biri oturduğunda yalnızca yanındakiler yer değiştirir; masanın geri kalanı yerinde kalır.",
+      "explain": "Dağıtık bir önbellek ya da veritabanında veriyi sunuculara dağıtmak gerekir. En basit yol, anahtarın hash değerinin sunucu sayısına göre modunu almaktır. Ancak sunucu sayısı değiştiğinde neredeyse her anahtarın sunucusu değişir; bu da büyük bir yeniden dağıtım ve önbellekte toplu kayıp demektir.\n\nConsistent hashing'de hem sunucular hem anahtarlar aynı hash halkasına yerleştirilir. Bir anahtar, halkada saat yönünde karşılaştığı ilk sunucuya atanır. Bir sunucu eklendiğinde ya da çıktığında yalnızca halkadaki komşu aralıktaki anahtarlar etkilenir.\n\nBu yöntem, dağıtık sistemlerde ölçeklemeyi ve hata toleransını ucuzlatır. Dengeyi iyileştirmek için her fiziksel sunucuya birçok sanal düğüm (virtual node) verilir.",
+      "technical": [
+        "Hash fonksiyonu sunucu adlarını ve anahtarları aynı sayı aralığına (ör. 0 - 2^32 - 1) eşler; anahtar, saat yönünde ilk sunucuya atanır.",
+        "Yeni bir sunucu eklendiğinde ya da çıkarıldığında, toplam anahtarların ortalama olarak yaklaşık 1/(N+1)'i taşınır; mod tabanlı yöntemde ise neredeyse hepsi taşınır.",
+        "Sanal düğümler (virtual nodes): her fiziksel sunucu halkada çok sayıda nokta alır; yük daha dengeli dağılır ve güçlü sunuculara daha fazla sanal düğüm verilerek ağırlık ayarlanır.",
+        "Sıcak anahtar (hot key) sorununu çözmez: tek bir popüler anahtar yine tek sunucuya düşer.",
+        "Replikasyon için halkada anahtardan sonra gelen ardışık N sunucu seçilir (preference list); Dynamo ve Cassandra tarzı sistemler bu yaklaşımı kullanır.",
+        "Hash fonksiyonu iyi dağılım sağlamalıdır; zayıf bir hash, sunucular arasında dengesiz yük yaratır.",
+        "Sunucu eklenip çıkarılırken taşınan anahtarlar için geçici olarak eski sunucudan okuma yapılabilir; bu bir geçiş penceresi gerektirir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class HashHalkasi {\n  constructor(sanalDugum = 100) {\n    this.sanalDugum = sanalDugum;\n    this.halka = []; // { hash, sunucu } çiftleri, hash'e göre sıralı\n  }\n  hash(metin) {\n    let h = 0;\n    for (const c of metin) h = (h * 31 + c.charCodeAt(0)) >>> 0;\n    return h;\n  }\n  sunucuEkle(sunucu) {\n    for (let i = 0; i < this.sanalDugum; i++) {\n      this.halka.push({ hash: this.hash(`${sunucu}#${i}`), sunucu });\n    }\n    this.halka.sort((a, b) => a.hash - b.hash);\n  }\n  sunucuBul(anahtar) {\n    const dugum = this.halka.find((d) => d.hash >= this.hash(anahtar)) ?? this.halka[0];\n    return dugum.sunucu;\n  }\n}\nconst halka = new HashHalkasi();\n['cache-1', 'cache-2', 'cache-3'].forEach((s) => halka.sunucuEkle(s));\nconsole.log(halka.sunucuBul('kullanici:42'));",
+        "note": "Örnek basit bir hash kullanır; üretimde MurmurHash gibi iyi dağılımlı bir hash seçilir."
+      },
+      "interview": "Consistent hashing, anahtarları ve sunucuları aynı hash halkasına yerleştirerek veriyi dağıtan bir yöntemdir. Klasik mod tabanlı dağıtımda sunucu sayısı değiştiğinde neredeyse tüm anahtarlar yeniden eşlenir ve önbellekte büyük bir kayıp olur. Halkada ise yalnızca yeni sunucunun komşu aralığındaki anahtarlar taşınır. Dengeyi sağlamak için her sunucuya sanal düğümler veririm. Bunun sınırı, tek bir sıcak anahtarı dağıtmamasıdır; onun için ayrıca bir çözüm gerekir. Bunu özellikle dağıtık önbellek ve sharding tasarımında kullanırım.",
+      "questions": [
+        {
+          "q": "Neden hash(anahtar) % N yerine consistent hashing kullanılır?",
+          "a": "Mod yöntemi N değiştiğinde neredeyse her anahtarın sunucusunu değiştirir. Consistent hashing'de yalnızca halkadaki komşu aralık taşınır. Önbellekte bu, toplu cache miss ve veritabanına ani yük demektir; bunu ciddi biçimde azaltır."
+        },
+        {
+          "q": "Sanal düğüm ne işe yarar?",
+          "a": "Az sayıda fiziksel sunucu halkada düzensiz ve dengesiz aralıklar oluşturabilir. Her sunucuya birçok sanal düğüm eklemek yükü daha düzgün dağıtır. Ayrıca güçlü bir sunucuya daha fazla sanal düğüm verilerek ağırlık ayarlanabilir."
+        }
+      ],
+      "related": [
+        "veritabani-olcekleme",
+        "onbellekleme",
+        "yatay-ve-dikey-olcekleme",
+        "read-replica-ve-write-ayrimi"
+      ],
+      "quiz": [
+        {
+          "q": "Consistent hashing'in temel avantajı nedir?",
+          "options": [
+            "Sunucu eklenip çıkarıldığında yalnızca komşu anahtarlar taşınır; veri büyük ölçüde yerinde kalır.",
+            "Sıcak anahtar (hot key) sorununu tamamen ortadan kaldırır.",
+            "Her anahtar her zaman aynı sunucuda kalır ve replikasyon gerekmez; sunucu eklenip çıkarıldığında tüm anahtarlar yeniden hash'lenir ve taşınır.",
+            "Sunucular arasındaki ağ gecikmesini sıfıra indirir."
+          ],
+          "answer": 0,
+          "why": "Halka yapısı sayesinde bir sunucu değiştiğinde sadece komşu aralık etkilenir. Hot key sorunu ise bu yöntemle çözülmez."
+        },
+        {
+          "q": "Consistent hashing halkasında bir anahtar hangi sunucuya atanır?",
+          "options": [
+            "Rastgele bir sunucuya; her okumada farklı sunucu seçilebilir.",
+            "Her zaman en az yüklü sunucuya; anlık metrikler okunarak.",
+            "Anahtarın hash değerinden başlayarak saat yönünde ilk sunucuya.",
+            "Anahtarın karakter sayısına göre sabit bir sunucuya."
+          ],
+          "answer": 2,
+          "why": "Hem sunucular hem anahtarlar aynı hash aralığına eşlenir; anahtar saat yönünde karşılaştığı ilk sunucuya atanır. Bu, anahtarın konumunu deterministik kılar."
+        },
+        {
+          "q": "Bir cache kümesinde sunucu sayısı sık değişiyor. Mod tabanlı (anahtar % N) yöntem yerine consistent hashing kullanmanın kazancı nedir?",
+          "options": [
+            "Anahtarların hepsi her zaman aynı sunucuda kalır, hiçbir zaman taşınmaz.",
+            "Bir sunucu eklenip çıkarıldığında yalnızca bir kısmı taşınır; mod yönteminde ise neredeyse tüm anahtarlar yeniden dağıtılır.",
+            "Sunucu sayısı arttığında hash fonksiyonuna artık ihtiyaç kalmaz.",
+            "Popüler bir anahtarın yükü otomatik olarak birden fazla sunucuya bölünür; hiçbir ek mekanizmaya gerek kalmaz ve sıcak anahtar sorunu kendiliğinden çözülür."
+          ],
+          "answer": 1,
+          "why": "Mod tabanlı yöntemde N değişince neredeyse her anahtarın sunucusu değişir ve önbellek topluca boşalır. Consistent hashing bu geçişi büyük ölçüde azaltır."
+        }
+      ]
+    },
+    {
+      "id": "rate-limiter-tasarimi",
+      "term": "Rate limiter tasarımı",
+      "aka": [
+        "Rate limiter",
+        "Hız sınırlama",
+        "Rate limiting"
+      ],
+      "level": "orta",
+      "card": "Bir istemcinin belirli bir zaman aralığında yapabileceği istek sayısını sınırlayan mekanizma. Kötüye kullanımı ve aşırı yükü önler; token bucket ve sliding window en yaygın algoritmalardır.",
+      "analogy": "Bir tiyatro kapısında görevli, aynı anda içeri girebilecek kişi sayısını sınırlar. Fazla gelenler kısa süre bekler ya da bir sonraki seansa yönlendirilir.",
+      "explain": "Bir API'ye sınırsız istek gelirse, tek bir kullanıcının ya da bir hatalı betiğin tüm sistemi yavaşlatması mümkündür. Rate limiter, belirli bir kimlik için belirli bir zaman aralığında kabul edilecek istek sayısını sınırlar. Limit aşılınca istek reddedilir, genellikle 429 Too Many Requests ile.\n\nLimitin neye göre uygulanacağı önemlidir. IP, kullanıcı kimliği, API anahtarı ya da endpoint bazında sınır konabilir. Her seçenek farklı bir adaletsizlik ya da kaçış riski taşır; örneğin aynı NAT arkasındaki kullanıcılar tek bir IP olarak görünür.\n\nAlgoritma seçimi, burst (ani yoğunluk) davranışını belirler. Token bucket kısa patlamalara izin verirken ortalama hızı sınırlar; sliding window ise pencere sınırında oluşan iki katına çıkma sorununu azaltır.",
+      "technical": [
+        "Fixed window: basit ve hafiftir, ama pencere sınırında kısa sürede iki kat istek geçebilir.",
+        "Sliding window (log ya da counter): pencere sınırındaki patlamayı azaltır; log yöntemi bellek, counter yöntemi doğruluk açısından maliyet getirir.",
+        "Token bucket: kapasite kadar token birikir ve sabit hızla yenilenir; her istek bir token harcar. Kapasite burst'ü, yenileme hızı ortalama oranı belirler.",
+        "Leaky bucket: istekler sabit bir çıkış hızıyla işlenir; çıkış düzgün olur ama ani yoğunluk kuyrukta bekler.",
+        "Dağıtık ortamda sayaçlar ortak bir depoda (ör. Redis) tutulmalıdır; her instance kendi sayacını tutarsa limit katlanır.",
+        "Artırma işlemi atomik olmalıdır (ör. Redis INCR ya da Lua script); aksi hâlde iki istek aynı değeri okuyup yanlış sayar (race condition).",
+        "Limit aşıldığında 429 dönülür ve Retry-After başlığıyla bekleme süresi bildirilir; yaygın olarak X-RateLimit-* başlıkları kalan hakkı gösterir.",
+        "Rate limiter'ın kendisi arızalandığında politika önceden belirlenmelidir: fail-open (istekleri geçir) ya da fail-closed (reddet)."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class TokenBucket {\n  constructor(kapasite, saniyedeDoldur) {\n    this.kapasite = kapasite;\n    this.hiz = saniyedeDoldur;\n    this.token = kapasite;\n    this.son = Date.now();\n  }\n\n  izinVer() {\n    const simdi = Date.now();\n    const gecen = (simdi - this.son) / 1000;\n    this.token = Math.min(this.kapasite, this.token + gecen * this.hiz);\n    this.son = simdi;\n\n    if (this.token >= 1) {\n      this.token -= 1;\n      return true;\n    }\n    return false; // HTTP tarafında 429 dönülür\n  }\n}\n\nconst sinir = new TokenBucket(5, 1); // 5 istek burst, saniyede 1 yenileme\nfor (let i = 0; i < 7; i++) console.log(i, sinir.izinVer());",
+        "note": "İlk beş istek geçer, sonrası reddedilir; bu bellek içi bir örnektir, dağıtık ortamda token durumu Redis gibi ortak bir depoda tutulur."
+      },
+      "interview": "Rate limiter, bir istemcinin belirli sürede yapabileceği istek sayısını sınırlayan ve kötüye kullanımı önleyen bileşendir. Limitin IP, kullanıcı ya da API anahtarı bazında uygulanacağını ilk olarak belirlerim. Algoritma olarak burst'e izin verdiği için çoğunlukla token bucket kullanırım. Dağıtık bir ortamda sayaçları Redis gibi ortak bir depoda, atomik işlemlerle tutarım. Limit aşıldığında 429 ve Retry-After döndürürüm; depo arızasında ise fail-open mı fail-closed mı olacağını önceden kararlaştırırım.",
+      "questions": [
+        {
+          "q": "Fixed window algoritmasının sorunu nedir?",
+          "a": "Pencere sınırında kullanıcı bir pencerenin sonunda ve yenisinin başında arka arkaya limit kadar istek atabilir. Böylece kısa sürede limitin neredeyse iki katı trafik geçebilir. Sliding window ya da token bucket bu patlamayı yumuşatır."
+        },
+        {
+          "q": "Birden fazla sunucuda rate limit nasıl tutarlı tutulur?",
+          "a": "Sayaç her sunucunun belleğinde değil, Redis gibi ortak bir depoda tutulur. Artırma işlemi atomik olmalıdır, örneğin INCR ya da Lua script ile; yoksa iki istek aynı anda okuyup yanlış sayar. Gecikme ve depo arızası için fail-open ya da fail-closed kararı önceden verilir."
+        }
+      ],
+      "related": [
+        "retry-ve-timeout",
+        "api-gateway-ve-bff",
+        "onbellekleme",
+        "stateless-servis"
+      ],
+      "quiz": [
+        {
+          "q": "Token bucket algoritmasında kapasite ve yenileme hızı neyi belirler?",
+          "options": [
+            "Kapasite ortalama istek oranını, yenileme hızı ani patlamayı belirler.",
+            "Kapasite ve yenileme hızı aynı şeyi ölçer; aralarında fark yoktur.",
+            "Kapasite ani patlamaya (burst) izin verilen miktarı, yenileme hızı ortalama oranı belirler.",
+            "Kapasite pencere süresini, yenileme hızı izin verilen istek sayısını belirler."
+          ],
+          "answer": 2,
+          "why": "Kovada biriken token kadar ani istek geçebilir; token sabit hızla yenilenir ve uzun vadeli oranı bu hız belirler."
+        },
+        {
+          "q": "Bir rate limiter, dağıtık ortamda sayaçlarını her instance'ta ayrı tutarsa ne olur?",
+          "options": [
+            "Gerçek limit instance sayısı kadar katlanabilir; sayaçlar ortak bir depoda tutulmalıdır.",
+            "Her instance kendi sayacıyla çalıştığı için limit daha sıkı uygulanır; her sunucu kendi yerel sayacıyla bağımsız karar verir.",
+            "Sayaçlar otomatik olarak senkronize olur, ek bir işlem gerekmez.",
+            "Limit yalnızca ilk instance'ta uygulanır, diğerleri sınırsız çalışır."
+          ],
+          "answer": 0,
+          "why": "Her instance kendi limitini ayrı saydığında toplam istek, tanımlanan limitin katına çıkabilir. Ortak bir depo (ör. Redis) bu sorunu çözer."
+        },
+        {
+          "q": "Bir rate limiter'ın altyapısı çöktüğünde ne yapılacağı nasıl belirlenmelidir?",
+          "options": [
+            "Arıza anında politika kendiliğinden belirlenir; önceden tanımlanmasına gerek yoktur.",
+            "Arıza anında her zaman tüm istekler reddedilmelidir, başka seçenek yoktur.",
+            "Arıza anında limiter her zaman fail-open çalışmalıdır, başka seçenek yoktur; bu sayede kullanıcılar hiçbir zaman hizmetten mahrum kalmaz ve ek bir politika gerekmez.",
+            "Fail-open (istekleri geçirme) ya da fail-closed (reddetme) politikası önceden seçilmeli; seçim sistemin riskine göre yapılmalıdır."
+          ],
+          "answer": 3,
+          "why": "Limiter arızası bir politika kararıdır: geçirmek sistemi aşırı yüke açar, reddetmek meşru trafiği keser. Bu karar arıza anında değil, önceden verilmelidir."
+        }
+      ]
+    },
+    {
+      "id": "cache-invalidation",
+      "term": "Cache invalidation",
+      "aka": [
+        "Önbellek geçersiz kılma",
+        "Cache invalidation"
+      ],
+      "level": "orta",
+      "card": "Kaynak veri değiştiğinde önbellekteki eski kopyanın silinmesi ya da güncellenmesi. Çoğu zaman önbelleğin en zor kısmıdır; yanlış yapılırsa kullanıcı eski veriyi görür.",
+      "analogy": "Bir yemek tarifinin fotokopisini mutfağa asmak gibidir. Tarif değiştiğinde fotokopiyi de değiştirmezseniz herkes eski tarifle pişirir.",
+      "explain": "Önbellek, pahalı bir kaynağın sonucunu tekrar kullanmak için tutulur. Ama kaynak değiştiğinde önbellekteki kopya eskir. Eski veriyi ne kadar süreyle kabul edebileceğinizi ve ne zaman silineceğini belirlemek gerekir.\n\nBasit yöntem süre tabanlıdır: her kayda bir TTL verilir ve süre dolunca kopya kendiliğinden atılır. Daha hassas yöntemde ise veri değiştiğinde ilgili anahtar açıkça silinir ya da güncellenir.\n\nZor olan, hangi anahtarların etkilendiğini bilmektir. Bir ürün fiyatı değiştiğinde ürün sayfası, kategori listesi ve arama sonuçları da eskiyebilir. Her birini doğru silmek, önbelleğin asıl maliyetidir.",
+      "technical": [
+        "TTL: veri en fazla TTL süresi kadar eski kalır; invalidation hatalarına karşı bir güvenlik ağıdır.",
+        "Cache-aside: uygulama önce önbelleğe bakar, yoksa kaynaktan okuyup önbelleğe yazar; yazmada önce kaynak güncellenir, sonra önbellekteki anahtar silinir.",
+        "Write-through: yazma önbelleğe ve kaynağa birlikte yapılır; tutarlılık artar ama her yazma daha pahalı olur.",
+        "Yazarken güncelleme yerine silme tercih edilir: iki eşzamanlı güncelleme yanlış sırada yazılıp eski değeri bırakabilir.",
+        "Race condition: okuma ve yazma aynı anda olursa eski değer önbelleğe geri yazılabilir; kısa TTL bu durumu sınırlar.",
+        "Anahtar bağımlılığı: bir veri birçok önbellek anahtarında (ürün, liste, sayfa) yer alabilir; hepsi silinmelidir.",
+        "Dağıtık ortamda invalidation, tüm instance'lara ulaşmalıdır; yerel (in-process) önbellekler için pub/sub mesajı gerekebilir.",
+        "Cache stampede: popüler bir anahtar silinince yüzlerce istek aynı anda veritabanına gider; tek uçuş (single flight) ya da kilit ile tek bir istek değeri üretir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "async function urunGuncelle(id, veri) {\n  await db.urunler.update(id, veri);     // 1. kaynak güncellenir ve commit edilir\n  await cache.del(`urun:${id}`);         // 2. sonra önbellek anahtarı silinir\n}\n\nasync function urunGetir(id) {\n  const onbellekte = await cache.get(`urun:${id}`);\n  if (onbellekte) return onbellekte;     // cache hit\n\n  const urun = await db.urunler.findById(id); // cache miss\n  await cache.set(`urun:${id}`, urun, { ex: 300 }); // 5 dakika TTL\n  return urun;\n}",
+        "note": "Önbellek, kaynak commit edildikten sonra silinir; TTL ise olası bir yarış durumunda eski verinin süresiz kalmasını engeller."
+      },
+      "interview": "Cache invalidation, kaynak veri değiştiğinde önbellekteki eski kopyaları geçersiz kılma işidir. Önce değişikliği kaynakta commit eder, sonra ilgili anahtarı silerim; güncelleme yerine silmeyi tercih ederim çünkü eşzamanlı güncellemeler eski değeri bırakabilir. Ek olarak her kayda bir TTL koyarım ki bir invalidation kaçarsa veri sonsuza kadar eski kalmasın. Zor kısım, bir değişikliğin hangi önbellek anahtarlarını etkilediğini doğru bulmaktır. Dağıtık ortamda bu mesajı tüm instance'lara ulaştırmak için bir event ya da pub/sub kullanırım.",
+      "questions": [
+        {
+          "q": "Neden cache'i güncellemek yerine silmeyi tercih edersin?",
+          "a": "İki eşzamanlı yazma cache'e farklı sırayla değer yazabilir ve eski değer kalabilir. Silme daha basittir; bir sonraki okuma taze veriyi kaynaktan çeker. Bedeli bir cache miss'tir, ama tutarlılık önemliyse bu makul bir takastır."
+        },
+        {
+          "q": "Cache stampede nedir?",
+          "a": "Çok popüler bir anahtar süresi dolup silindiğinde, aynı anda gelen yüzlerce istek hepsi cache miss olur ve veritabanına birden düşer. Buna karşı tek uçuş (single flight) yaklaşımıyla yalnızca bir istek değeri üretir, diğerleri onu bekler. TTL'e rastgele bir sapma eklemek de yoğun anahtarların aynı anda düşmesini önler."
+        }
+      ],
+      "related": [
+        "onbellekleme",
+        "outbox-deseni",
+        "event-driven-mimari",
+        "read-replica-ve-write-ayrimi"
+      ],
+      "quiz": [
+        {
+          "q": "Yazma sırasında önbellekte güncelleme yerine silme (delete) neden tercih edilir?",
+          "options": [
+            "Silme işlemi güncellemeden her zaman daha hızlı olduğu için.",
+            "İki eşzamanlı güncelleme yanlış sırada yazılıp eski değeri bırakabileceği için; silme bu riski azaltır.",
+            "Silinen kayıt otomatik olarak veritabanından geri yüklendiği için.",
+            "Güncelleme önbellek anahtarını değiştirdiği için kullanıcılar yeni değeri göremez; ayrıca güncelleme her istekte yeniden anahtar üretmeyi gerektirir."
+          ],
+          "answer": 1,
+          "why": "Eşzamanlı iki güncelleme, hangisinin son yazdığına bağlı olarak eski değeri önbellekte bırakabilir. Silme, bir sonraki okumayı kaynağa yönlendirerek bu riski azaltır."
+        },
+        {
+          "q": "Cache-aside desenine göre bir kayıt güncellenirken doğru sıra hangisidir?",
+          "options": [
+            "Önce önbellek silinir, sonra veritabanı güncellenir.",
+            "Önbelleğe yeni değer yazılır, veritabanı ise daha sonra güncellenir.",
+            "Önce kaynak (veritabanı) güncellenir, sonra önbellekteki anahtar silinir.",
+            "Veritabanı ve önbellek aynı anda güncellenir, sıra önemli değildir."
+          ],
+          "answer": 2,
+          "why": "Önce kaynağın güncellenmesi, önbelleğin bir sonraki okumada doğru veriyi yeniden doldurmasını sağlar. Ters sıra, eski verinin geri yazılmasına yol açabilir."
+        },
+        {
+          "q": "Bir ürün fiyatı hem ürün sayfasında hem kategori listesinde önbellekte tutuluyor. Fiyat güncellenince yalnızca ürün sayfası yenileniyor, kategori listesi eski fiyatı gösteriyor. Sorun nedir?",
+          "options": [
+            "Aynı veriyi içeren tüm önbellek anahtarlarının invalidate edilmemesi.",
+            "TTL çok uzun olduğu için veritabanı yazmalarının yavaş olması.",
+            "Cache-aside yerine write-through kullanıldığı için listelerin çalışmaması.",
+            "Önbelleğin kalıcı bir depo olduğu için silinmeyen kayıtların kalması."
+          ],
+          "answer": 0,
+          "why": "Bir veri birden fazla anahtarda bulunabilir ve hepsi silinmelidir. Kategori listesi için ayrı bir anahtar bağımlılığı takibi gerekir."
+        }
+      ]
+    },
+    {
+      "id": "read-replica-ve-write-ayrimi",
+      "term": "Read replica ve write ayrımı",
+      "aka": [
+        "Read replica",
+        "Okuma kopyası",
+        "Primary-replica"
+      ],
+      "level": "orta",
+      "card": "Veritabanının salt okunur kopyalarına (replica) okuma sorgularını yönlendirip yazmaları tek bir ana (primary) düğümde tutma yaklaşımı. Okuma kapasitesini artırır; ama kopyalar birkaç saniye geride kalabilir.",
+      "analogy": "Bir gazetenin yazısı tek bir editör masasında yazılır, baskı merkezlerine kopyaları gider. Bir şubedeki baskı, ana merkezdeki son değişiklikten birkaç saat geride olabilir.",
+      "explain": "Çoğu uygulamada okuma, yazmadan çok daha fazladır. Tüm sorgular tek veritabanına gittiğinde o veritabanı darboğaz olur. Yazmaları bir ana düğümde tutup okumaları birden çok kopyaya dağıtmak, okuma kapasitesini artırmanın basit yoludur.\n\nAncak kopyalar ana düğümün birebir anlık aynısı değildir. Değişiklikler replikasyon akışıyla uygulanır ve bu bir gecikme (replication lag) doğurur. Kullanıcı yazdığı veriyi hemen okuyamayabilir; ekranda eski değer görünebilir.\n\nBu yüzden hangi okumanın kopyadan, hangisinin ana düğümden yapılacağına bilinçli karar verilir. Güncellik kritik olan sorgular ana düğüme, raporlar ve listeler kopyalara yönlendirilir.",
+      "technical": [
+        "Asenkron replikasyonda kopyalar geriden gelir (replication lag); senkron replikasyonda yazma kopyanın onayını bekler, gecikme artar.",
+        "Yazmalar yalnızca primary'ye gider; replica'lar değişiklikleri WAL ya da binlog akışından uygular.",
+        "Read-your-writes sorunu: kullanıcı yazdıktan hemen sonra okuduğunda replica eski veriyi döndürebilir. Çözüm, o kullanıcının kısa süre primary'den okumasıdır.",
+        "Okuma yönlendirmesi uygulama katmanında ya da proxy ile yapılır; yanlış yönlendirilen bir sorgu tutarsızlık yaratır.",
+        "Primary çökerse bir replica primary'ye yükseltilir (failover); asenkron replikasyonda son yazmalardan bazıları kaybolabilir.",
+        "Replica eklemek yazma yükünü azaltmaz; yazma darboğazı için sharding gerekir.",
+        "Raporlama ve uzun süren sorgular için ayrı bir replica kullanılırsa OLTP trafiği bu sorgulardan etkilenmez.",
+        "Replica sayısı arttıkça primary'nin replikasyon yükü de artar; genelde birkaç replica yeterlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// primary ve replica: aynı sürücüden iki bağlantı havuzu\nasync function sorgula(primary, replica, sql, params, { yazma = false, sonYazma = 0 } = {}) {\n  // Yazma her zaman primary'ye gider\n  if (yazma) return primary.query(sql, params);\n\n  // Kullanıcı son 2 saniyede yazdıysa primary'den oku (read-your-writes)\n  if (Date.now() - sonYazma < 2000) return primary.query(sql, params);\n\n  return replica.query(sql, params);\n}",
+        "note": "Kullanıcının son yazma zamanını takip ederek replica gecikmesinin görünmesini basit bir şekilde engeller."
+      },
+      "interview": "Read replica ile write ayrımında yazmalar tek bir primary'ye gider, okumalar ise kopyalara dağıtılır. Okuma ağırlıklı uygulamalarda bu, veritabanı darboğazını ciddi biçimde hafifletir. Ancak replikasyon asenkron olduğu için kopyalar geriden gelebilir; bu yüzden kullanıcının az önce yazdığı veriyi her zaman primary'den okuyacak bir kural koyarım. Failover sırasında son yazmaların kaybolabileceğini de not ederim. Yazma yükü ise replica ile azalmaz; o noktada sharding gerekir.",
+      "questions": [
+        {
+          "q": "Replica gecikmesi uygulamayı nasıl etkiler?",
+          "a": "Kullanıcı kendi yazdığı veriyi görmeyebilir ya da iki okuma arasında veri geriye gidebilir. Kritik ekranlarda primary'den okunur, diğer yerlerde gecikme kabul edilebilir. Gecikme izlenmeli ve belirli bir eşiği aşarsa yönlendirme kuralı değiştirilmelidir."
+        },
+        {
+          "q": "Read replica ile sharding arasındaki fark nedir?",
+          "a": "Read replica tüm veriyi kopyalar ve yalnızca okuma kapasitesini artırır. Sharding veriyi parçalara böler, her parça farklı bir düğümde yazılır; böylece hem yazma hem depolama ölçeklenir. Ama sharding sorgu ve transaction karmaşıklığını ciddi biçimde artırır."
+        }
+      ],
+      "related": [
+        "veritabani-olcekleme",
+        "cap-ve-tutarlilik-modelleri",
+        "consistent-hashing",
+        "cqrs-ve-event-sourcing"
+      ],
+      "quiz": [
+        {
+          "q": "Read-your-writes sorunu nedir?",
+          "options": [
+            "Replica'nın primary'den daha hızlı yazma yapması ve verinin iki kez kaydedilmesi.",
+            "Yazmaların birden fazla primary'ye aynı anda gidip çakışması.",
+            "Kullanıcı yazma yaptıktan hemen sonra okuduğunda replica'nın eski veriyi döndürebilmesi.",
+            "Okuma sorgularının primary'de beklemeye alınıp yazmaların engellenmesi."
+          ],
+          "answer": 2,
+          "why": "Asenkron replikasyonda yazma replikaya henüz ulaşmamış olabilir. Çözüm genelde o kullanıcının kısa süre primary'den okumasıdır."
+        },
+        {
+          "q": "Asenkron replikasyonda primary çökerse ne olabilir?",
+          "options": [
+            "Son yazmalardan bazıları replica'ya ulaşmadıysa failover sonrası kaybolabilir.",
+            "Hiçbir veri kaybolmaz; asenkron replikasyon her yazmayı otomatik garanti eder.",
+            "Replica yalnızca okuma yaptığı için primary çöktüğünde hiçbir etkilenmez.",
+            "Tüm yazmalar primary'de kilitlenir ve failover sonrası otomatik olarak açılır."
+          ],
+          "answer": 0,
+          "why": "Asenkron replica geriden gelebilir; primary yazıyı onayladıktan sonra çökerse, replica'ya ulaşmamış yazmalar kaybolabilir. Senkron replikasyon bu riski azaltır ama gecikme getirir."
+        },
+        {
+          "q": "Okuma yükü yüksek, ama yazma yükü de sınıra dayanmış bir sistemde yalnızca yeni bir replica eklemek yeterli olur mu?",
+          "options": [
+            "Evet; replica eklemek yazma kapasitesini de aynı oranda artırır.",
+            "Hayır; replica yazma yükünü azaltmaz, yazma darboğazı için sharding gerekebilir.",
+            "Evet; replica'lar yazmaları paylaşarak primary'nin yükünü dağıtır.",
+            "Hayır; ama yalnızca replica sayısı on'u geçerse yazma yükü düşer."
+          ],
+          "answer": 1,
+          "why": "Yazmalar yalnızca primary'ye gider; replica eklemek bu yükü değiştirmez. Yazma tarafı için bölümleme (sharding) gerekir."
+        }
+      ]
+    },
+    {
+      "id": "outbox-deseni",
+      "term": "Outbox deseni",
+      "aka": [
+        "Transactional outbox",
+        "Outbox pattern"
+      ],
+      "level": "ileri",
+      "card": "Veritabanı değişikliği ile mesaj yayınını aynı transaction'da güvence altına alan desen. Olay, veritabanındaki bir outbox tablosuna yazılır; ayrı bir süreç bunu broker'a iletir.",
+      "analogy": "Faturayı yazıp önce 'gönderilecekler' kutusuna koymak gibidir. Kutuya giren her fatura ayrı bir kurye tarafından mutlaka postaya verilir.",
+      "explain": "Bir sipariş oluşturulduğunda hem veritabanına kayıt yazılmalı hem de diğer servislere 'sipariş oluştu' olayı gönderilmelidir. İki işlem farklı sistemlerde yapılır. Veritabanı commit olur ama mesaj gönderimi başarısız olursa olay kaybolur; tersi olursa da olay olmuş bir sipariş yokmuş gibi görünür.\n\nOutbox deseninin özü, iki yazmayı tek bir yerel transaction'a indirgemektir. Sipariş kaydı ve outbox tablosundaki olay kaydı aynı transaction içinde yazılır. Ya ikisi birden commit olur ya da hiçbiri olmaz.\n\nAyrı bir relay süreci outbox tablosunu okur, olayı broker'a gönderir ve başarılı olunca kaydı işaretler. Böylece uygulama ile mesaj altyapısı arasında güvenilir bir köprü kurulmuş olur.",
+      "technical": [
+        "Dual-write problemi: veritabanına yazıp sonra broker'a göndermek iki ayrı sistemdir; biri başarılı diğeri başarısız olabilir.",
+        "İş verisi ile outbox kaydı aynı yerel transaction içinde yazılır; ikisi birlikte commit ya da rollback olur.",
+        "Relay, outbox kayıtlarını polling (periyodik sorgu) ile okuyabilir ya da CDC (ör. Debezium, veritabanı log'unu okuyarak) ile yakalayabilir.",
+        "Teslimat en az bir kez (at-least-once) olur: relay mesajı gönderdikten sonra işaretlemeden önce çökerse mesaj tekrar gönderilir.",
+        "Tüketici idempotent olmalıdır; aynı olayı ikinci kez işlediğinde etkisi değişmemelidir.",
+        "Sıra önemlidir: aynı varlığa ait olaylar outbox'ta sıralı tutulmalı ve relay partition key ile sırayı korumalıdır.",
+        "Outbox tablosu zamanla büyür; işlenmiş kayıtlar periyodik olarak temizlenmelidir.",
+        "Olay şeması (event schema) versiyonlanmalıdır; tüketici ile üretici arasındaki sözleşme değişikliklere dayanıklı olmalıdır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "async function siparisOlustur(pool, siparis) {\n  const client = await pool.connect();\n  try {\n    await client.query('BEGIN');\n    const { rows } = await client.query(\n      'INSERT INTO siparisler (musteri_id, tutar) VALUES ($1, $2) RETURNING id',\n      [siparis.musteriId, siparis.tutar]\n    );\n    await client.query(\n      'INSERT INTO outbox (olay_tipi, anahtar, yuk) VALUES ($1, $2, $3)',\n      ['SiparisOlusturuldu', rows[0].id, JSON.stringify(siparis)]\n    );\n    await client.query('COMMIT');\n  } catch (err) {\n    await client.query('ROLLBACK');\n    throw err;\n  } finally {\n    client.release();\n  }\n}",
+        "note": "Sipariş ve olay kaydı tek transaction'da yazılır; ayrı bir relay süreci outbox'taki kayıtları broker'a iletir."
+      },
+      "interview": "Outbox deseni, veritabanı değişikliği ile mesaj yayınını tutarlı tutmak için kullanılır. Doğrudan veritabanına yazıp sonra broker'a göndermek, iki sistem arasında tutarsızlık yaratabilir; bu dual-write problemidir. Ben iş verisini ve olay kaydını aynı transaction'da outbox tablosuna yazarım. Ayrı bir relay süreci bu kayıtları broker'a iletir ve gönderilenleri işaretler. Bunun sonucu teslimatın en az bir kez olmasıdır, bu yüzden tüketicileri idempotent tasarlarım. Böylece mesajın kaybolmasını ve veriyle olayın ayrışmasını önlemiş olurum.",
+      "questions": [
+        {
+          "q": "Dual-write problemi nedir?",
+          "a": "Bir işlemde hem veritabanına hem mesaj broker'ına yazmak gerekir, ama bunlar tek bir transaction içinde atomik değildir. Veritabanı commit olur, broker'a gönderim başarısız olursa olay kaybolur; tersi olursa veri ile olay tutarsız kalır. Outbox bu iki yazmayı tek veritabanı transaction'ına indirger."
+        },
+        {
+          "q": "Outbox neden tam olarak bir kez teslim garantisi vermez?",
+          "a": "Relay mesajı broker'a gönderir, ama işaretlemeden önce çökerse aynı mesaj tekrar gönderilir. Bu yüzden teslimat en az bir kez olur. Tüketicinin işlemi idempotent yapılması, yani aynı olayı ikinci kez işlediğinde etkisinin değişmemesi gerekir."
+        }
+      ],
+      "related": [
+        "mesaj-kuyrugu",
+        "saga-deseni",
+        "event-driven-mimari",
+        "cache-invalidation"
+      ],
+      "quiz": [
+        {
+          "q": "Dual-write problemi nedir?",
+          "options": [
+            "Aynı veriyi iki farklı veritabanına, aynı transaction içinde otomatik olarak yazmanın yöntemi; iki sistem de her zaman aynı anda tutarlı kalır.",
+            "Bir mesajın iki kez tüketilmesi durumunda sistemin çökmesi.",
+            "Veritabanı şemasında aynı tablonun iki kez tanımlanması.",
+            "Veritabanına yazıp sonra broker'a göndermek; iki işlemden biri başarılı, diğeri başarısız olabilir."
+          ],
+          "answer": 3,
+          "why": "Veritabanı ve broker ayrı sistemlerdir; ortak bir transaction yoktur. Bu yüzden biri başarılı diğeri başarısız olabilir ve veri ile olay tutarsızlaşır."
+        },
+        {
+          "q": "Outbox deseninde iş verisi ve olay kaydı nasıl yazılır?",
+          "options": [
+            "Olay önce broker'a gönderilir, sonra iş verisi veritabanına yazılır; iki adım arasında hata olursa olay zaten yayımlanmış olur.",
+            "İkisi aynı yerel transaction içinde yazılır; ayrı bir relay outbox kaydını broker'a iletir.",
+            "İş verisi veritabanına, olay yalnızca bellekte tutulur.",
+            "Olay ayrı bir transaction'da yazılır ve iş verisiyle eşleştirilmez."
+          ],
+          "answer": 1,
+          "why": "İş verisi ve outbox kaydı aynı transaction'da commit ya da rollback olur. Böylece olay, iş verisi yazılmadan asla oluşmaz."
+        },
+        {
+          "q": "Bir servis sipariş kaydını veritabanına yazdı, ama relay mesajı broker'a gönderdikten sonra işaretlemeden çöktü. Yeniden başladığında ne olur ve sistem nasıl tasarlanmalıdır?",
+          "options": [
+            "Mesaj kaybolur; bu senaryo için tasarım yapılamaz.",
+            "Mesaj iki kez gönderilmez; relay her zaman tam olarak bir kez çalışır.",
+            "Mesaj tekrar gönderilebilir; tüketici idempotent olmalı ki ikinci işlem etkisini değiştirmesin.",
+            "Sipariş kaydı otomatik silinir ve kullanıcı tekrar sipariş vermek zorunda kalır; bu yüzden tüketicinin idempotent olmasına gerek yoktur."
+          ],
+          "answer": 2,
+          "why": "Outbox teslimatı en az bir kez garanti eder; tekrar gönderim beklenen bir durumdur. Tüketicinin idempotent olması bu tekrarları zararsız kılar."
+        }
+      ]
+    }
+  ]
+}

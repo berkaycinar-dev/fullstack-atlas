@@ -1,0 +1,1862 @@
+{
+  "category": "yazilim-prensipleri",
+  "title": "Yazılım prensipleri",
+  "terms": [
+    {
+      "id": "solid",
+      "term": "SOLID",
+      "aka": [
+        "Single responsibility",
+        "Open-closed",
+        "Liskov substitution",
+        "Interface segregation",
+        "Dependency inversion"
+      ],
+      "level": "orta",
+      "card": "SOLID, nesne yönelimli kodu değiştirilebilir ve test edilebilir tutan beş prensiptir: tek sorumluluk, açık-kapalı, Liskov yerine geçme, arayüz ayrımı ve bağımlılığı tersine çevirme. Her harf bir kural içerir.",
+      "analogy": "Bir restoranda aşçı yemek pişirir, kasiyer hesabı alır, garson masaya servis yapar. Her kişinin tek bir görevi olduğu için menüye yeni bir yemek eklemek ya da kasiyer değişince mutfağın tamamı yeniden düzenlenmez.",
+      "explain": "SOLID, Robert C. Martin'in yaygınlaştırdığı ve nesne yönelimli tasarım için beş temel ilkenin baş harflerinden oluşan bir kısaltmadır. Amacı, kod zamanla büyüdüğünde bozulmadan değişebilmesini sağlamaktır. Bir sınıfa yeni bir özellik eklemek üç başka sınıfı da bozuyorsa tasarım zayıftır; SOLID bu tür bağımlılıkları azaltmayı hedefler.\n\nİlkeleri ezberlemeden önce şu soruyu sormak işe yarar: Bu kod neden değişir, kim kullanır, yeni davranış eklemek ne kadar kolay? Tek sorumluluk, bir sınıfın yalnızca tek bir değişim nedenine sahip olması demektir. Açık-kapalı ise mevcut kodu bozmadan genişletebilmeyi anlatır.\n\nDiğer üç ilke, nesnelerin birbirine ne kadar güvenebildiğiyle ilgilidir. Liskov, alt sınıfın üst sınıfın yerine sorunsuz kullanılabilmesini; arayüz ayrımı, şişkin arayüzler yerine küçük ve odaklı arayüzleri; bağımlılığı tersine çevirme ise üst seviye kodun somut sınıflara değil soyutlamalara bağlanmasını ister.\n\nSOLID kesin bir kural seti değil, bir yönlendirmedir. Küçük bir projede her şeyi soyutlamak gereksiz karmaşıklık yaratır; ilkeler, değişim ihtiyacı göründüğünde uygulanmalıdır.",
+      "technical": [
+        "S (Single Responsibility): Bir sınıf ya da modül tek bir değişim nedenine sahip olmalıdır. Hem sipariş kaydeden hem e-posta gönderen bir sınıf, iki farklı nedenle değişir.",
+        "O (Open/Closed): Yeni davranış, mevcut kodu değiştirmeden eklenebilmelidir. Yeni bir indirim türü için if-else zincirini büyütmek yerine yeni bir strateji sınıfı yazılır.",
+        "L (Liskov Substitution): Alt sınıf, beklenen davranışı bozmadan üst sınıfın yerine geçebilmelidir. Dikdörtgenden türetilen Kare sınıfı genişlik-yükseklik kuralını bozduğu için klasik bir ihlal örneğidir.",
+        "I (Interface Segregation): İstemci kullanmadığı metodlara bağımlı olmamalıdır. Tek bir dev arayüz yerine birkaç küçük arayüz tercih edilir.",
+        "D (Dependency Inversion): Üst seviye modüller alt seviye detaylara değil, soyutlamalara (arayüz ya da tip) bağlanmalıdır.",
+        "Dependency Inversion pratikte Dependency Injection ile birlikte kullanılır: bağımlılık dışarıdan verilir, sınıf kendisi üretmez.",
+        "Sık hata: her sınıfı tek metoda bölmek ya da her yere arayüz eklemek ilkeyi değil, aşırı mühendisliği uygulamak demektir.",
+        "Sınır: SOLID iyi tasarımın işareti olabilir ama garantisi değildir; test edilebilirlik ve okunabilirlik gibi somut hedeflerle birlikte değerlendirilmelidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Sipariş servisi, bildirimi dışarıdan alan bir nesneye bağlı\nclass SiparisServisi {\n  constructor(bildirici) {\n    this.bildirici = bildirici;\n  }\n  siparisOlustur(siparis) {\n    // siparişi kaydet...\n    this.bildirici.gonder(siparis.eposta, 'Siparişiniz alındı');\n  }\n}\n\nclass EpostaBildirici {\n  gonder(adres, mesaj) {\n    console.log(adres + ' adresine e-posta: ' + mesaj);\n  }\n}\n\nconst servis = new SiparisServisi(new EpostaBildirici());\nservis.siparisOlustur({ eposta: 'ali@ornek.com' });",
+        "note": "Yeni bir SMS bildiricisi eklemek için SiparisServisi değişmez; yalnızca gonder metodunu sağlayan yeni bir nesne verilir."
+      },
+      "interview": "SOLID'i anlatırken önce amacını söylerim: kodun büyüdükçe bozulmadan değişebilmesi. Beş ilke tek sorumluluk, açık-kapalı, Liskov, arayüz ayrımı ve bağımlılığın tersine çevrilmesidir. Örneğin sipariş servisinin bildirim göndermesini, bildirimi dışarıdan alan bir yapıyla ayırmak, yeni bir kanal eklerken servise dokunmamayı sağlar. Bu ayrım testte de kazandırır, çünkü sahte bir bildirici verip servisi izole test edebilirim. Eksisi, soyutlama katmanının artması ve küçük projelerde gereksiz dolaylılık yaratmasıdır. Bu yüzden ilkeleri değişim ihtiyacı göründüğünde uygularım.",
+      "questions": [
+        {
+          "q": "SOLID'deki Dependency Inversion ile Dependency Injection arasındaki fark nedir?",
+          "a": "Dependency Inversion bir tasarım ilkesidir: üst seviye modül somut sınıfa değil soyutlamaya bağlanmalıdır. Dependency Injection ise bu bağımlılığın nesneye dışarıdan (constructor ya da parametre ile) verilmesini sağlayan bir tekniktir. Biri hedef, diğeri ona ulaşma yoludur."
+        },
+        {
+          "q": "Liskov ihlaline bir örnek verin.",
+          "a": "Genişliğini ve yüksekliğini bağımsız değiştirebildiğiniz bir Dikdörtgen sınıfı düşünün. Kare alt sınıfı iki kenarı birlikte değiştirirse, Dikdörtgen beklentisiyle yazılmış kod Kare ile yanlış sonuç verir. Alt sınıf üst sınıfın sözleşmesini bozmamalıdır."
+        },
+        {
+          "q": "Açık-kapalı ilkesi ne zaman zorlaşır?",
+          "a": "Değişimin yönünü bilmeden her yeri soyutlamaya çalıştığınızda zorlaşır; yanlış soyutlama, gerçek değişim geldiğinde kodu daha da kilitler. Bu yüzden önce somut bir çözüm yazılır, değişim tekrarlandığında genişleme noktası eklenir."
+        }
+      ],
+      "related": [
+        "dependency-injection",
+        "clean-code",
+        "nesne-yonelimli-programlama",
+        "tasarim-desenleri"
+      ],
+      "quiz": [
+        {
+          "q": "SOLID kısaltmasındaki 'S' neyi anlatır?",
+          "options": [
+            "Tek sorumluluk: bir sınıfın tek bir değişim nedeni olmalı",
+            "Tek örnek: her sınıftan yalnızca bir nesne üretilmeli",
+            "Statik yöntem: yardımcı metotların hepsi static olmalı",
+            "Sıkı bağlılık: modüller birbirine kesin olarak bağlanmalı"
+          ],
+          "answer": 0,
+          "why": "S, Single Responsibility ilkesidir. Hem sipariş kaydeden hem e-posta gönderen bir sınıf iki farklı nedenle değişir. Tek örnek kalıbı ise Singleton'dır, SOLID'in parçası değildir."
+        },
+        {
+          "q": "Açık-kapalı ilkesi (Open/Closed) hangi durumda sağlanmış sayılır?",
+          "options": [
+            "Yeni bir davranış için her seferinde mevcut sınıfa yeni bir if dalı ekleniyor",
+            "Sınıfın tüm üyeleri private yapılarak dışarıdan erişim kapatılıyor",
+            "Yeni bir davranış eklenirken mevcut, test edilmiş kod değiştirilmiyor",
+            "Kod tek bir dosyada toplanarak gereksiz bağımlılıklar kaldırılıyor"
+          ],
+          "answer": 2,
+          "why": "Açık-kapalı ilkesi genişlemeye açık, değişikliğe kapalı olmayı ister. Yeni tür için strateji ya da arayüz yazmak, if-else zincirini büyütmekten daha uygundur. private kullanmak ilkenin konusu değildir."
+        },
+        {
+          "q": "Mevcut bir ödeme servisine kripto para ödemesi eklenecek. Hangisi SOLID'e uygun yaklaşımdır?",
+          "options": [
+            "Servisteki if-else zincirine kripto dalı eklemek",
+            "Ödeme arayüzünü uygulayan ayrı bir kripto sınıfı yazmak",
+            "Servis sınıfının içine kripto kodunu doğrudan yapıştırmak",
+            "Servisin kopyasını alıp yalnızca kripto için ayrı bir dosya açmak"
+          ],
+          "answer": 1,
+          "why": "Yeni ödeme türü, arayüzü uygulayan yeni bir sınıf olarak eklenir; servis ve diğer yöntemler değişmez. Kopyalamak ise aynı kodu çoğaltıp bakım yükünü artırır."
+        }
+      ]
+    },
+    {
+      "id": "dry-kiss-yagni",
+      "term": "DRY, KISS, YAGNI",
+      "aka": [
+        "Don't Repeat Yourself",
+        "Keep It Simple, Stupid",
+        "You Aren't Gonna Need It"
+      ],
+      "level": "temel",
+      "card": "DRY, bir bilginin tek bir yerde durmasını; KISS çözümü olabildiğince sade tutmayı; YAGNI ise bugün gerekmeyen özelliği şimdiden yazmamayı önerir. Üçü de gereksiz karmaşıklığa karşı uyarılardır.",
+      "analogy": "Yolculuk çantası hazırlarken aynı şeyi iki kez koymazsınız (DRY), işe yarayan ama sade bir çanta seçersiniz (KISS) ve \"belki lazım olur\" diye ağır bir valiz taşımazsınız (YAGNI).",
+      "explain": "Üç kısaltma da yazılımda aynı şeye karşı uyarır: gereksiz karmaşıklık. Kod büyüdükçe okunması zorlaşır, değiştirmek riskli hâle gelir. Bu ilkeler riski küçük alışkanlıklarla azaltmayı amaçlar.\n\nDRY (Don't Repeat Yourself), bir bilginin, yani bir iş kuralının, sabitin ya da hesabın, sistemde tek bir yerde yaşamasını ister. Aynı fiyat hesabı üç dosyaya kopyalanmışsa, kural değiştiğinde üçünü de bulup düzeltmeniz gerekir ve birini unutmanız mümkündür.\n\nKISS (Keep It Simple), problemin gerektirdiğinden fazla karmaşık çözüm üretmemeyi söyler. YAGNI (You Aren't Gonna Need It) ise gereksinim henüz yokken esneklik, ayar ya da genel amaçlı kod eklememeyi öğütler. Gerçekten lazım olduğunda eklemek çoğu zaman daha ucuzdur.\n\nBu ilkelerin bir sınırı da var: iki kod parçası yalnızca görünüşte aynıysa ve farklı nedenlerle değişecekse, zorla ortak bir yapıya indirmek yanlış bir bağ yaratır.",
+      "technical": [
+        "DRY, metnin değil bilginin tekrarını hedefler: iki benzer satır farklı iş kurallarını temsil ediyorsa tekrar sayılmaz.",
+        "Kopya kod değişiklik maliyetini artırır; bir yerde düzeltilen hata diğer kopyalarda kalabilir.",
+        "Aşırı DRY yanlış soyutlamaya (wrong abstraction) götürür: ilgisiz kullanım durumları tek bir fonksiyonda if'lerle birikir.",
+        "Pratik bir sezgi: aynı kod üçüncü kez tekrarlandığında soyutlamayı düşünmek makul bir başlangıç noktasıdır.",
+        "KISS, az satır anlamına gelmez; okunabilir ve doğrulanabilir kod anlamına gelir. Kısa ama anlaşılmaz bir ifade KISS'e aykırıdır.",
+        "YAGNI, \"ileride lazım olabilir\" tahmininin şimdiden kod yazmayı haklı çıkarmadığını söyler.",
+        "Kullanılmayan tahmini özellikler hem test hem bakım yükü getirir; gerçek ihtiyaç ise farklı çıkabilir.",
+        "Sınır: YAGNI, güvenlik, erişilebilirlik ya da veri bütünlüğü gibi zaten kesin olan gereksinimleri ertelemeyi kapsamaz."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Kötü: aynı hesap her yerde yeniden yazılıyor\nconst urunA = 100 * 1.2;\nconst urunB = 250 * 1.2;\n\n// İyi: kural tek bir yerde, adı anlamlı\nfunction vergiliFiyat(fiyat) {\n  return fiyat * 1.2;\n}\n\nconsole.log(vergiliFiyat(100)); // 120\nconsole.log(vergiliFiyat(250)); // 300",
+        "note": "Kural tek yerde tanımlandığında değiştiğinde tek bir satır düzeltilir."
+      },
+      "interview": "DRY, KISS ve YAGNI, kodun gereksiz yere karmaşıklaşmasını engelleyen üç pratik ilkedir. DRY bir bilginin tek yerde yaşamasını, KISS çözümü sade tutmayı, YAGNI ise bugün gerekmeyen özelliği yazmamayı önerir. Örneğin aynı vergi hesabını üç yere kopyalamak, kural değiştiğinde hata riski doğurur; bunu tek fonksiyona taşıyarak çözerim. Ancak tekrarı refleks olarak soyutlamak da yanlış bağ yaratabilir, bu yüzden üçüncü tekrarda düşünmeyi tercih ederim. YAGNI'nin artısı, kod tabanını gerçek ihtiyaca göre küçük tutmasıdır; eksisi ise bazen ileride bir refactoring gerektirmesidir.",
+      "questions": [
+        {
+          "q": "DRY'ı aşırı uygulamanın riski nedir?",
+          "a": "İki kod parçası yalnızca benzer göründüğünde ortak bir fonksiyona zorla indirmek, farklı değişim nedenlerini aynı yerde toplar. Her yeni kullanım durumu fonksiyona yeni bir parametre ya da if ekler ve kod okunmaz hâle gelir. Çözüm, tekrarı ayırmak ve gerçek ortak kural ortaya çıktığında yeniden birleştirmektir."
+        },
+        {
+          "q": "YAGNI ile erken optimizasyon arasındaki ilişki nedir?",
+          "a": "İkisi de gerçek bir ihtiyaç olmadan karmaşıklık eklemeye karşıdır. YAGNI işlevsellik için, erken optimizasyon ise performans için geçerlidir. Her ikisinde de ölçülmüş bir ihtiyaç yoksa önce basit ve çalışan bir çözüm yazılır."
+        },
+        {
+          "q": "KISS her zaman daha az kod demek midir?",
+          "a": "Hayır. Kısa ama iç içe, okunması zor bir ifade KISS'e aykırıdır. Amaç en az satır değil, en az zihinsel yük getiren çözümdür; açık isimli birkaç satır çoğu zaman daha iyidir."
+        }
+      ],
+      "related": [
+        "clean-code",
+        "refactoring",
+        "solid",
+        "teknik-borc"
+      ],
+      "quiz": [
+        {
+          "q": "DRY ilkesi neyin tekrarını önlemeyi hedefler?",
+          "options": [
+            "Kod dosyalarında aynı yazının iki kez geçmemesi",
+            "Benzer kod parçalarının küçük farklarla kopyalanarak çoğaltılması",
+            "Bir modülün hiçbir kodunun tekrar kullanılmayıp her seferinde yeniden yazılması",
+            "Bir bilginin, örneğin bir iş kuralının, tek bir yerde tanımlanması"
+          ],
+          "answer": 3,
+          "why": "DRY bilginin tekrarını hedefler. Yazısı farklı olsa da aynı kuralı taşıyan kod tekrar sayılır; yazısı aynı olsa da farklı kuralları temsil eden kod tekrar sayılmaz."
+        },
+        {
+          "q": "YAGNI ilkesi pratikte ne anlama gelir?",
+          "options": [
+            "Gereksinim ortaya çıkmadan genel amaçlı esneklik ya da ayar eklenmez",
+            "Gelecekte lazım olacağı düşünülen her özellik şimdiden yazılır",
+            "Tüm değişkenler ve fonksiyonlar en başta soyutlama katmanına alınır",
+            "Performans optimizasyonu, ihtiyaç olmadan bile en baştan yapılır"
+          ],
+          "answer": 0,
+          "why": "YAGNI, 'ihtiyacın olmayacağını varsay' demektir. Gelecek gereksinimler çoğu zaman tahmin edildiği gibi gelmez; erken eklenen esneklik gereksiz karmaşıklık ve bakım yükü getirir."
+        },
+        {
+          "q": "Aynı vergi hesabı üç dosyada kopyalanmış. Oran değişince DRY'a uygun çözüm hangisidir?",
+          "options": [
+            "Üç kopyanın her birini ayrı ayrı değiştirmek ve unutulursa testin yakalamasını beklemek",
+            "Her kopyaya farklı bir yorum satırı ekleyerek ayırt edilebilir hâle getirmek",
+            "Hesabı tek bir yerde tanımlayıp üç yerden bu tanıma başvurmak",
+            "Kopyalardan birini silip diğer ikisini aynen bırakmak"
+          ],
+          "answer": 2,
+          "why": "Bilgi tek yerde olunca değişiklik de tek yerde yapılır. Kopyalar ise unutulan bir yerin hataya yol açma riskini taşır."
+        }
+      ]
+    },
+    {
+      "id": "tasarim-desenleri",
+      "term": "Tasarım desenleri",
+      "aka": [
+        "Design patterns",
+        "GoF (Gang of Four)"
+      ],
+      "level": "orta",
+      "card": "Tasarım desenleri, yazılımda sık görülen tasarım problemleri için kanıtlanmış çözüm şablonlarıdır. Gang of Four kitabında 23 desen anlatılır ve üç gruba ayrılır: oluşturucu, yapısal ve davranışsal.",
+      "analogy": "Mimarların her evi sıfırdan icat etmek yerine kapı, merdiven ya da balkon için bilinen çizimleri uyarlaması gibi. Şablon hazırdır, ama her bina yine de kendi arazisine göre şekillenir.",
+      "explain": "Bir problemi ilk kez çözerken bir yol bulursunuz; ama aynı problem başka projelerde de ortaya çıkar. Tasarım desenleri, geliştiricilerin bu tekrar eden problemler için denemiş ve isimlendirmiş çözümleridir. Böylece ekipler \"burada Observer kullanalım\" dediğinde uzun bir açıklamaya gerek kalmaz.\n\nDesenler bir kütüphane ya da hazır kod parçası değildir; bir fikirdir. Aynı desen Java'da başka, JavaScript'te başka biçimde yazılabilir. Önemli olan hangi problemi çözdüğünü, hangi bağlamda doğru olduğunu ve maliyetinin ne olduğunu bilmektir.\n\nEn yaygın hata, desenleri her yere uygulamaktır. Sorun yokken bir desen eklemek kodu gereksiz yere karmaşıklaştırır. Desenler, değişim ve esneklik ihtiyacı gerçekten ortaya çıktığında işe yarar.",
+      "technical": [
+        "Gang of Four (GoF) kitabında 23 desen üç kategoride anlatılır: oluşturucu (creational), yapısal (structural) ve davranışsal (behavioral).",
+        "Oluşturucu desenler nesnenin nasıl üretileceğini yönetir. Örnekler: Factory Method, Singleton, Builder.",
+        "Yapısal desenler sınıf ve nesnelerin nasıl birleştirileceğini düzenler. Örnekler: Adapter, Decorator, Facade.",
+        "Davranışsal desenler nesneler arasındaki sorumluluk ve iletişimi tanımlar. Örnekler: Observer, Strategy, Command.",
+        "Desen bir problem-çözüm tarifidir; dile ve bağlama göre kodu değişir. Birebir kopyalanacak hazır bir kod parçası değildir.",
+        "Singleton gibi bazı desenler global durum yarattığı için birim testlerini zorlaştırabilir.",
+        "Anti-desen (anti-pattern), sık görülen ama zararlı çözümlerdir; örneğin her işi yapan dev bir sınıf (God Object).",
+        "Mülakatta desen isimlerini sıralamak yerine, hangi problemi çözdüğünü ve ne zaman yanlış olduğunu anlatmak daha değerlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Strateji: ödeme yöntemi dışarıdan verilir\nconst kartIleOde = (tutar) => tutar + ' TL kartla ödendi';\nconst havaleIleOde = (tutar) => tutar + ' TL havale ile ödendi';\n\nfunction odeme(stratejiFn, tutar) {\n  return stratejiFn(tutar);\n}\n\nconsole.log(odeme(kartIleOde, 250));\nconsole.log(odeme(havaleIleOde, 250));",
+        "note": "Strateji deseninde yöntem değişir, odeme fonksiyonu hiç değişmez."
+      },
+      "interview": "Tasarım desenlerini, tekrar eden tasarım problemlerine verilmiş isimli çözümler olarak tanımlarım. Gang of Four kitabındaki 23 desen oluşturucu, yapısal ve davranışsal olmak üzere üç gruba ayrılır. Örneğin ödeme yöntemlerini çalışma anında değiştirmem gerektiğinde Strategy deseniyle algoritmayı ayrı bir birimde tutarım, çağıran kod değişmez. Artısı, yeni yöntem eklemenin mevcut kodu bozmamasıdır; eksisi ise daha fazla sınıf ve dolaylılıktır. Bu yüzden deseni yalnızca değişim ihtiyacı netleştiğinde uygularım.",
+      "questions": [
+        {
+          "q": "Singleton ne zaman tercih edilmez?",
+          "a": "Global bir durumu gizli biçimde paylaştığı için birim testlerinde durumu sıfırlamayı zorlaştırır ve bağımlılıkları görünmez kılar. Bunun yerine bağımlılığı dışarıdan vermek (dependency injection) genellikle daha test edilebilir bir çözümdür. Singleton, gerçekten tek bir örnek zorunluysa düşünülmelidir."
+        },
+        {
+          "q": "Adapter ile Facade arasındaki fark nedir?",
+          "a": "Adapter, uyumsuz bir arayüzü istemcinin beklediği arayüze çevirir ve tek bir nesneyi sarar. Facade ise karmaşık bir alt sistemin tamamına basit bir üst arayüz sunar. Biri uyum sağlar, diğeri sadeleştirir."
+        },
+        {
+          "q": "Observer deseni hangi problemi çözer?",
+          "a": "Bir nesnedeki değişikliğin, buna bağlı birden çok nesneye otomatik bildirilmesi problemini çözer. Konu (subject) abonelerini tutar ve durumu değiştiğinde onları bilgilendirir. Örneğin bir form alanındaki değişikliği birden çok bileşenin dinlemesi bu desenle yapılabilir."
+        }
+      ],
+      "related": [
+        "solid",
+        "nesne-yonelimli-programlama",
+        "dependency-injection",
+        "refactoring"
+      ],
+      "quiz": [
+        {
+          "q": "Tasarım deseni nedir?",
+          "options": [
+            "Kodu derleyici için hazırlayan hazır bir kütüphane",
+            "Tekrar eden bir tasarım problemi için kanıtlanmış çözüm şablonu",
+            "Bir programlama dilinin söz dizimi ve yazım kuralları",
+            "Uygulamanın arayüz renklerini ve yerleşimini belirleyen tasarım kılavuzu"
+          ],
+          "answer": 1,
+          "why": "Desen, tekrar eden bir problemin çözüm iskeletidir; kopyalanıp doğrudan çalıştırılan kod parçası değil, bağlama göre uyarlanan bir tariftir. Söz dizimi ve kütüphane bunun dışındadır."
+        },
+        {
+          "q": "Strateji deseninde (Strategy) bir nesnenin davranışı nasıl değiştirilir?",
+          "options": [
+            "Sınıfın kendi içindeki if-else dallarını çalışma anında çoğaltarak",
+            "Nesnenin yalnızca tek bir kez oluşturulmasını sağlayarak",
+            "Tüm nesneleri tek bir global değişkende tutup her seferinde üzerine yazarak",
+            "Ortak bir arayüzü uygulayan farklı algoritma nesneleri dışarıdan verilerek"
+          ],
+          "answer": 3,
+          "why": "Strateji deseninde algoritma bir arayüzle soyutlanır ve dışarıdan takılır; böylece davranış, sınıfın içi değiştirilmeden seçilebilir. Tek örnek kısıtı Singleton'a aittir."
+        },
+        {
+          "q": "Bir e-ticaret sisteminde kargo ücreti hesabı (standart, hızlı, uluslararası) sık değişiyor. Hangi yaklaşım daha uygundur?",
+          "options": [
+            "Her hesap yöntemini ayrı bir strateji sınıfına koymak",
+            "Tüm hesapları tek bir sınıfın içinde büyüyen bir switch bloğuna yazmak",
+            "Her hesabı çağrıldığı her yerde kopyalanan ayrı bir fonksiyon olarak çoğaltmak",
+            "Hesap metodunu private yapıp sınıf dışına hiç açmamak"
+          ],
+          "answer": 0,
+          "why": "Strateji, değişen kuralı izole eder; yeni kargo türü yeni bir sınıf demektir ve mevcut hesap kodu bozulmaz. Switch bloğu ise her değişiklikte aynı dosyaya dokunmayı gerektirir."
+        }
+      ]
+    },
+    {
+      "id": "dependency-injection",
+      "term": "Dependency injection",
+      "aka": [
+        "DI",
+        "Bağımlılık enjeksiyonu"
+      ],
+      "level": "orta",
+      "card": "Dependency injection, bir nesnenin ihtiyaç duyduğu bağımlılıkları kendisi oluşturmak yerine dışarıdan almasıdır. Bu sayede bağımlılıklar değiştirilebilir ve testte sahte nesnelerle yer değiştirebilir.",
+      "analogy": "Bir kahve makinesini düşünün: elektriği kendi içinde üretmez, prizden alır. Priz standart olduğu için makineyi başka bir elektrik kaynağına bağlamak kolaydır.",
+      "explain": "Bir sınıf başka bir sınıfa ihtiyaç duyduğunda, bunu genellikle iki şekilde halleder: ihtiyaç duyduğu nesneyi kendi içinde oluşturur ya da dışarıdan alır. İlk yöntemde sınıf, bağımlılığının hangi somut sınıf olduğunu ve nasıl kurulduğunu bilir. Bu, kodu hem değiştirmeyi hem de test etmeyi zorlaştırır.\n\nDependency injection, ikinci yöntemi uygulamaktır: bağımlılık constructor, parametre ya da bir yapılandırma aracılığıyla verilir. Sınıf yalnızca \"bana bir bildirici ver\" der, bildiricinin e-posta mı SMS mi olduğunu bilmez.\n\nTestte bu çok işe yarar. Gerçek bir e-posta servisi yerine, aynı metodu sağlayan sahte bir nesne verip servisi izole şekilde test edebilirsiniz. Üretimde ise gerçek nesne verilir.\n\nDependency injection bir framework gerektirmez; düz JavaScript'te de yapılabilir. Framework'ler (örneğin bir IoC container) bu bağlantıları otomatik kurar, ama temel fikir aynıdır.",
+      "technical": [
+        "Üç yaygın biçimi vardır: constructor injection, setter (property) injection ve method (parametre) injection. En sık kullanılanı constructor injection'dır.",
+        "Bağımlılık, sınıfın kendi içinde new ile oluşturulmadığı için sınıf ile somut uygulama arasındaki bağ gevşer.",
+        "Dependency injection, Dependency Inversion ilkesini uygulamanın pratik yoludur; üst katman soyutlamaya bağlanır.",
+        "Test edilebilirliği artırır: gerçek veritabanı ya da ağ çağrısı yerine sahte (mock ya da stub) nesne verilebilir.",
+        "Bir IoC (Inversion of Control) container, bağımlılık grafiğini otomatik kurar. Bu bir zorunluluk değil, kolaylıktır.",
+        "Sık hata: her küçük nesneyi enjekte etmek, constructor'ı şişirir ve sınıfın çok fazla şeye bağımlı olduğunu gizler; bu bir tasarım sinyalidir.",
+        "Yaşam döngüsü önemlidir: bir bağımlılık tekil (singleton) mi, her kullanımda yeni mi üretilecek, bunu kayıt sırasında belirlemek gerekir.",
+        "Sınır: Her değer nesnesini (örneğin bir tarih ya da sayı) enjekte etmek gerekmez; değişmesi beklenmeyen basit değerler doğrudan kullanılabilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class Bildirici {\n  gonder(mesaj) { console.log(mesaj); }\n}\n\nclass SiparisServisi {\n  constructor(bildirici) {\n    this.bildirici = bildirici; // bağımlılık dışarıdan geliyor\n  }\n  tamamla() {\n    this.bildirici.gonder('Sipariş tamamlandı');\n  }\n}\n\n// Üretimde gerçek nesne\nnew SiparisServisi(new Bildirici()).tamamla();\n\n// Testte sahte nesne\nconst sahte = { son: '', gonder(mesaj) { this.son = mesaj; } };\nnew SiparisServisi(sahte).tamamla();\nconsole.log(sahte.son); // Sipariş tamamlandı",
+        "note": "Aynı SiparisServisi sınıfı, gerçek ya da sahte bildiriciyle değişmeden çalışır."
+      },
+      "interview": "Dependency injection'ı, bir sınıfın bağımlılıklarını kendisi üretmek yerine dışarıdan almasını sağlayan bir teknik olarak anlatırım. Örneğin bir sipariş servisi, bildirim nesnesini constructor'dan alırsa, e-posta yerine SMS kullanmak için servisi değiştirmem gerekmez. Bunun en büyük artısı testtir: gerçek ağ çağrısı yerine sahte bir nesne vererek servisi izole test edebilirim. Eksisi, bağlantıların bir yerde kurulmasını gerektirmesi ve çok fazla bağımlılık varsa kurulumun karmaşıklaşmasıdır. Modern framework'lerde bu işi bir container üstlenir, ama temel fikir framework'ten bağımsızdır.",
+      "questions": [
+        {
+          "q": "Constructor injection ile setter injection arasındaki fark nedir?",
+          "a": "Constructor injection bağımlılığı nesne oluşturulurken zorunlu olarak alır, bu yüzden nesne eksik bağımlılıkla oluşamaz. Setter injection ise bağımlılığı sonradan atamayı sağlar, isteğe bağlı bağımlılıklar için uygundur. Zorunlu bağımlılıklarda constructor injection tercih edilir."
+        },
+        {
+          "q": "Dependency injection, Service Locator deseninden neden farklıdır?",
+          "a": "Service Locator, sınıfın ihtiyaç duyduğu servisi merkezi bir yerden kendisinin istemesidir. Bu durumda bağımlılıklar kod içinde gizli kalır. Dependency injection ise bağımlılıkları sınıfın arayüzünde (constructor) açıkça gösterir."
+        },
+        {
+          "q": "Her bağımlılığı enjekte etmek zorunlu mu?",
+          "a": "Hayır. Değişmesi beklenmeyen basit değerler ya da yardımcı fonksiyonlar doğrudan kullanılabilir. Enjeksiyon, test edilmesi ya da değiştirilmesi gereken dış bağımlılıklar (veritabanı, ağ, saat gibi) için en çok değer katar."
+        }
+      ],
+      "related": [
+        "solid",
+        "tasarim-desenleri",
+        "clean-code",
+        "nesne-yonelimli-programlama"
+      ],
+      "quiz": [
+        {
+          "q": "Dependency injection (bağımlılık enjeksiyonu) nedir?",
+          "options": [
+            "Bir sınıfın bütün bağımlılıklarını global bir değişkende tutması",
+            "Veritabanı sorgularını doğrudan arayüz katmanına yazması",
+            "Gereken bağımlılıkları kendisi üretmek yerine dışarıdan almak",
+            "Kodu derlemeden önce bağımlılık dosyalarını silmesi"
+          ],
+          "answer": 2,
+          "why": "Bağımlılığı dışarıdan vermek, sınıfın somut sınıfa bağlanmasını önler ve testte sahte (mock) nesneler kullanmayı kolaylaştırır. Global değişken bağımlılığı gizler; bu enjeksiyon değildir."
+        },
+        {
+          "q": "Constructor injection ile setter injection arasındaki temel fark nedir?",
+          "options": [
+            "Setter injection bağımlılığı derleme zamanında kaydeder, constructor ise çalışma anında",
+            "Constructor bağımlılığı nesne kurulurken zorunlu kılar; setter sonradan atanmasına izin verir",
+            "Constructor injection yalnızca statik sınıflarda çalışır, setter injection her sınıfta",
+            "İkisi aynıdır; yalnızca isimleri farklıdır, davranışları hiç değişmez"
+          ],
+          "answer": 1,
+          "why": "Constructor ile verilen bağımlılık eksik kalamaz; nesnenin yarım kalmış hâlde kullanılmasını engeller. Setter ile sonradan verilen bağımlılıkta ise atanmadan çağrılma riski vardır."
+        },
+        {
+          "q": "OrderService, EmailSender sınıfını kendisi new ile oluşturuyor. Birim testte e-posta gönderilmemeli. Ne yapılmalı?",
+          "options": [
+            "Testten önce EmailSender sınıfının kaynak kodunu geçici olarak silmek",
+            "OrderService içine test modunu gösteren global bir bayrak koyup e-postayı koşullu atlamak",
+            "EmailSender nesnesini static yapıp her testte aynı örneği paylaşmak",
+            "EmailSender yerine bir arayüz alıp constructor üzerinden dışarıdan vermek"
+          ],
+          "answer": 3,
+          "why": "Bağımlılığı arayüz üzerinden dışarıdan vermek, testte sahte bir uygulama takmayı sağlar. Sınıfın içinde new ile somut sınıf üretmek ise bağımlılığı sabitler."
+        }
+      ]
+    },
+    {
+      "id": "clean-code",
+      "term": "Clean code",
+      "aka": [
+        "Temiz kod"
+      ],
+      "level": "temel",
+      "card": "Clean code, başka bir geliştiricinin kolayca okuyup anlayabileceği, değiştirilebilecek ve test edilebilecek koddur. Anlamlı isimler, küçük fonksiyonlar ve tek bir işi yapan birimler bunun temelidir.",
+      "analogy": "İyi düzenlenmiş bir kütüphane düşünün: kitaplar konu ve yazara göre etiketli, her raf tek bir türe ayrılmış. Aradığınızı dakikalar içinde bulursunuz; düzensiz bir depoda ise saatler kaybedersiniz.",
+      "explain": "Bilgisayar kodu makineye yazılır, ama başka insanlar tarafından okunur ve değiştirilir. Bir yazılımın ömrünün büyük bölümü bakım ve değişiklikte geçer. Bu yüzden kodun ilk okuyucusu, çoğu zaman yazanın kendisi altı ay sonra olur.\n\nClean code, kodun niyetini açıkça göstermesini ister. Bir değişkenin adı ne tuttuğunu, bir fonksiyonun adı ne yaptığını söylemelidir. \"d\" yerine \"kalanGun\" yazmak küçük bir değişiklik gibi görünür ama okuma maliyetini ciddi biçimde düşürür.\n\nİkinci fikir, her birimin tek bir iş yapmasıdır. Uzun bir fonksiyon hem veriyi doğrulayıp hem kaydedip hem de sonucu yazdırıyorsa, değiştirmek için her şeyi birlikte anlamak gerekir. Küçük parçalara ayrılmış kodu hem okumak hem test etmek daha kolaydır.\n\nClean code bir kurallar listesi değil, bir alışkanlıktır. Mükemmel isim bulmak zaman alabilir, ama çoğu zaman bu zaman ileride kazandırır.",
+      "technical": [
+        "Anlamlı isimler: değişken, fonksiyon ve sınıf adları ne olduğunu ya da ne yaptığını anlatmalıdır; kısaltma ve tek harf sadece çok kısa döngülerde kabul edilebilir.",
+        "Küçük fonksiyonlar: bir fonksiyon tek bir soyutlama düzeyinde çalışmalı; uzun fonksiyonlar parçalanmalıdır.",
+        "Yan etkileri gizleme: bir fonksiyonun adı yaptığı her işi söylemeli. \"kontrolEt\" adlı bir fonksiyon sessizce veri kaydediyorsa yanıltıcıdır.",
+        "Yorum yerine kod: bir açıklama gerekiyorsa önce kod, isim ya da küçük bir fonksiyonla bunu ifade etmeyi deneyin. Yorumlar kodla birlikte eskir.",
+        "Fonksiyon parametreleri az olmalı; çok sayıda parametre, birlikte kullanılan verilerin bir nesneyle gruplanması gerektiğini gösterebilir.",
+        "Tekrarı ve gereksiz karmaşıklığı azaltın (DRY ve KISS); ama bunu test ile birlikte yapın ki davranış bozulmadan değişsin.",
+        "Birim testler clean code'un güvencesidir: temiz kod, testi kolay kod demektir ve testler de dokümantasyon işlevi görür.",
+        "Sınır: \"temiz\" tek bir resmi standart değildir; ekibin kabul ettiği tutarlı bir stil, mükemmel ama tutarsız kurallardan daha değerlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Kötü: isimler belirsiz, sayı anlamı yok\nfunction f(a, b) {\n  return a * b * 0.18;\n}\n\n// İyi: isimler niyeti anlatıyor, sabit adlandırılmış\nconst VERGI_ORANI = 0.18;\n\nfunction vergiTutari(fiyat, adet) {\n  return fiyat * adet * VERGI_ORANI;\n}\n\nconsole.log(vergiTutari(100, 3)); // 54",
+        "note": "Aynı hesap, isimler ve adlandırılmış sabit sayesinde kendini açıklıyor."
+      },
+      "interview": "Clean code'u, başkalarının ve gelecekteki kendimin kolayca okuyup değiştirebileceği kod olarak tanımlarım. Temelinde anlamlı isimler, küçük ve tek işli fonksiyonlar ve gereksiz yorum yerine kendini açıklayan kod vardır. Örneğin \"f(a, b)\" yerine \"vergiTutari(fiyat, adet)\" yazmak küçük bir fark gibi görünse de bakım maliyetini düşürür. Bunun artısı okunabilirlik ve test kolaylığıdır; eksisi, isim bulmak ve fonksiyonları bölmek için zaman harcanmasıdır. Ben bu maliyeti, ekip için kazanç olduğu için genellikle öderim.",
+      "questions": [
+        {
+          "q": "Yorum yazmak her zaman kötü mü?",
+          "a": "Hayır. Neden yapıldığını, bir iş kuralının arkasındaki gerekçeyi ya da kodun açık olmayan bir sınırını anlatan yorumlar değerlidir. Kötü yorum, kodun ne yaptığını tekrar eden ya da zamanla eskiyen yorumdur. Koddan ne yaptığı anlaşılabiliyorsa yorum yerine isim iyileştirilmelidir."
+        },
+        {
+          "q": "Bir fonksiyon çok uzun olduğunda ne yapılır?",
+          "a": "Her soyutlama düzeyini ayrı bir yardımcı fonksiyona taşıyarak parçalanır ve her parçaya niyetini anlatan bir isim verilir. Bu adım, refactoring sırasında davranış bozulmasın diye test güvencesiyle yapılmalıdır. Sonuçta ana fonksiyon adım adım okunabilen bir akış hâline gelir."
+        },
+        {
+          "q": "Clean code ile performans çelişir mi?",
+          "a": "Çoğu zaman çelişmez; küçük fonksiyonlar ve isimler çalışma zamanını ciddi biçimde etkilemez. Gerçek bir performans sorunu ölçüldüğünde ise o kısım optimize edilir ve gerekçesi yorumla belgelenir. Önce okunabilir kod, sonra ölçülmüş optimizasyon yaklaşımı tercih edilir."
+        }
+      ],
+      "related": [
+        "dry-kiss-yagni",
+        "refactoring",
+        "solid",
+        "teknik-borc"
+      ],
+      "quiz": [
+        {
+          "q": "Clean code (temiz kod) hangi özellikleri hedefler?",
+          "options": [
+            "Okunabilir ve kolay değiştirilebilir kod: anlamlı isim, küçük fonksiyon",
+            "Mümkün olan en az satırda yazılmış, kısaltılmış kod",
+            "Her ihtimali kapsayan, en genel amaçlı kod",
+            "Hızı en yüksek olacak şekilde bit düzeyinde optimize edilmiş, ölçülmeden yazılan kod"
+          ],
+          "answer": 0,
+          "why": "Clean code, bir kişinin kodu sonradan okuyup değiştirebilmesi için yazılır. Kısa yazmak ya da her şeyi genelleştirmek okunabilirliği garanti etmez; kısaltılmış kod çoğu zaman daha az anlaşılır."
+        },
+        {
+          "q": "Clean code yaklaşımında yorum satırları için yaygın öneri nedir?",
+          "options": [
+            "Her fonksiyonun üstüne satır satır ne yaptığını anlatan yorum yazılmalı",
+            "Eski kod silinmek yerine yorum satırı olarak saklanmalı",
+            "Yorum neden yazıldığını açıklamalı; anlaşılmayan kod yeniden yazılmalı",
+            "Yorumlar yalnızca üretim ortamında silinmeli, geliştirme sırasında serbest kalmalı"
+          ],
+          "answer": 2,
+          "why": "Kodun ne yaptığını tekrar eden yorum, kod değişince eskir. Neden sorusunu yanıtlayan yorum değerlidir. Yorum satırına alınmış eski kod ise gereksiz birikim yaratır."
+        },
+        {
+          "q": "Bir ekip arkadaşı 300 satırlık tek bir fonksiyonu 'çalışıyor' diye olduğu gibi bırakmak istiyor. Clean code açısından en uygun yaklaşım?",
+          "options": [
+            "Olduğu gibi bırakmak, çünkü çalışan kodun değiştirilmemesi gerekir",
+            "Testle güvence altına alıp küçük, adı anlamlı yardımcı fonksiyonlara bölmek",
+            "Satır sayısını azaltmak için değişken adlarını tek harfe indirmek",
+            "Fonksiyonu kopyalayıp iki yeni dosyaya taşımak ve eskisini de tutmak"
+          ],
+          "answer": 1,
+          "why": "Küçük fonksiyonlar okunmayı ve test edilmeyi kolaylaştırır. Testle korunarak yapılan ayrıştırma davranışı bozmadan kodu anlaşılır kılar; tek harfli adlar okunabilirliği düşürür."
+        }
+      ]
+    },
+    {
+      "id": "refactoring",
+      "term": "Refactoring",
+      "aka": [
+        "Yeniden düzenleme",
+        "Yeniden yapılandırma"
+      ],
+      "level": "orta",
+      "card": "Refactoring, bir kodun dış davranışını değiştirmeden iç yapısını iyileştirme işlemidir. Okunabilirliği artırmak, tekrarı azaltmak ve gelecekteki değişikliği kolaylaştırmak için yapılır.",
+      "analogy": "Bir evin oturma odasını taşımadan, dolapları ve eşyaları yeniden düzenlemek gibi. Evde yaşam aynı kalır, ama artık her şeyi bulmak ve gezinmek çok daha kolaydır.",
+      "explain": "Yazılım geliştirirken ilk çözüm çoğu zaman en temiz olmaz. Bir özellik yetişsin diye yazılmış kod çalışır ama karmaşık olabilir. Refactoring, bu kodu yeniden yazmak değil, adım adım düzenlemektir ve en önemli kuralı, dışarıdan bakıldığında davranışın aynı kalmasıdır.\n\nPratikte refactoring küçük ve kontrollü adımlarla yapılır: bir fonksiyonu çıkarmak, bir değişkeni yeniden adlandırmak, tekrar eden kodu tek yerde toplamak. Her adımdan sonra testler çalıştırılır. Testler yoksa refactoring riskli hâle gelir, çünkü bir şeyin bozulup bozulmadığını anlamak zorlaşır.\n\nRefactoring ile yeni özellik eklemeyi ayırmak da önemlidir. Aynı değişiklikte hem davranış değiştirmek hem de yapıyı düzenlemek, hangi değişikliğin neyi bozduğunu anlamayı güçleştirir.\n\nNe zaman yapılmalı? Bir kod parçasını değiştirmeniz gerektiğinde, değişikliği kolaylaştırmak için önce onu düzenlemek genellikle en az riskli yoldur.",
+      "technical": [
+        "Davranış korunur: refactoring, çıktıyı ya da yan etkileri değiştirmez; bu yüzden testler refactoring'in güvencesidir.",
+        "Küçük adımlar: fonksiyon çıkarma (extract function), yeniden adlandırma (rename), satır içine alma (inline) gibi basit işlemler birleştirilerek büyük iyileştirme yapılır.",
+        "Yeni özellik ile refactoring ayrı commit'lerde ya da ayrı işlerde yapılmalıdır; böylece değişiklik geçmişi okunabilir kalır.",
+        "Kod kokuları (code smells) refactoring'e işaret eder: uzun fonksiyon, tekrar eden kod, çok fazla parametre ve gereksiz bağımlılık gibi belirtiler.",
+        "Test yoksa önce karakterizasyon testi yazılabilir: mevcut davranışı olduğu gibi kaydeden testler, değişikliğin davranışı bozmadığını gösterir.",
+        "IDE'lerin çoğu yeniden adlandırma ve fonksiyon çıkarma gibi işlemleri güvenli biçimde otomatikleştirir; bu da hata riskini düşürür.",
+        "Sık hata: refactoring'i \"her şeyi baştan yazmak\" sanmak; bu büyük ve riskli değişiklikler doğurur ve yeni hatalar getirir.",
+        "Sınır: Performans iyileştirmesi, davranış değiştirdiği için refactoring sayılmaz; ayrı bir iştir ve ölçümle yapılmalıdır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Önce: hesaplama ve yazdırma iç içe\nfunction raporYazdir(urunler) {\n  let toplam = 0;\n  for (const u of urunler) toplam += u.fiyat * u.adet;\n  console.log('Toplam: ' + toplam);\n}\n\n// Sonra: hesaplama ayrı ve test edilebilir, davranış aynı\nfunction toplamHesapla(urunler) {\n  return urunler.reduce((t, u) => t + u.fiyat * u.adet, 0);\n}\n\nfunction raporYazdir2(urunler) {\n  console.log('Toplam: ' + toplamHesapla(urunler));\n}",
+        "note": "Fonksiyon çıkarma (extract function) ile dışarıdan görünen çıktı değişmeden kod parçalara ayrıldı."
+      },
+      "interview": "Refactoring'i, dış davranışı değiştirmeden kodun iç yapısını iyileştirmek olarak tanımlarım. Önce test güvencesi olduğundan emin olurum, sonra küçük adımlarla ilerlerim: fonksiyon çıkarmak, bir değişkeni yeniden adlandırmak ya da tekrarı tek yerde toplamak gibi. Örneğin hesaplama ile yazdırmayı ayırmak, hesabı birim test edilebilir hâle getirir. Bunun artısı gelecekteki değişikliği kolaylaştırmasıdır; eksisi ise test yoksa riskli olması ve zaman almasıdır. Bu yüzden refactoring'i yeni özellik eklemekten ayrı bir iş olarak planlarım.",
+      "questions": [
+        {
+          "q": "Refactoring ile yeniden yazmak (rewrite) arasındaki fark nedir?",
+          "a": "Refactoring küçük ve test edilen adımlarla davranışı koruyarak iç yapıyı iyileştirir. Yeniden yazmak ise kodu baştan yazmaktır ve yeni hatalar, uzun süre ve kaybolan davranışlar riskini taşır. Büyük değişiklikler genellikle refactoring adımlarıyla parça parça yapılmalıdır."
+        },
+        {
+          "q": "Refactoring yaparken testlerin rolü nedir?",
+          "a": "Testler, davranışın değişmediğini doğrulayan güvenlik ağıdır. Her küçük adımdan sonra çalıştırılarak hata hemen yakalanır. Test yoksa önce mevcut davranışı kaydeden testler yazılmalıdır."
+        },
+        {
+          "q": "Kod kokusu (code smell) nedir?",
+          "a": "Kodda ciddi bir hata olmasa da bir sorunun işareti olan belirtilerdir; örneğin çok uzun bir fonksiyon, tekrar eden kod ya da aşırı parametre. Bu belirtiler refactoring için bir başlangıç noktasıdır, ama her biri mutlaka düzeltilmek zorunda değildir."
+        }
+      ],
+      "related": [
+        "clean-code",
+        "teknik-borc",
+        "dry-kiss-yagni",
+        "solid"
+      ],
+      "quiz": [
+        {
+          "q": "Refactoring nedir?",
+          "options": [
+            "Mevcut kodu tamamen silip sıfırdan yeni özellikler ekleme",
+            "Yeni bir özelliği teste gerek kalmadan doğrudan üretim ortamına alma",
+            "Veritabanı şemasını değiştirip eski verileri temizleme",
+            "Dışarıdan görülen davranışı değiştirmeden iç yapıyı iyileştirmek"
+          ],
+          "answer": 3,
+          "why": "Refactoring'in tanımı davranışın korunmasıdır. Yeni özellik eklemek ya da tamamen yeniden yazmak refactoring değildir; testler davranışın korunduğunu doğrulamak için kullanılır."
+        },
+        {
+          "q": "Refactoring yaparken önerilen çalışma biçimi hangisidir?",
+          "options": [
+            "Küçük adımlarla ilerleyip her adımdan sonra tüm testleri çalıştırmak",
+            "Tüm modülü tek bir commit'te, testsiz olarak baştan düzenlemek",
+            "Hataları ancak tüm değişiklikler bittikten sonra toplu olarak aramak",
+            "Performans iyileştirmesini davranış değişikliğiyle aynı adımda yapmak"
+          ],
+          "answer": 0,
+          "why": "Küçük adımlar ve sürekli test, hatanın hangi değişiklikten geldiğini hemen görmeyi sağlar. Davranış ile yapı değişikliğini ayırmak refactoring'in temel kuralıdır."
+        },
+        {
+          "q": "Aynı iş mantığı üç yerde kopyalanmış ve bir hata düzeltmesinde ikisi unutulmuş. Hangisi refactoring'in doğru uygulamasıdır?",
+          "options": [
+            "Üç kopyayı olduğu gibi bırakıp yalnızca birine yorum eklemek",
+            "Kopyalardan birini silip diğer ikisinin hataya rağmen çalışmasını beklemek",
+            "Mantığı tek fonksiyona çıkarıp üç yerden çağırmak, testle doğrulamak",
+            "Kodu tamamen yeni bir dile çevirip eski dosyaları kapatmak"
+          ],
+          "answer": 2,
+          "why": "Tekrarlanan mantığı çıkarmak hem hatayı tek yerde tutar hem de gelecekteki düzeltmeleri kolaylaştırır. Davranışı testlerle doğrulamak, refactoring'in güvenli kalmasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "teknik-borc",
+      "term": "Teknik borç",
+      "aka": [
+        "Technical debt"
+      ],
+      "level": "orta",
+      "card": "Teknik borç, hızlı ama ideal olmayan bir çözümle kazanılan zamanın, ileride ödenmesi gereken bakım ve değişiklik maliyetidir. Borç kasıtlı alınabilir ya da bilmeden birikebilir.",
+      "analogy": "Bankadan kredi çekmek gibi: bugün bir ihtiyacı hemen karşılarsınız, ama faiz ödemeniz gerekir. Borç makul ve planlıysa iş görür; ödenmezse faizi büyür ve sizi bunaltır.",
+      "explain": "Yazılımda her zaman en iyi çözüme zamanınız olmaz. Bir son teslim tarihi yaklaşıyorsa, daha basit ve geçici bir çözüm yazabilirsiniz. Bu bilinçli bir karar olabilir ve doğru yönetildiğinde mantıklıdır. Teknik borç, bu geçici çözümün bedelidir.\n\nSorun, borcun görünmez olmasıdır. Kod karmaşıklaştıkça her değişiklik daha uzun sürer, her yeni özellik eski kodla uğraşmayı gerektirir. Bu ek maliyet, borcun faizi gibidir ve zamanla büyür.\n\nBorç her zaman kötü değildir. Bir pazarı erken yakalamak ya da bir fikri doğrulamak için hızlı bir prototip yazmak haklı olabilir. Önemli olan borcu görünür kılmak, not almak ve ödeme planı yapmaktır.\n\nBorç, birikerek de oluşabilir. Ekip öğrendikçe eski kararların artık iyi olmadığını fark eder; bu da kaçınılmaz bir borçtur ve yeniden düzenleme (refactoring) ile azaltılır.",
+      "technical": [
+        "Kasıtlı (deliberate) borç: bilinçli olarak alınır, örneğin bir deadline için basit bir çözüm seçmek; ödeme planı ve takibi gerekir.",
+        "Kazara (inadvertent) borç: ekip bilmeden biriktirir; örneğin öğrenilmiş yeni bir en iyi uygulamayla eski kodun çelişmesi.",
+        "Faiz: borç, her değişiklikte ek zaman ve risk olarak geri döner. Bu yüzden borçlu bölgelerde çalışmak yavaşlar.",
+        "Ödeme: borcu refactoring, test ekleme, dokümantasyon ve bağımlılık güncelleme gibi işlerle azaltmak mümkündür.",
+        "Görünür kılma: teknik borç kayıtları (ör. TODO, issue veya backlog kalemleri) borcu takip etmeyi ve önceliklendirmeyi kolaylaştırır.",
+        "Ölçüm: borcun maliyeti, o alanda ne sıklıkla değişiklik yapıldığı ve her değişikliğin ne kadar sürdüğüne bakılarak anlaşılabilir.",
+        "Sık hata: borcu yalnızca \"kod kalitesi\" meselesi sanmak; aslında iş hızını ve riskini doğrudan etkileyen bir ürün kararıdır.",
+        "Sınır: her küçük kusur teknik borç değildir; borç, gelecekteki işi gerçekten yavaşlatan ya da riskli hâle getiren birikimdir."
+      ],
+      "example": null,
+      "interview": "Teknik borcu, hızlı bir çözümle kazanılan zamanın ileride ödenecek bakım maliyeti olarak tanımlarım. Bilinçli alınan borç, örneğin bir deadline için geçici çözüm, planlı yönetildiğinde mantıklı olabilir. Asıl risk, borcun görünmeden birikmesi ve her değişikliği yavaşlatmasıdır. Bu yüzden borcu bir backlog kalemi olarak kaydeder, önceliklendirir ve refactoring ile ödemeyi planlarım. Artısı, ürünü hızlı teslim etmek; eksisi, ödenmezse faizinin ekibin hızını sürekli düşürmesidir.",
+      "questions": [
+        {
+          "q": "Teknik borç her zaman kötü müdür?",
+          "a": "Hayır. Bir fikri hızla doğrulamak ya da bir teslim tarihini karşılamak için bilinçli alınan borç mantıklı olabilir. Kötü olan, borcun görünmeden birikmesi ve ödeme planının olmamasıdır. Önemli olan borcu kayıt altına almak ve takip etmektir."
+        },
+        {
+          "q": "Kasıtlı ve kazara teknik borç arasındaki fark nedir?",
+          "a": "Kasıtlı borç, ekibin bilerek ve bir gerekçeyle aldığı borçtur; örneğin bir son teslim için kısa yol seçmek. Kazara borç ise farkına varılmadan oluşur, örneğin ekibin öğrendiği yeni bir yaklaşım eski kodla çeliştiğinde. Kazara borcun çözümü genellikle yeniden düzenleme ve öğrenmeyi yaymaktır."
+        },
+        {
+          "q": "Teknik borç nasıl ölçülüp yönetilir?",
+          "a": "Borcun etkisi, sık değiştirilen ve zor değiştirilen kod alanlarına bakılarak anlaşılır. Bu alanlar önceliklendirilir ve her geliştirme döngüsünde küçük bir kısmı ödenir. Böylece borç, kontrolsüz büyümek yerine yönetilen bir parçaya dönüşür."
+        }
+      ],
+      "related": [
+        "refactoring",
+        "clean-code",
+        "dry-kiss-yagni",
+        "solid"
+      ],
+      "quiz": [
+        {
+          "q": "Teknik borç kavramıyla ne kastedilir?",
+          "options": [
+            "Şirketin kod deposunda ödenmemiş yazılım lisans ücretleri",
+            "Hızlı ama ideal olmayan çözümün ileride bakım maliyeti doğurması",
+            "Projenin kullandığı programlama dilini sonradan değiştirme bütçesi",
+            "Geliştiricilere ödenen fazla mesai ve ek ücret toplamı"
+          ],
+          "answer": 1,
+          "why": "Teknik borç, kısa vadeli kazancın uzun vadeli maliyete dönüşmesidir: kötü tasarlanmış kod her yeni özellikte yavaşlatır. Borç bilinçli alınabilir, ama takip edilmelidir."
+        },
+        {
+          "q": "Bilinçli olarak alınan teknik borç nasıl yönetilir?",
+          "options": [
+            "Borç hiç alınmaz; her durumda en mükemmel çözüm uygulanır",
+            "Borç, sistem bozulana kadar kapatılmadan bırakılır",
+            "Borcu gizlemek için kaynak dosyalarındaki yorumlar tamamen silinir",
+            "Borç kaydedilir, önceliklendirilir ve planlı işlerle ödenir"
+          ],
+          "answer": 3,
+          "why": "Borç bazen bilinçli bir karardır, örneğin erken pazara girmek için. Sorun, borcun görünmez kalmasıdır. Kayıt ve planlı geri ödeme, faizin birikmesini önler."
+        },
+        {
+          "q": "Ekip, bir özelliği yetiştirmek için kopya kodla geçici bir çözüm yaptı. Sprint sonunda ne yapılmalı?",
+          "options": [
+            "Geçici çözümü teknik borç olarak kaydedip sonraki sprintte kapatmak",
+            "Çalıştığı sürece hiç dokunmamak, çünkü değiştirmek yeni hata getirebilir",
+            "Geçici kodun adına 'final' yazıp kalıcı hâle getirmek",
+            "Kodu sessizce silip hiçbir kayıt ya da test bırakmamak"
+          ],
+          "answer": 0,
+          "why": "Geçici çözümler kaydedilmezse kalıcılaşır. Borcu görünür kılıp planlamak, kaynak bulunduğunda kontrollü geri ödemeyi mümkün kılar."
+        }
+      ]
+    },
+    {
+      "id": "nesne-yonelimli-programlama",
+      "term": "Nesne yönelimli programlama (OOP)",
+      "aka": [
+        "OOP",
+        "Object-oriented programming"
+      ],
+      "level": "temel",
+      "card": "Nesne yönelimli programlama, verileri ve bu verileri işleyen davranışları sınıf ve nesneler içinde birlikte tutan bir yaklaşımdır. Kapsülleme, kalıtım, çok biçimlilik ve soyutlama başlıca kavramlarıdır.",
+      "analogy": "Bir araba düşünün: sürücü motorun iç işleyişini bilmek zorunda değildir; gaz ve fren pedalı arayüzdür. Motor içeride kendi işini yapar ve dışarıya sadece kontrol noktaları açar.",
+      "explain": "Programları, verileri ve işlemleri birbirinden ayrı tutmak yerine, ilişkili olanları bir arada tutmak OOP'nin temel fikridir. Bir \"Sepet\" nesnesi kendi ürünlerini ve toplam tutarını bilir; dışarıdan yalnızca \"ürün ekle\" ya da \"toplamı al\" gibi işlemler çağrılır.\n\nDört temel kavram vardır. Kapsülleme, bir nesnenin iç durumunu dışarıdan korumak ve değişikliği yalnızca izinli metodlarla yapmaktır. Kalıtım, bir sınıfın başka bir sınıfın özelliklerini ve davranışlarını devralmasıdır. Çok biçimlilik, aynı çağrının farklı nesnelerde farklı davranış göstermesidir. Soyutlama, ayrıntıyı gizleyip yalnızca önemli arayüzü göstermektir.\n\nOOP'nin gücü, büyük sistemleri ilişkili parçalara bölmesidir. Ama kalıtımı her yerde kullanmak sorun doğurabilir; birçok ekip, \"kalıtım yerine kompozisyon\" ilkesini tercih eder: bir nesne başka bir nesneyi içinde barındırarak davranış alır.",
+      "technical": [
+        "Sınıf (class), nesnelerin şablonudur; nesne (object) o şablondan oluşturulmuş somut bir örnektir.",
+        "Kapsülleme: iç durum private alanlarla korunur ve değişiklik metodlar üzerinden yapılır; bu, tutarsız durumları önler.",
+        "Kalıtım (inheritance): alt sınıf üst sınıfın davranışını devralır ve genişletir; kod tekrarını azaltır ama sıkı bir bağ yaratır.",
+        "Çok biçimlilik (polymorphism): aynı arayüzü uygulayan farklı sınıflar, çağıran koda değişmeden farklı davranabilir.",
+        "Soyutlama: arayüz ya da soyut sınıf, kullanıcının yalnızca neyin yapılacağını bilmesini sağlar, nasıl yapıldığını değil.",
+        "Kompozisyon: bir nesne başka nesneleri içinde tutarak davranış alır; kalıtıma göre daha esnek bir alternatiftir.",
+        "Sık hata: derin kalıtım zincirleri kurmak; üst sınıftaki bir değişiklik tüm alt sınıfları etkileyebilir (kırılgan taban sınıf problemi).",
+        "Sınır: OOP tek ve her zaman en iyi yaklaşım değildir; veri odaklı ya da fonksiyonel yaklaşım bazı problemlerde daha sade olabilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class Hayvan {\n  #enerji = 100; // kapsülleme: dışarıdan doğrudan değiştirilemez\n\n  sesCikar() {\n    return 'Ses yok';\n  }\n  yorul() {\n    this.#enerji -= 10;\n  }\n  get enerji() {\n    return this.#enerji;\n  }\n}\n\nclass Kedi extends Hayvan { // kalıtım\n  sesCikar() { // çok biçimlilik: aynı metod, farklı davranış\n    return 'Miyav';\n  }\n}\n\nconst k = new Kedi();\nk.yorul();\nconsole.log(k.sesCikar(), k.enerji); // Miyav 90",
+        "note": "Kedi, Hayvan'dan yorul metodunu devralır ve sesCikar'ı kendi davranışıyla değiştirir."
+      },
+      "interview": "Nesne yönelimli programlamayı, verileri ve bu verileri işleyen davranışları sınıf ve nesnelerde birlikte tutma yaklaşımı olarak anlatırım. Dört temel kavram vardır: kapsülleme, kalıtım, çok biçimlilik ve soyutlama. Örneğin bir sepet nesnesi toplam tutarını kendisi hesaplar ve iç durumunu dışarıya açmaz, bu da tutarsız verileri önler. Artısı, büyük sistemleri ilişkili parçalara bölmesi ve değişikliği lokalize etmesidir. Eksisi ise kalıtımın aşırı kullanılmasının sıkı bağ yaratmasıdır, bu yüzden çoğu zaman kompozisyonu tercih ederim.",
+      "questions": [
+        {
+          "q": "Kapsülleme neden önemlidir?",
+          "a": "Bir nesnenin iç durumunu dışarıdan doğrudan değiştirilebilir bırakmak, tutarsız verilere yol açabilir. Kapsülleme, değişikliği yalnızca kontrollü metodlar üzerinden yapılmasını sağlar; böylece doğrulama ve iş kuralları tek yerde korunur."
+        },
+        {
+          "q": "Kalıtım ile kompozisyon arasındaki fark nedir?",
+          "a": "Kalıtımda bir sınıf üst sınıfın davranışını devralır, bu bir \"bir tür\" (is-a) ilişkisidir. Kompozisyonda bir nesne başka bir nesneyi içinde tutar ve ona delege eder, bu bir \"sahip\" (has-a) ilişkisidir. Kompozisyon genellikle daha esnek ve daha az kırılgandır."
+        },
+        {
+          "q": "Çok biçimlilik pratikte nasıl kullanılır?",
+          "a": "Aynı arayüzü uygulayan farklı sınıflar, çağıran kodu değiştirmeden farklı davranabilir. Örneğin farklı ödeme yöntemlerinin hepsi \"ode\" metodunu sağlar, ama her biri kendi işlemini yapar. Yeni bir yöntem eklemek için mevcut çağrı kodu değişmez."
+        }
+      ],
+      "related": [
+        "solid",
+        "tasarim-desenleri",
+        "fonksiyonel-programlama-temelleri",
+        "dependency-injection"
+      ],
+      "quiz": [
+        {
+          "q": "OOP'nin temel kavramlarından sınıf (class) nedir?",
+          "options": [
+            "Bellekte yalnızca bir kez yaşayan ve değeri değişmeyen bir sabit",
+            "Bir dosyadaki tüm fonksiyonları bir arada tutan paket",
+            "Ortak özellik ve davranışları tanımlayan, nesnelerin şablonu",
+            "Programın çalıştığı süreçte çağrılan her fonksiyonun kaydı"
+          ],
+          "answer": 2,
+          "why": "Sınıf nesnenin kalıbıdır; nesne ise o kalıptan üretilmiş somut örnektir. Sabit ya da modülle karıştırmak, OOP'de en sık görülen kavram hatalarındandır."
+        },
+        {
+          "q": "Kalıtım (inheritance) ile ilgili hangisi doğrudur?",
+          "options": [
+            "Kalıtım, nesnelerin çalışma anında kendi sınıflarını değiştirmesidir",
+            "Alt sınıf erişilebilir üyeleri devralır ve davranışını geçersiz kılabilir",
+            "Kalıtım yalnızca statik metotlar için geçerlidir ve nesne üretimini etkilemez",
+            "Alt sınıf üst sınıfın private alanlarına doğrudan erişebilir"
+          ],
+          "answer": 1,
+          "why": "Kalıtım 'bir çeşididir' ilişkisini kurar. Private üyeler alt sınıftan doğrudan erişilemez; bu, kapsüllemenin bir parçasıdır."
+        },
+        {
+          "q": "Ördek ve Robot sınıfları 'yürü' davranışını paylaşmalı, ama robot uçamaz. OOP açısından hangisi daha sağlıklıdır?",
+          "options": [
+            "Robot sınıfını Ördek'ten türetip 'uç' metodunu boş bırakmak",
+            "Tüm hayvan ve robot sınıflarını tek bir büyük sınıfta toplayıp türleri if ile ayırmak",
+            "Ortak kodu kopyalayıp her sınıfa ayrı ayrı yazmak",
+            "Ortak davranışı arayüz ya da küçük sınıflarla modelleyip gerektiği yerde kullanmak"
+          ],
+          "answer": 3,
+          "why": "Boş bırakılan miras metodu, sınıfın sözleşmesini bozar ve çağıran kodu yanıltır. Davranışı yetenek olarak ayırmak esnek ve güvenlidir."
+        }
+      ]
+    },
+    {
+      "id": "fonksiyonel-programlama-temelleri",
+      "term": "Fonksiyonel programlama temelleri",
+      "aka": [
+        "Functional programming",
+        "FP"
+      ],
+      "level": "orta",
+      "card": "Fonksiyonel programlama, programı fonksiyonların birleşimi olarak kurar ve değişebilir durumdan kaçınır. Saf fonksiyonlar aynı girdiye hep aynı çıktıyı verir ve dış dünyada yan etki yaratmaz.",
+      "analogy": "Bir matematik işlemi gibi: 2 + 3 her zaman 5 eder ve bu hesap defterdeki başka bir değeri değiştirmez. Saf fonksiyon da girdisini alır, sonucu döndürür ve dünyada iz bırakmaz.",
+      "explain": "Fonksiyonel programlama, bir programı adım adım değişen durumların dizisi olarak değil, veriyi dönüştüren fonksiyonların zinciri olarak düşünmeyi önerir. Bu yaklaşımın merkezinde saf fonksiyon fikri vardır: aynı girdiyle her çağrıldığında aynı sonucu verir ve dışarıdaki hiçbir şeyi değiştirmez.\n\nSaf fonksiyonların faydası, test edilmesinin ve anlaşılmasının kolay olmasıdır. Fonksiyonun sonucu yalnızca girdilerine bağlıdır; onu test etmek için ortamı kurmanız gerekmez. Ayrıca değişebilir veriyi paylaşmadığınız için, birden çok yerden aynı veriyi değiştirmekten doğan hatalar azalır.\n\nPratikte bu, koleksiyon işlemlerinde map, filter ve reduce gibi fonksiyonların kullanılması demektir. Verinin kendisi değiştirilmek yerine, her adım yeni bir sonuç üretir.\n\nFonksiyonel programlama her yerde saf olmayı gerektirmez: veri tabanı, ağ ve dosya gibi yan etkiler kaçınılmazdır. Pratik yaklaşım, iş mantığını saf tutup yan etkileri uç noktalarda toplamaktır.",
+      "technical": [
+        "Saf fonksiyon (pure function): aynı girdi için her zaman aynı çıktıyı verir ve dış dünyada yan etki (I/O, global değişiklik) yaratmaz.",
+        "Değişmezlik (immutability): veri oluşturulduktan sonra değiştirilmez; değişiklik için yeni bir kopya üretilir.",
+        "Yüksek mertebeden fonksiyonlar (higher-order functions): başka fonksiyonu parametre olarak alan ya da döndüren fonksiyonlardır; map, filter ve reduce bunlara örnektir.",
+        "map: her öğeyi dönüştürür ve yeni bir dizi döndürür; filter: koşulu sağlayan öğeleri seçer; reduce: tüm diziyi tek bir değere indirger.",
+        "Fonksiyon bileşimi (composition): küçük fonksiyonları birleştirerek daha büyük bir davranış kurulur.",
+        "Yan etkileri sınırlama: ağ, veri tabanı ve dosya işlemleri uç katmanda tutulur, iş mantığı saf kalır.",
+        "Sık hata: dizinin içinde push gibi değiştiren metodları map/filter içinde kullanmak; bu, fonksiyonel tasarımın amacını bozar.",
+        "Sınır: JavaScript gibi çok paradigmalı dillerde saf olmayan kod da yazılabilir; fonksiyonel yaklaşım bir tercih ve disiplindir, dilin zorunluluğu değildir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const urunler = [\n  { ad: 'kalem', fiyat: 10 },\n  { ad: 'defter', fiyat: 45 },\n  { ad: 'silgi', fiyat: 5 }\n];\n\n// Saf zincir: urunler değiştirilmez, her adım yeni bir dizi üretir\nconst pahaliAdlar = urunler\n  .filter(u => u.fiyat > 20)\n  .map(u => u.ad.toUpperCase());\n\nconsole.log(pahaliAdlar); // [ 'DEFTER' ]\nconsole.log(urunler.length); // 3, orijinal dizi aynı kaldı",
+        "note": "filter ve map orijinal diziyi değiştirmeden yeni bir sonuç döndürür."
+      },
+      "interview": "Fonksiyonel programlamayı, programı fonksiyonların zinciri olarak kurup değişebilir durumdan kaçınma yaklaşımı olarak anlatırım. Temelinde saf fonksiyon vardır: aynı girdi aynı çıktıyı verir ve dış dünyayı değiştirmez. Örneğin bir sipariş listesini filter ve map ile dönüştürmek, orijinal veriyi bozmadan sonuç üretir ve test etmeyi kolaylaştırır. Artısı, yan etkilerden doğan hataların azalması ve eşzamanlılıkta güvenli olmasıdır. Eksisi ise bazı durumlarda performans ve alışkanlık açısından zorluk yaratabilmesidir; bu yüzden iş mantığını saf tutup yan etkileri sınırda toplamayı tercih ederim.",
+      "questions": [
+        {
+          "q": "Saf fonksiyon nedir ve neden faydalıdır?",
+          "a": "Saf fonksiyon, aynı girdiyle her zaman aynı çıktıyı veren ve dış dünyada yan etki yaratmayan fonksiyondur. Sonucu yalnızca girdilerine bağlı olduğu için test etmek ve anlamak kolaydır. Ayrıca paylaşılan değişebilir veriden doğan hataları azaltır."
+        },
+        {
+          "q": "map ile forEach arasındaki fark nedir?",
+          "a": "map, her öğeyi dönüştürüp yeni bir dizi döndürür ve bir değer üretmek için kullanılır. forEach ise her öğe için bir işlem yapar ama değer döndürmez; genellikle yan etki için kullanılır. Dönüşüm yapıyorsanız map, yalnızca işlem yapıyorsanız forEach uygundur."
+        },
+        {
+          "q": "Fonksiyonel programlama ile OOP çelişir mi?",
+          "a": "Çelişmek zorunda değildir; birçok dil ikisini birlikte destekler. OOP durum ve davranışı nesnelerde kapsüllerken, fonksiyonel yaklaşım veri dönüşümünü ve saf fonksiyonları öne çıkarır. Pratikte iki yaklaşımın güçlü yanları birlikte kullanılabilir."
+        }
+      ],
+      "related": [
+        "nesne-yonelimli-programlama",
+        "clean-code",
+        "tasarim-desenleri",
+        "refactoring"
+      ],
+      "quiz": [
+        {
+          "q": "Saf fonksiyon (pure function) nedir?",
+          "options": [
+            "Aynı girdiye aynı çıktıyı veren, dış durumu değiştirmeyen fonksiyon",
+            "Yalnızca sayı döndüren ve hiç parametre almayan fonksiyon",
+            "Hata fırlatmadan her zaman çalışan, kapsamı global olan fonksiyon",
+            "Sonucu önbellekte saklayan ve her çağrıda veritabanına giden fonksiyon"
+          ],
+          "answer": 0,
+          "why": "Saf fonksiyon, girdisine bağlı olarak sonuç üretir ve yan etki yaratmaz. Yalnızca sayı döndürmek ya da hata fırlatmamak bu tanımı karşılamaz."
+        },
+        {
+          "q": "Fonksiyonel programlamada değişmez veri (immutable data) kullanmanın bir faydası nedir?",
+          "options": [
+            "Veri her zaman bellekte kalır ve hiç çöp toplanmaz",
+            "Değişkenlerin adları çalışma anında otomatik olarak değişir",
+            "Güncelleme yeni kopya üretir; paylaşılan veri habersiz değişmez",
+            "Döngü kullanmak tamamen yasaklanır ve her şey özyinelemeyle yazılır"
+          ],
+          "answer": 2,
+          "why": "Değişmez veride güncelleme yerine yeni bir değer üretilir. Böylece farklı yerlerde paylaşılan veri, başka bir kod tarafından habersizce bozulmaz."
+        },
+        {
+          "q": "Bir fonksiyon, parametre olarak aldığı listeye yeni eleman ekliyor ve sonucu geri döndürüyor. Fonksiyonel tarzda daha uygun olan hangisidir?",
+          "options": [
+            "Giriş listesine doğrudan eleman ekleyip aynı referansı döndürmek",
+            "Girdiyi değiştirmeden yeni bir liste döndürmek",
+            "Listeyi global bir değişkene kopyalayıp orada güncellemek",
+            "Her eleman için listeyi yeniden okuyan ayrı bir döngü açmak"
+          ],
+          "answer": 1,
+          "why": "Girdiyi değiştirmeyen fonksiyon yan etki taşımaz ve test edilmesi kolaylaşır. Giriş listesini değiştirmek, aynı listeyi kullanan diğer kodu sessizce etkiler."
+        }
+      ]
+    },
+    {
+      "id": "single-responsibility-principle",
+      "term": "Single Responsibility Principle",
+      "aka": [
+        "SRP",
+        "Tek sorumluluk prensibi"
+      ],
+      "level": "temel",
+      "card": "Bir sınıf ya da modülün değişmesine yol açacak yalnızca tek bir nedeni olmalıdır. Farklı nedenlerle değişen kodu birbirinden ayır.",
+      "analogy": "Bir fırında hamuru yoğuran, pastayı fırına veren ve faturayı kesen aynı kişi olursa, fatura formatı değiştiğinde hamur işi de etkilenir. Her iş ayrı kişiye verildiğinde değişiklik tek yere düşer.",
+      "explain": "Tek sorumluluk prensibi, bir sınıfın ya da modülün tek bir **değişim nedeni** olması gerektiğini söyler. Bu neden genellikle bir iş kuralı, bir veri biçimi ya da bir dış sistemle iletişimdir. Bir sınıf hem sipariş kuralını hem de bu siparişin PDF çıktısını hazırlıyorsa, PDF formatı değiştiğinde sipariş sınıfı da değişmek zorunda kalır.\n\nPrensibin amacı sınıfları küçük tutmak değil, değişikliklerin birbirini etkilemesini azaltmaktır. Bir değişiklik istendiğinde hangi dosyaya bakılacağı belli olmalı, o dosyadaki değişiklik başka bir özelliği bozmamalıdır. Bu yüzden sorumluluk, sınıfın satır sayısından çok değişikliğin nereden gelebileceğiyle ölçülür.\n\nPratikte başlangıç için şu soru yeterlidir: Bu sınıfı değiştirmemi gerektirebilecek farklı kişiler ya da farklı iş ihtiyaçları var mı? Varsa sınıfı bölmek genellikle iyi bir adımdır.",
+      "technical": [
+        "Değişim nedeni (reason to change): Sorumluluk, bir iş biriminin ya da kişinin istediği değişiklik kaynağıdır; metod sayısı tek başına ölçü değildir.",
+        "Tipik ihlal: Hem veriyi doğrulayıp hem veritabanına yazıp hem de e-posta gönderen tek bir `KullaniciServisi` sınıfı.",
+        "Ayırma yöntemi: Doğrulama, kalıcılık ve bildirim için ayrı sınıf ya da modül; ortak akışı ise bir üst katman (ör. use case) yönetir.",
+        "Kohezyon (cohesion) ile ilişkilidir: Bir sınıfın metodları aynı veriyle ilgiliyse kohezyon yüksektir ve sorumluluk genellikle tektir.",
+        "Sık hata: Her metodu ayrı bir sınıfa dönüştürmek; bu, ilgili davranışı dağıtır ve okumayı zorlaştırır.",
+        "Test etkisi: Tek sorumluluklu bir birim, diğer bağımlılıkları taklit edilerek (mock) kolayca test edilebilir.",
+        "Sınır: Kısa ve basit programlarda ayrım gereksiz olabilir; prensip, değişim beklentisi olduğunda uygulanır.",
+        "SRP, SOLID'in ilk harfidir ve özellikle Open-Closed ilkesiyle birlikte düşünülür."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Kural: yalnızca toplamı hesaplar\nclass SiparisKurali {\n  toplam(urunler) {\n    return urunler.reduce((s, u) => s + u.fiyat * u.adet, 0);\n  }\n}\n\n// Depo: yalnızca kalıcılığı bilir\nclass SiparisDeposu {\n  kaydet(siparis) {\n    return { id: 1, ...siparis };\n  }\n}\n\n// Bildirim: yalnızca mesajı gönderir\nclass SiparisBildirimi {\n  gonder(kayit) {\n    console.log(`Sipariş ${kayit.id} için bildirim gönderildi`);\n  }\n}\n\nconst siparis = { urunler: [{ fiyat: 50, adet: 2 }] };\nconst toplam = new SiparisKurali().toplam(siparis.urunler);\nconst kayit = new SiparisDeposu().kaydet({ ...siparis, toplam });\nnew SiparisBildirimi().gonder(kayit);",
+        "note": "Her sınıfın tek bir değişim nedeni var; toplam hesabı değişirse yalnızca SiparisKurali etkilenir."
+      },
+      "interview": "Tek sorumluluk prensibini, bir sınıfın değişmek için tek bir nedeni olması olarak tanımlarım. Bir sınıf hem iş kuralını hem veritabanı işini hem de bildirimi taşıyorsa, her biri için ayrı bir değişiklik istendiğinde aynı dosya değişir ve hata riski artar. Ben bu yüzden iş kuralını, kalıcılığı ve bildirimi ayrı sınıflara ya da modüllere bölerim. Böylece fiyat hesabı değiştiğinde yalnızca kural dosyasına bakarım ve testlerde veritabanını taklit etmem gerekmez. Dezavantajı, çok sayıda küçük dosya ve dolaylılık yaratabilmesidir. Bu yüzden değişim beklentisi olmayan basit yerlerde bölmeyi zorlamam.",
+      "questions": [
+        {
+          "q": "Tek sorumluluk prensibinde bir sınıf kaç metod içermeli?",
+          "a": "Sabit bir sayı yoktur; ölçü metod sayısı değil değişim nedenidir. Yirmi metodlu bir sınıf tek bir iş alanını anlatıyorsa uygun olabilir; üç metodlu bir sınıf iki ayrı nedenle değişiyorsa bölünmelidir."
+        },
+        {
+          "q": "SRP ile kohezyon arasındaki ilişki nedir?",
+          "a": "Kohezyon, bir modülün içindeki parçaların birbirine ne kadar bağlı olduğunu ölçer. Yüksek kohezyonlu bir sınıfın metodları aynı veri ve amaç etrafında toplanır; bu genellikle tek sorumluluk anlamına gelir. SRP bir tasarım kuralı, kohezyon ise bu kuralın sonucu olarak görülen bir özelliktir."
+        }
+      ],
+      "related": [
+        "open-closed-principle",
+        "separation-of-concerns",
+        "clean-code",
+        "solid"
+      ],
+      "quiz": [
+        {
+          "q": "Tek sorumluluk ilkesine (SRP) göre bir sınıf neye sahip olmalıdır?",
+          "options": [
+            "Mümkün olduğunca çok sayıda metot, böylece her iş tek yerde yapılır",
+            "Yalnızca bir adet özellik (property), metot sayısı serbesttir",
+            "Her zaman bir veritabanı bağlantısı ve bir e-posta servisi",
+            "Yalnızca tek bir değişim nedeni, yani tek bir sorumluluk alanı"
+          ],
+          "answer": 3,
+          "why": "Sorumluluk, değişim nedeni olarak düşünülür: farklı nedenlerle değişen işler ayrılmalıdır. Sınıfta tek metot ya da tek alan bulunması ilkenin gereği değildir."
+        },
+        {
+          "q": "Bir sınıf hem raporu hesaplıyor hem de raporu PDF'e yazıyor. Bu sorumlulukları ayırmak neyi kolaylaştırır?",
+          "options": [
+            "PDF değişince yalnızca yazma, hesap kuralı değişince yalnızca hesap sınıfı değişir",
+            "Sınıfın bellek kullanımının çalışma sırasında tamamen sıfıra inmesini sağlaması",
+            "Sınıfın yalnızca tek bir dosyada derlenmesini ve tüm sorumlulukların tek sınıfta tutulmasını zorunlu kılması",
+            "Raporların hiçbir zaman test edilmesine gerek kalmamasını"
+          ],
+          "answer": 0,
+          "why": "Sorumlulukları ayırmak, her değişikliğin etkisini sınırlar. Sayfa biçimi ile hesap kuralı farklı nedenlerle değişir; ayrık sınıflar bunları birbirinden bağımsız tutar."
+        },
+        {
+          "q": "Kullanıcı kaydı yapan bir fonksiyon veriyi doğruluyor, veritabanına yazıyor ve hoş geldin e-postası gönderiyor. Hangisi SRP'ye en uygun ayrımdır?",
+          "options": [
+            "Üç işi de tek satırda yazıp hata yönetimini tamamen kaldırmak",
+            "Her işin sonucunu ayrı bir global değişkende saklayıp aynı fonksiyondan okumak",
+            "Doğrulama, kayıt ve bildirimi ayrı sınıflara bölüp koordine etmek",
+            "Fonksiyonun adını uzatıp sorumlulukları isimde belirtmek"
+          ],
+          "answer": 2,
+          "why": "Her iş farklı bir değişim nedeni taşır: doğrulama kuralı, veritabanı, bildirim biçimi. Ayrılmış parçalar bağımsız değişir ve test edilir. İsmi uzatmak sorumluluğu azaltmaz."
+        }
+      ]
+    },
+    {
+      "id": "open-closed-principle",
+      "term": "Open-Closed Principle",
+      "aka": [
+        "OCP",
+        "Açık-kapalı prensibi"
+      ],
+      "level": "orta",
+      "card": "Yazılım varlıkları genişletmeye açık, değişikliğe kapalı olmalıdır: yeni davranış, çalışan kodu düzenlemeden eklenebilmelidir.",
+      "analogy": "Priz ve fiş sistemi gibi düşünebilirsin. Evde yeni bir cihaz almak için duvarı yeniden yapmazsın, uygun fişi takarsın. Standart arayüz sabit kalır, cihazlar değişir.",
+      "explain": "Açık-kapalı prensibi, Bertrand Meyer'in 1980'lerin sonunda tanımladığı ve sonradan Robert C. Martin'in yaygınlaştırdığı bir ilkedir. Fikir şudur: Çalışan bir modülün kaynak kodunu her yeni özellik için değiştirmek yerine, davranışı dışarıdan genişletebilmelisin. Kod test edilmiş ve güvenilir kabul edildiğinde, ona dokunmak regresyon riskini artırır.\n\nPratikte bu, tür ya da koşul kontrollerinin (if-else ya da switch) her yeni durumda büyümesi yerine, ortak bir arayüz ve onu uygulayan farklı sınıfların kullanılması demektir. Yeni bir ödeme yöntemi eklendiğinde ödeme servisi yeniden yazılmaz; yalnızca yeni bir uygulama yazılır ve kayıt edilir.\n\nPrensip, tam kapalılık sağlamayı vaat etmez. Her değişikliğe karşı kodu önceden hazırlamak mümkün değildir. Bu yüzden genişleme noktaları, gerçekten değişmesi beklenen yerlerde seçilir; aynı değişiklik tekrar tekrar geldiğinde soyutlama eklenir.",
+      "technical": [
+        "Genişleme noktası: Ortak bir arayüz (interface ya da soyut sınıf) ya da fonksiyon tipi, yeni davranışın takılacağı yerdir.",
+        "Tipik ihlal: Her yeni tür için `switch` ya da `if-else` zincirine yeni bir dal eklemek.",
+        "Strateji, dekoratör ve eklenti (plugin) yapıları açık-kapalı prensibini uygulamanın yaygın yollarıdır.",
+        "Kayıt (registry) ya da harita (map) yapısı, tür-davranış eşlemesini kodu değiştirmeden genişletmeyi sağlar.",
+        "Test etkisi: Yeni davranış ayrı bir sınıf olarak yazıldığında yalnızca o sınıf test edilir; mevcut testler değişmez.",
+        "Sık hata: Değişim henüz gelmemişken aşırı soyutlama eklemek; bu gereksiz karmaşıklık ve okunabilirlik kaybı yaratır.",
+        "Kalıtımla uygulandığında taban sınıfın davranışına bağımlılık oluşur; bu yüzden kompozisyon çoğu durumda daha esnektir.",
+        "Sınır: Değişimin yönü yanlış tahmin edilirse soyutlama işe yaramaz ve kodu daha da zorlaştırır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class YuzdeIndirim {\n  constructor(oran) { this.oran = oran; }\n  uygula(tutar) { return tutar * (1 - this.oran); }\n}\n\nclass SabitIndirim {\n  constructor(miktar) { this.miktar = miktar; }\n  uygula(tutar) { return Math.max(0, tutar - this.miktar); }\n}\n\nfunction toplamHesapla(tutar, indirim) {\n  return indirim.uygula(tutar); // yeni indirim türü bu fonksiyonu değiştirmez\n}\n\nconsole.log(toplamHesapla(200, new YuzdeIndirim(0.5))); // 100\nconsole.log(toplamHesapla(200, new SabitIndirim(50)));  // 150",
+        "note": "Yeni bir indirim türü eklemek için toplamHesapla değişmez; yalnızca uygulan metodunu sağlayan yeni bir sınıf yazılır."
+      },
+      "interview": "Açık-kapalı prensibini, çalışan kodu yeni özellik için değiştirmeden genişletebilmek olarak anlatırım. Bunu ortak bir arayüz tanımlayıp her yeni davranışı o arayüzü uygulayan ayrı bir sınıfla sağlarım. Örneğin indirim hesaplayan bir fonksiyonun içine her yeni kampanya için bir if dalı eklemek yerine, her kampanyayı kendi sınıfında tutarım. Bunun faydası, yeni kampanyanın mevcut kampanyaları bozma riskinin düşmesi ve yalnızca yeni sınıfın test edilmesidir. Eksisi, arayüz ve sınıf sayısının artması ve yanlış yöne yapılan soyutlamanın gereksiz karmaşıklık yaratmasıdır. Bu yüzden genişleme noktasını, tekrarlayan bir değişim gözlemlediğimde eklerim.",
+      "questions": [
+        {
+          "q": "Açık-kapalı prensibi tam olarak nasıl uygulanır, kod hiç değişmez mi?",
+          "a": "Hiçbir zaman tamamen değişmez; hedef, sık değişen yerlerde değişmeden genişleyebilmektir. Yeni davranış için yeni sınıf yazılır, ancak kayıt noktası (örneğin bir fabrika ya da liste) genellikle küçük bir değişiklik gerektirir. Mükemmel kapalılık yerine değişimin hangi yönde geleceği öngörülerek genişleme noktası seçilir."
+        },
+        {
+          "q": "Kalıtım ile açık-kapalı prensibi arasında nasıl bir ilişki var?",
+          "a": "Kalıtımla yeni davranış alt sınıf olarak eklenebilir, bu da prensibe uygun görünür. Ancak taban sınıf değişirse tüm alt sınıflar etkilenir ve kırılgan bir yapı oluşur. Bu nedenle davranışı bileşen olarak verip kompozisyonla genişletmek çoğu durumda daha güvenlidir."
+        }
+      ],
+      "related": [
+        "single-responsibility-principle",
+        "tasarim-desenleri",
+        "liskov-substitution-principle",
+        "composition-over-inheritance"
+      ],
+      "quiz": [
+        {
+          "q": "Açık-kapalı ilkesinde 'açık' ve 'kapalı' ne anlama gelir?",
+          "options": [
+            "Açık: kod herkese açık kaynak; kapalı: özel alanlar gizli tutulur",
+            "Genişlemeye açık: yeni davranış eklenir; mevcut kaynak kod değiştirilmez",
+            "Açık: dosya açık tutulur; kapalı: kullanılmayan bellek boşaltılır",
+            "Açık: metot dışarıdan çağrılabilir; kapalı: sınıf hiç kalıtılamaz"
+          ],
+          "answer": 1,
+          "why": "İlke, yeni davranışın mevcut çalışan kodu değiştirmeden eklenebilmesini ister. 'Kapalı' ifadesi kaynak kodun değiştirilmemesi anlamına gelir; erişim belirleyicileriyle ilgili değildir."
+        },
+        {
+          "q": "Açık-kapalı ilkesini sağlamak için en yaygın araç hangisidir?",
+          "options": [
+            "Tüm koşulları tek bir büyük switch bloğunda toplamak",
+            "Her yeni davranış için mevcut sınıfın kaynak dosyasını baştan yazmak",
+            "Sınıfları global değişkenlerle birbirine bağlamak",
+            "Ortak arayüz tanımlayıp yeni davranışı ayrı bir sınıfla eklemek"
+          ],
+          "answer": 3,
+          "why": "Arayüz, çağıran kodun yeni türleri bilmeden çalışmasını sağlar. Yeni davranış yeni bir uygulama sınıfıdır; eski kod dokunulmadan kalır."
+        },
+        {
+          "q": "İndirim hesabında her yeni kampanya türünde if-else bloğuna yeni dal ekleniyor ve bazen eski indirimler bozuluyor. Ne yapılmalı?",
+          "options": [
+            "Kuralları ortak arayüzle soyutlayıp her kampanyayı ayrı sınıf yapmak",
+            "Yeni kampanyayı mevcut if bloğunun en üstüne ekleyip sıralamayı değiştirmek",
+            "Eski indirimleri yorum satırına alıp yeni kampanyayı tek başına çalıştırmak",
+            "Hesabı her seferinde kopyalayıp kampanya adını dosya adına yazmak"
+          ],
+          "answer": 0,
+          "why": "Her değişiklikte mevcut bloğa dokunmak, eski davranışı bozma riskini büyütür. Yeni kampanya yeni bir sınıf olarak eklenirse eski kurallar değişmeden kalır."
+        }
+      ]
+    },
+    {
+      "id": "liskov-substitution-principle",
+      "term": "Liskov Substitution Principle",
+      "aka": [
+        "LSP",
+        "Liskov yerine geçme prensibi"
+      ],
+      "level": "ileri",
+      "card": "Alt tip, üst tipin yerine kullanıldığında programın doğruluğu bozulmamalı. Alt sınıf, üst sınıfın sözleşmesini (önkoşul, sonkoşul, değişmezler) korumalıdır.",
+      "analogy": "Bir kumandanın ileri tuşuna basınca arabanın ileri gitmesi beklenir. Aynı kumandayı kullanan yeni bir araba ileri yerine geri giderse, kumanda çalışıyor gibi görünse de sözleşme bozulmuştur.",
+      "explain": "Liskov yerine geçme prensibi, Barbara Liskov'un 1987'de veri soyutlaması üzerine yaptığı tanımdan gelir. Kural basittir: Bir programda üst tipi (örneğin `Sekil`) bekleyen kod, alt tipi (örneğin `Daire`) verildiğinde de doğru çalışmalıdır. Yalnızca derlenmesi yetmez; davranış da aynı beklentileri karşılamalıdır.\n\nBu prensibin asıl önemi, kalıtımın yanlış kullanımını yakalamasıdır. Bir sınıf üst sınıftan yalnızca kod tekrarını önlemek için türetilmiş ama bazı metodları beklenmedik şekilde değiştiriyor ya da çalışmıyorsa, istemci kodu tip kontrolü yapmak zorunda kalır. Bu kontrol (`instanceof` gibi) bir ihlal işaretidir.\n\nSözleşme üç parçadan oluşur: Önkoşullar alt tipte aynı ya da daha gevşek olmalı, sonkoşullar aynı ya da daha sıkı olmalı ve üst tipin değişmezleri korunmalıdır. Hata fırlatma ve istisnalar da sözleşmenin parçasıdır.",
+      "technical": [
+        "Önkoşul (precondition) alt tipte güçlendirilemez: Üst tip bir girdiyi kabul ediyorsa alt tip onu reddetmemelidir.",
+        "Sonkoşul (postcondition) alt tipte zayıflatılamaz: Üst tip bir sonuç garanti ediyorsa alt tip bu garantiyi vermelidir.",
+        "Değişmezler (invariant) korunmalıdır: Dikdörtgen-Kare örneğinde Kare, en ve boyu birlikte değiştirdiği için dikdörtgenin beklediği davranışı bozar.",
+        "Üst tipte tanımlı olmayan bir istisna fırlatmak, istemciyi şaşırtır ve LSP ihlali sayılır.",
+        "Tip sistemi bunu tek başına garanti etmez; kod derlense bile davranış ihlali olabilir.",
+        "Sık hata: 'is-a' ilişkisini yalnızca isim benzerliğine göre kurmak; kalıtım davranış sözleşmesi için kullanılmalıdır.",
+        "Test yöntemi: Üst tip için yazılmış test paketini alt tiplerle de çalıştırmak (kontrat testi) ihlalleri hızlı yakalar.",
+        "Çözüm yolu: Ortak davranış ayrı bir arayüze çıkarılır ya da kalıtım yerine kompozisyon kullanılır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class Dikdortgen {\n  constructor(en, boy) {\n    this.en = en;\n    this.boy = boy;\n  }\n}\n\nclass Kare extends Dikdortgen {\n  constructor(kenar) { super(kenar, kenar); }\n  get en() { return this._en; }\n  set en(deger) { this._en = deger; this._boy = deger; }\n  get boy() { return this._boy; }\n  set boy(deger) { this._en = deger; this._boy = deger; }\n}\n\nfunction genislet(sekil) {\n  sekil.en = 10;\n  sekil.boy = 5;\n  return sekil.en * sekil.boy;\n}\n\nconsole.log(genislet(new Dikdortgen(2, 2))); // 50\nconsole.log(genislet(new Kare(2)));          // 25, 50 bekleniyordu",
+        "note": "Kare, en ve boyun bağımsız değişebileceği beklentisini bozuyor; genislet fonksiyonu alt tipte farklı sonuç üretiyor."
+      },
+      "interview": "Liskov yerine geçme prensibini, bir alt sınıfın üst sınıfın yerine hiçbir beklenti kırılmadan kullanılabilmesi olarak anlatırım. Üst tipi bekleyen bir kodun alt tiple de aynı türde sonuç vermesi gerekir; yani önkoşul, sonkoşul ve değişmezler korunmalıdır. Klasik örnek, en ve boyun bağımsız değiştirilmesi beklenen bir dikdörtgenden türetilen karenin bu beklentiyi bozmasıdır. Bunun önemi, kalıtım hiyerarşisinde tip kontrolü yapmak zorunda kalmamaktır; `instanceof` kontrolleri çoğaldığında genellikle bir LSP ihlali vardır. Bunu önlemek için kalıtım yerine arayüz ve kompozisyon kullanırım ya da üst tipin testlerini alt tiplere de uygularım. Eksisi, bu uyumun derleyici tarafından garanti edilmemesidir; dikkat gerektirir.",
+      "questions": [
+        {
+          "q": "Liskov prensibi ile 'is-a' ilişkisi arasındaki fark nedir?",
+          "a": "'Kare bir dikdörtgendir' gibi bir ilişki kavramsal olarak doğru görünse bile, davranış sözleşmesi uyuşmuyorsa kalıtım yanlıştır. Liskov'a göre belirleyici olan, alt tipin üst tipin davranışsal beklentilerini koruyup korumadığıdır; kavram ya da isim benzerliği yeterli değildir."
+        },
+        {
+          "q": "Bir alt sınıf üst sınıfın metodunu hata fırlatarak 'desteklemiyorum' diyebilir mi?",
+          "a": "Genellikle hayır. İstemci, üst tipin bu metodu çalıştırabileceğini varsayar; beklenmeyen bir istisna bu varsayımı bozar. Bu durumda alt tipi o arayüzden türetmemek, arayüzü daha küçük parçalara bölmek daha doğru bir çözümdür."
+        }
+      ],
+      "related": [
+        "open-closed-principle",
+        "interface-segregation-principle",
+        "composition-over-inheritance",
+        "polymorphism"
+      ],
+      "quiz": [
+        {
+          "q": "Liskov yerine geçme ilkesi neyi garanti etmeye çalışır?",
+          "options": [
+            "Alt sınıfın üst sınıftan daha fazla metot taşıması ve bu metotların çağıran kodda zorunlu olarak kullanılması",
+            "Her sınıfın yalnızca bir üst sınıfının olması",
+            "Alt sınıf üst sınıfın yerine geçtiğinde çağıran kodun beklentisi bozulmamalı",
+            "Üst sınıfın alt sınıflardan önce derlenmesi"
+          ],
+          "answer": 2,
+          "why": "Liskov, kalıtımda davranış sözleşmesinin korunmasını ister. Alt sınıf daha fazla metot taşıyabilir; sorun, üst sınıfın beklentisini bozmasıdır."
+        },
+        {
+          "q": "Aşağıdakilerden hangisi Liskov ihlali sayılır?",
+          "options": [
+            "Alt sınıfa üst sınıfta olmayan yeni bir yardımcı metot eklemek",
+            "Üst sınıfın metodunu, beklenmeyen bir hata fırlatacak şekilde ezmek",
+            "Üst sınıfın metodunu aynı davranışı koruyarak daha verimli yazmak",
+            "Alt sınıfa üst sınıftan farklı bir değişken adı vermek"
+          ],
+          "answer": 1,
+          "why": "Çağıran kod üst sınıf tipiyle çalışır; alt sınıf beklenmeyen bir hata fırlatırsa bu sözleşmeyi bozar. Yeni metot eklemek ya da verimlilik artırmak ihlal değildir."
+        },
+        {
+          "q": "Kare sınıfı Dikdörtgen'den türetiliyor ve genişlik ayarlanınca yükseklik de değişiyor. Ne olur?",
+          "options": [
+            "Kare sınıfı otomatik olarak daha hızlı çalışır, sorun yoktur",
+            "Derleyici kalıtımı reddeder ve kod hiç çalışmaz",
+            "Hata yalnızca test ortamında çıkar, üretimde davranış aynı kalır",
+            "Dikdörtgen varsayımlı kod kare ile hatalı sonuç verir"
+          ],
+          "answer": 3,
+          "why": "Geçersiz kılınan davranış üst sınıfın sözleşmesini değiştirir. Dikdörtgen varsayımıyla yazılmış kod sürpriz yaşar; Liskov'un önlemek istediği durum tam olarak budur."
+        }
+      ]
+    },
+    {
+      "id": "interface-segregation-principle",
+      "term": "Interface Segregation Principle",
+      "aka": [
+        "ISP",
+        "Arayüz ayrımı prensibi"
+      ],
+      "level": "orta",
+      "card": "İstemciler kullanmadıkları metodlara bağımlı olmamalıdır. Tek büyük arayüz yerine, istemcinin ihtiyacına göre küçük ve odaklı arayüzler tanımla.",
+      "analogy": "Bir restoranda yalnızca kahve servisi yapan garsonun, mutfak ve kasa işlerini de yürüten bir arayüze bağlı kalması gerekmez. Garsona yalnızca 'kahve al ve getir' yetkisi verilirse, mutfaktaki değişiklik onu etkilemez.",
+      "explain": "Arayüz ayrımı prensibi, geniş ve çok amaçlı bir arayüzün, onu kullanan her istemciye gereksiz yük bindirdiğini söyler. Bir arayüzü uygulayan sınıf, kullanmadığı metodları da uygulamak zorunda kalıyorsa, o metodlardaki değişiklikler bile sınıfı etkiler ve bağımlılık gereksiz yere büyür.\n\nÇözüm, arayüzü istemcinin ihtiyacına göre bölmektir. Örneğin bir `Yazici` arayüzü hem yazdırma hem tarama hem de faks metodları içeriyorsa, yalnızca yazdırabilen bir cihaz için tarama metodu boş ya da hata fırlatan bir uygulama gerektirir. Bunun yerine `Yazdirabilir` ve `Tarayabilir` gibi küçük arayüzler tanımlanır.\n\nPrensip, her metod için ayrı bir tip yazmak anlamına gelmez. Bölme ölçüsü, aynı istemcinin birlikte kullandığı metodlardır. Bu yüzden ISP, tasarım sırasında 'bu arayüzü kim kullanıyor ve hangi metodlarını kullanıyor?' sorusuyla birlikte düşünülür.",
+      "technical": [
+        "Şişkin arayüz (fat interface): Birçok ilgisiz metodu bir araya toplayan arayüz; istemciler arasında gereksiz bağımlılık yaratır.",
+        "Belirti: Uygulayan sınıfta `throw new Error('Desteklenmiyor')` ya da boş gövdeli metodlar varsa arayüz fazla büyüktür.",
+        "Bir arayüzdeki değişiklik, onu kullanmayan istemcilerin de yeniden derlenmesine ya da test edilmesine yol açabilir.",
+        "Küçük arayüzler, istemcinin ihtiyacı kadar bağımlılık tanımlamasını ve sahte nesnelerin (mock) daha az metod uygulamasını sağlar.",
+        "TypeScript'te birden çok küçük arayüzü birleştirmek için kesişim tipi (`A & B`) ya da arayüz kalıtımı kullanılabilir.",
+        "Go gibi dillerde arayüzler yapısal (implicit) tanımlandığı için küçük arayüz tercih etmek doğal bir alışkanlıktır.",
+        "Sık hata: Her metod için tek metodlu arayüz yazmak; bu da dağınık ve okunması zor bir yapı üretir.",
+        "Sınır: Arayüz tek bir istemci tipine aitse ve değişmesi beklenmiyorsa bölmek gereksiz karmaşıklık ekler."
+      ],
+      "example": {
+        "lang": "ts",
+        "code": "interface Yazdirabilir { yazdir(belge: string): void; }\ninterface Tarayabilir { tara(): string; }\n\nclass BasitYazici implements Yazdirabilir {\n  yazdir(belge: string): void { console.log('Yazdırılıyor: ' + belge); }\n}\n\nclass CokFonksiyonluCihaz implements Yazdirabilir, Tarayabilir {\n  yazdir(belge: string): void { console.log('Yazdırılıyor: ' + belge); }\n  tara(): string { return 'taranmış görüntü'; }\n}\n\nfunction raporBas(yazici: Yazdirabilir): void {\n  yazici.yazdir('Aylık rapor');\n}\n\nraporBas(new BasitYazici());\nraporBas(new CokFonksiyonluCihaz());",
+        "note": "BasitYazici tara metodunu uygulamak zorunda değil; raporBas yalnızca ihtiyacı olan Yazdirabilir arayüzüne bağlı."
+      },
+      "interview": "Arayüz ayrımı prensibini, bir istemcinin kullanmadığı metodlara bağımlı olmaması olarak özetlerim. Arayüz çok geniş olursa, onu uygulayan sınıflar ilgisiz metodları boş ya da hata fırlatan gövdelerle doldurmak zorunda kalır. Bunun pratik sonucu, arayüzdeki herhangi bir değişikliğin alakasız sınıfları da etkilemesidir. Ben bu yüzden arayüzü, onu kullanan istemcinin ihtiyacına göre küçük parçalara bölerim. Örneğin bir raporu yazdırmak isteyen fonksiyona tam cihaz arayüzünü değil, yalnızca yazdırma arayüzünü veririm. Bunun eksisi, çok sayıda küçük tip ortaya çıkabilmesidir; bu yüzden bölmeyi gerçek bir ayrım ihtiyacı görünce yaparım.",
+      "questions": [
+        {
+          "q": "Arayüz ayrımı ile tek sorumluluk prensibi arasındaki fark nedir?",
+          "a": "SRP bir sınıfın değişim nedenlerini sınırlar; ISP ise bir arayüzün istemcilere ne kadar fazla şey dayattığını ölçer. Bir sınıf tek sorumlu olsa bile çok geniş bir arayüz uygulayabilir ve ISP'yi ihlal edebilir. İki ilke birbirini tamamlar."
+        },
+        {
+          "q": "Bir arayüzü bölmek yerine uygulayan sınıfta boş metod bırakmak neden sorunludur?",
+          "a": "Boş ya da istisna fırlatan bir metod, istemciye o işin yapılabileceği yanılgısını verir. Çağıran kod bunu fark etmeden çalıştırıp hata alabilir. Doğru çözüm, o işi kapsamayan küçük arayüzü uygulamaktır."
+        }
+      ],
+      "related": [
+        "single-responsibility-principle",
+        "liskov-substitution-principle",
+        "dependency-inversion-principle",
+        "polymorphism"
+      ],
+      "quiz": [
+        {
+          "q": "Arayüz ayrımı ilkesi (ISP) ne öğütler?",
+          "options": [
+            "Bir istemcinin kullanmadığı metotlara bağımlı olmaması için küçük, odaklı arayüzler",
+            "Her sınıfın mümkün olan en çok sayıda arayüzü uygulaması",
+            "Tüm metotları tek bir büyük arayüzde toplayıp her istemcinin bu arayüzü tek seferde kullanması",
+            "Arayüzlerin yalnızca sınıf adıyla aynı isimde yazılması"
+          ],
+          "answer": 0,
+          "why": "ISP, şişkin arayüzün istemciyi gereksiz metotlara bağlamasını önler. Küçük arayüzler değişiklikleri yalnızca ilgili istemcilere yansıtır."
+        },
+        {
+          "q": "Bir Yazici arayüzünde print, scan ve fax metotları var. Basit bir yazdırma-only yazıcı bu arayüzü uygularsa ne olur?",
+          "options": [
+            "Derleyici kullanılmayan scan ve fax metotlarını otomatik olarak siler, sınıf yine derlenir",
+            "Arayüz yalnızca çalışma anında yüklendiği için, derleme sırasında sorun çıkmaz",
+            "Kullanılmayan metotları boş ya da hata fırlatan biçimde uygulamak zorunda kalır",
+            "Yazıcı sınıfı tüm metotları private yapmak zorunda kalır ve dışarıdan çağrılamaz"
+          ],
+          "answer": 2,
+          "why": "Şişkin arayüz, uygulayan sınıfı kullanmayacağı metotları taşımaya zorlar. Bunun çözümü, yazdırma, tarama ve faks işlemlerini ayrı arayüzlere bölmektir."
+        },
+        {
+          "q": "Bir raporlama modülü yalnızca 'oku' işlemine ihtiyaç duyuyor, ama ortak veri arayüzünde yazma ve silme metotları da var. Hangi yaklaşım ISP'ye uygundur?",
+          "options": [
+            "Raporlama modülünü tüm arayüzü uygulayan bir sınıfa bağlayıp boş metotları bırakmak",
+            "Yalnızca okuma metotlarını içeren küçük bir arayüz tanımlayıp ona bağlanmak",
+            "Yazma ve silme metotlarını raporlama modülünden çağırmak için global değişken kullanmak",
+            "Okuma işlemini arayüz yerine doğrudan veritabanı sorgusuna gömmek"
+          ],
+          "answer": 1,
+          "why": "İstemci yalnızca ihtiyacı olan metotlara bağlanmalıdır. Okuma arayüzü ayrıldığında yazma değişiklikleri raporlama modülünü etkilemez."
+        }
+      ]
+    },
+    {
+      "id": "dependency-inversion-principle",
+      "term": "Dependency Inversion Principle",
+      "aka": [
+        "DIP",
+        "Bağımlılığı tersine çevirme prensibi"
+      ],
+      "level": "orta",
+      "card": "Üst seviye modüller alt seviye detaylara değil, soyutlamalara bağlanmalıdır. Soyutlamayı üst katman tanımlar, detay ona uyar.",
+      "analogy": "Bir elektrikli cihaz prize takılır; prizin elektriğin hangi santralden geldiğini bilmesi gerekmez. Priz standardı sabittir; santral ya da cihaz değişse de bağlantı aynı kalır.",
+      "explain": "Bağımlılığı tersine çevirme prensibi iki kuralı içerir: Üst seviye modüller alt seviye modüllere bağlı olmamalı, ikisi de soyutlamalara bağlı olmalıdır. Soyutlamalar detaylara değil, detaylar soyutlamalara bağlı olmalıdır. 'Tersine çevirme' adı, geleneksel olarak üst katmanın alt katmanı doğrudan çağırdığı bağımlılık yönünün ters çevrilmesinden gelir.\n\nBir örnek düşün: Sipariş servisi doğrudan MySQL sınıfını oluşturuyorsa, veritabanı değiştiğinde servis de değişir. Servis yalnızca `SiparisDeposu` gibi bir arayüzü bilirse, MySQL, PostgreSQL ya da bellek içi bir sahte depo dışarıdan verilebilir.\n\nBu prensip pratikte, bağımlılıkların kodun içinde üretilmesi yerine dışarıdan verilmesiyle uygulanır; buna dependency injection denir. DIP bir hedeftir, DI ise bu hedefe ulaşmak için kullanılan tekniktir.",
+      "technical": [
+        "Üst seviye modül, iş kuralını içeren katmandır; alt seviye modüller veritabanı, HTTP istemcisi, dosya sistemi gibi detaylardır.",
+        "Soyutlama, dilde arayüz (interface), soyut sınıf ya da fonksiyon tipi olarak ifade edilebilir.",
+        "Soyutlamanın sahibi genellikle üst katmandır: Port (arayüz) iş katmanında tanımlanır, adaptör altyapı katmanında uygulanır (hexagonal ve clean architecture).",
+        "Yaygın sorun: `new MySqlDeposu()` gibi somut sınıfın üst modülde doğrudan oluşturulması; test edilebilirliği ve değiştirilebilirliği düşürür.",
+        "Test etkisi: Sahte (fake ya da mock) bir uygulama verilerek veritabanı ya da ağ olmadan iş kuralı test edilebilir.",
+        "Bağımlılık enjeksiyon konteyneri bu bağlamaları otomatik yönetebilir; ama konteyner olmadan da constructor üzerinden manuel enjeksiyon yeterlidir.",
+        "Sık hata: Her sınıf için arayüz üretmek; soyutlama yalnızca değişim ya da test ihtiyacı olan sınırlarda anlamlıdır.",
+        "Sınır: Soyutlama yanlış yerde tanımlanırsa sızıntı yapar; örneğin arayüz metodu SQL metni alıyorsa bağımlılık yine detaya bağlı kalır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Üst seviye: iş kuralı, somut veritabanını bilmez\nclass SiparisServisi {\n  constructor(depo) {\n    this.depo = depo; // soyutlama: kaydet(siparis) metodu olan her nesne\n  }\n  olustur(urunler) {\n    const toplam = urunler.reduce((s, u) => s + u.fiyat, 0);\n    return this.depo.kaydet({ urunler, toplam });\n  }\n}\n\n// Alt seviye: somut detay\nclass BellekDeposu {\n  constructor() { this.kayitlar = []; }\n  kaydet(siparis) {\n    this.kayitlar.push(siparis);\n    return this.kayitlar.length;\n  }\n}\n\nconst servis = new SiparisServisi(new BellekDeposu());\nconsole.log(servis.olustur([{ fiyat: 30 }, { fiyat: 70 }])); // 1",
+        "note": "SiparisServisi depoyu tanımaz; PostgreSQL ya da test deposu aynı kaydet metoduyla yerine verilebilir."
+      },
+      "interview": "Bağımlılığı tersine çevirme prensibinde, üst seviye iş kuralının alt seviye detaylara doğrudan bağlanmaması gerektiğini söylerim. Sipariş mantığı MySQL sınıfına bağlı olursa veritabanı değiştiğinde iş kuralı da değişir. Bu yüzden iş katmanı önce bir arayüz tanımlar, detayı ise o arayüzü uygulayan bir adaptör sağlar. Bunu constructor üzerinden verilen bağımlılıklarla uygularım, böylece testte bellek içi bir sahte depo kullanabilirim. Eksisi, her bağlantı için arayüz ve adaptör yazmanın kodu uzatmasıdır. Bu yüzden soyutlamayı yalnızca değişim ya da test ihtiyacı olan sınırlarda kullanırım.",
+      "questions": [
+        {
+          "q": "Dependency Inversion ile Dependency Injection arasındaki fark nedir?",
+          "a": "Dependency Inversion, bağımlılık yönünü belirleyen bir tasarım ilkesidir: üst modül soyutlamaya bağlanır. Dependency Injection ise bağımlılığın nesneye dışarıdan verilmesini sağlayan bir tekniktir. DI olmadan da DIP savunulabilir, ancak DI genellikle DIP'i uygulamanın en pratik yoludur."
+        },
+        {
+          "q": "Her sınıf için arayüz yazmak zorunda mıyım?",
+          "a": "Hayır. Arayüz, iki modül arasında değişim ya da test ihtiyacı olan sınırda anlamlıdır. Tek bir somut uygulaması olan ve dış bağımlılığı bulunmayan yardımcı sınıflar için arayüz eklemek genellikle gereksiz bir soyutlamadır."
+        }
+      ],
+      "related": [
+        "dependency-injection",
+        "interface-segregation-principle",
+        "separation-of-concerns",
+        "single-responsibility-principle"
+      ],
+      "quiz": [
+        {
+          "q": "Bağımlılığı tersine çevirme ilkesi (DIP) neyi söyler?",
+          "options": [
+            "Alt seviye modüller üst seviye modüllerin içinde tanımlanmalı",
+            "Tüm bağımlılıklar çalışma anında global değişkenle değiştirilmeli",
+            "Bağımlılıkların yönü hiçbir zaman değiştirilmemeli ve tek yönlü kalmalı",
+            "Üst seviye modüller ayrıntıya değil soyutlamaya bağlanmalı"
+          ],
+          "answer": 3,
+          "why": "DIP, bağımlılık yönünü soyutlamaya çevirir: iş kuralı, veritabanı ya da e-posta gibi ayrıntılara değil, bir arayüze bağlanır. Böylece ayrıntı değişse de iş kuralı etkilenmez."
+        },
+        {
+          "q": "Dependency Inversion ile Dependency Injection arasındaki fark nedir?",
+          "options": [
+            "DIP bir tasarım ilkesidir; DI ise bağımlılığı nesneye dışarıdan verme tekniğidir",
+            "İkisi tamamen aynı şeydir; yalnızca farklı dillerde farklı adlarla anılırlar",
+            "DI bir ilkedir; DIP ise yalnızca veritabanı katmanında kullanılan bir tekniktir",
+            "DIP yalnızca statik sınıflarda, DI ise yalnızca arayüzlerde uygulanır"
+          ],
+          "answer": 0,
+          "why": "DIP hedefi tanımlar (soyutlamaya bağlan), DI ise bu hedefe ulaşmak için kullanılan bir yöntemdir. DI olmadan da DIP uygulanabilir, ama DIP'siz DI sıkça bağımlılığı yine somut sınıfa bağlar."
+        },
+        {
+          "q": "Bir bildirim servisi doğrudan SmtpClient sınıfına bağlı. Yarın SMS kanalı eklenecek. DIP'e göre hangisi yapılmalı?",
+          "options": [
+            "SmtpClient sınıfının içine SMS gönderme kodunu koşullu olarak yazmak",
+            "Servisin kaynak kodunu her yeni kanal için kopyalayıp adını değiştirmek",
+            "Servis bildirim arayüzüne bağlanır, SMTP ve SMS bu arayüzü ayrıca uygular",
+            "SmtpClient sınıfını static yapıp tüm kanalları ona yönlendirmek"
+          ],
+          "answer": 2,
+          "why": "Bağımlılık arayüze çevrilince yeni kanal yalnızca yeni bir uygulama olarak eklenir; servis ve mevcut SMTP kodu değişmez. Somut sınıfa bağlı kalmak yeni kanalı zorlaştırır."
+        }
+      ]
+    },
+    {
+      "id": "separation-of-concerns",
+      "term": "Separation of Concerns",
+      "aka": [
+        "SoC",
+        "İlgi alanlarının ayrılması",
+        "Sorumlulukların ayrılması"
+      ],
+      "level": "temel",
+      "card": "Programı farklı ilgi alanlarına (sunum, iş kuralı, veri erişimi, altyapı) ayırmak; her parçayı diğerlerinden bağımsız geliştirip değiştirebilmek.",
+      "analogy": "Bir restoranda mutfak, salon ve kasa ayrıdır. Mutfak yeni bir yemek eklediğinde kasiyerin işi değişmez; her birim kendi işini yapar ve aralarında net bir sipariş fişi (arayüz) vardır.",
+      "explain": "İlgi alanlarını ayırmak, bir programın farklı konularını (concern) birbirinden net sınırlarla ayırma fikridir. Tipik konular şunlardır: kullanıcıya ne gösterildiği (sunum), iş kuralları, verinin nasıl saklandığı (veri erişimi) ve dış servislerle iletişim (altyapı). Bu konular karıştığında bir değişiklik beklenmedik yerlerde hata üretir.\n\nBunun en yaygın örneği, bir HTTP handler fonksiyonunun hem istek verisini doğrulayıp hem SQL yazıp hem de yanıt biçimini üretmesidir. Böyle bir kodda veritabanı değiştiğinde ya da yanıt formatı yeniden tasarlandığında aynı dosyayı yeniden düzenlemek gerekir.\n\nAyrım katmanlı mimari, MVC gibi kalıplarla ya da modül sınırlarıyla yapılabilir. Önemli olan, ayrımın yalnızca klasörlerde değil bağımlılık yönünde de görünmesidir: sunum iş katmanını çağırabilir, iş katmanı ise sunumu bilmemelidir.",
+      "technical": [
+        "Concern: Tek bir amaca hizmet eden kod parçası. Sunum, iş kuralı, kalıcılık ve altyapı tipik concern'lerdir.",
+        "Katman ayrımında bağımlılık tek yönlüdür: sunum → uygulama/iş → veri erişimi → altyapı.",
+        "Karışma belirtisi: Bir controller içinde SQL sorgusu ya da fiyat hesaplaması bulunması.",
+        "Cross-cutting concern: Loglama, yetkilendirme, önbellekleme gibi her katmanı etkileyen konular middleware, decorator ya da AOP ile ayrılabilir.",
+        "Ayrım aynı dosya içinde fonksiyon düzeyinde de yapılabilir; amaç, bir değişikliğin yalnızca bir yerde yapılmasını sağlamaktır.",
+        "Test etkisi: İlgi alanları ayrıldığında iş kuralı, veritabanı ve HTTP olmadan birim test edilebilir.",
+        "Sık hata: Katmanları yalnızca klasör isimleriyle (controllers, services) ayırıp bağımlılık yönünü denetlememek.",
+        "Sınır: Her ayrım ek dosya ve soyutlama getirir; küçük bir script için katman kurmak fazla olabilir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Veri erişimi\nconst kullanicilar = [{ id: 1, ad: 'Ayşe' }];\nfunction kullaniciBul(id) {\n  return kullanicilar.find((k) => k.id === id) || null;\n}\n\n// İş kuralı: veri erişiminin ayrıntısını bilmez\nfunction profilGetir(id) {\n  const k = kullaniciBul(id);\n  if (!k) return { hata: 'Kullanıcı bulunamadı' };\n  return { ad: k.ad, etiket: 'Üye' };\n}\n\n// Sunum: yalnızca yanıt biçimini kurar\nfunction profilYaniti(id) {\n  return JSON.stringify(profilGetir(id));\n}\n\nconsole.log(profilYaniti(1)); // {\"ad\":\"Ayşe\",\"etiket\":\"Üye\"}",
+        "note": "Veri kaynağı değişirse yalnızca kullaniciBul değişir; iş kuralı ve sunum katmanları etkilenmez."
+      },
+      "interview": "Separation of Concerns'i, bir programın farklı sorumluluklarını (sunum, iş kuralı, veri erişimi, altyapı) birbirinden ayrı tutma ilkesi olarak anlatırım. Ayrım yapılmazsa bir HTTP handler'ı hem doğrulama, hem SQL, hem de yanıt biçimini yönetir ve küçük bir değişiklik her yerde hataya yol açar. Ben bu yüzden iş kuralını framework'ten bağımsız tutar, veri erişimini bir arayüz arkasına alırım. Bağımlılıkların tek yönde akmasına da dikkat ederim; sunum iş katmanını çağırır, tersi olmaz. Bunun faydası testin kolaylaşması ve değişikliklerin lokalize olmasıdır. Eksisi, küçük projelerde ek dosya ve dolaylılık getirmesidir; bu yüzden katman sayısını ihtiyaca göre ayarlarım.",
+      "questions": [
+        {
+          "q": "Separation of Concerns ile Single Responsibility arasındaki fark nedir?",
+          "a": "SRP, bir sınıf ya da modül düzeyinde 'tek değişim nedeni' kuralıdır. SoC ise sistemin hangi ilgi alanlarına ayrılacağını tarif eder ve katman ya da modül sınırlarını belirler. SoC genellikle mimari düzeyde, SRP ise kod birimi düzeyinde düşünülür."
+        },
+        {
+          "q": "Loglama gibi her yerde gereken kod nasıl ayrılır?",
+          "a": "Loglama, yetkilendirme ve önbellekleme gibi cross-cutting concern'ler middleware, decorator ya da AOP ile iş kodunun dışında uygulanır. Böylece her fonksiyona ayrı log satırı eklemek yerine bu konular tek bir yerden yönetilir."
+        }
+      ],
+      "related": [
+        "controller-service-repository",
+        "single-responsibility-principle",
+        "dependency-inversion-principle",
+        "clean-code"
+      ],
+      "quiz": [
+        {
+          "q": "Separation of Concerns (ilgilerin ayrılması) neyi amaçlar?",
+          "options": [
+            "Tüm kodu tek bir dosyada tutup dosyalar arası geçişi ortadan kaldırmak",
+            "Farklı sorumlulukları (veri, iş kuralı, arayüz) birbirinden ayırıp bağımsız yönetmek",
+            "Her katmanın aynı veriyi birbirinden bağımsız biçimde kopyalamasını sağlamak",
+            "Ekrana çizilen her bileşenin doğrudan veritabanına erişmesini garanti etmek"
+          ],
+          "answer": 1,
+          "why": "İlgiler ayrıldığında bir katmandaki değişiklik diğerlerine yayılmaz. Tüm kodu tek dosyada tutmak ise tam tersine karmaşıklığı artırır."
+        },
+        {
+          "q": "Bir sayfa bileşeni hem HTML üretiyor, hem SQL sorgusu yazıyor, hem de indirim hesabı yapıyor. Hangisi ilgilerin ayrılması açısından daha iyidir?",
+          "options": [
+            "Sorguyu bileşenin render fonksiyonunun içine taşıyıp hesabı yorum satırına almak",
+            "Üç işi aynı satırda birleştirerek bileşenin tek bir yerden yönetilmesini sağlamak",
+            "Hesabı her render sırasında tekrar çalıştırıp sonucu global değişkende tutmak",
+            "Sorgu, hesap ve sunumu ayrı katmanlara bölüp bileşenin yalnızca koordinasyon yapması"
+          ],
+          "answer": 3,
+          "why": "Her katman kendi değişim nedenine sahip olur: sunum tasarımı, sorgu şeması ve indirim kuralı. Ayrıldıklarında birini değiştirmek diğerlerini bozmaz."
+        },
+        {
+          "q": "Ekip, kullanıcı doğrulama kuralını hem API katmanında hem de arayüz formunda ayrı ayrı yazıyor ve iki yer farklılaşıyor. Hangi çözüm ilgilerin ayrılması ve tekrarın önlenmesi açısından uygundur?",
+          "options": [
+            "Kuralı tek bir servis katmanında toplayıp API ve formun bu servisi kullanması",
+            "Her iki yere de aynı kuralı kopyalayıp yalnızca birinin test edilmesi",
+            "Doğrulamayı tamamen kaldırıp hataları veritabanı tarafında ayrı ayrı yakalamak",
+            "Form ile API'nin farklı dillerde yazılmasını ve kuralların bu yüzden ayrılmasını sağlamak"
+          ],
+          "answer": 0,
+          "why": "Kural tek yerde olunca iki taraf da aynı davranışı gösterir. Kopyalanan kurallar zamanla ayrıştığı için tutarsızlık kaçınılmaz hâle gelir."
+        }
+      ]
+    },
+    {
+      "id": "composition-over-inheritance",
+      "term": "Composition over inheritance",
+      "aka": [
+        "Kalıtım yerine kompozisyon",
+        "Bileşim tercih et"
+      ],
+      "level": "orta",
+      "card": "Davranışı üst sınıftan kalıtımla almak yerine, nesneye ihtiyaç duyduğu parçaları bileşen olarak vermek. Esneklik ve değiştirilebilirlik için tercih edilir.",
+      "analogy": "Bir bilgisayar; anakart, işlemci ve ekran kartı gibi parçaların birleşiminden oluşur. Farklı bir ekran kartı takmak için 'ekran kartlı bilgisayar' sınıfından türetmek gerekmez, parçayı değiştirirsin.",
+      "explain": "Kalıtım, bir sınıfın başka bir sınıfın özelliklerini ve davranışlarını devralmasıdır. Tekrar kullanımı sağlar, ama kurulduğunda ilişki sıkılaşır: Üst sınıf değiştiğinde tüm alt sınıflar etkilenir. Kompozisyon ise bir nesnenin başka nesneleri içermesi ve işi onlara devretmesidir.\n\nÖrneğin bir `Ordek` sınıfı `Kus` sınıfından türetilirse, uçma ve yüzme davranışı kalıtımla gelir. Sonra uçamayan ya da farklı yüzme biçimine sahip ördekler gerektiğinde sınıf hiyerarşisi patlar. Davranışı `UcmaStratejisi` gibi parçalar olarak vermek, bu kombinasyonları kolaylaştırır.\n\nBu, kalıtımın hiç kullanılmaması anlamına gelmez. Gerçek bir 'is-a' ilişkisi ve kararlı bir taban sözleşmesi varsa kalıtım doğaldır. Prensip, varsayılan seçeneğin kompozisyon olması gerektiğini söyler.",
+      "technical": [
+        "Kalıtım derleme zamanında sabit bir ilişki kurar; kompozisyonda ise bileşen çalışma zamanında değiştirilebilir.",
+        "Kırılganlık: Taban sınıfa eklenen bir metod, alt sınıfların beklenmedik şekilde davranmasına neden olabilir (fragile base class).",
+        "Kompozisyonda üst nesne, içerdiği bileşenin metodlarını çağırarak iş görür; buna delegasyon denir.",
+        "Java ve C#'ta bir sınıf yalnızca bir sınıftan türeyebilir; birden çok davranış gerektiğinde kompozisyon esnek bir çözümdür.",
+        "Kalıtım her kombinasyon için yeni sınıf gerektirebilir (sınıf patlaması); kompozisyon ise bileşenleri birleştirerek kombinasyonları üretir.",
+        "Test etkisi: Bileşenler ayrı ayrı sahte (mock) nesnelerle değiştirilebilir; taban sınıfı taklit etmek daha zordur.",
+        "Sık hata: Yalnızca kod tekrarını önlemek için kalıtım kurmak; bu durumda ilişki 'is-a' değil, sadece 'kod paylaşımı' olur.",
+        "Sınır: Kompozisyonun da bir maliyeti vardır: Delegasyon kodu ve bileşenlerin yaşam döngüsü yönetimi eklenir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const ucanKanat = { uc: () => 'Kanatlarla uçuyor' };\nconst ucamaz = { uc: () => 'Uçamıyor, yürüyor' };\nconst yuzer = { yuz: () => 'Suda yüzüyor' };\n\nclass Ordek {\n  constructor(ucma, yuzme) {\n    this.ucma = ucma;\n    this.yuzme = yuzme;\n  }\n  uc() { return this.ucma.uc(); }\n  yuz() { return this.yuzme.yuz(); }\n}\n\nconst yabanOrdegi = new Ordek(ucanKanat, yuzer);\nconst evOrdegi = new Ordek(ucamaz, yuzer);\nconsole.log(yabanOrdegi.uc()); // Kanatlarla uçuyor\nconsole.log(evOrdegi.uc());    // Uçamıyor, yürüyor\nconsole.log(evOrdegi.yuz());   // Suda yüzüyor",
+        "note": "Uçma davranışı bileşen olarak verildiği için yeni bir sınıf yazmadan farklı ördek türleri oluşturulabiliyor."
+      },
+      "interview": "Kalıtım yerine kompozisyon derken, bir nesnenin davranışını üst sınıftan miras almak yerine ihtiyaç duyduğu parçaları içerip onlara devretmesini kastederim. Kalıtım ilişkisi derleme zamanında sabitlenir ve taban sınıfta yapılan bir değişiklik tüm alt sınıfları etkiler. Ördek örneğinde uçma ve yüzme davranışlarını kalıtımla dağıtmak, her kombinasyon için yeni sınıf yazmayı gerektirirdi. Kompozisyonla davranışları ayrı bileşenler olarak verince kombinasyonları kolayca oluşturabilirim ve bileşeni testte sahte bir nesneyle değiştirebilirim. Eksisi, delegasyon kodunun artmasıdır. Yine de gerçek bir 'is-a' ilişkisi ve kararlı bir sözleşme varsa kalıtımı kullanırım.",
+      "questions": [
+        {
+          "q": "Ne zaman kalıtım kullanmak doğrudur?",
+          "a": "Alt tipin üst tipin beklentilerini gerçekten karşıladığı (Liskov'a uygun) ve taban sınıfın kararlı olduğu durumlarda kalıtım doğaldır. Çerçevenin beklediği bir taban sınıf ya da gerçek bir alt tür ilişkisi bu kapsama girer. Yalnızca kod paylaşmak bu gerekçe için yeterli değildir."
+        },
+        {
+          "q": "Kompozisyon her zaman daha iyi mi?",
+          "a": "Hayır. Kompozisyon esneklik sağlar ama delegasyon kodu ve yaşam döngüsü yönetimi getirir. Basit ve kararlı durumlarda kalıtım daha az kod üretebilir. Karar, değişkenlik beklentisine ve ilişkinin gerçek bir 'is-a' olup olmadığına göre verilir."
+        }
+      ],
+      "related": [
+        "open-closed-principle",
+        "liskov-substitution-principle",
+        "polymorphism",
+        "nesne-yonelimli-programlama"
+      ],
+      "quiz": [
+        {
+          "q": "'Kalıtım yerine kompozisyon' ilkesi neyi önerir?",
+          "options": [
+            "Sınıflar arasında her zaman en derin kalıtım zincirini kurmak",
+            "Tüm nesneleri tek bir sınıfın içine gömmek ve kalıtımı kaldırmak",
+            "Davranışı alt sınıftan devralmak yerine nesneleri içinde tutup delege etmek",
+            "Her davranışı global fonksiyonlar olarak tanımlayıp sınıfları tamamen boşaltmak"
+          ],
+          "answer": 2,
+          "why": "Kompozisyon, davranışı parçalara ayırıp birleştirir. Kalıtım sınıflar arasında sıkı bağ kurar; üst sınıftaki bir değişiklik tüm alt sınıfları etkileyebilir."
+        },
+        {
+          "q": "Bir Araba sınıfı Motor sınıfından türetilmiş. Motor değiştirilmek istenirse hangi yapı daha esnektir?",
+          "options": [
+            "Araba'nın Motor'dan kalıtım alması ve motor değişince yeni bir Araba sınıfı yazılması",
+            "Araba'nın bir Motor nesnesini içermesi ve motorun dışarıdan verilmesi",
+            "Motor kodunun Araba'nın içine kopyalanması ve iki sınıfın birlikte silinmesi",
+            "Motor ve Araba'nın aynı sınıf dosyasında tutulması ve kalıtımın kaldırılması"
+          ],
+          "answer": 1,
+          "why": "Motoru içeren bir yapıda motor değiştiğinde yalnızca nesne değişir. Kalıtımda ise her varyant için yeni sınıf gerekir ve sınıf hiyerarşisi şişer."
+        },
+        {
+          "q": "Bir Bildirim sınıfı hem e-posta hem SMS hem de log yazma davranışına ihtiyaç duyuyor. Hangisi kompozisyon yaklaşımıdır?",
+          "options": [
+            "E-posta, SMS ve log için üç ayrı alt sınıf türetip her birinde Bildirim kodunu kopyalamak",
+            "Üç davranışı Bildirim'in içinde birbirine karıştırılmış şekilde yazmak",
+            "Bildirim sınıfını kaldırıp tüm gönderim işlerini tek bir global fonksiyona taşımak",
+            "Her kanal için ayrı gönderici nesnesi tanımlayıp Bildirim'in bunları tutması"
+          ],
+          "answer": 3,
+          "why": "Kompozisyonda her davranış kendi nesnesinde yaşar ve Bildirim onları birleştirir. Bu, yeni kanal eklemeyi yalnızca yeni bir gönderici yazmaya indirger."
+        }
+      ]
+    },
+    {
+      "id": "law-of-demeter",
+      "term": "Law of Demeter",
+      "aka": [
+        "LoD",
+        "Demeter Yasası",
+        "En az bilgi prensibi"
+      ],
+      "level": "ileri",
+      "card": "Bir nesne yalnızca yakınındaki nesnelerle konuşmalıdır: kendisi, parametreleri, oluşturduğu nesneler ve doğrudan alanları. Uzun zincirli çağrılardan (a.b().c().d()) kaçın.",
+      "analogy": "Bir şirketin yöneticisi projeyi değiştirmek istediğinde, çalışanın maaş bordrosuna doğrudan girmez; ilgili müdüre söyler. Müdür gerekeni kendi ekibiyle yapar.",
+      "explain": "Demeter Yasası, 1980'lerde Karl Lieberherr ve ekibinin Demeter projesinde ortaya koyduğu bir kuraldır. Kural şudur: Bir metod yalnızca şu nesnelerin metodlarını çağırmalıdır: kendisinin, parametrelerinin, kendi oluşturduğu nesnelerin ve doğrudan alanlarının tuttuğu nesnelerin.\n\nPratikte bu, `siparis.musteri.adres.sehir` gibi zincirlerin, çağıran kodu yapının iç ayrıntılarına bağlaması demektir. Zincirdeki bir nesne değişirse (örneğin adres bir diziye dönüşürse), bu zinciri kullanan her yer bozulur. Çözüm, `siparis.kargoSehri()` gibi bir metodla ayrıntıyı nesnenin içinde tutmaktır.\n\nYasanın amacı kodu gereksiz yere parçalamak değildir. Her nokta için sarmalayıcı metod yazmak da sorunludur. Pratik ölçü, bir çağrının hangi ayrıntıyı bilmeyi gerektirdiğine bakmaktır.",
+      "technical": [
+        "Kısaca 'yalnızca bir nokta' kuralı: `a.b().c()` zinciri, a'nın b'nin iç yapısını bildiğini gösterebilir.",
+        "Kapsam: Yasa doğrudan bağımlılıkları kısıtlar; bir çağrının dönüş değerinden gelen nesnenin metodunu çağırmak genellikle ihlal sayılır.",
+        "Nesnenin kendi alanlarının metodlarını çağırmak ya da parametre olarak gelen nesneyle çalışmak yasaya uygundur.",
+        "Belirti: Bir değişiklik için birden çok modülün aralarındaki nesne zincirini bilmesi gerekiyorsa ihlal vardır.",
+        "Çözüm: Davranışı veriyi tutan nesneye taşımak (tell, don't ask) ya da bir delegasyon metodu eklemek.",
+        "Sık hata: Her zincir için sarmalayıcı metod yazmak; bu da sınıf arayüzünü şişirir.",
+        "Veri nesnelerinde (DTO) yasa genellikle daha esnek uygulanır, çünkü bu nesneler zaten açık yapıdadır.",
+        "Test etkisi: Zincirdeki her ara nesne için sahte nesne kurmak gerekir; yasa bu bağımlılığı azaltarak testi kolaylaştırır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Kötü: çağıran, müşterinin adres yapısını bilmek zorunda\nfunction kargoSehriKotu(siparis) {\n  return siparis.musteri.adres.sehir;\n}\n\n// İyi: Siparis zinciri kendi içinde çözer\nclass Siparis {\n  constructor(musteri) {\n    this.musteri = musteri;\n  }\n  kargoSehri() {\n    return this.musteri.adres.sehir;\n  }\n}\n\nconst siparis = new Siparis({ adres: { sehir: 'Ankara' } });\nconsole.log(kargoSehriKotu({ musteri: { adres: { sehir: 'Ankara' } } })); // Ankara\nconsole.log(siparis.kargoSehri());                                         // Ankara",
+        "note": "Çağıran kod yalnızca kargoSehri() bilir; müşterinin adres yapısı değişirse yalnızca Siparis sınıfı güncellenir."
+      },
+      "interview": "Demeter Yasası'nı, bir nesnenin yalnızca yakınındaki nesnelerle konuşması gerektiği kuralı olarak anlatırım. Pratikte `siparis.musteri.adres.sehir` gibi zincirler, çağıran kodun iç yapıyı bilmesi demektir ve yapıdaki tek bir değişiklik birçok yeri bozar. Bu yüzden ilgili davranışı yapının sahibi olan nesneye taşır ve dışarıya `kargoSehri()` gibi bir metod sunarım. Böylece zincir tek bir yerde kalır ve testlerde gereken ara nesne sayısı düşer. Eksisi, her zincir için sarmalayıcı metod yazarsam sınıf arayüzünün şişmesidir. Bu yüzden her yerde değil, bir değişikliğin birden çok modülü etkilediği yerlerde uygularım.",
+      "questions": [
+        {
+          "q": "Zincirleme çağrı (method chaining) Demeter Yasası'nı ihlal eder mi?",
+          "a": "Her zincir ihlal değildir. Builder ya da akıcı arayüzde (fluent API) her çağrı aynı nesnenin ya da kendi döndürdüğü nesnenin metodunu çağırıyorsa, iç yapı sızmaz. İhlal, zincirin ara nesnelerin iç yapısını bilmeyi gerektirdiği durumda ortaya çıkar."
+        },
+        {
+          "q": "Her çağrı için sarmalayıcı metod yazmak doğru mu?",
+          "a": "Hayır. Yasa her nokta için ayrı metod istemez; yalnızca bağımlılığı ve değişim riskini azaltacak yerlerde anlamlıdır. Aksi halde sınıf, alt nesnelerin metodlarını tekrar eden bir kabuğa dönüşür ve bakımı zorlaşır."
+        }
+      ],
+      "related": [
+        "encapsulation-ve-soyutlama",
+        "separation-of-concerns",
+        "composition-over-inheritance",
+        "clean-code"
+      ],
+      "quiz": [
+        {
+          "q": "Demeter Yasası (Law of Demeter) neyi önerir?",
+          "options": [
+            "Yalnızca doğrudan ilişkili nesnelerle konuş; zincirleme erişimden kaçın",
+            "Her nesne, sistemdeki tüm diğer nesnelerin metotlarını çağırabilmeli",
+            "Metot çağrıları yalnızca global değişkenler üzerinden yapılmalı",
+            "Bir nesnenin iç alanları, diğer nesnelerin tümü tarafından doğrudan okunmalı"
+          ],
+          "answer": 0,
+          "why": "Yasa, nesneler arası bağımlılığı sınırlar. a.b().c().d() gibi zincirler, zincirdeki her yapıya bağımlılık yaratır ve bir ara yapı değişince kod kırılır."
+        },
+        {
+          "q": "Sipariş sınıfı, müşteriyi çağırıp müşterinin adresinin şehrine doğrudan ulaşmak istiyor. Demeter açısından hangisi daha iyidir?",
+          "options": [
+            "Sipariş'in müşterinin adres nesnesini alıp içindeki şehir alanını doğrudan okuması",
+            "Sipariş'in müşterinin tüm alanlarını global değişkene kopyalaması",
+            "Şehir bilgisini veren bir metot çağırmak, adresin iç yapısını bilmemek",
+            "Sipariş'in adres sınıfının private alanına yansıma (reflection) ile erişmesi"
+          ],
+          "answer": 2,
+          "why": "Sipariş, müşteri ve adresin iç düzenini bilmek zorunda kalmamalı. Yardımcı bir metot üzerinden erişim, adres yapısı değişse bile sipariş kodunu etkilemez."
+        },
+        {
+          "q": "Bir fonksiyon, parametre olarak gelen nesnenin içindeki bir alt nesnenin alt nesnesine ulaşıp değer değiştiriyor. Bu koda Demeter açısından ne denir?",
+          "options": [
+            "Tamamen doğrudur ve performans açısından en iyi çözümdür",
+            "Dolaylı bağımlılık oluşturur; iç yapı değişirse kırılır",
+            "Yalnızca statik dillerde sorun yaratır, dinamik dillerde sorun yoktur",
+            "Hiçbir şekilde test edilemeyeceği için kod derlenmez"
+          ],
+          "answer": 1,
+          "why": "Zincirdeki her ara yapı, fonksiyonun bilgisi dışında bir bağımlılıktır. Bu yüzden yasa, sorumluluğu ilgili nesnenin kendisine verip iç yapıya dokunmamayı önerir."
+        }
+      ]
+    },
+    {
+      "id": "encapsulation-ve-soyutlama",
+      "term": "Encapsulation ve soyutlama",
+      "aka": [
+        "Kapsülleme",
+        "Soyutlama",
+        "Abstraction",
+        "Information hiding"
+      ],
+      "level": "temel",
+      "card": "Nesnenin iç durumunu dışarıdan doğrudan değiştirilemez kılıp yalnızca kontrollü bir arayüz sunmak (kapsülleme); ayrıntıyı gizleyerek 'ne yaptığını' öne çıkarmak (soyutlama).",
+      "analogy": "Bir ATM'de para çekersin; kasanın nasıl açıldığını ya da hangi bağlantının nasıl çalıştığını bilmen gerekmez. Tuşlar ve ekran dışarıya sunulan arayüzdür; geri kalanı içeride korunur.",
+      "explain": "Kapsülleme, bir nesnenin verisini ve bu veriyle ilgili işlemleri tek bir yerde toplayıp verinin dışarıdan serbestçe değiştirilmesini engellemektir. Bu, veriyi private yapıp değişikliği metodlar üzerinden yapmak demektir. Böylece nesne kendi tutarlılığını korur: Bakiyenin negatife düşmesi gibi geçersiz durumlar yalnızca sınıfın kendi metodları tarafından kontrol edilir.\n\nSoyutlama ise ayrıntıyı gizleyip yalnızca önemli olanı göstermektir. Bir `odeme.yap()` çağrısı, arkada hangi banka API'sinin ya da hangi ağ protokolünün kullanıldığını göstermez. Bu sayede kullanan kod, altyapı değişse de etkilenmez.\n\nİki kavram birbirini tamamlar ama aynı şey değildir. Kapsülleme verinin korunmasıyla, soyutlama ise karmaşıklığın saklanmasıyla ilgilidir. Kapsüllenmiş bir sınıf genellikle iyi bir soyutlama sunar, ama kapsüllenmiş olmak tek başına iyi soyutlama olduğu anlamına gelmez.",
+      "technical": [
+        "Görünürlük belirleyicileri (private, protected, public, Java'da package-private) kapsüllemenin dil düzeyindeki aracıdır.",
+        "Getter ve setter her alanı otomatik olarak açmak anlamına gelmez; anlamlı davranış metodları (ör. `bakiyeyiYatir`) tercih edilir.",
+        "Değişmez (invariant) doğrulaması setter'da değil, anlamlı bir metod içinde yapılmalıdır.",
+        "JavaScript'te `#alan` ile tanımlanan özel alanlar gerçek bir gizlilik sağlar; eski `_alan` konvansiyonu yalnızca bir işarettir.",
+        "Kapsüllenmiş iç yapı değiştiğinde yalnızca sınıfın içi güncellenir; dışarıdaki kod etkilenmez.",
+        "Sık hata: Her alanı public bırakıp 'kapsülleme yaptım' demek ya da her alana getter ve setter yazmak.",
+        "Soyutlama bir arayüz ya da soyut sınıfla da sağlanır; istemci somut tipi değil sözleşmeyi bilir.",
+        "Sınır: Aşırı gizleme hata ayıklamayı zorlaştırabilir; gizlenen ayrıntının gerçekten değişebilecek ya da riskli olanı olması önemlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class BankaHesabi {\n  #bakiye = 0; // dışarıdan erişilemez\n\n  yatir(tutar) {\n    if (tutar <= 0) throw new Error('Tutar pozitif olmalı');\n    this.#bakiye += tutar;\n  }\n\n  cek(tutar) {\n    if (tutar > this.#bakiye) throw new Error('Yetersiz bakiye');\n    this.#bakiye -= tutar;\n  }\n\n  get bakiye() {\n    return this.#bakiye;\n  }\n}\n\nconst hesap = new BankaHesabi();\nhesap.yatir(500);\nhesap.cek(200);\nconsole.log(hesap.bakiye); // 300\n// hesap.#bakiye = -1000; // SyntaxError: dışarıdan erişilemez",
+        "note": "Bakiye yalnızca yatir ve cek üzerinden değişir; geçersiz tutar kuralları sınıf içinde korunur."
+      },
+      "interview": "Kapsüllemeyi, nesnenin durumunu dışarıdan doğrudan değiştirilemez tutup yalnızca kontrollü metodlarla değiştirmesi olarak anlatırım. Amacı tutarlılığı korumaktır: Banka hesabında bakiye yalnızca yatir ve cek ile değişirse, tutar kuralları tek yerde uygulanır. Soyutlamada ise dışarıdan kullanılan arayüzün arkadaki ayrıntıyı gizlemesini hedeflerim. Örneğin ödeme yapan kodun hangi sağlayıcıyı kullandığını bilmemesi, sağlayıcı değiştiğinde ana kodu korur. Eksisi, aşırı gizleme ve her alana getter ve setter yazma alışkanlığının anlamsız bir kapsülleme üretmesidir. Bu yüzden önce davranışı, sonra veriyi tasarlarım.",
+      "questions": [
+        {
+          "q": "Getter ve setter yazmak kapsülleme midir?",
+          "a": "Hayır. Her alan için getter ve setter yazmak, veriyi dolaylı olarak açmak demektir ve tutarlılık kontrolü sağlamaz. Kapsülleme, dışarıdan anlamlı davranış (ör. cek) sunmak ve geçersiz durumları engellemektir."
+        },
+        {
+          "q": "Kapsülleme ile soyutlama arasındaki fark nedir?",
+          "a": "Kapsülleme verinin dışarıdan korunmasıdır; soyutlama ise karmaşıklığın gizlenerek yalnızca ne yapıldığının gösterilmesidir. Bir sınıf kapsüllü olup kötü bir soyutlama sunabilir; ya da iyi bir arayüz sunup iç veriyi açıkta bırakabilir."
+        }
+      ],
+      "related": [
+        "immutability",
+        "law-of-demeter",
+        "dependency-inversion-principle",
+        "polymorphism"
+      ],
+      "quiz": [
+        {
+          "q": "Kapsülleme (encapsulation) nedir?",
+          "options": [
+            "Birden çok sınıfın aynı dosyada toplanarak derlenmesi",
+            "Nesnenin tüm alanlarının herkese açık (public) olması ve dış kodun durumu doğrudan değiştirebilmesi",
+            "Bir fonksiyonun sonucunu önbellekte saklaması",
+            "İç durumu ve ayrıntıları gizleyip yalnızca kontrollü bir arayüz sunmak"
+          ],
+          "answer": 3,
+          "why": "Kapsülleme, durumun yanlış değiştirilmesini engeller ve iç yapıyı dış kodun bilgisi dışında tutar. Herkese açık alanlar kapsüllemenin tersidir."
+        },
+        {
+          "q": "Soyutlama (abstraction) ile kapsülleme arasındaki fark nedir?",
+          "options": [
+            "Soyutlama neyin yapılacağını tanımlar; kapsülleme nasıl yapıldığını gizler",
+            "İkisi aynı kavramdır; yalnızca farklı kitaplarda farklı adlarla anılırlar",
+            "Soyutlama yalnızca private alanlarla, kapsülleme ise yalnızca fonksiyonlarla ilgilidir",
+            "Soyutlama çalışma anında, kapsülleme ise derleme anında uygulanır"
+          ],
+          "answer": 0,
+          "why": "Soyutlama bir kavramın dışa açık yüzünü tanımlar, kapsülleme ise o yüzün arkasındaki durumu korur. İkisi birlikte çalışır ama aynı şey değildir."
+        },
+        {
+          "q": "Bir BankaHesabi sınıfında bakiye alanı herkese açık. Başka bir kod bakiyeyi doğrudan negatife çekebiliyor. Doğru düzeltme hangisidir?",
+          "options": [
+            "Bakiye alanını static yapıp her hesap için aynı değeri paylaştırmak",
+            "Bakiyeyi yalnızca yorum satırıyla 'negatif olmamalı' diye belgelemek",
+            "Bakiyeyi private yapıp para yatırma ve çekme metotlarında kuralı denetlemek",
+            "Bakiye alanını public bırakıp testlerde negatif değer kontrolü yazmak"
+          ],
+          "answer": 2,
+          "why": "Kural nesnenin kendi içinde uygulanmalıdır; dış kodun bakiyeyi doğrudan değiştirmesine izin verilmemelidir. Yorum ya da test, kuralı zorunlu kılmaz."
+        }
+      ]
+    },
+    {
+      "id": "polymorphism",
+      "term": "Polymorphism",
+      "aka": [
+        "Çok biçimlilik",
+        "Polimorfizm"
+      ],
+      "level": "orta",
+      "card": "Aynı arayüz üzerinden çağrılan bir metodun, nesnenin gerçek tipine göre farklı davranması. Çağıran kod somut tipi bilmeden çalışır.",
+      "analogy": "'Ses çıkar' komutunu verdiğinde kedi miyavlar, köpek havlar. Komutu veren kişi hayvanın türünü bilmek zorunda değildir; her hayvan kendi sesini çıkarır.",
+      "explain": "Çok biçimlilik, aynı çağrının farklı nesnelerde farklı sonuç üretebilmesidir. Bir fonksiyon `Sekil` tipini bekler ve `alan()` çağırır; verilen şey daire, dikdörtgen ya da üçgen olabilir. Her biri kendi alan hesabını yapar, çağıran kod ise bunu bilmek zorunda değildir.\n\nBu sayede `if (tip === 'daire')` gibi tip kontrollü zincirler yerine tek bir çağrı yazılır. Yeni bir şekil eklendiğinde mevcut fonksiyon değişmez; yalnızca yeni sınıf `Sekil` sözleşmesini uygular. Bu, açık-kapalı prensibiyle doğrudan ilişkilidir.\n\nÇok biçimlilik farklı biçimlerde ortaya çıkar: Alt sınıfta metod geçersiz kılma (override), arayüz uygulama, generic fonksiyonlar ve bazı dillerde overload. Ortak nokta, çağıran tarafın sözleşmeye güvenmesidir.",
+      "technical": [
+        "Dinamik (çalışma zamanı) polimorfizmde hangi metodun çalışacağı, nesnenin gerçek tipine göre çalıştırma anında seçilir (dynamic dispatch).",
+        "Statik polimorfizmde seçim derleme zamanında yapılır; overload ve generic kullanımı bunun örneğidir.",
+        "Override, alt sınıfta üst sınıf metodunu aynı imzayla yeniden tanımlamaktır; TypeScript'te `override` anahtar kelimesi bunu derleyiciye doğrulatır.",
+        "Liskov prensibi polimorfizmin güvenli olması için şarttır: Alt tip davranışsal olarak üst tipin yerine geçebilmelidir.",
+        "Tip kontrolü (`instanceof`, `typeof`) polimorfizmin yerine kullanıldığında, yeni tür eklemek her yerde değişiklik gerektirir.",
+        "JavaScript ve Python gibi dillerde tip sistemi gevşek olduğu için polimorfizm duck typing ile de sağlanır: Gerekli metodu sağlayan her nesne kabul edilir.",
+        "Sık hata: Her metodu geçersiz kılmak ya da alt sınıfta üst sınıfın beklentisini değiştirmek; bu sözleşmeyi bozar.",
+        "Performans: Dinamik dispatch küçük bir dolaylılık maliyeti getirir; çoğu uygulamada ihmal edilebilir, sıcak döngülerde ölçülmelidir."
+      ],
+      "example": {
+        "lang": "ts",
+        "code": "interface Sekil {\n  alan(): number;\n}\n\nclass Daire implements Sekil {\n  constructor(private yaricap: number) {}\n  alan(): number {\n    return Math.PI * this.yaricap ** 2;\n  }\n}\n\nclass Dikdortgen implements Sekil {\n  constructor(private en: number, private boy: number) {}\n  alan(): number {\n    return this.en * this.boy;\n  }\n}\n\nfunction toplamAlan(sekiller: Sekil[]): number {\n  return sekiller.reduce((toplam, s) => toplam + s.alan(), 0);\n}\n\nconst sekiller: Sekil[] = [new Daire(1), new Dikdortgen(2, 3)];\nconsole.log(toplamAlan(sekiller).toFixed(2)); // 9.14",
+        "note": "toplamAlan, Sekil'i uygulayan yeni bir tür eklendiğinde değişmez; her şekil kendi alanını hesaplar."
+      },
+      "interview": "Polimorfizmi, aynı arayüz üzerinden yapılan bir çağrının nesnenin gerçek tipine göre farklı davranması olarak anlatırım. Örneğin Sekil arayüzündeki alan() metodunu çağıran fonksiyon, daire ya da dikdörtgen olduğunu bilmeden toplam alanı hesaplar. Bunun faydası, tip kontrolü zincirlerinin ortadan kalkmasıdır; yeni bir şekil eklemek için toplam fonksiyonunu değiştirmem gerekmez. Bunu sağlamak için alt tiplerin arayüz sözleşmesine, yani Liskov'a uygun davranması şarttır. Eksisi, çalışma zamanında hangi metodun çağrılacağının bilinmesi ve bazı durumlarda hata ayıklamanın zorlaşmasıdır. Ben bu yüzden tip kontrolü yerine sözleşmeye dayanan kod yazmayı tercih ederim.",
+      "questions": [
+        {
+          "q": "Dinamik ve statik polimorfizm arasındaki fark nedir?",
+          "a": "Dinamik polimorfizmde hangi metodun çalışacağı, çalışma zamanında nesnenin gerçek tipine göre seçilir; override ve arayüz uygulaması buna örnektir. Statik polimorfizmde seçim derleme zamanında yapılır; overload ve generic'ler bunun örneğidir. Dinamik olan esneklik sağlar, statik olan ise hataları daha erken yakalar."
+        },
+        {
+          "q": "Duck typing ile arayüz tabanlı polimorfizm aynı şey mi?",
+          "a": "Benzer amaca hizmet ederler ama kontrol zamanları farklıdır. Duck typing'de nesnenin gerekli metodu sağlayıp sağlamadığı çoğunlukla çalışma zamanında kontrol edilir. Açık arayüz uygulamasında ise bu ilişki kodda açıkça bildirilir ve derleyici tarafından denetlenebilir."
+        }
+      ],
+      "related": [
+        "liskov-substitution-principle",
+        "open-closed-principle",
+        "interface-segregation-principle",
+        "composition-over-inheritance"
+      ],
+      "quiz": [
+        {
+          "q": "Polimorfizm (çok biçimlilik) nedir?",
+          "options": [
+            "Bir sınıfın aynı anda birden çok dosyada tanımlanması",
+            "Aynı metot çağrısının, nesnenin türüne göre farklı davranması",
+            "Bir değişkenin çalışma anında tipini hiç değiştirmemesi",
+            "Aynı isimli değişkenlerin farklı kapsamlarda tanımlanamaması"
+          ],
+          "answer": 1,
+          "why": "Polimorfizmde çağıran kod tek bir arayüz üzerinden çalışır; gerçek davranışı nesnenin türü belirler. Değişken tipinin sabit kalması ya da kapsam kuralları bu kavramın konusu değildir."
+        },
+        {
+          "q": "Bir Sekil arayüzünün Daire ve Kare uygulamaları var. Alan hesabı çağrıldığında hangisi doğru çalışır?",
+          "options": [
+            "Her zaman Sekil arayüzündeki ilk tanımlanan hesap çalışır",
+            "Hangi hesabın çalışacağı derleme sırasında sabit olarak seçilir ve değişmez",
+            "Her iki hesap da aynı anda çalışır ve sonuçları toplanır",
+            "Nesne Daire ise Daire'nin, Kare ise Kare'nin hesabı çalışır"
+          ],
+          "answer": 3,
+          "why": "Dinamik bağlama (dynamic dispatch) sayesinde çağrı, nesnenin gerçek türüne göre yönlendirilir. Bu yüzden çağıran kod yeni şekilleri bilmeden çalışabilir."
+        },
+        {
+          "q": "Yeni bir Ucgen sınıfı eklendiğinde alan hesabını yapan kodun değişmesi gerekmesin istiyorsunuz. Polimorfizm açısından ne yapılmalı?",
+          "options": [
+            "Ucgen'in Sekil arayüzünü uygulayıp kendi alan hesabını yazması",
+            "Alan hesabını yapan merkezi fonksiyona yeni bir if dalı eklemek",
+            "Ucgen'i Daire sınıfından türetip alan hesabını değiştirmeden bırakmak",
+            "Yeni şekli ayrı bir global listeye yazıp hesabı elle yapmak"
+          ],
+          "answer": 0,
+          "why": "Arayüz uygulamasıyla yeni tür eklenir ve çağıran kod değişmez. if dalı eklemek ise her yeni şekilde merkezi fonksiyonu değiştirmeyi gerektirir."
+        }
+      ]
+    },
+    {
+      "id": "immutability",
+      "term": "Immutability",
+      "aka": [
+        "Değişmezlik",
+        "Değiştirilemez veri"
+      ],
+      "level": "orta",
+      "card": "Bir değer oluşturulduktan sonra değiştirilemez; değişiklik yerine her seferinde yeni bir değer üretilir. Paylaşılan durumdaki hataları ve yan etkileri azaltır.",
+      "analogy": "Noter onaylı bir sözleşmenin üzerini karalamak yerine, değişiklik için yeni bir sözleşme düzenlenir. Eski kopya değişmediği için herkes aynı metni görür.",
+      "explain": "Değişmez (immutable) veri, oluşturulduktan sonra içeriği değişmeyen veridir. Güncelleme istendiğinde mevcut nesne değiştirilmez, yerine değişmiş yeni bir kopya döner. Bu fikir, değişikliklerin nerede yapıldığını izlemeyi kolaylaştırır: Bir değer sessizce değişmez.\n\nDeğişkenliğin sorunu, birden çok yerin aynı nesneye referans tutmasıdır. Bir fonksiyon paylaşılan bir dizi ya da nesneyi değiştirirse, diğer kullanıcılar bunu fark etmeden farklı bir durumla çalışır. Değişmez veride bu risk ortadan kalkar; eşzamanlı kodda da kilit gerektirmeden güvenli paylaşım sağlanır.\n\nJavaScript'te `const` yalnızca değişkenin yeniden atanmasını engeller; nesnenin içeriğini değiştirmez. Gerçek değişmezlik için `Object.freeze`, kopya üreten yayılma (spread) operatörü ya da değişmez veri kütüphaneleri kullanılır. Ancak `Object.freeze` yüzeyseldir: İç içe nesneler için derin dondurma gerekir.",
+      "technical": [
+        "`const` bağlamayı sabitler, nesnenin içeriğini değil: `const dizi = []; dizi.push(1)` çalışır.",
+        "`Object.freeze(obj)` yalnızca üst düzeyi dondurur; iç içe nesneler değiştirilebilir kalır.",
+        "Güncelleme deseni: `const yeni = { ...eski, ad: 'Zeynep' }` eski nesneyi değiştirmeden yeni bir nesne üretir.",
+        "Dizilerde `push`, `sort`, `splice` orijinali değiştirir; `concat`, `map`, `filter` ve ES2023 ile gelen `toSorted` yeni dizi döndürür.",
+        "Maliyet: Her güncelleme kopya oluşturur; büyük veride bellek ve CPU maliyeti artabilir. Yapısal paylaşım (persistent data structures) bu maliyeti azaltır.",
+        "Eşzamanlılıkta değişmez veri, kilitleme ihtiyacını azaltır çünkü paylaşılan veri yazılamaz.",
+        "React gibi kütüphaneler değişiklik tespitini referans karşılaştırmasıyla yapar; durumu değiştirmek yerine yeni nesne vermek render'ı doğru tetikler.",
+        "Sık hata: `Object.freeze` ile derin değişmezlik sağlandığını sanmak ya da bir mutasyonu kopya sanmak."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "const kullanici = Object.freeze({\n  ad: 'Ayşe',\n  adres: { sehir: 'İzmir' },\n});\n\n// Yeni bir nesne üretilir; eski kullanici değişmez\nconst guncel = { ...kullanici, ad: 'Zeynep' };\n\nconsole.log(kullanici.ad); // Ayşe\nconsole.log(guncel.ad);    // Zeynep\n\n// Yüzeysel dondurma: iç nesne hâlâ değiştirilebilir\nkullanici.adres.sehir = 'Bursa';\nconsole.log(kullanici.adres.sehir); // Bursa",
+        "note": "Object.freeze yüzeysel olduğu için iç nesne (adres) değişebildi; derin değişmezlik için ek bir yaklaşım gerekir."
+      },
+      "interview": "Immutability'yi, bir değer oluşturulduktan sonra değiştirilmeyip yeni bir değer üretilmesi olarak anlatırım. Paylaşılan bir nesneyi bir yerde değiştirdiğinde başka bir yerde beklenmedik bir durum oluşabilir; değişmezlik bu riski kaldırır. Örneğin bir kullanıcının adını güncellerken kullanici.ad = ... yerine spread ile yeni bir nesne üretirim. Bu, React gibi değişiklik tespiti referansla yapan yapılarda da işimi kolaylaştırır. Ayrıca eşzamanlı kodda paylaşılan veriyi kilitlemeden güvenle okuyabilirim. Eksisi, her güncellemenin kopya oluşturmasıdır; büyük veride bu maliyeti ölçerim. JavaScript'te const ve Object.freeze tek başına yeterli değildir, derin bir yaklaşım gerektiğini de hatırlarım.",
+      "questions": [
+        {
+          "q": "const ile değişmezlik aynı şey mi?",
+          "a": "Hayır. const, değişkene yeniden atamayı engeller; ama nesnenin ya da dizinin içeriğini değiştirmek mümkündür. Değişmezlik, nesnenin içeriğinin değişmemesidir ve bunun için dondurma ya da kopya ile güncelleme gerekir."
+        },
+        {
+          "q": "Immutability'nin performans maliyeti nedir ve nasıl azaltılır?",
+          "a": "Her güncelleme yeni bir nesne ya da dizi oluşturur, bu da bellek ve çöp toplama yükü getirebilir. Büyük koleksiyonlarda yapısal paylaşım kullanılır: Değişmeyen parçalar yeni nesnede yeniden kullanılır. Yavaş olduğu varsayılmadan önce ölçüm yapılmalıdır."
+        }
+      ],
+      "related": [
+        "referans-ve-deger-tipleri",
+        "pure-function-ve-yan-etki",
+        "garbage-collection",
+        "encapsulation-ve-soyutlama"
+      ],
+      "quiz": [
+        {
+          "q": "Değişmez nesne (immutable object) nedir?",
+          "options": [
+            "Her çağrıda otomatik olarak yeni değeri kendiliğinden güncelleyen nesne",
+            "Yalnızca sayı türünden oluşan ve bellekte hiç yer kaplamayan nesne",
+            "Oluşturulduktan sonra değişmez; değişiklikte yeni nesne döndürür",
+            "Sadece bir kez okunabilen ve sonra silinen geçici nesne"
+          ],
+          "answer": 2,
+          "why": "Değişmez nesnede durum sabittir. Güncelleme gerektiğinde yeni bir değer üretilir, eski nesne aynı kaldığı için paylaşılan referanslar beklenmedik şekilde bozulmaz."
+        },
+        {
+          "q": "Değişmez veri kullanmanın en önemli faydası hangisidir?",
+          "options": [
+            "Veri her zaman bellekte kalacağı için çöp toplayıcının hiç çalışmaması",
+            "Paylaşılan verinin beklenmedik değişmesinin önlenmesi",
+            "Değişkenlerin adlarının çalışma anında otomatik olarak değişmesi",
+            "Kodun derleme süresinin tamamen sıfıra inmesi"
+          ],
+          "answer": 1,
+          "why": "Değişmezlik, paylaşılan durumun kim tarafından değiştirildiği sorusunu ortadan kaldırır. Bu da hataları azaltır ve eşzamanlı kullanımda kilit gereksinimini düşürür."
+        },
+        {
+          "q": "Bir sepet nesnesine ürün ekleyen kod, mevcut sepeti değiştiriyor ve aynı sepeti kullanan başka bir modül bunu fark etmeden hatalı sonuç üretiyor. Değişmez yaklaşımla hangisi yapılır?",
+          "options": [
+            "Sepet global bir değişkende tutulup her ekleme sonrası tüm kopyalar elle güncellenir",
+            "Diğer modülün sepeti okuma sırasında kilitlenmesi için özel bir bekleme eklenir",
+            "Ürün ekleme işlemi tamamen kaldırılıp sepet yalnızca başlangıçta doldurulur",
+            "Ürün eklenince mevcut sepet değiştirilmez; ürünü içeren yeni bir sepet nesnesi döndürülür"
+          ],
+          "answer": 3,
+          "why": "Eski sepet değişmediği için diğer modül kendi görüntüsünü korur. Sorun paylaşılan durumun habersiz değişmesidir; yeni nesne üretmek bu riski ortadan kaldırır."
+        }
+      ]
+    },
+    {
+      "id": "pure-function-ve-yan-etki",
+      "term": "Pure function ve yan etki",
+      "aka": [
+        "Saf fonksiyon",
+        "Side effect",
+        "Yan etki"
+      ],
+      "level": "orta",
+      "card": "Saf fonksiyon, aynı girdiye her zaman aynı çıktıyı verir ve dış dünyayı değiştirmez. Yan etki ise dosya, ağ, global durum ya da ekran gibi dış dünyadaki değişikliklerdir.",
+      "analogy": "f(x) = 2x gibi bir matematik fonksiyonu, x aynıysa sonucu da aynı verir ve dışarıda bir iz bırakmaz. Bir kasiyerin her çağrıda kasadaki parayı değiştirmesi ise dışarıda kalıcı bir etkidir.",
+      "explain": "Saf fonksiyon, yalnızca parametrelerine bağlı olarak sonuç üreten ve dışarıdaki hiçbir şeyi değiştirmeyen fonksiyondur. Aynı girdiyle çağrıldığında her zaman aynı çıktıyı verir; bu da onu test etmeyi, önbelleğe almayı ve üzerinde akıl yürütmeyi kolaylaştırır.\n\nYan etki, fonksiyonun dönüş değerinin dışında yaptığı her değişikliktir: global bir değişkeni güncellemek, parametre olarak gelen diziyi değiştirmek, veritabanına yazmak, konsola yazdırmak ya da bir ağ isteği göndermek. Yazılımın işini yapabilmesi için yan etki şarttır; önemli olan bunların nerede ve kontrollü olarak yapıldığıdır.\n\nPratik yaklaşım, iş mantığını mümkün olduğunca saf fonksiyonlarda tutup yan etkileri (I/O, veritabanı, ekran) bir kenara itmektir. Böylece karmaşık kısım test edilebilir kalır ve hatalar daha kolay izlenir.",
+      "technical": [
+        "Saflık koşulları: Yalnızca girdilere bağlı olmak (global ya da zamana bağlı değer okumamak) ve dış durumu değiştirmemek.",
+        "Yerinde değişiklik (mutation) yan etki sayılır: `arr.push(x)` saf değildir; `[...arr, x]` saftır.",
+        "`Date.now()`, `Math.random()` ve dosya okuma gibi çağrılar çıktıyı dış dünyaya bağlar, bu yüzden saf değildir.",
+        "Saf fonksiyonlarda memoization güvenlidir: Aynı girdi aynı çıktıyı verdiği için sonuç önbelleğe alınabilir.",
+        "Saf fonksiyonların testi basittir: Girdi verilir, dönüş değeri kontrol edilir; mock gerekmez.",
+        "Yan etkileri sınırlamak için 'functional core, imperative shell' deseni kullanılabilir: Saf çekirdek, I/O yapan dış katmanla çağrılır.",
+        "Sık hata: Her fonksiyonu saf yapmaya çalışmak; I/O ve durum yönetimi zorunlu olan kodda bu aşırı dolaylılık yaratır.",
+        "React'te render fonksiyonunun saf olması beklenir; render sırasında durum değiştirmek yan etki olduğu için hatalara yol açar."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Saf: aynı girdi, aynı çıktı; dışarıyı değiştirmez\nfunction indirimliFiyat(fiyat, oran) {\n  return Math.round(fiyat * (1 - oran) * 100) / 100;\n}\n\n// Yan etkili: dışarıdaki diziyi değiştirir\nconst sepet = [];\nfunction sepeteEkleYanEtkili(urun) {\n  sepet.push(urun);\n  return sepet.length;\n}\n\n// Saf alternatif: yeni dizi döner, sepet değişmez\nfunction sepeteEkle(sepetListesi, urun) {\n  return [...sepetListesi, urun];\n}\n\nconsole.log(indirimliFiyat(200, 0.1));          // 180\nconsole.log(sepeteEkle(sepet, 'kalem').length); // 1\nconsole.log(sepet.length);                       // 0\nsepeteEkleYanEtkili('defter');\nconsole.log(sepet.length);                       // 1",
+        "note": "Saf sepeteEkle çağrısı sepeti değiştirmez; yan etkili sürüm ise çağrıldığında dıştaki diziyi günceller."
+      },
+      "interview": "Saf fonksiyonu, çıktısının yalnızca girdilerine bağlı olduğu ve dış dünyada hiçbir değişiklik yapmayan fonksiyon olarak tanımlarım. Yan etki ise dönüş değerinin dışında kalan her değişikliktir: global durum, yerinde değişiklik, I/O ya da ağ çağrıları. Yan etkileri tamamen yok etmek mümkün değildir; bu yüzden iş mantığını saf fonksiyonlarda tutup I/O'yu bir kenara çekerim. Bu yaklaşım testi çok kolaylaştırır, çünkü saf kısım için mock gerekmez ve memoization güvenle uygulanabilir. Eksisi, her şeyi saf yapmaya çalışmanın gereksiz dolaylılık yaratmasıdır. Bu yüzden sınırı bilinçli çizer ve yan etkilerin nerede olduğunu açıkça belgelerim.",
+      "questions": [
+        {
+          "q": "Bir fonksiyon konsola log yazarsa saf sayılır mı?",
+          "a": "Hayır, çünkü konsol çıktısı dış dünyada bir etkidir. Ancak loglama gibi yan etkiler iş mantığından ayrılıp dışarıda tutulabilir. Böylece çekirdek hesaplama saf kalır."
+        },
+        {
+          "q": "Saf fonksiyon ile memoization nasıl ilişkilidir?",
+          "a": "Saf fonksiyon aynı girdi için hep aynı çıktıyı verdiği için sonucu önbelleğe almak güvenlidir. Yan etkili bir fonksiyonda ise önbellek kullanmak, bir çağrının atlanması gibi davranış değişikliklerine yol açabilir."
+        }
+      ],
+      "related": [
+        "immutability",
+        "fonksiyonel-programlama-temelleri",
+        "usememo-ve-usecallback",
+        "test-double-turleri"
+      ],
+      "quiz": [
+        {
+          "q": "Yan etki (side effect) nedir?",
+          "options": [
+            "Dış dünyadaki durumu değiştirmek ya da dış dünyadan okumak",
+            "Fonksiyonun bir değer döndürmesi, yani return ifadesi kullanması",
+            "Fonksiyonun parametre almadan çağrılabilmesi",
+            "Fonksiyonun hata fırlatmadan başarıyla tamamlanması"
+          ],
+          "answer": 0,
+          "why": "Yan etki, fonksiyonun yerel hesabının dışına taşan her etkidir: global değişkeni değiştirmek, dosya yazmak, veritabanına gitmek gibi. Değer döndürmek ya da parametre almak yan etki değildir."
+        },
+        {
+          "q": "Saf (pure) fonksiyonun test edilmesi neden daha kolaydır?",
+          "options": [
+            "Saf fonksiyonlar hiçbir zaman hata fırlatmadığı için test gerekmez",
+            "Test ortamında saf fonksiyonlar otomatik olarak çalıştırılmaz ve atlanır",
+            "Aynı girdi her zaman aynı çıktıyı verir ve test için dış durum hazırlamak gerekmez",
+            "Saf fonksiyonlar yalnızca birim testi değil, uçtan uca testte de kullanılır"
+          ],
+          "answer": 2,
+          "why": "Girdi belliyse çıktı da bellidir; test için veritabanı ya da global durum hazırlamaya gerek kalmaz. Saf fonksiyonlar hata da fırlatabilir, bu yüzden test gerekmez demek yanlıştır."
+        },
+        {
+          "q": "Bir fiyat hesaplama fonksiyonu içinde global indirim oranını okuyup ayrıca konsola yazıyor. Daha saf hâle getirmek için ne yapılmalı?",
+          "options": [
+            "Konsol çıktısını koruyup indirim oranını global değişkende tutmaya devam etmek",
+            "İndirim oranını parametre alıp konsol çıktısını çağırana bırakmak",
+            "Fonksiyonu her çağrıda global bir sayaç artıracak şekilde değiştirmek",
+            "Fonksiyonu tamamen kaldırıp hesabı her yerde kopyalamak"
+          ],
+          "answer": 1,
+          "why": "Girdiler parametreye taşınınca sonuç yalnızca argümanlara bağlı kalır. Konsola yazma gibi yan etkiyi dışarıdaki çağırana bırakmak, fonksiyonu test edilebilir kılar."
+        }
+      ]
+    },
+    {
+      "id": "code-smell",
+      "term": "Code smell",
+      "aka": [
+        "Kod kokusu"
+      ],
+      "level": "temel",
+      "card": "Kodun çalışmasını doğrudan bozmayan ama değişime, okunmaya ya da hata ayıklamaya zarar verebilecek yapısal işaret. Bir sorunun belirtisidir, hatanın kendisi değildir.",
+      "analogy": "Bir yemeğin kokusu bozuk olabilir ama yemek hâlâ yenebilir. Koku hastalık değildir; daha dikkatli bakmanı ve neden kötü koktuğunu araştırmanı ister.",
+      "explain": "Code smell, Kent Beck'in ortaya attığı ve Martin Fowler'ın Refactoring kitabıyla yaygınlaştırdığı bir terimdir. Kodda hemen hata vermeyen ama ileride sorun çıkarabilecek yapısal işaretlere denir. Çok uzun bir fonksiyon, aynı mantığın birkaç yerde tekrarlanması ya da her şeyi bilen bir sınıf bu kapsama girer.\n\nBu işaretler hata değildir; testler geçebilir, uygulama çalışabilir. Ama değişiklik maliyetini artırır: Bir davranışı değiştirmek için beş farklı yere bakmak gerekiyorsa, o kod kokuyor demektir. Code smell, refaktör için bir fırsat sinyalidir.\n\nKokuyu bulmanın yollarından biri, kodun değişmesi gerektiğinde zorlanıp zorlanmadığına bakmaktır. Her kokuyu düzeltmek zorunda değilsin; gerçek maliyet yaratanları ölçüp öncelik vermek daha sağlıklıdır.",
+      "technical": [
+        "Uzun metod (Long Method): Birden çok işi yapan, kaydırmadan okunamayan fonksiyon; genellikle çıkarılabilecek alt fonksiyonlar içerir.",
+        "Kopya kod (Duplicated Code): Aynı mantık birden çok yerde yer alır; bir değişiklik her kopyaya ayrı uygulanmalıdır.",
+        "Büyük sınıf (God Class): Çok sayıda sorumluluk barındıran sınıf; SRP ihlalinin tipik belirtisidir.",
+        "Uzun parametre listesi: Dört-beş parametreden fazlası çoğu zaman bir nesne ya da ayrı bir yapı gerektiğinin işaretidir.",
+        "Feature envy: Bir metod kendi sınıfının verisinden çok başka bir sınıfın verisiyle ilgileniyorsa, muhtemelen yanlış yerdedir.",
+        "Sihirli sayı ve metin: Açıklamasız sabit değerler (ör. `if (durum === 3)`) anlaşılmayı ve değişikliği zorlaştırır.",
+        "Shotgun surgery: Tek bir kuralı değiştirmek için çok sayıda dosyaya dokunmak gerekiyorsa, sorumluluk parçalanmış demektir.",
+        "Araçlar: Linter'lar ve statik analiz araçları bazı kokuları otomatik işaretleyebilir; ama bağlama göre yorum yapmak insana kalır."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "// Kötü: sihirli sayılar ve uzun parametre listesi\nfunction ucret(a, b, c, d, e) {\n  if (e === 3) return a * b * 0.8 + c - d;\n  return a * b + c - d;\n}\n\n// İyi: anlamlı isimler ve nesne parametresi\nconst DURUM_PREMIUM = 3;\nconst PREMIUM_INDIRIM = 0.8;\n\nfunction siparisUcreti({ birimFiyat, adet, kargo, indirim, durum }) {\n  const ara = birimFiyat * adet;\n  const indirimliAra = durum === DURUM_PREMIUM ? ara * PREMIUM_INDIRIM : ara;\n  return indirimliAra + kargo - indirim;\n}\n\nconsole.log(siparisUcreti({ birimFiyat: 100, adet: 2, kargo: 20, indirim: 10, durum: 3 })); // 170",
+        "note": "İkinci sürümde sayılar adlandırıldı ve parametreler nesne olarak verildi; çağıran tarafta hangi değerin ne anlama geldiği açıkça görünüyor."
+      },
+      "interview": "Code smell'i, koddaki hata olmayan ama değişimi zorlaştırabilecek yapısal işaret olarak tanımlarım. Uzun bir metod, kopya kod, büyük bir sınıf ya da açıklamasız sayılar bunun örnekleridir. Bunların önemini, bir değişikliğin ne kadar maliyetli olduğuna bakarak ölçerim: Basit bir değişiklik birden çok yerde düzeltme gerektiriyorsa, o kokuyu ciddiye alırım. Kokuyu gördüğümde önce davranışı kilitleyen bir testle emin olur, sonra küçük adımlarla refaktör yaparım. Her kokuyu düzeltmeye çalışmam; önce gerçek maliyet yaratanları seçerim. Bu terim, kod incelemelerinde ortak bir dil kurmak için de çok faydalıdır.",
+      "questions": [
+        {
+          "q": "Code smell bir hata mıdır?",
+          "a": "Hayır. Kod doğru çalışabilir ama yapısı değişimi zorlaştırır. Hata, beklenen davranıştan sapmadır; code smell ise bu sapmaya ya da yanlış tasarıma işaret eden bir belirtidir."
+        },
+        {
+          "q": "Bir code smell'i düzeltirken hangi adımları izlersin?",
+          "a": "Önce davranışı koruyan testleri yazar ya da mevcut testlerin yeterliliğini kontrol ederim. Sonra alt fonksiyon çıkarmak gibi küçük adımlarla refaktör yapar ve her adımdan sonra testleri çalıştırırım. Davranış değişikliğini ve refaktörü aynı commit'te karıştırmamaya dikkat ederim."
+        }
+      ],
+      "related": [
+        "refactoring",
+        "teknik-borc",
+        "clean-code",
+        "single-responsibility-principle"
+      ],
+      "quiz": [
+        {
+          "q": "Code smell (kod kokusu) nedir?",
+          "options": [
+            "Kodun derleme sırasında mutlaka hata verdiğini gösteren bir uyarı",
+            "Yalnızca eski programlama dillerinde görülen söz dizimi hatası",
+            "Kodun performansının tamamen düşük olduğunu gösteren ölçüm değeri",
+            "Hata göstermeyen ama tasarım sorununa işaret eden belirti, incelenmeli"
+          ],
+          "answer": 3,
+          "why": "Code smell, derleyicinin hata vermediği ama bakımı zorlaştıran yapılardır. Kodu bozmaz; değişimi ve anlaşılmayı zorlaştırdığı için incelenmesi gereken bir işarettir."
+        },
+        {
+          "q": "Aşağıdakilerden hangisi tipik bir code smell örneğidir?",
+          "options": [
+            "Kopyalanmış kod ve çok uzun, çok iş yapan bir metot",
+            "Metodun adının kısa ve açıklayıcı olarak seçilmesi",
+            "Sınıfın tek bir sorumluluğa odaklanması ve küçük olması",
+            "Testlerin her değişiklikten sonra çalıştırılması"
+          ],
+          "answer": 0,
+          "why": "Kopyalanmış kod ve şişmiş metotlar, değişikliği zorlaştıran tipik kokulardır. Kısa ve açıklayıcı isim ya da tek sorumluluk, kokunun tersi olan iyi tasarımın göstergesidir."
+        },
+        {
+          "q": "Bir kod incelemesinde 'Feature envy' (özellik kıskançlığı) kokusu fark ediliyor: bir sınıfın metodu, başka bir sınıfın verilerini sürekli okuyup hesap yapıyor. Hangi refactoring uygundur?",
+          "options": [
+            "Veriyi global değişkene kopyalayıp metodun her yerden okumasını sağlamak",
+            "Metodu kopyalayıp iki sınıfta da aynı biçimde bırakmak",
+            "Hesabı verinin ait olduğu sınıfa taşımak",
+            "Yalnızca metodun adını değiştirip yapısını olduğu gibi korumak"
+          ],
+          "answer": 2,
+          "why": "Bir metot kendi sınıfının verisinden çok başka bir sınıfın verisini kullanıyorsa, sorumluluk muhtemelen yanlış yerdedir. Hesabı verinin sahibine taşımak bağımlılığı azaltır."
+        }
+      ]
+    },
+    {
+      "id": "factory-deseni",
+      "term": "Factory deseni",
+      "aka": [
+        "Factory",
+        "Factory Method",
+        "Fabrika metodu"
+      ],
+      "level": "orta",
+      "card": "Nesne oluşturma kararını ve sorumluluğunu bir fabrika fonksiyonuna ya da sınıfına devreden desen. Çağıran kod somut sınıfın adını bilmeden uygun nesneyi alır.",
+      "analogy": "Bir restoranda garson siparişi mutfağa iletir ve 'bu yemeği hazırla' demesi yeterlidir. Yemeğin tarifini ve hangi ocakta pişeceğini garson bilmez; bu kararı mutfak verir.",
+      "explain": "Factory deseni, hangi somut sınıftan nesne oluşturulacağına karar verme işini çağıran koddan ayırır. Doğrudan `new` ile somut sınıf kullanmak kodu o sınıfa bağlar. Fabrika ise bir girdiye (ör. tür ya da yapılandırma) göre uygun nesneyi döndürür; çağıran kod yalnızca ortak arayüzü kullanır.\n\nÖrneğin bir bildirim sisteminde kullanıcı e-posta ya da SMS seçtiğinde, her yerde `new EpostaBildirici()` ya da `new SmsBildirici()` yazmak yerine `bildiriciOlustur(tur)` fonksiyonu kararı tek yerde verir. Yeni bir kanal eklendiğinde yalnızca fabrika ve yeni sınıf değişir.\n\nDesenin yaygın üç biçimi vardır: basit fabrika fonksiyonu, Factory Method (alt sınıfların oluşturulacak türü belirlediği kalıp) ve Abstract Factory (ilişkili nesne ailelerini üreten yapı). Günlük kodların çoğunda basit bir fabrika fonksiyonu yeterlidir.",
+      "technical": [
+        "Amaç: Oluşturma mantığını çağıran koddan ayırmak; bağımlılığı somut sınıftan arayüze çevirmek.",
+        "Simple Factory: Tür parametresi alıp `switch` ile nesne döndüren fonksiyon; Gang of Four kataloğunda resmi bir desen değildir ama çok yaygındır.",
+        "Factory Method: Üst sınıf bir oluşturma metodu tanımlar, alt sınıf hangi nesneyi üreteceğini geçersiz kılarak belirler.",
+        "Abstract Factory: İlgili nesne ailelerini (ör. aynı temaya ait buton ve pencere) birlikte üretmek için kullanılır.",
+        "Fabrika, nesneyi oluştururken bağımlılıkları da enjekte edebilir; bu yüzden dependency injection ile birlikte sıkça kullanılır.",
+        "Test etkisi: Testte sahte nesne döndüren bir fabrika verilerek çağıran kod izole biçimde test edilebilir.",
+        "Sık hata: Her nesne için ayrı, tek üretim yapan bir fabrika yazmak; bu dolaylılığı artırır ve bir kazanç sağlamaz.",
+        "Sınır: Tür sayısı az ve değişmeyecekse fabrika gereksiz olabilir; doğrudan oluşturma daha açık ve yeterlidir."
+      ],
+      "example": {
+        "lang": "js",
+        "code": "class EpostaBildirici {\n  gonder(mesaj) { return 'E-posta: ' + mesaj; }\n}\n\nclass SmsBildirici {\n  gonder(mesaj) { return 'SMS: ' + mesaj; }\n}\n\n// Fabrika: tür bilgisine göre uygun nesneyi döndürür\nfunction bildiriciOlustur(tur) {\n  switch (tur) {\n    case 'email':\n      return new EpostaBildirici();\n    case 'sms':\n      return new SmsBildirici();\n    default:\n      throw new Error('Bilinmeyen bildirim türü: ' + tur);\n  }\n}\n\n// Çağıran kod somut sınıfı bilmez\nconst bildirici = bildiriciOlustur('sms');\nconsole.log(bildirici.gonder('Siparişiniz yola çıktı')); // SMS: Siparişiniz yola çıktı",
+        "note": "Çağıran kod yalnızca gonder metodunu bilir; yeni bir kanal eklemek için fabrikaya yeni bir case eklenir."
+      },
+      "interview": "Factory deseninde, hangi somut sınıfın oluşturulacağına karar veren mantığı çağıran koddan ayırırım. Doğrudan new ile oluşturma, kodu somut sınıfa bağlar ve yeni bir tür eklendiğinde birçok yeri değiştirmeyi gerektirir. Bunun yerine bir fabrika fonksiyonu girdiye göre uygun nesneyi döndürür ve çağıran kod yalnızca ortak arayüzü kullanır. Örneğin bildirim kanalı seçimi tek bir yerde yapılır; yeni kanal eklemek için yalnızca fabrika ve yeni sınıf değişir. Fabrika aynı zamanda testlerde sahte nesne vermek için bir dikiş noktası sağlar. Eksisi, az sayıda tür için gereksiz bir katman olmasıdır; bu yüzden deseni tür sayısı arttığında kullanırım.",
+      "questions": [
+        {
+          "q": "Factory ile Dependency Injection arasındaki fark nedir?",
+          "a": "Factory, bir nesnenin hangi somut tipte ve nasıl oluşturulacağına karar veren yapıdır. Dependency Injection ise bir nesnenin ihtiyaç duyduğu bağımlılıkları dışarıdan almasıdır. İkisi birlikte kullanılabilir: Fabrika, bağımlılıkları enjekte ederek nesne üretebilir."
+        },
+        {
+          "q": "Simple Factory ile Factory Method arasındaki fark nedir?",
+          "a": "Simple Factory, tek bir fonksiyonda tür parametresine göre switch ile nesne döndürür; yeni tür eklemek bu switch'i değiştirmeyi gerektirir. Factory Method ise üst sınıfta bir oluşturma metodu tanımlar ve alt sınıflar hangi nesneyi üreteceğini geçersiz kılarak belirler; bu da açık-kapalı prensibine daha yakın bir yapı sağlar."
+        }
+      ],
+      "related": [
+        "tasarim-desenleri",
+        "dependency-injection",
+        "open-closed-principle",
+        "polymorphism"
+      ],
+      "quiz": [
+        {
+          "q": "Factory (fabrika) deseninin temel amacı nedir?",
+          "options": [
+            "Her sınıfın yalnızca bir kez örneklenmesini sağlamak",
+            "Nesne üretimini tek yerde toplayıp çağıran koddan gizlemek",
+            "Bir nesnenin tüm metotlarını çalışma anında birbirine bağlamak",
+            "Nesnelerin tamamını bellekte sabit bir listede tutmak"
+          ],
+          "answer": 1,
+          "why": "Fabrika, nesne üretiminin ayrıntısını gizler; çağıran kod yalnızca hangi türün istendiğini bilir. Her sınıfın tek örnek olması ise Singleton'un konusudur."
+        },
+        {
+          "q": "Factory Method ile doğrudan new kullanımı arasındaki temel fark nedir?",
+          "options": [
+            "Doğrudan new kullanımı nesneyi bellekte kalıcı hâle getirir, fabrika ise silinmesini sağlar",
+            "Factory Method yalnızca statik sınıflarda çalışır, doğrudan new her sınıfta çalışır",
+            "İkisi aynı işi yapar; fabrika yalnızca kodu daha uzun gösterir",
+            "Factory Method üretimi bir metoda taşır; alt sınıflar türü belirleyebilir"
+          ],
+          "answer": 3,
+          "why": "Factory Method ile üretim kararı bir yerde toplanır ve alt sınıflar bunu özelleştirebilir. Doğrudan new kullanımı ise çağıran kodu somut sınıfa bağlar."
+        },
+        {
+          "q": "Bir bildirim sistemi, kullanıcı tercihine göre e-posta, SMS ya da push gönderici üretiyor. Her yerde if ile new yapılıyor. Factory deseni nasıl yardımcı olur?",
+          "options": [
+            "Tercihe göre göndericiyi üreten tek fabrika metodu; çağıran arayüzü kullanır",
+            "Her tercih için ayrı bir kopya sınıf açıp hepsini ayrı dosyada tutmak",
+            "Gönderici nesnelerini kaldırıp mesajları doğrudan veritabanına yazmak",
+            "Tüm tercihleri global bir sabitte toplayıp her gönderimde yeniden hesaplamak"
+          ],
+          "answer": 0,
+          "why": "Üretim kararı tek yerde toplanınca yeni kanal eklemek yalnızca fabrikada ve yeni bir uygulamada değişikliktir. Çağıran kodun if zinciri tekrarlanmaz."
+        }
+      ]
+    }
+  ]
+}

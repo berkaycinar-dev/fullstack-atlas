@@ -1,0 +1,1704 @@
+{
+ "categories": [
+  {
+   "id": "web-temelleri",
+   "title": "Web temelleri",
+   "desc": "İnternet, HTTP, DNS, tarayıcı",
+   "terms": [
+    {
+     "id": "i-nternet-ve-web-farki",
+     "term": "İnternet ve web farkı"
+    },
+    {
+     "id": "i-stemci-sunucu-modeli",
+     "term": "İstemci-sunucu modeli"
+    },
+    {
+     "id": "ip-adresi",
+     "term": "IP adresi"
+    },
+    {
+     "id": "dns",
+     "term": "DNS"
+    },
+    {
+     "id": "tcp-ve-udp",
+     "term": "TCP ve UDP"
+    },
+    {
+     "id": "http",
+     "term": "HTTP"
+    },
+    {
+     "id": "https-ve-tls",
+     "term": "HTTPS ve TLS"
+    },
+    {
+     "id": "http-metotlari",
+     "term": "HTTP metotları"
+    },
+    {
+     "id": "http-durum-kodlari",
+     "term": "HTTP durum kodları"
+    },
+    {
+     "id": "http-header-lari",
+     "term": "HTTP header'ları"
+    },
+    {
+     "id": "url-yapisi",
+     "term": "URL yapısı"
+    },
+    {
+     "id": "cookie",
+     "term": "Cookie"
+    },
+    {
+     "id": "tarayici-nasil-sayfa-cizer",
+     "term": "Tarayıcı nasıl sayfa çizer"
+    },
+    {
+     "id": "cdn",
+     "term": "CDN"
+    },
+    {
+     "id": "http-2-ve-http-3",
+     "term": "HTTP/2 ve HTTP/3"
+    },
+    {
+     "id": "dns-cozumleme-sureci",
+     "term": "DNS çözümleme süreci"
+    },
+    {
+     "id": "tls-el-sikismasi",
+     "term": "TLS el sıkışması"
+    },
+    {
+     "id": "http-keep-alive",
+     "term": "HTTP keep-alive"
+    },
+    {
+     "id": "cors-preflight-istegi",
+     "term": "CORS preflight isteği"
+    },
+    {
+     "id": "same-origin-policy",
+     "term": "Same-origin policy"
+    },
+    {
+     "id": "proxy-ve-forward-proxy",
+     "term": "Proxy ve forward proxy"
+    },
+    {
+     "id": "websocket-yukseltme-upgrade",
+     "term": "WebSocket yükseltme (Upgrade)"
+    },
+    {
+     "id": "port-ve-soket",
+     "term": "Port ve soket"
+    },
+    {
+     "id": "nat",
+     "term": "NAT"
+    },
+    {
+     "id": "http-onbellek-dogrulama-etag",
+     "term": "HTTP önbellek doğrulama (ETag)"
+    },
+    {
+     "id": "content-negotiation",
+     "term": "Content negotiation"
+    },
+    {
+     "id": "redirect-301-302-307-308",
+     "term": "Redirect (301, 302, 307, 308)"
+    }
+   ]
+  },
+  {
+   "id": "html-css",
+   "title": "HTML ve CSS",
+   "desc": "Sayfanın iskeleti ve görünümü",
+   "terms": [
+    {
+     "id": "html",
+     "term": "HTML"
+    },
+    {
+     "id": "semantik-html",
+     "term": "Semantik HTML"
+    },
+    {
+     "id": "dom",
+     "term": "DOM"
+    },
+    {
+     "id": "css",
+     "term": "CSS"
+    },
+    {
+     "id": "css-secicileri-ve-ozgulluk",
+     "term": "CSS seçicileri ve özgüllük"
+    },
+    {
+     "id": "kutu-modeli",
+     "term": "Kutu modeli"
+    },
+    {
+     "id": "flexbox",
+     "term": "Flexbox"
+    },
+    {
+     "id": "css-grid",
+     "term": "CSS Grid"
+    },
+    {
+     "id": "responsive-tasarim",
+     "term": "Responsive tasarım"
+    },
+    {
+     "id": "media-query",
+     "term": "Media query"
+    },
+    {
+     "id": "css-degiskenleri",
+     "term": "CSS değişkenleri"
+    },
+    {
+     "id": "erisilebilirlik",
+     "term": "Erişilebilirlik (a11y)"
+    },
+    {
+     "id": "aria",
+     "term": "ARIA"
+    },
+    {
+     "id": "formlar-ve-dogrulama",
+     "term": "Formlar ve doğrulama"
+    },
+    {
+     "id": "block-ve-inline-elemanlar",
+     "term": "Block ve inline elemanlar"
+    },
+    {
+     "id": "css-position",
+     "term": "CSS position"
+    },
+    {
+     "id": "z-index-ve-stacking-context",
+     "term": "z-index ve stacking context"
+    },
+    {
+     "id": "pseudo-class-ve-pseudo-element",
+     "term": "Pseudo-class ve pseudo-element"
+    },
+    {
+     "id": "css-cascade-ve-miras",
+     "term": "CSS cascade ve miras"
+    },
+    {
+     "id": "rem-ve-em-birimleri",
+     "term": "rem ve em birimleri"
+    },
+    {
+     "id": "mobile-first-yaklasim",
+     "term": "Mobile-first yaklaşım"
+    },
+    {
+     "id": "css-custom-properties-ile-tema",
+     "term": "CSS Custom Properties ile tema"
+    },
+    {
+     "id": "css-animasyon-ve-transition",
+     "term": "CSS animasyon ve transition"
+    },
+    {
+     "id": "viewport-meta-etiketi",
+     "term": "Viewport meta etiketi"
+    },
+    {
+     "id": "picture-ve-srcset",
+     "term": "picture ve srcset"
+    },
+    {
+     "id": "html-form-elemanlari",
+     "term": "HTML form elemanları"
+    }
+   ]
+  },
+  {
+   "id": "javascript",
+   "title": "JavaScript",
+   "desc": "Web'in programlama dili",
+   "terms": [
+    {
+     "id": "javascript",
+     "term": "JavaScript"
+    },
+    {
+     "id": "degiskenler-var-let-const",
+     "term": "Değişkenler: var, let, const"
+    },
+    {
+     "id": "veri-tipleri",
+     "term": "Veri tipleri"
+    },
+    {
+     "id": "fonksiyonlar-ve-arrow-function",
+     "term": "Fonksiyonlar ve arrow function"
+    },
+    {
+     "id": "scope-ve-hoisting",
+     "term": "Scope ve hoisting"
+    },
+    {
+     "id": "closure",
+     "term": "Closure"
+    },
+    {
+     "id": "this",
+     "term": "this"
+    },
+    {
+     "id": "prototype-ve-siniflar",
+     "term": "Prototype ve sınıflar"
+    },
+    {
+     "id": "event-loop",
+     "term": "Event loop"
+    },
+    {
+     "id": "callback",
+     "term": "Callback"
+    },
+    {
+     "id": "promise",
+     "term": "Promise"
+    },
+    {
+     "id": "async-await",
+     "term": "async/await"
+    },
+    {
+     "id": "es-modulleri",
+     "term": "ES modülleri"
+    },
+    {
+     "id": "event-ler-ve-event-delegation",
+     "term": "Event'ler ve event delegation"
+    },
+    {
+     "id": "fetch-api",
+     "term": "fetch API"
+    },
+    {
+     "id": "json",
+     "term": "JSON"
+    },
+    {
+     "id": "hata-yonetimi",
+     "term": "Hata yönetimi (try/catch)"
+    },
+    {
+     "id": "spread-ve-rest-operatorleri",
+     "term": "Spread ve rest operatörleri"
+    },
+    {
+     "id": "destructuring",
+     "term": "Destructuring"
+    },
+    {
+     "id": "template-literal",
+     "term": "Template literal"
+    },
+    {
+     "id": "optional-chaining-ve-nullish-coalescing",
+     "term": "Optional chaining ve nullish coalescing"
+    },
+    {
+     "id": "map-ve-set",
+     "term": "Map ve Set"
+    },
+    {
+     "id": "array-yuksek-mertebeden-fonksiyonlar",
+     "term": "Array yüksek mertebeden fonksiyonlar"
+    },
+    {
+     "id": "esitlik-ve-tip-donusumu-ve",
+     "term": "Eşitlik ve tip dönüşümü (== ve ===)"
+    },
+    {
+     "id": "referans-ve-deger-tipleri",
+     "term": "Referans ve değer tipleri"
+    },
+    {
+     "id": "garbage-collection",
+     "term": "Garbage collection"
+    },
+    {
+     "id": "generator-ve-iterator",
+     "term": "Generator ve iterator"
+    },
+    {
+     "id": "proxy-ve-reflect",
+     "term": "Proxy ve Reflect"
+    },
+    {
+     "id": "web-worker",
+     "term": "Web Worker"
+    }
+   ]
+  },
+  {
+   "id": "typescript",
+   "title": "TypeScript",
+   "desc": "Tipli JavaScript",
+   "terms": [
+    {
+     "id": "typescript",
+     "term": "TypeScript"
+    },
+    {
+     "id": "tip-cikarimi",
+     "term": "Tip çıkarımı"
+    },
+    {
+     "id": "interface-ve-type",
+     "term": "Interface ve type"
+    },
+    {
+     "id": "union-ve-intersection-tipler",
+     "term": "Union ve intersection tipler"
+    },
+    {
+     "id": "generic-ler",
+     "term": "Generic'ler"
+    },
+    {
+     "id": "strict-mod",
+     "term": "Strict mod"
+    },
+    {
+     "id": "tip-daraltma",
+     "term": "Tip daraltma (narrowing)"
+    },
+    {
+     "id": "any-unknown-ve-never",
+     "term": "any, unknown ve never"
+    },
+    {
+     "id": "enum",
+     "term": "Enum"
+    },
+    {
+     "id": "tuple",
+     "term": "Tuple"
+    },
+    {
+     "id": "utility-types-partial-pick-omit",
+     "term": "Utility types (Partial, Pick, Omit)"
+    },
+    {
+     "id": "mapped-types",
+     "term": "Mapped types"
+    },
+    {
+     "id": "conditional-types",
+     "term": "Conditional types"
+    },
+    {
+     "id": "type-guard",
+     "term": "Type guard"
+    },
+    {
+     "id": "declaration-dosyalari-d-ts",
+     "term": "Declaration dosyaları (.d.ts)"
+    },
+    {
+     "id": "tsconfig-json",
+     "term": "tsconfig.json"
+    },
+    {
+     "id": "literal-tipler",
+     "term": "Literal tipler"
+    },
+    {
+     "id": "discriminated-union",
+     "term": "Discriminated union"
+    },
+    {
+     "id": "keyof-ve-typeof-operatorleri",
+     "term": "keyof ve typeof operatörleri"
+    },
+    {
+     "id": "generic-kisitlamalar",
+     "term": "Generic kısıtlamalar"
+    }
+   ]
+  },
+  {
+   "id": "frontend-frameworkleri",
+   "title": "React ve frontend",
+   "desc": "Arayüz kütüphaneleri ve kavramları",
+   "terms": [
+    {
+     "id": "react",
+     "term": "React"
+    },
+    {
+     "id": "bilesen",
+     "term": "Bileşen (component)"
+    },
+    {
+     "id": "jsx",
+     "term": "JSX"
+    },
+    {
+     "id": "props",
+     "term": "Props"
+    },
+    {
+     "id": "state",
+     "term": "State"
+    },
+    {
+     "id": "useeffect",
+     "term": "useEffect"
+    },
+    {
+     "id": "hook-lar",
+     "term": "Hook'lar"
+    },
+    {
+     "id": "virtual-dom-ve-reconciliation",
+     "term": "Virtual DOM ve reconciliation"
+    },
+    {
+     "id": "key-prop",
+     "term": "Key prop"
+    },
+    {
+     "id": "context-api",
+     "term": "Context API"
+    },
+    {
+     "id": "durum-yonetimi",
+     "term": "Durum yönetimi (state management)"
+    },
+    {
+     "id": "client-side-routing",
+     "term": "Client-side routing"
+    },
+    {
+     "id": "spa-ssr-ssg-csr",
+     "term": "SPA, SSR, SSG, CSR"
+    },
+    {
+     "id": "next-js",
+     "term": "Next.js"
+    },
+    {
+     "id": "hydration",
+     "term": "Hydration"
+    },
+    {
+     "id": "kontrollu-ve-kontrolsuz-form",
+     "term": "Kontrollü ve kontrolsüz form"
+    },
+    {
+     "id": "usestate-hook-u",
+     "term": "useState hook'u"
+    },
+    {
+     "id": "usememo-ve-usecallback",
+     "term": "useMemo ve useCallback"
+    },
+    {
+     "id": "useref",
+     "term": "useRef"
+    },
+    {
+     "id": "custom-hook",
+     "term": "Custom hook"
+    },
+    {
+     "id": "react-memo",
+     "term": "React.memo"
+    },
+    {
+     "id": "error-boundary",
+     "term": "Error boundary"
+    },
+    {
+     "id": "suspense-ve-lazy-yukleme",
+     "term": "Suspense ve lazy yükleme"
+    },
+    {
+     "id": "server-components",
+     "term": "Server Components"
+    },
+    {
+     "id": "redux",
+     "term": "Redux"
+    },
+    {
+     "id": "zustand-ve-hafif-state-kutuphaneleri",
+     "term": "Zustand ve hafif state kütüphaneleri"
+    },
+    {
+     "id": "react-query-tanstack-query",
+     "term": "React Query (TanStack Query)"
+    },
+    {
+     "id": "prop-drilling",
+     "term": "Prop drilling"
+    }
+   ]
+  },
+  {
+   "id": "build-araclari",
+   "title": "Build ve araçlar",
+   "desc": "Paket yöneticisi, bundler, kalite araçları",
+   "terms": [
+    {
+     "id": "npm-ve-package-json",
+     "term": "npm ve package.json"
+    },
+    {
+     "id": "semantik-versiyonlama",
+     "term": "Semantik versiyonlama (semver)"
+    },
+    {
+     "id": "lock-dosyasi",
+     "term": "Lock dosyası"
+    },
+    {
+     "id": "bundler",
+     "term": "Bundler"
+    },
+    {
+     "id": "vite",
+     "term": "Vite"
+    },
+    {
+     "id": "transpiler-ve-babel",
+     "term": "Transpiler ve Babel"
+    },
+    {
+     "id": "tree-shaking",
+     "term": "Tree shaking"
+    },
+    {
+     "id": "code-splitting",
+     "term": "Code splitting"
+    },
+    {
+     "id": "linter",
+     "term": "Linter (ESLint)"
+    },
+    {
+     "id": "formatter",
+     "term": "Formatter (Prettier)"
+    },
+    {
+     "id": "ortam-degiskenleri",
+     "term": "Ortam değişkenleri (.env)"
+    },
+    {
+     "id": "webpack",
+     "term": "Webpack"
+    },
+    {
+     "id": "esbuild-ve-swc",
+     "term": "esbuild ve SWC"
+    },
+    {
+     "id": "monorepo-ve-workspaces",
+     "term": "Monorepo ve workspaces"
+    },
+    {
+     "id": "pnpm-ve-yarn",
+     "term": "pnpm ve Yarn"
+    },
+    {
+     "id": "package-json-scripts",
+     "term": "package.json scripts"
+    },
+    {
+     "id": "devdependencies-ve-dependencies",
+     "term": "devDependencies ve dependencies"
+    },
+    {
+     "id": "source-map",
+     "term": "Source map"
+    },
+    {
+     "id": "hot-module-replacement",
+     "term": "Hot Module Replacement"
+    },
+    {
+     "id": "polyfill",
+     "term": "Polyfill"
+    },
+    {
+     "id": "minification",
+     "term": "Minification"
+    },
+    {
+     "id": "bundle-boyutu-analizi",
+     "term": "Bundle boyutu analizi"
+    },
+    {
+     "id": "turborepo-ve-nx",
+     "term": "Turborepo ve Nx"
+    }
+   ]
+  },
+  {
+   "id": "backend-temelleri",
+   "title": "Backend temelleri",
+   "desc": "Sunucu tarafı ve Node.js",
+   "terms": [
+    {
+     "id": "backend",
+     "term": "Backend"
+    },
+    {
+     "id": "node-js",
+     "term": "Node.js"
+    },
+    {
+     "id": "express",
+     "term": "Express"
+    },
+    {
+     "id": "middleware",
+     "term": "Middleware"
+    },
+    {
+     "id": "routing",
+     "term": "Routing"
+    },
+    {
+     "id": "katmanli-mimari",
+     "term": "Katmanlı mimari (controller-service-repository)"
+    },
+    {
+     "id": "request-response-dongusu",
+     "term": "Request/response döngüsü"
+    },
+    {
+     "id": "dogrulama",
+     "term": "Doğrulama (validation)"
+    },
+    {
+     "id": "hata-yonetimi-middleware-i",
+     "term": "Hata yönetimi middleware'i"
+    },
+    {
+     "id": "loglama",
+     "term": "Loglama"
+    },
+    {
+     "id": "dosya-yukleme",
+     "term": "Dosya yükleme"
+    },
+    {
+     "id": "arka-plan-isleri",
+     "term": "Arka plan işleri (background job)"
+    },
+    {
+     "id": "cron-job",
+     "term": "Cron job"
+    },
+    {
+     "id": "event-loop-node-js",
+     "term": "Event loop (Node.js)"
+    },
+    {
+     "id": "stream-ve-buffer",
+     "term": "Stream ve buffer"
+    },
+    {
+     "id": "cluster-ve-worker-threads",
+     "term": "Cluster ve worker threads"
+    },
+    {
+     "id": "environment-yapilandirmasi",
+     "term": "Environment yapılandırması"
+    },
+    {
+     "id": "graceful-shutdown",
+     "term": "Graceful shutdown"
+    },
+    {
+     "id": "health-check-endpoint",
+     "term": "Health check endpoint"
+    },
+    {
+     "id": "yapilandirilmis-loglama",
+     "term": "Yapılandırılmış loglama"
+    },
+    {
+     "id": "hata-siniflari-ve-hata-kodlari",
+     "term": "Hata sınıfları ve hata kodları"
+    },
+    {
+     "id": "dto-ve-veri-donusturme",
+     "term": "DTO ve veri dönüştürme"
+    },
+    {
+     "id": "controller-service-repository",
+     "term": "Controller, service, repository"
+    },
+    {
+     "id": "backend-framework-secimi-nestjs-fastify",
+     "term": "Backend framework seçimi (NestJS, Fastify)"
+    },
+    {
+     "id": "multipart-form-data",
+     "term": "Multipart form data"
+    }
+   ]
+  },
+  {
+   "id": "api-tasarimi",
+   "title": "API tasarımı",
+   "desc": "Sistemlerin konuşma dili",
+   "terms": [
+    {
+     "id": "api",
+     "term": "API"
+    },
+    {
+     "id": "rest",
+     "term": "REST"
+    },
+    {
+     "id": "kaynak-ve-endpoint-tasarimi",
+     "term": "Kaynak ve endpoint tasarımı"
+    },
+    {
+     "id": "i-dempotency",
+     "term": "İdempotency"
+    },
+    {
+     "id": "sayfalama",
+     "term": "Sayfalama (pagination)"
+    },
+    {
+     "id": "api-versiyonlama",
+     "term": "API versiyonlama"
+    },
+    {
+     "id": "openapi-swagger",
+     "term": "OpenAPI / Swagger"
+    },
+    {
+     "id": "graphql",
+     "term": "GraphQL"
+    },
+    {
+     "id": "grpc",
+     "term": "gRPC"
+    },
+    {
+     "id": "webhook",
+     "term": "Webhook"
+    },
+    {
+     "id": "rate-limiting",
+     "term": "Rate limiting"
+    },
+    {
+     "id": "sozlesme-oncelikli-api",
+     "term": "Sözleşme öncelikli API (contract-first)"
+    },
+    {
+     "id": "http-durum-kodu-secimi",
+     "term": "HTTP durum kodu seçimi"
+    },
+    {
+     "id": "cursor-tabanli-sayfalama",
+     "term": "Cursor tabanlı sayfalama"
+    },
+    {
+     "id": "filtreleme-ve-siralama-parametreleri",
+     "term": "Filtreleme ve sıralama parametreleri"
+    },
+    {
+     "id": "hateoas",
+     "term": "HATEOAS"
+    },
+    {
+     "id": "hata-cevabi-formati-problem-details",
+     "term": "Hata cevabı formatı (Problem Details)"
+    },
+    {
+     "id": "api-anahtari",
+     "term": "API anahtarı"
+    },
+    {
+     "id": "api-gateway",
+     "term": "API gateway"
+    },
+    {
+     "id": "patch-ve-put-farki",
+     "term": "PATCH ve PUT farkı"
+    },
+    {
+     "id": "idempotency-key",
+     "term": "Idempotency key"
+    },
+    {
+     "id": "long-running-operation-ve-async-api",
+     "term": "Long-running operation ve async API"
+    },
+    {
+     "id": "graphql-sema-ve-resolver",
+     "term": "GraphQL şema ve resolver"
+    },
+    {
+     "id": "trpc",
+     "term": "tRPC"
+    }
+   ]
+  },
+  {
+   "id": "veritabanlari",
+   "title": "Veritabanları",
+   "desc": "Veriyi saklamak ve sorgulamak",
+   "terms": [
+    {
+     "id": "veritabani",
+     "term": "Veritabanı"
+    },
+    {
+     "id": "i-liskisel-veritabani",
+     "term": "İlişkisel veritabanı"
+    },
+    {
+     "id": "sql",
+     "term": "SQL"
+    },
+    {
+     "id": "primary-key-ve-foreign-key",
+     "term": "Primary key ve foreign key"
+    },
+    {
+     "id": "join",
+     "term": "JOIN"
+    },
+    {
+     "id": "i-ndeks",
+     "term": "İndeks"
+    },
+    {
+     "id": "transaction",
+     "term": "Transaction"
+    },
+    {
+     "id": "acid",
+     "term": "ACID"
+    },
+    {
+     "id": "i-zolasyon-seviyeleri",
+     "term": "İzolasyon seviyeleri"
+    },
+    {
+     "id": "normalizasyon",
+     "term": "Normalizasyon"
+    },
+    {
+     "id": "nosql",
+     "term": "NoSQL"
+    },
+    {
+     "id": "dokuman-veritabani",
+     "term": "Doküman veritabanı (MongoDB)"
+    },
+    {
+     "id": "anahtar-deger-deposu",
+     "term": "Anahtar-değer deposu (Redis)"
+    },
+    {
+     "id": "orm",
+     "term": "ORM"
+    },
+    {
+     "id": "migration",
+     "term": "Migration"
+    },
+    {
+     "id": "n-1-sorgu-problemi",
+     "term": "N+1 sorgu problemi"
+    },
+    {
+     "id": "baglanti-havuzu",
+     "term": "Bağlantı havuzu (connection pool)"
+    },
+    {
+     "id": "replikasyon-ve-sharding",
+     "term": "Replikasyon ve sharding"
+    },
+    {
+     "id": "cap-teoremi",
+     "term": "CAP teoremi"
+    },
+    {
+     "id": "view-ve-materialized-view",
+     "term": "View ve materialized view"
+    },
+    {
+     "id": "stored-procedure-ve-trigger",
+     "term": "Stored procedure ve trigger"
+    },
+    {
+     "id": "soft-delete",
+     "term": "Soft delete"
+    },
+    {
+     "id": "index-turleri-b-tree-hash",
+     "term": "Index türleri (B-tree, hash)"
+    },
+    {
+     "id": "sorgu-plani-explain",
+     "term": "Sorgu planı (EXPLAIN)"
+    },
+    {
+     "id": "deadlock",
+     "term": "Deadlock"
+    },
+    {
+     "id": "optimistic-ve-pessimistic-locking",
+     "term": "Optimistic ve pessimistic locking"
+    },
+    {
+     "id": "denormalizasyon",
+     "term": "Denormalizasyon"
+    },
+    {
+     "id": "postgresql",
+     "term": "PostgreSQL"
+    },
+    {
+     "id": "mongodb",
+     "term": "MongoDB"
+    },
+    {
+     "id": "redis",
+     "term": "Redis"
+    },
+    {
+     "id": "full-text-search",
+     "term": "Full-text search"
+    }
+   ]
+  },
+  {
+   "id": "guvenlik-auth",
+   "title": "Kimlik doğrulama ve güvenlik",
+   "desc": "Kim olduğunu kanıtlamak ve korunmak",
+   "terms": [
+    {
+     "id": "authentication-ve-authorization",
+     "term": "Authentication ve authorization"
+    },
+    {
+     "id": "parola-hash-leme",
+     "term": "Parola hash'leme (bcrypt, argon2)"
+    },
+    {
+     "id": "session-tabanli-auth",
+     "term": "Session tabanlı auth"
+    },
+    {
+     "id": "jwt",
+     "term": "JWT"
+    },
+    {
+     "id": "access-ve-refresh-token",
+     "term": "Access ve refresh token"
+    },
+    {
+     "id": "oauth-2-0",
+     "term": "OAuth 2.0"
+    },
+    {
+     "id": "openid-connect",
+     "term": "OpenID Connect"
+    },
+    {
+     "id": "cors",
+     "term": "CORS"
+    },
+    {
+     "id": "xss",
+     "term": "XSS"
+    },
+    {
+     "id": "csrf",
+     "term": "CSRF"
+    },
+    {
+     "id": "sql-injection",
+     "term": "SQL injection"
+    },
+    {
+     "id": "content-security-policy",
+     "term": "Content Security Policy (CSP)"
+    },
+    {
+     "id": "https-zorunlulugu-ve-hsts",
+     "term": "HTTPS zorunluluğu ve HSTS"
+    },
+    {
+     "id": "owasp-top-10",
+     "term": "OWASP Top 10"
+    },
+    {
+     "id": "gizli-bilgi-yonetimi",
+     "term": "Gizli bilgi yönetimi (secrets)"
+    },
+    {
+     "id": "rol-tabanli-yetki",
+     "term": "Rol tabanlı yetki (RBAC)"
+    },
+    {
+     "id": "salt-ve-pepper",
+     "term": "Salt ve pepper"
+    },
+    {
+     "id": "bcrypt-ve-argon2",
+     "term": "bcrypt ve Argon2"
+    },
+    {
+     "id": "cok-faktorlu-kimlik-dogrulama-mfa",
+     "term": "Çok faktörlü kimlik doğrulama (MFA)"
+    },
+    {
+     "id": "sso-single-sign-on",
+     "term": "SSO (Single Sign-On)"
+    },
+    {
+     "id": "cookie-guvenlik-bayraklari-httponly-secure",
+     "term": "Cookie güvenlik bayrakları (HttpOnly, Secure)"
+    },
+    {
+     "id": "clickjacking-ve-x-frame-options",
+     "term": "Clickjacking ve X-Frame-Options"
+    },
+    {
+     "id": "ssrf",
+     "term": "SSRF"
+    },
+    {
+     "id": "path-traversal",
+     "term": "Path traversal"
+    },
+    {
+     "id": "guvenlik-header-lari",
+     "term": "Güvenlik header'ları"
+    },
+    {
+     "id": "rate-limiting-ve-brute-force-korumasi",
+     "term": "Rate limiting ve brute force koruması"
+    },
+    {
+     "id": "input-sanitization-ve-output-encoding",
+     "term": "Input sanitization ve output encoding"
+    },
+    {
+     "id": "guvenlik-acigi-tarama-ve-bagimlilik-denetimi",
+     "term": "Güvenlik açığı tarama ve bağımlılık denetimi"
+    }
+   ]
+  },
+  {
+   "id": "gercek-zamanli",
+   "title": "Gerçek zamanlı iletişim",
+   "desc": "Anlık veri akışı",
+   "terms": [
+    {
+     "id": "polling-ve-long-polling",
+     "term": "Polling ve long polling"
+    },
+    {
+     "id": "websocket",
+     "term": "WebSocket"
+    },
+    {
+     "id": "server-sent-events",
+     "term": "Server-Sent Events (SSE)"
+    },
+    {
+     "id": "stomp-ve-pub-sub",
+     "term": "STOMP ve pub/sub"
+    },
+    {
+     "id": "heartbeat",
+     "term": "Heartbeat"
+    },
+    {
+     "id": "socket-io",
+     "term": "Socket.IO"
+    },
+    {
+     "id": "webrtc",
+     "term": "WebRTC"
+    },
+    {
+     "id": "presence-cevrimici-durumu",
+     "term": "Presence (çevrimiçi durumu)"
+    },
+    {
+     "id": "reconnect-ve-exponential-backoff",
+     "term": "Reconnect ve exponential backoff"
+    },
+    {
+     "id": "mesaj-siralama-ve-teslim-garantisi",
+     "term": "Mesaj sıralama ve teslim garantisi"
+    },
+    {
+     "id": "pub-sub-ve-broker-redis",
+     "term": "Pub/Sub ve broker (Redis)"
+    },
+    {
+     "id": "odalar-ve-kanallar-rooms",
+     "term": "Odalar ve kanallar (rooms)"
+    },
+    {
+     "id": "backpressure",
+     "term": "Backpressure"
+    },
+    {
+     "id": "operational-transformation-ve-crdt",
+     "term": "Operational Transformation ve CRDT"
+    },
+    {
+     "id": "push-bildirimleri",
+     "term": "Push bildirimleri"
+    },
+    {
+     "id": "mqtt",
+     "term": "MQTT"
+    },
+    {
+     "id": "websocket-olcekleme-ve-sticky-session",
+     "term": "WebSocket ölçekleme ve sticky session"
+    },
+    {
+     "id": "gercek-zamanli-mimari-secimi",
+     "term": "Gerçek zamanlı mimari seçimi"
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "title": "Test",
+   "desc": "Kodun çalıştığından emin olmak",
+   "terms": [
+    {
+     "id": "yazilim-testi",
+     "term": "Yazılım testi"
+    },
+    {
+     "id": "unit-test",
+     "term": "Unit test"
+    },
+    {
+     "id": "entegrasyon-testi",
+     "term": "Entegrasyon testi"
+    },
+    {
+     "id": "uctan-uca-test",
+     "term": "Uçtan uca (E2E) test"
+    },
+    {
+     "id": "test-piramidi",
+     "term": "Test piramidi"
+    },
+    {
+     "id": "mock-stub-spy",
+     "term": "Mock, stub, spy"
+    },
+    {
+     "id": "tdd",
+     "term": "TDD"
+    },
+    {
+     "id": "kod-kapsami",
+     "term": "Kod kapsamı (coverage)"
+    },
+    {
+     "id": "smoke-test",
+     "term": "Smoke test"
+    },
+    {
+     "id": "yuk-testi",
+     "term": "Yük testi"
+    },
+    {
+     "id": "test-double-turleri",
+     "term": "Test double türleri"
+    },
+    {
+     "id": "arrange-act-assert",
+     "term": "Arrange-Act-Assert"
+    },
+    {
+     "id": "bdd",
+     "term": "BDD"
+    },
+    {
+     "id": "snapshot-testi",
+     "term": "Snapshot testi"
+    },
+    {
+     "id": "component-testi",
+     "term": "Component testi"
+    },
+    {
+     "id": "contract-testi",
+     "term": "Contract testi"
+    },
+    {
+     "id": "regresyon-testi",
+     "term": "Regresyon testi"
+    },
+    {
+     "id": "mutation-testi",
+     "term": "Mutation testi"
+    },
+    {
+     "id": "flaky-test",
+     "term": "Flaky test"
+    },
+    {
+     "id": "test-fixture-ve-veri-hazirlama",
+     "term": "Test fixture ve veri hazırlama"
+    },
+    {
+     "id": "jest-ve-vitest",
+     "term": "Jest ve Vitest"
+    },
+    {
+     "id": "playwright-ve-cypress",
+     "term": "Playwright ve Cypress"
+    }
+   ]
+  },
+  {
+   "id": "devops-deploy",
+   "title": "DevOps ve deploy",
+   "desc": "Kodu canlıya taşımak",
+   "terms": [
+    {
+     "id": "devops",
+     "term": "DevOps"
+    },
+    {
+     "id": "git",
+     "term": "Git"
+    },
+    {
+     "id": "branch-merge-ve-rebase",
+     "term": "Branch, merge ve rebase"
+    },
+    {
+     "id": "pull-request-ve-code-review",
+     "term": "Pull request ve code review"
+    },
+    {
+     "id": "ci-cd",
+     "term": "CI/CD"
+    },
+    {
+     "id": "github-actions",
+     "term": "GitHub Actions"
+    },
+    {
+     "id": "docker",
+     "term": "Docker"
+    },
+    {
+     "id": "container-ve-image-farki",
+     "term": "Container ve image farkı"
+    },
+    {
+     "id": "docker-compose",
+     "term": "Docker Compose"
+    },
+    {
+     "id": "linux-temel-komutlari",
+     "term": "Linux temel komutları"
+    },
+    {
+     "id": "reverse-proxy",
+     "term": "Reverse proxy (Nginx)"
+    },
+    {
+     "id": "ortamlar-dev-staging-prod",
+     "term": "Ortamlar: dev, staging, prod"
+    },
+    {
+     "id": "bulut-saglayicilari-ve-paas",
+     "term": "Bulut sağlayıcıları ve PaaS"
+    },
+    {
+     "id": "serverless",
+     "term": "Serverless"
+    },
+    {
+     "id": "domain-ve-dns-kayitlari",
+     "term": "Domain ve DNS kayıtları"
+    },
+    {
+     "id": "gozlemlenebilirlik",
+     "term": "Gözlemlenebilirlik (logs, metrics, traces)"
+    },
+    {
+     "id": "kubernetes",
+     "term": "Kubernetes"
+    },
+    {
+     "id": "dockerfile-ve-katmanli-build",
+     "term": "Dockerfile ve katmanlı build"
+    },
+    {
+     "id": "infrastructure-as-code",
+     "term": "Infrastructure as Code"
+    },
+    {
+     "id": "terraform",
+     "term": "Terraform"
+    },
+    {
+     "id": "blue-green-deployment",
+     "term": "Blue-green deployment"
+    },
+    {
+     "id": "canary-release",
+     "term": "Canary release"
+    },
+    {
+     "id": "rolling-update",
+     "term": "Rolling update"
+    },
+    {
+     "id": "feature-flag",
+     "term": "Feature flag"
+    },
+    {
+     "id": "nginx",
+     "term": "Nginx"
+    },
+    {
+     "id": "ortam-sirlari-secrets-ve-ci",
+     "term": "Ortam sırları (secrets) ve CI"
+    },
+    {
+     "id": "metrik-log-ve-trace",
+     "term": "Metrik, log ve trace"
+    },
+    {
+     "id": "rollback-stratejisi",
+     "term": "Rollback stratejisi"
+    }
+   ]
+  },
+  {
+   "id": "mimari-olcekleme",
+   "title": "Mimari ve ölçekleme",
+   "desc": "Büyüyen sistemleri tasarlamak",
+   "terms": [
+    {
+     "id": "monolit",
+     "term": "Monolit"
+    },
+    {
+     "id": "mikroservis",
+     "term": "Mikroservis"
+    },
+    {
+     "id": "onbellekleme",
+     "term": "Önbellekleme (caching)"
+    },
+    {
+     "id": "yuk-dengeleme",
+     "term": "Yük dengeleme (load balancing)"
+    },
+    {
+     "id": "yatay-ve-dikey-olcekleme",
+     "term": "Yatay ve dikey ölçekleme"
+    },
+    {
+     "id": "mesaj-kuyrugu",
+     "term": "Mesaj kuyruğu"
+    },
+    {
+     "id": "event-driven-mimari",
+     "term": "Event-driven mimari"
+    },
+    {
+     "id": "stateless-servis",
+     "term": "Stateless servis"
+    },
+    {
+     "id": "veritabani-olcekleme",
+     "term": "Veritabanı ölçekleme"
+    },
+    {
+     "id": "tekil-hata-noktasi",
+     "term": "Tekil hata noktası (SPOF)"
+    },
+    {
+     "id": "sistem-tasarimi-mulakati-nasil-yapilir",
+     "term": "Sistem tasarımı mülakatı nasıl yapılır"
+    },
+    {
+     "id": "cap-ve-tutarlilik-modelleri",
+     "term": "CAP ve tutarlılık modelleri"
+    },
+    {
+     "id": "circuit-breaker",
+     "term": "Circuit breaker"
+    },
+    {
+     "id": "retry-ve-timeout",
+     "term": "Retry ve timeout"
+    },
+    {
+     "id": "saga-deseni",
+     "term": "Saga deseni"
+    },
+    {
+     "id": "api-gateway-ve-bff",
+     "term": "API gateway ve BFF"
+    },
+    {
+     "id": "service-discovery",
+     "term": "Service discovery"
+    },
+    {
+     "id": "cqrs-ve-event-sourcing",
+     "term": "CQRS ve event sourcing"
+    },
+    {
+     "id": "consistent-hashing",
+     "term": "Consistent hashing"
+    },
+    {
+     "id": "rate-limiter-tasarimi",
+     "term": "Rate limiter tasarımı"
+    },
+    {
+     "id": "cache-invalidation",
+     "term": "Cache invalidation"
+    },
+    {
+     "id": "read-replica-ve-write-ayrimi",
+     "term": "Read replica ve write ayrımı"
+    },
+    {
+     "id": "outbox-deseni",
+     "term": "Outbox deseni"
+    }
+   ]
+  },
+  {
+   "id": "performans",
+   "title": "Performans",
+   "desc": "Hızlı ve verimli uygulamalar",
+   "terms": [
+    {
+     "id": "core-web-vitals",
+     "term": "Core Web Vitals"
+    },
+    {
+     "id": "lazy-loading",
+     "term": "Lazy loading"
+    },
+    {
+     "id": "gorsel-optimizasyonu",
+     "term": "Görsel optimizasyonu"
+    },
+    {
+     "id": "tarayici-onbellegi-ve-cache-control",
+     "term": "Tarayıcı önbelleği ve Cache-Control"
+    },
+    {
+     "id": "debounce-ve-throttle",
+     "term": "Debounce ve throttle"
+    },
+    {
+     "id": "big-o-notasyonu",
+     "term": "Big O notasyonu"
+    },
+    {
+     "id": "memoization",
+     "term": "Memoization"
+    },
+    {
+     "id": "sikistirma",
+     "term": "Sıkıştırma (gzip, brotli)"
+    },
+    {
+     "id": "critical-rendering-path",
+     "term": "Critical rendering path"
+    },
+    {
+     "id": "render-blocking-kaynaklar",
+     "term": "Render-blocking kaynaklar"
+    },
+    {
+     "id": "preload-ve-prefetch",
+     "term": "Preload ve prefetch"
+    },
+    {
+     "id": "resource-hints-preconnect",
+     "term": "Resource hints (preconnect)"
+    },
+    {
+     "id": "service-worker-ve-pwa-onbellegi",
+     "term": "Service Worker ve PWA önbelleği"
+    },
+    {
+     "id": "gzip-ve-brotli",
+     "term": "Gzip ve Brotli"
+    },
+    {
+     "id": "image-formatlari-webp-avif",
+     "term": "Image formatları (WebP, AVIF)"
+    },
+    {
+     "id": "layout-shift-ve-reflow",
+     "term": "Layout shift ve reflow"
+    },
+    {
+     "id": "virtualized-list",
+     "term": "Virtualized list"
+    },
+    {
+     "id": "sanal-dom-ve-gereksiz-render-lari-azaltma",
+     "term": "Sanal DOM ve gereksiz render'ları azaltma"
+    },
+    {
+     "id": "veritabani-sorgu-optimizasyonu",
+     "term": "Veritabanı sorgu optimizasyonu"
+    },
+    {
+     "id": "cdn-ve-edge-onbellek",
+     "term": "CDN ve edge önbellek"
+    },
+    {
+     "id": "web-workers-ile-agir-isleri-tasimak",
+     "term": "Web Workers ile ağır işleri taşımak"
+    },
+    {
+     "id": "profiling-ve-olcum-araclari",
+     "term": "Profiling ve ölçüm araçları"
+    }
+   ]
+  },
+  {
+   "id": "yazilim-prensipleri",
+   "title": "Yazılım prensipleri",
+   "desc": "Temiz ve sürdürülebilir kod",
+   "terms": [
+    {
+     "id": "solid",
+     "term": "SOLID"
+    },
+    {
+     "id": "dry-kiss-yagni",
+     "term": "DRY, KISS, YAGNI"
+    },
+    {
+     "id": "tasarim-desenleri",
+     "term": "Tasarım desenleri"
+    },
+    {
+     "id": "dependency-injection",
+     "term": "Dependency injection"
+    },
+    {
+     "id": "clean-code",
+     "term": "Clean code"
+    },
+    {
+     "id": "refactoring",
+     "term": "Refactoring"
+    },
+    {
+     "id": "teknik-borc",
+     "term": "Teknik borç"
+    },
+    {
+     "id": "nesne-yonelimli-programlama",
+     "term": "Nesne yönelimli programlama (OOP)"
+    },
+    {
+     "id": "fonksiyonel-programlama-temelleri",
+     "term": "Fonksiyonel programlama temelleri"
+    },
+    {
+     "id": "single-responsibility-principle",
+     "term": "Single Responsibility Principle"
+    },
+    {
+     "id": "open-closed-principle",
+     "term": "Open-Closed Principle"
+    },
+    {
+     "id": "liskov-substitution-principle",
+     "term": "Liskov Substitution Principle"
+    },
+    {
+     "id": "interface-segregation-principle",
+     "term": "Interface Segregation Principle"
+    },
+    {
+     "id": "dependency-inversion-principle",
+     "term": "Dependency Inversion Principle"
+    },
+    {
+     "id": "separation-of-concerns",
+     "term": "Separation of Concerns"
+    },
+    {
+     "id": "composition-over-inheritance",
+     "term": "Composition over inheritance"
+    },
+    {
+     "id": "law-of-demeter",
+     "term": "Law of Demeter"
+    },
+    {
+     "id": "encapsulation-ve-soyutlama",
+     "term": "Encapsulation ve soyutlama"
+    },
+    {
+     "id": "polymorphism",
+     "term": "Polymorphism"
+    },
+    {
+     "id": "immutability",
+     "term": "Immutability"
+    },
+    {
+     "id": "pure-function-ve-yan-etki",
+     "term": "Pure function ve yan etki"
+    },
+    {
+     "id": "code-smell",
+     "term": "Code smell"
+    },
+    {
+     "id": "factory-deseni",
+     "term": "Factory deseni"
+    }
+   ]
+  }
+ ]
+}

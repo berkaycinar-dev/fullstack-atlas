@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fullstack Atlas</title>
+  <meta name="claude:search" content="Full stack geliştirme için Türkçe öğrenme atlası: 16 bölgede 199 terim, her biri benzetme, basit anlatım, teknik detay, kod örneği ve mülakat cevabıyla. Flash kartlarla aralıklı tekrar, kısa test ve anlık arama içerir. Lacivert mürekkep ve kalın çizgili, sözlük kenar sekmeli bir saha rehberi görünümünde.">
+  <meta name="description" content="Full stack temelleri için Türkçe saha rehberi: 199 terim, flash kartlar ve mülakat cevapları.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1f3f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+  <script>
+    // Tema, ilk boyamadan önce uygulanır (yanıp sönmeyi önler).
+    try { var t = localStorage.getItem('atlas.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/views.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23172033'/%3E%3Crect x='20' y='0' width='12' height='12' fill='%23ffd54a'/%3E%3Ctext x='5' y='27' font-family='Arial' font-weight='700' font-size='20' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="masthead">
+    <a class="brand" href="#" aria-label="Fullstack Atlas ana sayfa">
+      <span class="brand-mark" aria-hidden="true">FA</span>
+      <span class="brand-name">Fullstack Atlas</span>
+    </a>
+    <nav class="topnav" aria-label="Ana menü">
+      <a href="#kartlar" data-nav="kartlar">Kartlar</a>
+      <a href="#test" data-nav="test">Test</a>
+      <a href="#arama" data-nav="arama" class="nav-search" aria-label="Ara">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        <span class="nav-search-label">Ara</span>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Temayı değiştir">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <nav class="thumb-index" id="thumbIndex" aria-label="Kategori sekmeleri"></nav>
+
+  <main id="main" tabindex="-1">
+    <p class="boot">Atlas açılıyor…</p>
+  </main>
+
+  <footer class="colophon">
+    <p>Fullstack Atlas. Tek kişilik bir çalışma rehberi. İlerleme yalnızca bu tarayıcıda saklanır.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
