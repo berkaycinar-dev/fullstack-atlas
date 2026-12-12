@@ -6,6 +6,19 @@ Full stack temelleri için Türkçe çalışma rehberi. 16 bölgede 397 terim va
 
 Build adımı ve bağımlılık yok: düz HTML, CSS ve ES modülleri.
 
+## Ekran görüntüleri
+
+| | |
+|---|---|
+| ![Terim haritası ve kategori listesiyle ana sayfa](docs/screenshots/home.png) | ![Tanım, anlatım, benzetme ve teknik detayların olduğu terim sayfası](docs/screenshots/term-detail.png) |
+| Ana sayfa: terim haritası ve kategoriler | Terim sayfası: tanım, anlatım, benzetme, teknik detay |
+| ![Leitner tekrarlı flash kart ekranı](docs/screenshots/flashcards.png) | ![Çoktan seçmeli test sorusu](docs/screenshots/quiz.png) |
+| Flash kartlar (Leitner tekrarı) | Çoktan seçmeli test |
+
+Mobil görünüm (390 px genişlik):
+
+![Mobil görünümde ana sayfa](docs/screenshots/mobile-home.png)
+
 ## Çalıştırma
 
 İçerik `fetch` ile okunduğu için `index.html` dosyasını çift tıklayarak açma, bir statik sunucu kullan:

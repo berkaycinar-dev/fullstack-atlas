@@ -8,6 +8,19 @@ The content is written in Turkish. The interface and code conventions are docume
 
 There is no build step and no dependencies: plain HTML, CSS and ES modules.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Home page with the term map and category list](docs/screenshots/home.png) | ![Term page with definition, explanation, analogy and technical details](docs/screenshots/term-detail.png) |
+| Home: term map and categories | Term page: definition, explanation, analogy, technical details |
+| ![Flashcard view with Leitner review](docs/screenshots/flashcards.png) | ![Multiple-choice quiz question](docs/screenshots/quiz.png) |
+| Flashcards (Leitner review) | Multiple-choice quiz |
+
+Mobile layout (390 px wide):
+
+![Home page on a mobile viewport](docs/screenshots/mobile-home.png)
+
 ## Running locally
 
 Content is loaded with `fetch`, so do not open `index.html` directly from the file system. Use a static server:
