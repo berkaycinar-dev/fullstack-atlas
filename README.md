@@ -2,7 +2,7 @@
 
 **English** | [Türkçe](README.tr.md)
 
-A study guide for full-stack fundamentals. It covers 397 terms across 16 categories. Each term has a short definition, an analogy, a plain-language explanation, technical details, example code, a sample interview answer and interview questions. The site also offers flashcards (Leitner spaced repetition), a multiple-choice quiz and instant search. Progress is stored only in the browser's `localStorage`.
+A study guide for full-stack fundamentals. It covers 397 terms across 16 categories. Each term has a short definition, an analogy, a plain-language explanation, technical details, example code, a sample interview answer and interview questions. The site also offers flashcards (Leitner spaced repetition), a multiple-choice quiz and instant search. It also has an interview practice mode and ordered learning paths. Progress is stored only in the browser's `localStorage`.
 
 The content is written in Turkish. The interface and code conventions are documented in English here.
 
@@ -21,6 +21,14 @@ Mobile layout (390 px wide):
 
 ![Home page on a mobile viewport](docs/screenshots/mobile-home.png)
 
+## Interview mode and learning paths
+
+**Interview mode** (`#mulakat`): pick a category (or all) and a question count, optionally a countdown. Each question names a random term; write your answer in the text box, press "Göster" (or `Ctrl+Enter`) to see the term's sample interview answer and technical details next to yours, the site then grades the answer automatically (weak, so-so or good) and shows the coverage percentage and which key concepts were met or missed. The end-of-session summary lists weak terms, which can be repeated right away. Session history is stored in `localStorage` (last 50 sessions). Terms graded weak are also graded "don't know" in the Leitner flashcards so they come back for review.
+
+Grading is local and word-based: each term has 4-6 key concepts (`keyPoints`, each with synonyms in Turkish and English), and a concept counts as met if one of its variants appears in your answer. Turkish suffixes are tolerated by stem matching. It does not understand meaning, so a correct answer in different words can be marked as missed, and mentioning a word is not proof of understanding. Very short answers (under 8 words) are penalised. Thresholds: under 40% weak, 40-74% so-so, 75% and above good. A small "Puana itiraz et / değiştir" option lets you override the grade. Check the scoring with `node scripts/test-score.mjs`.
+
+**Learning paths** (`#rotalar`): ordered routes built from existing term ids in `content/paths.json` (web basics, junior frontend, junior backend, databases, DevOps and deployment, security basics). A route page shows progress (from the "learned" marks), a button to the next unlearned term and an optional note on why each step comes where it does. A term that belongs to a route shows "previous / next in this route" links.
+
 ## Running locally
 
 Content is loaded with `fetch`, so do not open `index.html` directly from the file system. Use a static server:
@@ -31,7 +39,7 @@ python -m http.server 8000    # then open http://localhost:8000
 npx serve .
 ```
 
-Routes use the URL hash: `#k-<category-id>`, `#t-<term-id>`, `#kartlar`, `#kartlar-<category-id>`, `#test`, `#test-<category-id>`, `#arama`. All paths are relative, so the site also works when served from a sub-path.
+Routes use the URL hash: `#k-<category-id>`, `#t-<term-id>`, `#kartlar`, `#kartlar-<category-id>`, `#test`, `#test-<category-id>`, `#mulakat`, `#mulakat-<category-id>`, `#rotalar`, `#rota-<route-id>`, `#arama`. All paths are relative, so the site also works when served from a sub-path.
 
 Shortcuts: `/` opens search. On flashcards, `Space` flips, `1` `2` `3` rate a card (don't know, hard, easy), `Left` goes back, `Right` skips. In the quiz, `1`-`4` selects an answer.
 
@@ -41,9 +49,9 @@ Shortcuts: `/` opens search. On flashcards, `Space` flips, `1` `2` `3` rate a ca
 index.html
 assets/css/   tokens.css (colors, type, 16 category colors) · base.css · views.css
 assets/js/    app.js (routing, theme) · data.js (content loading) · md.js (Markdown + highlighting)
-              views.js (home, category, term) · cards.js · quiz.js · search.js · store.js · ui.js
-content/      catalog.json (categories and term ids) · <category-id>.json · SCHEMA.md
-scripts/      validate-content.mjs
+              views.js (home, category, term) · cards.js · quiz.js · interview.js · paths.js · search.js · store.js · ui.js
+content/      catalog.json (categories and term ids) · <category-id>.json · paths.json (learning paths) · SCHEMA.md
+scripts/      validate-content.mjs · validate-paths.mjs
 ```
 
 If a category file is missing or malformed, the app keeps working and shows that category as "coming soon".
@@ -61,5 +69,11 @@ node scripts/validate-content.mjs --quiet            # summary only
 ```
 
 The script exits with code 1 on errors. Warnings (item counts, missing terms, HTML tags outside backticks) do not affect the exit code.
+
+Learning paths are defined in `content/paths.json`: a `paths` array, each with `id`, `title`, `desc`, `category` (its color) and `steps` (`{ "id": "<term-id>", "note": "optional" }`). Check that every id exists in the catalog:
+
+```sh
+node scripts/validate-paths.mjs
+```
 
 For development, sample terms can be placed in `content/_sample.json` (git-ignored). Opening `index.html?dev` fills in only the terms that have no content yet.

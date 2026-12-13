@@ -29,6 +29,52 @@
         "note": "Tıklandıkça state değişir, bileşen yeniden render edilir ve yalnızca butonun metni güncellenir."
       },
       "interview": "React'i, arayüzü bağımsız ve yeniden kullanılabilir bileşenlere bölen, veri değiştiğinde ekranı durumdan türeten bir kütüphane olarak anlatırdım. Bileşenler props ile dışarıdan veri alır, state ile kendi içinde değişen veriyi tutar ve JSX ile neyin çizileceğini tarif eder. State değiştiğinde React bileşeni yeniden çalıştırır, önceki çıktıyla farkı bulup DOM'a yalnızca gerekli değişiklikleri uygular. Bu model kodu okunur ve test edilebilir kılar, çünkü çıktı girdilere bağlı olduğu için davranışı tahmin etmek kolaylaşır. Eksi tarafı, React'in bir framework olmamasıdır: yönlendirme, veri çekme ve form yönetimi için ek araçları bilinçli seçmek gerekir. Bu yüzden projelerde genelde React'i Next.js gibi bir framework ile birlikte kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Bileşen",
+          "match": [
+            "bilesen",
+            "component"
+          ]
+        },
+        {
+          "label": "Props",
+          "match": [
+            "props",
+            "prop"
+          ]
+        },
+        {
+          "label": "State",
+          "match": [
+            "state",
+            "durum"
+          ]
+        },
+        {
+          "label": "JSX",
+          "match": [
+            "jsx"
+          ]
+        },
+        {
+          "label": "Farkı DOM'a uygulama",
+          "match": [
+            "dom",
+            "fark",
+            "diff",
+            "reconciliation"
+          ]
+        },
+        {
+          "label": "Framework değil",
+          "match": [
+            "framework",
+            "kütüphane",
+            "library"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "React'te bileşen nedir ve neden kullanılır?",
@@ -110,6 +156,52 @@
         "note": "Kart bileşeni iki kez, farklı props ile kullanılıyor."
       },
       "interview": "Bileşeni arayüzün yeniden kullanılabilir yapı taşı olarak anlatırdım. Her bileşen bir fonksiyondur, props alır ve JSX döndürür; böylece bir kart, bir form ya da bir menü tek bir yerde tanımlanıp her yerde çağrılabilir. Bu, kodda tekrarı azaltır ve değişikliği tek noktaya indirir. Dikkat edilmesi gereken nokta bileşenlerin doğru boyutta tutulmasıdır: çok küçük parçalar gereksiz karmaşıklık, çok büyük bileşenler ise okunamayan kod üretir. Ayrıca bileşeni render sırasında iç içe tanımlamamak gerekir, çünkü her render'da yeni tip oluşur ve state kaybolur.",
+      "keyPoints": [
+        {
+          "label": "Yeniden kullanım",
+          "match": [
+            "yeniden kullanilabilir",
+            "reusable",
+            "tekrar"
+          ]
+        },
+        {
+          "label": "Props alır",
+          "match": [
+            "props",
+            "prop"
+          ]
+        },
+        {
+          "label": "JSX döndürür",
+          "match": [
+            "jsx"
+          ]
+        },
+        {
+          "label": "Doğru boyut",
+          "match": [
+            "boyut",
+            "granularity"
+          ]
+        },
+        {
+          "label": "İç içe tanımlamama",
+          "match": [
+            "ic ice tanim",
+            "nested",
+            "tanimlama"
+          ]
+        },
+        {
+          "label": "State kaybı",
+          "match": [
+            "state kayb",
+            "state kaybolur",
+            "state loss"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bileşen adları neden büyük harfle başlar?",
@@ -192,6 +284,54 @@
         "note": "Süslü parantez içine değişken ve hesaplama yazılarak HTML'in içine JavaScript değerleri yerleştirilir."
       },
       "interview": "JSX'i, React bileşenlerinin dönüşünü yazmak için kullanılan ve derleme sırasında JavaScript'e çevrilen bir sözdizimi olarak anlatırdım. Tarayıcı JSX görmez, React.createElement benzeri çağrıları görür. Bunun faydası, görünüm ile mantığı aynı yerde okunaklı tutmak ve süslü parantezle JavaScript ifadelerini doğrudan gömebilmektir. Bir artısı, varsayılan kaçışlama (escape) sayesinde çoğu XSS riskini azaltmasıdır. Dikkat edilmesi gerekenler ise className kullanımı, kapatılmayan etiketler ve if gibi deyimlerin doğrudan yazılamamasıdır.",
+      "keyPoints": [
+        {
+          "label": "Derleme",
+          "match": [
+            "derleme",
+            "compile",
+            "transpile"
+          ]
+        },
+        {
+          "label": "createElement",
+          "match": [
+            "createelement",
+            "React.createElement"
+          ]
+        },
+        {
+          "label": "Ifade gömme",
+          "match": [
+            "ifade",
+            "expression",
+            "suslu parantez",
+            "curly"
+          ]
+        },
+        {
+          "label": "Kaçışlama / XSS",
+          "match": [
+            "kacis",
+            "escape",
+            "xss"
+          ]
+        },
+        {
+          "label": "className",
+          "match": [
+            "classname",
+            "class name"
+          ]
+        },
+        {
+          "label": "Deyim yazılamaması",
+          "match": [
+            "deyim",
+            "statement"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "JSX tarayıcıda nasıl çalışır?",
@@ -274,6 +414,54 @@
         "note": "Üst bileşen metin, renk, bir fonksiyon ve içerik gönderiyor; Buton bunları props olarak alıp kullanıyor."
       },
       "interview": "Props'u bileşenler arasında tek yönlü veri aktarımının aracı olarak anlatırdım. Üst bileşen alt bileşene değer verir, alt bileşen bu değeri okur ve kendi içinde değiştirmez. Bu model veri akışını öngörülebilir kılar: bir değerin nereden geldiğini izlemek yeterlidir. Değişiklik gerektiğinde alt bileşen, üst bileşenin verdiği bir fonksiyonu çağırır ve state üst tarafta güncellenir. Dezavantajı, veri derin bileşenlere taşınırken ara bileşenlerden geçmek zorunda kalmasıdır; bu durumda Context API ya da durum yönetimi çözümlerini değerlendiririm.",
+      "keyPoints": [
+        {
+          "label": "Tek yönlü akış",
+          "match": [
+            "tek yonlu",
+            "one-way",
+            "unidirectional"
+          ]
+        },
+        {
+          "label": "Değiştirmeme",
+          "match": [
+            "degistirmez",
+            "immutable",
+            "salt okunur",
+            "read-only"
+          ]
+        },
+        {
+          "label": "Callback fonksiyon",
+          "match": [
+            "fonksiyon",
+            "callback"
+          ]
+        },
+        {
+          "label": "Üst bileşen",
+          "match": [
+            "ust bilesen",
+            "parent"
+          ]
+        },
+        {
+          "label": "Öngörülebilirlik",
+          "match": [
+            "ongorulebilir",
+            "predictable"
+          ]
+        },
+        {
+          "label": "Context / derin taşıma",
+          "match": [
+            "context",
+            "derin",
+            "prop drilling"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Props neden değiştirilmemelidir?",
@@ -354,6 +542,52 @@
         "note": "Güncelleyici fonksiyon sayesinde bir tıklamada sayı 2 artar. Düz setSayi(sayi + 1) yazılsaydı iki çağrı da aynı eski değeri (0) kullanır ve sayı yalnızca 1 artardı."
       },
       "interview": "State'i, bir bileşenin zamanla değişen ve ekranı etkileyen verisi olarak anlatırdım. useState ile bir değer ve onu güncelleyen bir setter alınır; setter çağrıldığında React bileşeni yeniden render eder. Önemli kural, state'i doğrudan değiştirmemek ve her zaman setter ile yeni bir değer vermektir, çünkü React değişikliği ancak böyle fark eder. Yeni değer öncekine bağlıysa güncelleyici fonksiyon kullanırım, böylece eski değer hatası olmaz. Artısı, arayüzü veriden türetilmiş basit bir model olarak tutmasıdır. Eksisi, gereksiz state tutulursa senkronizasyon hataları çıkmasıdır; bu yüzden türetilebilen veriyi state yapmam.",
+      "keyPoints": [
+        {
+          "label": "Yeniden render",
+          "match": [
+            "yeniden render",
+            "re-render",
+            "rerender"
+          ]
+        },
+        {
+          "label": "useState",
+          "match": [
+            "usestate"
+          ]
+        },
+        {
+          "label": "Doğrudan değiştirmeme",
+          "match": [
+            "dogrudan degistir",
+            "mutate",
+            "immutable"
+          ]
+        },
+        {
+          "label": "Setter",
+          "match": [
+            "setter"
+          ]
+        },
+        {
+          "label": "Güncelleyici fonksiyon",
+          "match": [
+            "guncelleyici",
+            "updater",
+            "functional update"
+          ]
+        },
+        {
+          "label": "Türetilebilen veri",
+          "match": [
+            "turetilebilen",
+            "derived",
+            "turetilmis"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "State ile değişkenin farkı nedir?",
@@ -436,6 +670,56 @@
         "note": "Bileşen ilk render'dan sonra zamanlayıcı kurar; bileşen kaldırılırken cleanup ile zamanlayıcıyı temizler."
       },
       "interview": "useEffect'i, render'dan sonra çalışan yan etkiler için kullandığım bir hook olarak anlatırdım. Veri çekme, zamanlayıcı, abonelik gibi işleri render dışında, çizimden sonra yaparım. Bağımlılık dizisi, effect'in ne zaman çalışacağını belirler; boş dizi ilk render'da, değerli dizi değişimlerde çalıştırır. Döndürdüğüm cleanup fonksiyonu ile zamanlayıcıyı ya da aboneliği bileşen kaldırılmadan önce temizlerim. Dikkat ettiğim nokta, bağımlılıkların eksiksiz yazılması ve ESLint uyarılarına uyulmasıdır. Bir eksisi, her şey için effect kullanmanın gereksiz yeniden çalışmalara ve karmaşaya yol açmasıdır; tıklama gibi olayları olay işleyicisinde yazarım.",
+      "keyPoints": [
+        {
+          "label": "Yan etki",
+          "match": [
+            "yan etki",
+            "side effect",
+            "side-effect"
+          ]
+        },
+        {
+          "label": "Bağımlılık dizisi",
+          "match": [
+            "bagimlilik",
+            "dependency",
+            "dependencies"
+          ]
+        },
+        {
+          "label": "Cleanup",
+          "match": [
+            "cleanup",
+            "temizle",
+            "temizlik"
+          ]
+        },
+        {
+          "label": "Render sonrası",
+          "match": [
+            "render'dan sonra",
+            "render dan sonra",
+            "after render",
+            "cizimden sonra"
+          ]
+        },
+        {
+          "label": "ESLint",
+          "match": [
+            "eslint",
+            "exhaustive-deps",
+            "lint"
+          ]
+        },
+        {
+          "label": "Olay işleyicisi",
+          "match": [
+            "olay isleyici",
+            "event handler"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bağımlılık dizisi boş ([]) verilirse ne olur?",
@@ -519,6 +803,53 @@
         "note": "Ağ bağlantısının durumunu izleyen custom hook. Bileşenler const online = useOnline() diyerek kullanır."
       },
       "interview": "Hook'ları fonksiyon bileşenlere state ve yaşam döngüsü özelliklerini getiren fonksiyonlar olarak anlatırdım. useState ile veri, useEffect ile yan etki, useContext ile ortak veri yönetilir. Bunların en önemli kuralı, yalnızca bileşenin en üst seviyesinde ve her render'da aynı sırada çağrılmalarıdır, çünkü React onları sıraya göre eşler. Kendi custom hook'larımı, birden çok bileşende kullanılan mantığı paylaşmak için yazarım. Artısı, mantığın bileşenden ayrılıp yeniden kullanılabilmesidir. Eksisi ise yanlış bağımlılık ya da kural ihlalidir; bu yüzden ESLint'in hook kurallarını açık tutarım.",
+      "keyPoints": [
+        {
+          "label": "Kurallar",
+          "match": [
+            "kural",
+            "rules of hooks"
+          ]
+        },
+        {
+          "label": "Üst seviye",
+          "match": [
+            "ust seviye",
+            "top level",
+            "top-level"
+          ]
+        },
+        {
+          "label": "Çağrı sırası",
+          "match": [
+            "ayni sira",
+            "sira",
+            "order"
+          ]
+        },
+        {
+          "label": "Custom hook",
+          "match": [
+            "custom hook",
+            "ozel hook"
+          ]
+        },
+        {
+          "label": "Mantık paylaşımı",
+          "match": [
+            "mantik",
+            "logic",
+            "paylas"
+          ]
+        },
+        {
+          "label": "ESLint",
+          "match": [
+            "eslint",
+            "lint"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Hook'ları neden koşul ya da döngü içinde çağırmamalısın?",
@@ -598,6 +929,54 @@
       ],
       "example": null,
       "interview": "Virtual DOM'u, React'in her render'da arayüzün hafif bir kopyasını bellekte kurup öncekiyle karşılaştırdığı bir ara katman olarak anlatırdım. Bu karşılaştırmaya reconciliation diyoruz; sonucunda yalnızca değişen DOM düğümleri güncellenir. Böylece geliştiricinin her değişikliği elle DOM'a yazması gerekmez. Önemli bir nüans var: Virtual DOM kendi başına her zaman daha hızlı değildir, kazancı gereksiz DOM işlemlerini azaltmaktan gelir. Pratikte listelerde doğru key kullanmanın ve bileşenleri render içinde tanımlamamanın bu süreçte ne kadar önemli olduğunu gördüm.",
+      "keyPoints": [
+        {
+          "label": "Bellekte kopya",
+          "match": [
+            "bellek",
+            "memory",
+            "in-memory"
+          ]
+        },
+        {
+          "label": "Karşılaştırma",
+          "match": [
+            "karsilastir",
+            "diff",
+            "compare"
+          ]
+        },
+        {
+          "label": "Reconciliation",
+          "match": [
+            "reconciliation",
+            "uzlastirma"
+          ]
+        },
+        {
+          "label": "Yalnızca değişen düğüm",
+          "match": [
+            "degisen dom",
+            "sadece degisen",
+            "minimal",
+            "yalnizca degisen"
+          ]
+        },
+        {
+          "label": "Her zaman hızlı değil",
+          "match": [
+            "hizli",
+            "performans",
+            "performance"
+          ]
+        },
+        {
+          "label": "Key kullanımı",
+          "match": [
+            "key"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Virtual DOM neden gerçek DOM'dan daha hızlıdır?",
@@ -679,6 +1058,52 @@
         "note": "Her li elemanı kendi id değeriyle eşleşir; liste yeniden sıralansa bile React doğru elemanı tanır."
       },
       "interview": "Key prop'u, liste elemanlarının kimliğini React'e bildirmek için kullandığım bir mekanizma olarak anlatırdım. React, güncelleme sırasında elemanları key ile eşler; böylece hangi elemanın eklendiğini, silindiğini veya yer değiştirdiğini doğru bulur. Key'in benzersiz ve değişmez olması gerekir; bu yüzden veritabanı id'sini tercih ederim. Index'i key olarak kullanmak, liste sıralandığında ya da başına eleman eklendiğinde state'in yanlış satıra kalmasına yol açar. Bu nedenle index'i yalnızca listenin hiç değişmediği durumlarda kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Kimlik",
+          "match": [
+            "kimlik",
+            "identity"
+          ]
+        },
+        {
+          "label": "Eşleme",
+          "match": [
+            "esler",
+            "eslesme",
+            "match"
+          ]
+        },
+        {
+          "label": "Benzersiz",
+          "match": [
+            "benzersiz",
+            "unique"
+          ]
+        },
+        {
+          "label": "Değişmez",
+          "match": [
+            "degismez",
+            "stable",
+            "sabit"
+          ]
+        },
+        {
+          "label": "Index kullanma",
+          "match": [
+            "index"
+          ]
+        },
+        {
+          "label": "State yanlış satıra",
+          "match": [
+            "state",
+            "yanlis satir",
+            "wrong row"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden listede index'i key olarak kullanmak sorunlu olabilir?",
@@ -761,6 +1186,51 @@
         "note": "Baslik bileşeni temayı props üzerinden almadan, doğrudan Provider'ın değerinden okur."
       },
       "interview": "Context API'yi, props'u her seviyeden elle taşımadan bir değeri alt bileşenlere ulaştırmanın yolu olarak anlatırdım. Üst bileşende Provider ile değer verilir, altta useContext ile okunur. Böylece prop drilling olmaz ve ara bileşenler gereksiz veri taşımaz. Dikkat edilmesi gereken nokta, Provider'ın value'sü değiştiğinde tüm tüketicilerin yeniden render olmasıdır. Bu yüzden değeri useMemo ile sabitlerim ve sık değişen karmaşık verileri context'e koymam; onun yerine durum yönetimi çözümlerini değerlendiririm.",
+      "keyPoints": [
+        {
+          "label": "Provider",
+          "match": [
+            "provider"
+          ]
+        },
+        {
+          "label": "useContext",
+          "match": [
+            "usecontext"
+          ]
+        },
+        {
+          "label": "Prop drilling",
+          "match": [
+            "prop drilling",
+            "drilling"
+          ]
+        },
+        {
+          "label": "Tüketici yeniden render",
+          "match": [
+            "tuketici",
+            "consumer",
+            "yeniden render"
+          ]
+        },
+        {
+          "label": "useMemo",
+          "match": [
+            "usememo",
+            "memoize"
+          ]
+        },
+        {
+          "label": "Durum yönetimi",
+          "match": [
+            "durum yonetimi",
+            "state management",
+            "zustand",
+            "redux"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Context ne zaman kullanılmalı, ne zaman kullanılmamalı?",
@@ -843,6 +1313,55 @@
         "note": "Zustand ile küçük bir global sepet deposu. Bileşenler useSepet ile veriyi okur ve ekle fonksiyonunu çağırır."
       },
       "interview": "Durum yönetimini, birden çok bileşenin paylaştığı verinin nasıl tutarlı tutulacağına dair bir düzen olarak anlatırdım. Önce her şeyi en küçük kapsamda, yani useState ile tutarım ve veri gerektiği kadar yukarı taşınır. Veri derine ya da çok yere gidiyorsa Context veya Zustand gibi bir çözüm eklerim. Önemli ayrım, sunucu durumu ile arayüz durumunu ayırmaktır; sunucu verisi için TanStack Query gibi bir araç önbellek ve yenileme işini üstlenir. Artısı, verinin tek bir yerden yönetilmesi ve izlenebilir olmasıdır. Eksisi, her şeyin gereksiz yere global yapılmasıdır; bu karmaşıklık getirir.",
+      "keyPoints": [
+        {
+          "label": "Yerel state",
+          "match": [
+            "useState",
+            "yerel state",
+            "local state",
+            "en kucuk kapsam"
+          ]
+        },
+        {
+          "label": "Yukarı taşıma",
+          "match": [
+            "yukari",
+            "lifting",
+            "lift"
+          ]
+        },
+        {
+          "label": "Context",
+          "match": [
+            "context"
+          ]
+        },
+        {
+          "label": "Zustand",
+          "match": [
+            "zustand",
+            "redux",
+            "store"
+          ]
+        },
+        {
+          "label": "Sunucu durumu",
+          "match": [
+            "sunucu durumu",
+            "server state",
+            "sunucu verisi"
+          ]
+        },
+        {
+          "label": "Önbellek",
+          "match": [
+            "onbellek",
+            "cache",
+            "caching"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Prop drilling nedir ve nasıl çözülür?",
@@ -925,6 +1444,56 @@
         "note": "Link tıklamaları sayfayı yenilemeden URL'yi değiştirir ve eşleşen Route'un bileşenini gösterir."
       },
       "interview": "Client-side routing'i, sayfa geçişlerinde sunucudan yeni HTML istemek yerine tarayıcıdaki JavaScript'in URL'ye göre bileşen değiştirmesi olarak anlatırdım. History API ile adres çubuğu güncellenir ve geri-ileri tuşları çalışır. Artısı, geçişlerin hızlı ve akıcı olmasıdır. Eksisi, ilk yüklemede JavaScript gerekmesi ve sayfanın HTML'inin sunucudan hazır gelmemesidir; bu da arama motoru ve ilk görünüm için SSR ya da SSG gibi çözümleri gündeme getirir. Pratikte React Router kullanır, bağlantılar için Link bileşenini tercih ederim. Güvenlik için de korumalı sayfaların yetkisini mutlaka sunucuda kontrol ederim.",
+      "keyPoints": [
+        {
+          "label": "History API",
+          "match": [
+            "history api",
+            "pushstate"
+          ]
+        },
+        {
+          "label": "URL'ye göre bileşen",
+          "match": [
+            "url",
+            "route",
+            "yonlendirme"
+          ]
+        },
+        {
+          "label": "Geri-ileri",
+          "match": [
+            "geri",
+            "back",
+            "forward"
+          ]
+        },
+        {
+          "label": "Hızlı geçiş",
+          "match": [
+            "hizli",
+            "akici",
+            "fast"
+          ]
+        },
+        {
+          "label": "SSR / SEO",
+          "match": [
+            "ssr",
+            "ssg",
+            "seo",
+            "arama motoru"
+          ]
+        },
+        {
+          "label": "Sunucuda yetki",
+          "match": [
+            "yetki",
+            "authorization",
+            "sunucuda kontrol"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Link yerine düz a etiketi kullanmak neden sorun olur?",
@@ -1006,6 +1575,54 @@
       ],
       "example": null,
       "interview": "Render stratejilerini, HTML'in nerede üretildiğine göre ayırırdım. CSR'da tarayıcıdaki JavaScript arayüzü çizer; bu, etkileşim açısından akıcıdır ama ilk görünüm JS'e bağlıdır. SSR'da her istekte sunucu HTML üretir, bu da ilk içeriği ve SEO'yu iyileştirir ama sunucu yükü getirir. SSG'de sayfalar derleme anında hazırlanır ve CDN'den sunulur; sık değişmeyen içerikte en hızlı ve ucuz seçenektir. SPA ise tek sayfalı uygulama yapısını anlatır ve bu yapı CSR ile sık birlikte kullanılır. Seçimi içerik ve SEO ihtiyacına göre yaparım; bir projede sayfalar farklı stratejilerle karışabilir.",
+      "keyPoints": [
+        {
+          "label": "CSR",
+          "match": [
+            "csr",
+            "client-side rendering",
+            "istemci tarafi"
+          ]
+        },
+        {
+          "label": "SSR",
+          "match": [
+            "ssr",
+            "server-side rendering",
+            "sunucu tarafi"
+          ]
+        },
+        {
+          "label": "SSG",
+          "match": [
+            "ssg",
+            "static site generation",
+            "derleme aninda",
+            "build time"
+          ]
+        },
+        {
+          "label": "SEO",
+          "match": [
+            "seo",
+            "arama motoru"
+          ]
+        },
+        {
+          "label": "CDN",
+          "match": [
+            "cdn"
+          ]
+        },
+        {
+          "label": "SPA",
+          "match": [
+            "spa",
+            "tek sayfali",
+            "single page"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "SSR ile CSR arasındaki temel fark nedir?",
@@ -1086,6 +1703,54 @@
         "note": "Bu bileşen sunucuda çalışır; veri sunucuda çekilip HTML'e gömülür, tarayıcıya ek bir veri isteği gitmez."
       },
       "interview": "Next.js'i, React'i tam bir uygulama yapısıyla birleştiren bir framework olarak anlatırdım. Dosya tabanlı yönlendirme ile URL yapısı klasörlerden çıkar; sayfalar varsayılan olarak sunucu bileşeni olduğu için veri çekme sunucuda yapılabilir ve HTML hazır gelir. İstemcide etkileşim gereken kısımları use client ile ayırırım. Artısı, SSR, SSG ve görsel ile font optimizasyonunu hazır getirmesidir. Eksisi, sürüm değişimlerinin sık olması ve App Router ile Pages Router arasındaki farkın öğrenme maliyeti getirmesidir. Bu yüzden projeye başlarken sürüm ve render stratejisini bilinçli seçerim.",
+      "keyPoints": [
+        {
+          "label": "Dosya tabanlı yönlendirme",
+          "match": [
+            "dosya tabanli",
+            "file-based",
+            "file based"
+          ]
+        },
+        {
+          "label": "Sunucu bileşeni",
+          "match": [
+            "sunucu bileseni",
+            "server component"
+          ]
+        },
+        {
+          "label": "use client",
+          "match": [
+            "use client",
+            "client component"
+          ]
+        },
+        {
+          "label": "SSR/SSG",
+          "match": [
+            "ssr",
+            "ssg"
+          ]
+        },
+        {
+          "label": "Görsel/font optimizasyonu",
+          "match": [
+            "gorsel",
+            "font",
+            "optimizasyon",
+            "image"
+          ]
+        },
+        {
+          "label": "App / Pages Router",
+          "match": [
+            "app router",
+            "pages router",
+            "router"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Next.js'te bir sayfa nasıl oluşturulur?",
@@ -1168,6 +1833,55 @@
         "note": "Sunucu ve ilk istemci render'ı aynı içeriği (Yükleniyor...) üretir; saat yalnızca hydration sonrası effect içinde yazılır, uyumsuzluk oluşmaz."
       },
       "interview": "Hydration'ı, sunucunun ürettiği HTML'in tarayıcıda React tarafından etkileşimli hâle getirilmesi olarak anlatırdım. HTML hemen görünür, ama JavaScript çalışıp olay dinleyicileri bağlanana kadar butonlar tepki vermez. Burada önemli bir kural var: sunucu ve istemci aynı içeriği üretmelidir, yoksa mismatch hatası oluşur. Bu yüzden window ya da localStorage gibi değerleri render sırasında değil, useEffect içinde okurum. Artısı, SSR'ın hızlı ilk görünümünü etkileşimle birleştirmesidir. Eksisi, büyük JavaScript paketlerinde hydration'ın sayfayı bir süre tepkisiz bırakmasıdır; bu yüzden paketi küçük tutmaya çalışırım.",
+      "keyPoints": [
+        {
+          "label": "Etkileşimli hale getirme",
+          "match": [
+            "etkilesim",
+            "interactive",
+            "interaktif"
+          ]
+        },
+        {
+          "label": "Olay dinleyicileri",
+          "match": [
+            "olay dinleyici",
+            "event listener",
+            "listener"
+          ]
+        },
+        {
+          "label": "Mismatch",
+          "match": [
+            "mismatch",
+            "uyumsuz",
+            "hydration error"
+          ]
+        },
+        {
+          "label": "Sunucu-istemci aynılığı",
+          "match": [
+            "ayni icerik",
+            "sunucu ve istemci",
+            "server and client"
+          ]
+        },
+        {
+          "label": "window/localStorage",
+          "match": [
+            "window",
+            "localstorage"
+          ]
+        },
+        {
+          "label": "Büyük paket",
+          "match": [
+            "buyuk",
+            "javascript paket",
+            "bundle"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Hydration hatası neden olur?",
@@ -1250,6 +1964,51 @@
         "note": "İlk input kontrollüdür, değeri her tuşta state'e yazılır. İkinci input kontrolsüzdür, değeri yalnızca gönderimde okunur."
       },
       "interview": "Formlarda, değerin kimin tuttuğuna göre kontrollü ve kontrolsüz yaklaşım arasında seçim yaparım. Kontrollü formda input değeri state'tedir, her değişiklik onChange ile state'e yazılır ve React değeri her zaman bu state'ten belirler. Bu, anlık doğrulama ve koşullu davranış için idealdir. Kontrolsüz formda ise useRef ile DOM'daki değeri gönderimde okurum; bu daha az render ve daha az kod demektir. Dikkat ettiğim nokta, value verilen bir input'a onChange da vermektir, aksi halde input kilitlenir. Büyük formlarda da render maliyetini düşürmek için kontrolsüz yaklaşıma yakın kütüphaneleri değerlendiririm.",
+      "keyPoints": [
+        {
+          "label": "Kontrollü",
+          "match": [
+            "kontrollu",
+            "controlled"
+          ]
+        },
+        {
+          "label": "Kontrolsüz",
+          "match": [
+            "kontrolsuz",
+            "uncontrolled"
+          ]
+        },
+        {
+          "label": "onChange",
+          "match": [
+            "onchange"
+          ]
+        },
+        {
+          "label": "useRef",
+          "match": [
+            "useref",
+            "ref"
+          ]
+        },
+        {
+          "label": "Anlık doğrulama",
+          "match": [
+            "dogrulama",
+            "validation",
+            "validate"
+          ]
+        },
+        {
+          "label": "Render maliyeti",
+          "match": [
+            "render maliyet",
+            "render cost",
+            "performans"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Kontrollü input'ta value verilip onChange verilmezse ne olur?",
@@ -1332,6 +2091,52 @@
         "note": "Üç güncelleme sırayla önceki değere uygulanır; her tıklamada sayı üç artar."
       },
       "interview": "useState, fonksiyonel bileşenlerde state tutmanın temel yoludur. Hook bana bir değer ve onu güncelleyen bir fonksiyon verir; setter çağrıldığında React bileşeni yeniden render eder. Değerin render'lar arasında korunduğunu, ama her render'da değişkenin o anki bir anlık görüntü olduğunu bilmek önemlidir. Bu yüzden önceki değere bağlı güncellemelerde updater fonksiyonunu kullanırım. Nesne ve dizi state'inde yerinde değişiklik yapmak yerine kopya oluşturup yeni referans verdiğimi de söylerim. Gereksiz state tutmamak için türetilebilen değerleri render sırasında hesaplamayı tercih ederim.",
+      "keyPoints": [
+        {
+          "label": "Setter",
+          "match": [
+            "setter",
+            "guncelleyen fonksiyon"
+          ]
+        },
+        {
+          "label": "Anlık görüntü",
+          "match": [
+            "anlik goruntu",
+            "snapshot"
+          ]
+        },
+        {
+          "label": "Updater fonksiyon",
+          "match": [
+            "updater",
+            "guncelleme fonksiyon"
+          ]
+        },
+        {
+          "label": "Yeni referans",
+          "match": [
+            "yeni referans",
+            "new reference",
+            "kopya"
+          ]
+        },
+        {
+          "label": "Yerinde değişiklik",
+          "match": [
+            "yerinde",
+            "mutate",
+            "mutation"
+          ]
+        },
+        {
+          "label": "Türetilebilen değer",
+          "match": [
+            "turetilebilen",
+            "derived"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Setter çağrılınca değişken neden hemen değişmez?",
@@ -1410,6 +2215,56 @@
         "note": "Seçim değişince Magaza yeniden render olur, ama Liste yalnızca urunler ya da onSec değiştiğinde yeniden çizilir; ikisi de bu tıklamada değişmez."
       },
       "interview": "useMemo ve useCallback, bileşen her render olduğunda pahalı bir hesabın ya da fonksiyonun yeniden oluşmasını önlemek için kullanılır. Önce ölçüm yaparım; gerçek bir yavaşlık yoksa bu hook'ları eklemem, çünkü bağımlılık takibi de bir maliyettir. Yavaşlık varsa useMemo ile sonucu, bağımlılıklar değişmediği sürece önbellekte tutarım. useCallback ise fonksiyonun referansını sabitler; bunu özellikle React.memo ile sarılmış bir çocuğa prop olarak geçerken kullanırım, çünkü referans her render'da değişirse çocuk yine yeniden çizilir. En sık hata, bağımlılık dizisini eksik yazmaktır; bu yüzden exhaustive-deps kuralını açık tutarım.",
+      "keyPoints": [
+        {
+          "label": "Önce ölçüm",
+          "match": [
+            "olcum",
+            "measure",
+            "profil",
+            "profile"
+          ]
+        },
+        {
+          "label": "Önbellek",
+          "match": [
+            "onbellek",
+            "cache",
+            "memoize"
+          ]
+        },
+        {
+          "label": "Referans sabitleme",
+          "match": [
+            "referans",
+            "reference",
+            "identity"
+          ]
+        },
+        {
+          "label": "React.memo",
+          "match": [
+            "react.memo",
+            "memo"
+          ]
+        },
+        {
+          "label": "Bağımlılık dizisi",
+          "match": [
+            "bagimlilik",
+            "dependency",
+            "dependencies"
+          ]
+        },
+        {
+          "label": "exhaustive-deps",
+          "match": [
+            "exhaustive-deps",
+            "exhaustive deps",
+            "eslint"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "useMemo ile useCallback arasındaki fark nedir?",
@@ -1488,6 +2343,53 @@
         "note": "`ref.current` input DOM elemanını tutar; effect odağı ona verir ve bu sırada bir render tetiklenmez."
       },
       "interview": "useRef'i iki durumda kullanırım: DOM elemanına doğrudan erişmek gerektiğinde, örneğin bir input'a odaklanmak, ve render'lar arasında ekranda görünmeyen bir değer tutmak gerektiğinde, örneğin bir zamanlayıcı kimliğini. Ref'in `current` alanı değiştiğinde React yeniden render etmediği için ekranda gösterilecek bir değeri asla ref'e koymam; onun için state kullanırım. Render sırasında ref okumaktan kaçınırım, çünkü render saf kalmalıdır. Değerleri olay işleyicilerinde ya da effect içinde kullanır, effect'in cleanup kısmında da kaynakları temizlerim. Yanlış kullanıldığında veri akışını görünmez hâle getirebildiği için kullanımını bilinçli olarak sınırlarım.",
+      "keyPoints": [
+        {
+          "label": "DOM erişimi",
+          "match": [
+            "dom",
+            "odak",
+            "focus"
+          ]
+        },
+        {
+          "label": "Render arası değer",
+          "match": [
+            "render'lar arasinda",
+            "renderlar arasinda",
+            "persist",
+            "between renders"
+          ]
+        },
+        {
+          "label": "current",
+          "match": [
+            "current"
+          ]
+        },
+        {
+          "label": "Yeniden render yok",
+          "match": [
+            "yeniden render",
+            "re-render",
+            "rerender"
+          ]
+        },
+        {
+          "label": "Saf render",
+          "match": [
+            "saf",
+            "pure"
+          ]
+        },
+        {
+          "label": "Cleanup",
+          "match": [
+            "cleanup",
+            "temizle"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "useRef ile useState arasındaki fark nedir?",
@@ -1566,6 +2468,58 @@
         "note": "Hook pencere boyutu değiştikçe bileşeni yeniden çizer ve bileşen kaldırılınca dinleyiciyi temizler; sunucu tarafında window olmadığı için yalnızca tarayıcıda kullanılmalıdır."
       },
       "interview": "Custom hook'u, birden çok bileşende tekrarlanan state ve effect mantığını `use` ile başlayan bir fonksiyona taşımak için kullanırım. Örneğin bir veri çekme işinin loading ve error durumlarını tek bir hook'ta toplarım; bileşenler yalnızca veriyi ve durumu alır. Her çağrı kendi state'ini getirdiği için hook mantığı paylaşır ama veriyi paylaşmaz, bu ayrımı net tutarım. Effect içeren hook'larda cleanup fonksiyonunu eklemek şarttır; aksi halde listener ya da zamanlayıcı sızıntısı oluşur. Aşırı soyutlamanın kodu okumayı zorlaştırabileceğini de bilirim, bu yüzden yalnızca gerçekten tekrar eden mantığı çıkarırım.",
+      "keyPoints": [
+        {
+          "label": "use öneki",
+          "match": [
+            "use ile",
+            "use prefix",
+            "use"
+          ]
+        },
+        {
+          "label": "Mantık paylaşımı",
+          "match": [
+            "mantik",
+            "logic",
+            "tekrar"
+          ]
+        },
+        {
+          "label": "Loading/error",
+          "match": [
+            "loading",
+            "error",
+            "yukleme"
+          ]
+        },
+        {
+          "label": "Veri paylaşmaz",
+          "match": [
+            "kendi state",
+            "veriyi paylasmaz",
+            "isolated"
+          ]
+        },
+        {
+          "label": "Cleanup",
+          "match": [
+            "cleanup",
+            "temizle",
+            "sizinti",
+            "leak"
+          ]
+        },
+        {
+          "label": "Aşırı soyutlama",
+          "match": [
+            "asiri soyutlama",
+            "over-abstraction",
+            "abstraction",
+            "soyutlama"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Custom hook'un adı neden use ile başlamalı?",
@@ -1644,6 +2598,51 @@
         "note": "Sayı değişip Sayfa yeniden render olsa da baslik string olduğu için AgirKart atlanır; konsol mesajı yalnızca ilk render'da görünür."
       },
       "interview": "React.memo'yu, bir üst bileşen sık render olurken alt bileşenin props'u değişmediği hâlde pahalı şekilde yeniden çizildiği durumlarda kullanırım. Önce React DevTools Profiler ile gereksiz render'ı gerçekten görmek isterim. Memo sığ karşılaştırma yaptığı için nesne ve fonksiyon prop'larında referans önemlidir; bu yüzden memo'yu useCallback ve useMemo ile birlikte düşünürüm. Karşılaştırmanın da maliyeti olduğu için her bileşene eklemem. Yanlış kullanımda en sık sorun, satır içi bir fonksiyon yüzünden memo'nun hiç çalışmamasıdır.",
+      "keyPoints": [
+        {
+          "label": "Sığ karşılaştırma",
+          "match": [
+            "sig karsilastirma",
+            "shallow"
+          ]
+        },
+        {
+          "label": "Gereksiz render",
+          "match": [
+            "gereksiz render",
+            "unnecessary render",
+            "yeniden cizil"
+          ]
+        },
+        {
+          "label": "Profiler",
+          "match": [
+            "profiler",
+            "devtools"
+          ]
+        },
+        {
+          "label": "useCallback",
+          "match": [
+            "usecallback",
+            "usememo"
+          ]
+        },
+        {
+          "label": "Referans",
+          "match": [
+            "referans",
+            "reference"
+          ]
+        },
+        {
+          "label": "Karşılaştırma maliyeti",
+          "match": [
+            "maliyet",
+            "cost"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "React.memo ile PureComponent aynı mı?",
@@ -1722,6 +2721,50 @@
         "note": "Widget render sırasında hata fırlatır; sınır yedek metni gösterir ve sınırın dışındaki uygulama etkilenmez."
       },
       "interview": "Error boundary'yi, bir parçadaki render hatasının tüm uygulamayı boş ekrana çevirmesini engellemek için kullanırım. Sınırı bir widget ya da sayfa bölümü seviyesinde koyarım ki hatanın kapsamı daraltılsın. Boundary, alt ağaçta render sırasında fırlatılan hataları yakalar ve getDerivedStateFromError ile yedek arayüzü gösterir. Sınır bir sınıf bileşeni olarak yazılır; pratikte react-error-boundary gibi hazır bir sarmalayıcı da kullanılabilir. Önemli bir sınırı da bilirim: olay işleyicilerinin ve async kodun hatalarını yakalamaz, onları try/catch ile ele alırım. Loglamayı componentDidCatch ile yapar, kullanıcı tekrar denemek isterse key değiştirerek bileşeni yeniden mount ederim.",
+      "keyPoints": [
+        {
+          "label": "Render hatası",
+          "match": [
+            "render hata",
+            "render error"
+          ]
+        },
+        {
+          "label": "Yedek arayüz",
+          "match": [
+            "yedek",
+            "fallback"
+          ]
+        },
+        {
+          "label": "getDerivedStateFromError",
+          "match": [
+            "getderivedstatefromerror"
+          ]
+        },
+        {
+          "label": "Sınıf bileşeni",
+          "match": [
+            "sinif bilesen",
+            "class component"
+          ]
+        },
+        {
+          "label": "Olay/async yakalamaz",
+          "match": [
+            "olay isleyici",
+            "async",
+            "event handler"
+          ]
+        },
+        {
+          "label": "componentDidCatch",
+          "match": [
+            "componentdidcatch",
+            "log"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Error boundary hangi hataları yakalamaz?",
@@ -1801,6 +2844,50 @@
         "note": "Grafik bileşeninin kodu yalnızca butona basıldığında indirilir; indirme sürerken fallback metni görünür."
       },
       "interview": "Büyük uygulamalarda ilk yüklemeyi hafif tutmak için React.lazy ile bileşenleri ihtiyaç anında yüklerim; route bazlı bölme genellikle en çok kazandıran yöntemdir. Yükleme sırasında ne görüneceğini Suspense'in fallback prop'u ile belirlerim, böylece sayfa boş kalmaz. Suspense, askıya alınan bileşenin hazır olmasını bekler ve yalnızca kendi sınırının yedeğini gösterir. Lazy yüklemenin riski, ağ hatasında chunk'ın yüklenememesidir; bunu Suspense yakalamaz, bu yüzden error boundary ile birlikte kurarım. Sınırları gereğinden büyük tutmamaya da dikkat ederim ki yükleme ekranı çok geniş bir alanı kaplamasın.",
+      "keyPoints": [
+        {
+          "label": "React.lazy",
+          "match": [
+            "react.lazy",
+            "lazy"
+          ]
+        },
+        {
+          "label": "Route bazlı bölme",
+          "match": [
+            "route",
+            "code splitting",
+            "bolme"
+          ]
+        },
+        {
+          "label": "Fallback",
+          "match": [
+            "fallback",
+            "yedek"
+          ]
+        },
+        {
+          "label": "Chunk",
+          "match": [
+            "chunk"
+          ]
+        },
+        {
+          "label": "Error boundary",
+          "match": [
+            "error boundary"
+          ]
+        },
+        {
+          "label": "İlk yükleme",
+          "match": [
+            "ilk yukleme",
+            "initial load",
+            "initial"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "React.lazy hangi tür export ile çalışır?",
@@ -1880,6 +2967,54 @@
         "note": "Bu bileşenin kodu tarayıcıya gitmez; veri sunucuda çekilir ve yalnızca oluşan liste istemciye ulaşır."
       },
       "interview": "Server Components'i, veri ağırlıklı ve etkileşimi az olan kısımlarda istemci paketini küçültmek için kullanırım. Bileşen sunucuda çalışır, veriyi doğrudan çeker ve yalnızca sonucu istemciye gönderir; bu hem performansı hem de gizli anahtarların güvenliğini korur. Etkileşim gereken parçaları 'use client' ile ayrı istemci bileşenleri olarak işaretlerim. Dikkat edilmesi gereken nokta, Server Component içinde useState ya da tarayıcı API'lerinin kullanılamamasıdır ve props'ların serileştirilebilir olması gerekir. Bu modelin bir framework altyapısı gerektirdiğini ve sunucu-istemci sınırlarının baştan iyi düşünülmesi gerektiğini de bilirim.",
+      "keyPoints": [
+        {
+          "label": "Sunucuda çalışma",
+          "match": [
+            "sunucuda",
+            "server",
+            "sunucu"
+          ]
+        },
+        {
+          "label": "İstemci paketi",
+          "match": [
+            "istemci paket",
+            "bundle",
+            "client bundle"
+          ]
+        },
+        {
+          "label": "use client",
+          "match": [
+            "use client",
+            "istemci bileseni",
+            "client component"
+          ]
+        },
+        {
+          "label": "Gizli anahtar",
+          "match": [
+            "gizli anahtar",
+            "secret",
+            "api key"
+          ]
+        },
+        {
+          "label": "Serileştirme",
+          "match": [
+            "serilestir",
+            "serializ"
+          ]
+        },
+        {
+          "label": "Framework altyapısı",
+          "match": [
+            "framework",
+            "altyapi"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Server ve Client Component arasındaki en önemli fark nedir?",
@@ -1958,6 +3093,48 @@
         "note": "Reducer push ile yazılmış gibi görünse de Immer değişikliği immutable olarak uygular; sepette tek ürün kalır."
       },
       "interview": "Redux'ı birçok bileşenin aynı state'i okuyup değiştirdiği ve değişikliğin nereden geldiğinin izlenmesi gereken uygulamalarda kullanırım. Paylaşılan state'i tek store'da tutar, değişikliği action olarak tanımlar ve reducer'ın saf kalmasını sağlarım. Bu yaklaşım öngörülebilirlik ve hata ayıklama açısından güçlüdür; DevTools ile her action'ı ve state değişimini izleyebilirim. Boilerplate'i azaltan Redux Toolkit ile çalışırım, asenkron işler için de RTK Query gibi araçları değerlendiririm. Eksisi kurulum ve kavram maliyetidir, bu yüzden yalnızca gerçekten paylaşılan ve karmaşık state için tercih edilmelidir.",
+      "keyPoints": [
+        {
+          "label": "Tek store",
+          "match": [
+            "store"
+          ]
+        },
+        {
+          "label": "Action",
+          "match": [
+            "action"
+          ]
+        },
+        {
+          "label": "Reducer",
+          "match": [
+            "reducer"
+          ]
+        },
+        {
+          "label": "DevTools",
+          "match": [
+            "devtools",
+            "time travel"
+          ]
+        },
+        {
+          "label": "Redux Toolkit",
+          "match": [
+            "redux toolkit",
+            "rtk",
+            "toolkit"
+          ]
+        },
+        {
+          "label": "Boilerplate",
+          "match": [
+            "boilerplate",
+            "kurulum maliyet"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Redux reducer neden saf olmalı?",
@@ -2034,6 +3211,50 @@
         "note": "Store Provider olmadan kullanılır; Gosterge ve Kontroller aynı store'a bağlanır, her biri yalnızca ihtiyaç duyduğu alanı seçer."
       },
       "interview": "Küçük ve orta ölçekli uygulamalarda Redux'ın kurulum yükünü istemediğim için Zustand gibi hafif bir store tercih ederim. Store'u bir create çağrısıyla tanımlarım; bileşenler yalnızca ihtiyaç duyduğu alanı seçici ile okuduğu için gereksiz render azalır. Provider gerektirmediği için kurulum da sadedir. Büyük bir ekipte action geçmişi, middleware standardı ve katı kurallar gerekiyorsa Redux daha uygun olabilir. Sunucudan gelen veriyi ise store'a koymam; onun için cache ve yeniden doğrulama sağlayan bir veri çekme kütüphanesi kullanırım. Dikkat edilmesi gereken nokta, nesne döndüren seçicilerde karşılaştırmayı doğru yapmaktır.",
+      "keyPoints": [
+        {
+          "label": "Hafif store",
+          "match": [
+            "hafif",
+            "lightweight",
+            "create"
+          ]
+        },
+        {
+          "label": "Seçici",
+          "match": [
+            "secici",
+            "selector"
+          ]
+        },
+        {
+          "label": "Provider gerektirmez",
+          "match": [
+            "provider"
+          ]
+        },
+        {
+          "label": "Redux alternatifi",
+          "match": [
+            "redux"
+          ]
+        },
+        {
+          "label": "Middleware",
+          "match": [
+            "middleware"
+          ]
+        },
+        {
+          "label": "Sunucu verisi ayrı",
+          "match": [
+            "sunucu",
+            "server state",
+            "cache",
+            "onbellek"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Zustand'da Provider gerekli mi?",
@@ -2113,6 +3334,52 @@
         "note": "Veri useQuery ile istenir; QueryClientProvider kökte bir kez tanımlıdır ve aynı queryKey'i kullanan bileşenler tek önbelleği paylaşır."
       },
       "interview": "Sunucu verisi için TanStack Query kullanırım, çünkü loading, error, önbellek ve yeniden doğrulama işlerini elle yazmaktan kaçınırım. Veriyi bir queryKey ile tanımlarım; aynı key'i kullanan bileşenler tek önbelleği paylaşır ve aynı anda yapılan istekler birleştirilir. Varsayılan olarak veri bayat sayılır ve sekme odağı geri geldiğinde yenilenir; bu davranışı staleTime ile ayarlarım. Yazma işlemlerinde useMutation kullanır ve başarıdan sonra ilgili sorguları invalidateQueries ile geçersiz kılarım. Dikkat edilmesi gereken nokta, fetch'in 4xx ve 5xx yanıtlarında hata fırlatmadığıdır; bu yüzden res.ok kontrolü şarttır.",
+      "keyPoints": [
+        {
+          "label": "queryKey",
+          "match": [
+            "querykey",
+            "query key"
+          ]
+        },
+        {
+          "label": "Önbellek",
+          "match": [
+            "onbellek",
+            "cache"
+          ]
+        },
+        {
+          "label": "Yeniden doğrulama",
+          "match": [
+            "yeniden dogrulama",
+            "revalidat",
+            "refetch"
+          ]
+        },
+        {
+          "label": "staleTime",
+          "match": [
+            "staletime",
+            "bayat",
+            "stale"
+          ]
+        },
+        {
+          "label": "useMutation",
+          "match": [
+            "usemutation",
+            "mutation"
+          ]
+        },
+        {
+          "label": "invalidateQueries",
+          "match": [
+            "invalidatequeries",
+            "gecersiz"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "useQuery ile useEffect içinde fetch yapmak arasındaki fark nedir?",
@@ -2189,6 +3456,52 @@
         "note": "Kenar bileşeni kullanici verisini hiç görmez; veri Sayfa'dan doğrudan Profil'e iner."
       },
       "interview": "Prop drilling'i, veri birçok ara bileşenden geçtiğinde fark ederim: ara bileşenler kullanmadığı props'u taşımak zorunda kalır ve her değişiklik zincire yayılır. Önce composition ile veriyi kullanan bileşeni, ihtiyaç duyulan yere doğrudan yerleştirmeye çalışırım. Veri gerçekten çok yerde ortaksa, tema ya da oturum bilgisi gibi, Context kullanırım. Sık değişen ve karmaşık state için ise bir state kütüphanesi daha uygundur. Her şeyi global yapmamaya dikkat ederim, çünkü bu da gizli bağımlılık ve gereksiz render üretir. Yani önce veri akışını sade tutar, sonra gerçek ihtiyaca göre araç seçerim.",
+      "keyPoints": [
+        {
+          "label": "Ara bileşenler",
+          "match": [
+            "ara bilesen",
+            "intermediate"
+          ]
+        },
+        {
+          "label": "Composition",
+          "match": [
+            "composition",
+            "children"
+          ]
+        },
+        {
+          "label": "Context",
+          "match": [
+            "context"
+          ]
+        },
+        {
+          "label": "State kütüphanesi",
+          "match": [
+            "state kutuphane",
+            "zustand",
+            "redux",
+            "state library"
+          ]
+        },
+        {
+          "label": "Gereksiz render",
+          "match": [
+            "gereksiz render",
+            "unnecessary render"
+          ]
+        },
+        {
+          "label": "Gizli bağımlılık",
+          "match": [
+            "gizli bagimlilik",
+            "hidden dependency",
+            "global"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Prop drilling her zaman kötü müdür?",

@@ -99,4 +99,19 @@
   .option.is-wrong { animation: m-shake var(--d-slow) var(--ease-out); }
   .option.is-right { animation: m-right var(--d-slow) var(--ease-out); }
   .quiz-foot:not([hidden]) { animation: m-rise var(--d-base) var(--ease-out) both; }
+
+  /* Mülakat ve rotalar */
+  .iv-q, .iv-result, .iv-col, .iv-tech, .iv-next, .iv-history { animation: m-rise var(--d-base) var(--ease-out) both; }
+  .iv-col:nth-child(2) { animation-delay: 60ms; }
+  .iv-meter > span { animation: m-fill var(--d-slow) var(--ease-out) 120ms both; }
+  .route, .wp { animation: m-rise var(--d-base) var(--ease-out) both; animation-delay: 240ms; }
+  .route:nth-child(1), .wp:nth-child(1) { animation-delay: 60ms; }
+  .route:nth-child(2), .wp:nth-child(2) { animation-delay: 90ms; }
+  .route:nth-child(3), .wp:nth-child(3) { animation-delay: 120ms; }
+  .route:nth-child(4), .wp:nth-child(4) { animation-delay: 150ms; }
+  .route:nth-child(5), .wp:nth-child(5) { animation-delay: 180ms; }
+  .route:nth-child(6), .wp:nth-child(6) { animation-delay: 210ms; }
+  .route-progress .plate-bar span { transform-origin: left center; animation: m-fill var(--d-slow) var(--ease-out) 200ms both; }
+  .route-link, .wp-link, .route-nav-links a { transition: transform var(--d-fast) var(--ease-out); }
+  .wp-link:hover { transform: translateX(4px); }
 }

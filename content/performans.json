@@ -27,6 +27,57 @@
         "note": "Tarayıcı, görsel yüklenmeden önce yer ayırabildiği için sayfa yüklenirken içerik kaymaz."
       },
       "interview": "Core Web Vitals'ı kullanıcı deneyimini üç açıdan ölçen bir standart olarak tanımlarım: yükleme için LCP, etkileşim için INP ve görsel kararlılık için CLS. Her metrik farklı bir sorunu yakalar. Örneğin LCP yavaşsa sunucu ya da büyük kaynaklara bakarım, INP kötüyse ana thread'i meşgul eden JavaScript'e odaklanırım. Bu metrikler önemli çünkü hem kullanıcı terk oranını etkiler hem de Google arama sıralamasında bir sinyal olarak kullanılır. Eksi tarafı, laboratuvar ölçümü ile gerçek kullanıcı verisi arasında fark olabilmesidir; bu yüzden ikisini birlikte değerlendirmek gerekir.",
+      "keyPoints": [
+        {
+          "label": "LCP yükleme",
+          "match": [
+            "lcp",
+            "yükleme",
+            "loading"
+          ]
+        },
+        {
+          "label": "INP etkileşim",
+          "match": [
+            "inp",
+            "etkileşim",
+            "interaction"
+          ]
+        },
+        {
+          "label": "CLS görsel kararlılık",
+          "match": [
+            "cls",
+            "kararlılık",
+            "stability"
+          ]
+        },
+        {
+          "label": "Ana thread JavaScript",
+          "match": [
+            "ana thread",
+            "main thread",
+            "javascript"
+          ]
+        },
+        {
+          "label": "Arama sıralaması",
+          "match": [
+            "sıralama",
+            "ranking",
+            "google"
+          ]
+        },
+        {
+          "label": "Lab ve saha farkı",
+          "match": [
+            "laboratuvar",
+            "lab",
+            "gerçek kullanıcı",
+            "field"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "INP neyi ölçer ve neden FID'in yerini aldı?",
@@ -104,6 +155,56 @@
         "note": "import() çağrıldığında grafik.js ayrı bir dosya olarak indirilir; sayfanın ilk yüklemesine dahil olmaz."
       },
       "interview": "Lazy loading'i, bir kaynağı ihtiyaç anına kadar yüklememe tekniği olarak tanımlarım. Görseller için loading=\"lazy\" niteliğini, React bileşenleri için React.lazy ve Suspense'i, modüller için de import() ifadesini kullanırım. Bu yaklaşım ilk yükleme süresini ve veri miktarını azaltır, özellikle mobilde fark yaratır. Ancak ekranın üstündeki kritik içeriği ertelememek gerekir, aksi halde LCP kötüleşir. Bir eksisi de, kullanıcı içeriğe ulaştığında küçük bir bekleme yaşayabilmesidir; bunu yükleme göstergesiyle yumuşatırım.",
+      "keyPoints": [
+        {
+          "label": "İhtiyaç anında yükleme",
+          "match": [
+            "ihtiyaç anı",
+            "on demand",
+            "yüklememe"
+          ]
+        },
+        {
+          "label": "loading lazy",
+          "match": [
+            "loading=\"lazy",
+            "loading lazy",
+            "lazy"
+          ]
+        },
+        {
+          "label": "React.lazy ve Suspense",
+          "match": [
+            "react.lazy",
+            "suspense"
+          ]
+        },
+        {
+          "label": "Dinamik import",
+          "match": [
+            "import",
+            "dynamic import",
+            "modül"
+          ]
+        },
+        {
+          "label": "Kritik içerik LCP",
+          "match": [
+            "kritik",
+            "lcp",
+            "ekranın üstü"
+          ]
+        },
+        {
+          "label": "Yükleme göstergesi",
+          "match": [
+            "gösterge",
+            "spinner",
+            "skeleton",
+            "bekleme"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Ekranın üstündeki bir görsele lazy loading uygulamalı mıyız?",
@@ -182,6 +283,56 @@
         "note": "Tarayıcı desteklediği en verimli formatı ve ekrana uygun boyutu seçer; görsel ekranın dışındayken yüklenmez."
       },
       "interview": "Görsel optimizasyonunu üç katmanda düşünürüm. Önce format: fotoğraflar için WebP ya da AVIF, vektörel grafikler için SVG kullanırım. Sonra boyut: srcset ve sizes ile her cihaza uygun çözünürlüğü sunarım ve width ile height vererek CLS'i önlerim. Son olarak yükleme: ekranın altındaki görselleri lazy loading ile erteler, ekranın üstündekini öne alırım. Bu yaklaşım sayfa ağırlığını ciddi biçimde düşürür. Dezavantajı, farklı boyutlar ve formatlar için build ya da CDN tarafında bir üretim sürecinin kurulması gerektiğidir.",
+      "keyPoints": [
+        {
+          "label": "Modern format",
+          "match": [
+            "webp",
+            "avif",
+            "format"
+          ]
+        },
+        {
+          "label": "SVG vektör",
+          "match": [
+            "svg",
+            "vektörel",
+            "vector"
+          ]
+        },
+        {
+          "label": "srcset ve sizes",
+          "match": [
+            "srcset",
+            "sizes",
+            "çözünürlük"
+          ]
+        },
+        {
+          "label": "width height CLS",
+          "match": [
+            "width",
+            "height",
+            "cls"
+          ]
+        },
+        {
+          "label": "Lazy loading",
+          "match": [
+            "lazy",
+            "erteler",
+            "defer"
+          ]
+        },
+        {
+          "label": "Üretim süreci",
+          "match": [
+            "build",
+            "cdn",
+            "üretim"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "srcset ile sizes arasındaki fark nedir?",
@@ -260,6 +411,55 @@
         "note": "Statik dosyalar uzun süre önbelleklenirken, ana HTML her ziyarette sunucuda doğrulanarak güncel sürüm alınır."
       },
       "interview": "Tarayıcı önbelleğini, sunucudan gelen yanıtların belirli kurallarla saklanıp yeniden kullanılması olarak tanımlarım. Bu kuralları Cache-Control başlığıyla belirlerim: max-age ile süre, no-cache ile her seferinde doğrulama, no-store ile hiç saklamamayı. Hash'li statik dosyalar için max-age ve immutable kullanırım, HTML için kısa süre ya da no-cache tercih ederim. Bunun faydası hem hız hem sunucu yükünde azalmadır. Dikkat edilmesi gereken nokta, güncellenmeyen bir dosyanın kullanıcıda eski kalmasıdır; bu yüzden dosya adına içerik hash'i eklemek en sağlam çözümdür.",
+      "keyPoints": [
+        {
+          "label": "Cache-Control başlığı",
+          "match": [
+            "cache-control",
+            "başlık",
+            "header"
+          ]
+        },
+        {
+          "label": "max-age",
+          "match": [
+            "max-age",
+            "süre",
+            "ttl"
+          ]
+        },
+        {
+          "label": "no-cache ve no-store",
+          "match": [
+            "no-cache",
+            "no-store",
+            "doğrulama"
+          ]
+        },
+        {
+          "label": "Immutable hash dosya",
+          "match": [
+            "immutable",
+            "hash",
+            "içerik hash"
+          ]
+        },
+        {
+          "label": "HTML kısa süre",
+          "match": [
+            "html",
+            "kısa süre"
+          ]
+        },
+        {
+          "label": "Eski içerik riski",
+          "match": [
+            "eski kal",
+            "stale",
+            "güncellenmeyen"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "no-cache ile no-store arasındaki fark nedir?",
@@ -339,6 +539,55 @@
         "note": "Debounce, kullanıcı 300 milisaniye yazmayı bıraktığında arama yapar; throttle ise aynı mantığı belirli aralıkla çalıştırmak için kullanılır."
       },
       "interview": "Debounce ve throttle, bir olayın fonksiyonu ne sıklıkla tetiklediğini kontrol eden iki tekniktir. Debounce, olaylar durduktan sonra fonksiyonu bir kez çalıştırır; arama kutusunda yazma bittikten sonra istek atmak için idealdir. Throttle, olaylar ne kadar sık gelirse gelsin belirli aralıklarla en fazla bir kez çalıştırır; kaydırma takibinde kullanırım. Bu yaklaşım gereksiz istekleri ve hesaplamayı azaltır. Eksisi, sonucun biraz geç görünmesidir ve bu gecikme süresinin kullanıcı deneyimine uygun seçilmesi gerekir.",
+      "keyPoints": [
+        {
+          "label": "Debounce",
+          "match": [
+            "debounce",
+            "durduktan sonra",
+            "bir kez"
+          ]
+        },
+        {
+          "label": "Throttle",
+          "match": [
+            "throttle",
+            "belirli aralık",
+            "en fazla bir kez"
+          ]
+        },
+        {
+          "label": "Arama kutusu",
+          "match": [
+            "arama",
+            "search",
+            "yazma"
+          ]
+        },
+        {
+          "label": "Kaydırma takibi",
+          "match": [
+            "kaydırma",
+            "scroll"
+          ]
+        },
+        {
+          "label": "Gereksiz istek azaltma",
+          "match": [
+            "gereksiz",
+            "istek",
+            "hesaplama"
+          ]
+        },
+        {
+          "label": "Gecikme seçimi",
+          "match": [
+            "gecikme",
+            "delay",
+            "süre"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Debounce ile throttle arasındaki temel fark nedir?",
@@ -417,6 +666,57 @@
         "note": "İkili arama her adımda aralığı yarıya indirdiği için, dizi büyüdükçe doğrusal aramadan çok daha az adım atar; ancak dizinin sıralı olması gerekir."
       },
       "interview": "Big O'yu, bir algoritmanın girdi büyüdükçe süresinin ya da belleğinin nasıl arttığını gösteren bir ölçü olarak tanımlarım. Saniye ölçmek yerine büyüme eğrisine bakarım, çünkü donanım değişse de bu eğri aynı kalır. Örneğin iç içe döngüler O(n²) olur ve büyük veride ciddi sorun yaratır; bunu bir hash tablosu ile O(n)'e indirebiliriz. Bunun faydası, ölçeklenebilirliği önceden tahmin edebilmektir. Eksisi, küçük girdilerde sabit katsayıların ve önbellek etkilerinin sonucu değiştirebilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Büyüme oranı",
+          "match": [
+            "büyüdükçe",
+            "büyüme",
+            "growth"
+          ]
+        },
+        {
+          "label": "Süre ve bellek",
+          "match": [
+            "süre",
+            "bellek",
+            "time",
+            "space"
+          ]
+        },
+        {
+          "label": "O(n²) iç içe döngü",
+          "match": [
+            "o(n²)",
+            "iç içe",
+            "döngü",
+            "nested"
+          ]
+        },
+        {
+          "label": "Hash tablosu",
+          "match": [
+            "hash",
+            "tablo",
+            "map"
+          ]
+        },
+        {
+          "label": "Ölçeklenebilirlik",
+          "match": [
+            "ölçeklen",
+            "scalab"
+          ]
+        },
+        {
+          "label": "Sabit katsayı",
+          "match": [
+            "sabit katsayı",
+            "constant",
+            "önbellek etki"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "O(n) ile O(log n) arasındaki fark ne kadar büyük?",
@@ -494,6 +794,57 @@
         "note": "Önbellek sayesinde her n değeri yalnızca bir kez hesaplanır; böylece üssel süren özyineleme doğrusal sürede tamamlanır."
       },
       "interview": "Memoization'ı, pahalı ve tekrar eden hesaplamaların sonuçlarını saklayıp aynı girdi geldiğinde yeniden hesaplamamak olarak tanımlarım. Bir Map ile girdi-çıktı ilişkisini tutarım. Bunun faydası, özyinelemeli Fibonacci gibi üssel süren bir işi doğrusal hale getirebilmesidir. React tarafında da useMemo ve React.memo ile aynı mantığı uygularım. Dezavantajı, belleğin büyümesi ve önbelleğin geçersiz kılınma zorluğudur. Bu yüzden fonksiyonun saf olduğundan ve önbelleğin bir boyut sınırı olduğundan emin olurum.",
+      "keyPoints": [
+        {
+          "label": "Sonuç saklama",
+          "match": [
+            "sakla",
+            "cache",
+            "sonuç"
+          ]
+        },
+        {
+          "label": "Pahalı hesaplama",
+          "match": [
+            "pahalı",
+            "expensive",
+            "tekrar eden"
+          ]
+        },
+        {
+          "label": "Map",
+          "match": [
+            "map",
+            "girdi-çıktı",
+            "anahtar"
+          ]
+        },
+        {
+          "label": "Fibonacci özyineleme",
+          "match": [
+            "fibonacci",
+            "özyineli",
+            "recursive"
+          ]
+        },
+        {
+          "label": "useMemo ve React.memo",
+          "match": [
+            "usememo",
+            "react.memo",
+            "memo"
+          ]
+        },
+        {
+          "label": "Saf fonksiyon ve boyut sınırı",
+          "match": [
+            "saf",
+            "pure",
+            "boyut sınır",
+            "bellek"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Memoization hangi durumda yanlış sonuç verir?",
@@ -574,6 +925,52 @@
         "note": "Tekrar eden JSON anahtarları ve değerleri sıkıştırıldığı için yanıt boyutu, ham JSON'a göre belirgin biçimde küçülür."
       },
       "interview": "Sıkıştırmayı, metin tabanlı yanıtları ağa vermeden önce küçültmek olarak tanımlarım. Tarayıcı Accept-Encoding ile destekleri bildirir, sunucu gzip ya da Brotli ile yanıtı sıkıştırıp Content-Encoding ile işaretler. Bunun faydası, özellikle mobil ağlarda, aktarılan veriyi ciddi oranda azaltması ve sayfa yükleme süresini kısaltmasıdır. Statik dosyalarda Brotli'yi önceden yüksek seviyede sıkıştırmayı, dinamik yanıtlarda gzip'i tercih ederim. Dikkat edilmesi gereken iki şey vardır: Vary başlığını eklemek ve gizli veriyle birlikte sıkıştırmanın güvenlik riskini hesaba katmak.",
+      "keyPoints": [
+        {
+          "label": "Metin yanıt küçültme",
+          "match": [
+            "metin",
+            "küçült",
+            "text"
+          ]
+        },
+        {
+          "label": "Accept-Encoding",
+          "match": [
+            "accept-encoding",
+            "encoding"
+          ]
+        },
+        {
+          "label": "gzip ve Brotli",
+          "match": [
+            "gzip",
+            "brotli"
+          ]
+        },
+        {
+          "label": "Content-Encoding",
+          "match": [
+            "content-encoding"
+          ]
+        },
+        {
+          "label": "Statik önceden sıkıştırma",
+          "match": [
+            "statik",
+            "önceden",
+            "pre-compress"
+          ]
+        },
+        {
+          "label": "Vary başlığı",
+          "match": [
+            "vary",
+            "başlık",
+            "header"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Hangi dosyalar sıkıştırmaya uygundur?",
@@ -653,6 +1050,55 @@
         "note": "CSS ekranı engeller; defer'li script HTML ayrıştırmasını durdurmadan çalışır."
       },
       "interview": "Critical rendering path, tarayıcının HTML, CSS ve JavaScript'i ekranda pikselle dönüştürmek için izlediği adımlardır. Önce HTML'den DOM, CSS'ten CSSOM kurulur, ikisi birleşip render ağacını oluşturur; ardından layout, paint ve composite gelir. Bunu bilmek, sayfayı yavaşlatan şeyin ne olduğunu bulmamı sağlar; örneğin render-blocking bir CSS dosyası ya da ayrıştırmayı durduran senkron bir script. Ben önce ilk ekranın bağımlılık zincirini çıkarır, gereksiz engelleyicileri defer ile ya da kritik CSS'i satır içi ayırarak düzeltirim. Artısı ilk görüntüleme süresinde doğrudan iyileşme sağlaması; eksisi ise kritik CSS'in bakımının zor olabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "DOM ve CSSOM",
+          "match": [
+            "dom",
+            "cssom"
+          ]
+        },
+        {
+          "label": "Render ağacı",
+          "match": [
+            "render ağac",
+            "render tree"
+          ]
+        },
+        {
+          "label": "Layout paint composite",
+          "match": [
+            "layout",
+            "paint",
+            "composite"
+          ]
+        },
+        {
+          "label": "Render-blocking",
+          "match": [
+            "render-blocking",
+            "engelle",
+            "blocking"
+          ]
+        },
+        {
+          "label": "defer",
+          "match": [
+            "defer",
+            "senkron",
+            "async"
+          ]
+        },
+        {
+          "label": "Kritik CSS",
+          "match": [
+            "kritik css",
+            "critical css",
+            "satır içi",
+            "inline"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "DOM ile render ağacı arasındaki fark nedir?",
@@ -733,6 +1179,53 @@
         "note": "media=\"print\" ile yüklenen stil ilk çizimi engellemez; onload ile tüm medyaya açılır."
       },
       "interview": "Render-blocking kaynak, tarayıcının ekranı çizmeden önce indirip işlemek zorunda olduğu dosyadır. Varsayılan olarak `<head>` içindeki CSS ve senkron script'ler bu gruptadır; CSS, CSSOM kurulmadan render edilemediği için, senkron script ise HTML ayrıştırmasını durdurduğu için engeller. Bunu önemsiyorum, çünkü ilk görünümde ihtiyaç olmayan dosyalar ilk çizimi gereksiz yere geciktirir. Ben önce Lighthouse ya da DevTools ile engelleyicileri listelerim, sonra kritik CSS'i satır içi alıp script'leri defer ile yüklerim. Artısı LCP'de belirgin bir kazanç; eksisi ise dosyalar ayrıldığında yükleme sırasına ve geç gelen stilin yol açtığı içerik sıçramasına dikkat etmek gerekmesidir.",
+      "keyPoints": [
+        {
+          "label": "CSS CSSOM engeli",
+          "match": [
+            "css",
+            "cssom"
+          ]
+        },
+        {
+          "label": "Senkron script",
+          "match": [
+            "senkron",
+            "script",
+            "sync"
+          ]
+        },
+        {
+          "label": "Lighthouse DevTools",
+          "match": [
+            "lighthouse",
+            "devtools"
+          ]
+        },
+        {
+          "label": "Kritik CSS satır içi",
+          "match": [
+            "kritik css",
+            "satır içi",
+            "inline"
+          ]
+        },
+        {
+          "label": "defer",
+          "match": [
+            "defer",
+            "ertele"
+          ]
+        },
+        {
+          "label": "LCP kazancı",
+          "match": [
+            "lcp",
+            "kazanç",
+            "gain"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "CSS neden JavaScript'in çalışmasını da engeller?",
@@ -813,6 +1306,54 @@
         "note": "Preload mevcut sayfanın kesin ihtiyacıdır, prefetch ise bir sonraki sayfa içindir."
       },
       "interview": "Preload ve prefetch, tarayıcıya bir kaynağı ihtiyaç doğmadan indirmesini söyleyen ipuçlarıdır. Preload, o sayfada kesin gerekecek ve geç keşfedilen bir kaynağı, örneğin CSS içindeki bir fontu, erken ve yüksek öncelikle indirtir. Prefetch ise bir sonraki sayfa için boşta indirme yapar ve mevcut yüklemeyi yavaşlatmaz. Bu ayrımı önemsiyorum, çünkü yanlış kullanılan preload bant genişliğini kritik dosyalardan alır. Ben önce gecikmeyi DevTools'taki waterfall üzerinde görür, sonra yalnızca gerçekten gerekenleri preload ederim. Eksisi, bunun tarayıcı için bir ipucu olması ve gereksiz kullanımın konsolda uyarı üretmesidir.",
+      "keyPoints": [
+        {
+          "label": "Preload",
+          "match": [
+            "preload",
+            "erken",
+            "öncelik"
+          ]
+        },
+        {
+          "label": "Prefetch",
+          "match": [
+            "prefetch",
+            "sonraki sayfa",
+            "idle"
+          ]
+        },
+        {
+          "label": "Geç keşfedilen kaynak",
+          "match": [
+            "geç keşfedilen",
+            "late discover",
+            "font"
+          ]
+        },
+        {
+          "label": "Bant genişliği",
+          "match": [
+            "bant genişliği",
+            "bandwidth"
+          ]
+        },
+        {
+          "label": "Waterfall",
+          "match": [
+            "waterfall",
+            "devtools"
+          ]
+        },
+        {
+          "label": "Konsol uyarısı",
+          "match": [
+            "konsol",
+            "console",
+            "uyarı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Font için preload yaparken neden crossorigin eklemek gerekir?",
@@ -893,6 +1434,56 @@
         "note": "Aynı origin için dns-prefetch yedek olarak verilmiştir; preconnect destekleyen tarayıcılar onu esas alır."
       },
       "interview": "Resource hints, tarayıcıya hangi sunucuya yakında bağlanacağını önceden bildiren link ipuçlarıdır. Üçüncü taraf bir kaynağa ilk istekte DNS çözümü, TCP ve TLS el sıkışması birikerek gecikme yaratır. Preconnect bu adımların hepsini erken yapar, dns-prefetch ise yalnızca alan adını çözer. Bunu sayfanın ilk ekranında hemen kullanılacak birkaç origin için uygularım, çünkü her gereksiz bağlantı açık bağlantı sınırını ve diğer kaynakların önceliğini zorlar. Artısı, özellikle font ve CDN'lerde ölçülebilir bir kazanç sağlamasıdır; eksisi ise boşa açılan bağlantıların kısa sürede kapanması ve yanlış origin seçiminin kazancı sıfırlamasıdır.",
+      "keyPoints": [
+        {
+          "label": "Preconnect",
+          "match": [
+            "preconnect",
+            "önceden bağlan"
+          ]
+        },
+        {
+          "label": "dns-prefetch",
+          "match": [
+            "dns-prefetch",
+            "dns",
+            "alan adı"
+          ]
+        },
+        {
+          "label": "TCP TLS el sıkışma",
+          "match": [
+            "tcp",
+            "tls",
+            "el sıkışma",
+            "handshake"
+          ]
+        },
+        {
+          "label": "Üçüncü taraf origin",
+          "match": [
+            "üçüncü taraf",
+            "third-party",
+            "origin"
+          ]
+        },
+        {
+          "label": "Bağlantı sınırı",
+          "match": [
+            "bağlantı sınır",
+            "connection limit",
+            "öncelik"
+          ]
+        },
+        {
+          "label": "Yanlış origin",
+          "match": [
+            "yanlış origin",
+            "boşa",
+            "wrong origin"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Preconnect ile dns-prefetch arasında ne fark var?",
@@ -974,6 +1565,54 @@
         "note": "Önce önbelleğe, yoksa ağa bakan bir cache-first örneği; eski sürüm önbellekleri activate aşamasında temizlenir."
       },
       "interview": "Service worker, tarayıcının sayfadan bağımsız çalışan ve ağ isteklerini yakalayabilen JavaScript betiğidir. Önbellek stratejisini bu betikte kurarak sayfanın tekrar ziyaretlerde ağa gitmeden açılmasını ve çevrimdışı çalışmasını sağlarım. PWA, bu yeteneklerin manifest ve HTTPS ile birleşmiş hâlidir. Dikkat ettiğim şey bayat içerik ve sürüm yönetimidir; statik dosyalara cache-first, sık değişen veriye network-first uygularım ve her sürümde eski önbelleği temizlerim. Artısı, tekrar ziyaretlerde belirgin bir hız ve çevrimdışı dayanıklılık; eksisi ise hatalı bir service worker'ın kullanıcıda takılı kalması ve hata ayıklamanın zor olmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Ağ isteği yakalama",
+          "match": [
+            "ağ istek",
+            "fetch",
+            "yakala"
+          ]
+        },
+        {
+          "label": "Çevrimdışı",
+          "match": [
+            "çevrimdışı",
+            "offline"
+          ]
+        },
+        {
+          "label": "PWA manifest HTTPS",
+          "match": [
+            "pwa",
+            "manifest",
+            "https"
+          ]
+        },
+        {
+          "label": "Cache-first",
+          "match": [
+            "cache-first",
+            "statik"
+          ]
+        },
+        {
+          "label": "Network-first",
+          "match": [
+            "network-first",
+            "sık değişen"
+          ]
+        },
+        {
+          "label": "Eski önbellek temizleme",
+          "match": [
+            "eski önbellek",
+            "sürüm",
+            "bayat",
+            "stale"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Service worker neden HTTPS ister?",
@@ -1050,6 +1689,55 @@
       ],
       "example": null,
       "interview": "Gzip ve Brotli, HTTP yanıtlarını gönderilmeden önce sıkıştıran algoritmalardır. Metin tabanlı dosyalar tekrar eden kalıplar içerdiği için indirme boyutu ciddi ölçüde düşer. Tarayıcı Accept-Encoding ile hangi algoritmayı kabul ettiğini bildirir, sunucu da Content-Encoding ile yanıtı sıkıştırır. Ben statik dosyaları build sırasında Brotli ve gzip olarak önceden sıkıştırıp sunucudan servis ediyorum; dinamik yanıtlarda ise CPU maliyetini hesaba katarak düşük seviye kullanıyorum. Artısı indirme süresinde net bir kazanç; eksisi, dinamik içerikte CPU yükü ve Vary başlığını unutursam yanlış önbellek sonucu yaşanmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Yanıt sıkıştırma",
+          "match": [
+            "sıkıştır",
+            "compress",
+            "yanıt"
+          ]
+        },
+        {
+          "label": "Metin tekrarı",
+          "match": [
+            "metin",
+            "tekrar",
+            "pattern"
+          ]
+        },
+        {
+          "label": "Accept-Encoding",
+          "match": [
+            "accept-encoding",
+            "encoding"
+          ]
+        },
+        {
+          "label": "Önceden sıkıştırma",
+          "match": [
+            "önceden",
+            "build",
+            "pre-compress"
+          ]
+        },
+        {
+          "label": "CPU maliyeti",
+          "match": [
+            "cpu",
+            "maliyet",
+            "düşük seviye"
+          ]
+        },
+        {
+          "label": "Vary başlığı",
+          "match": [
+            "vary",
+            "başlık",
+            "önbellek sonuç"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Görseller neden gzip ile sıkıştırılmaz?",
@@ -1130,6 +1818,53 @@
         "note": "Format seçimi picture ile, boyut ve yer ayırma img niteliklerinin işidir."
       },
       "interview": "WebP ve AVIF, JPEG ve PNG'ye göre aynı kaliteyi genellikle daha küçük dosyayla sunan modern görsel formatlarıdır. Görseller çoğu sayfanın en büyük indirmesi olduğu için bu fark doğrudan LCP ve toplam yükleme süresini etkiler. Ben picture ile AVIF ve WebP'yi kaynak, JPEG'i yedek olarak veriyorum; böylece tarayıcı kendi desteğine göre seçim yapar. Bunu boyutlandırma (srcset), width ve height ile ve loading niteliğiyle birlikte uygularım. Artısı belirgin bir boyut kazancıdır; eksisi ise AVIF kodlamasının yavaş olması ve üretim akışına bir adım eklemesidir.",
+      "keyPoints": [
+        {
+          "label": "WebP ve AVIF",
+          "match": [
+            "webp",
+            "avif"
+          ]
+        },
+        {
+          "label": "JPEG ve PNG",
+          "match": [
+            "jpeg",
+            "png"
+          ]
+        },
+        {
+          "label": "picture ve yedek",
+          "match": [
+            "picture",
+            "yedek",
+            "fallback"
+          ]
+        },
+        {
+          "label": "LCP etkisi",
+          "match": [
+            "lcp",
+            "yükleme süresi"
+          ]
+        },
+        {
+          "label": "srcset width height",
+          "match": [
+            "srcset",
+            "width",
+            "height"
+          ]
+        },
+        {
+          "label": "Yavaş kodlama",
+          "match": [
+            "kodlama",
+            "encoding",
+            "yavaş"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "picture ile srcset arasındaki fark nedir?",
@@ -1211,6 +1946,56 @@
         "note": "İkinci sürümde layout tek okumada hesaplanır; yazmalar arasında zorla yeniden hesaplama olmaz."
       },
       "interview": "Layout shift, sayfa yüklenirken öğelerin beklenmedik biçimde yer değiştirmesidir ve CLS ile ölçülür. Reflow ise bir değişiklikten sonra tarayıcının geometriyi yeniden hesaplamasıdır; her reflow maliyetli olduğu için sayısını azaltmak gerekir. Ben görsel, iframe ve reklam alanlarına baştan boyut verip kayma kaynağını önlerim; JavaScript tarafında okumaları toplu yapar, animasyonda transform kullanırım. Artısı, sayfanın istikrarlı ve akıcı hissettirmesi; eksisi, dinamik içeriğin geleceği yerlerde alan ayırmanın tasarım kararı gerektirmesidir. Doğrulamayı DevTools'taki Layout Shift Regions ile yaparım.",
+      "keyPoints": [
+        {
+          "label": "CLS ölçümü",
+          "match": [
+            "cls",
+            "layout shift",
+            "kayma"
+          ]
+        },
+        {
+          "label": "Reflow",
+          "match": [
+            "reflow",
+            "geometri",
+            "yeniden hesapla"
+          ]
+        },
+        {
+          "label": "Boyut verme",
+          "match": [
+            "boyut",
+            "size",
+            "iframe",
+            "reklam"
+          ]
+        },
+        {
+          "label": "Okumaları toplama",
+          "match": [
+            "toplu",
+            "batch",
+            "okuma"
+          ]
+        },
+        {
+          "label": "transform animasyon",
+          "match": [
+            "transform",
+            "animasyon",
+            "animation"
+          ]
+        },
+        {
+          "label": "Layout Shift Regions",
+          "match": [
+            "layout shift regions",
+            "devtools"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Kullanıcı tıkladıktan hemen sonra oluşan kayma CLS'e neden dahil edilmez?",
@@ -1291,6 +2076,56 @@
         "note": "Yalnızca 25-45 arasındaki satırlar DOM'a girer; geri kalanı üst ve alt boşluk olarak temsil edilir."
       },
       "interview": "Virtualized list, çok büyük bir listede yalnızca ekranda görünen öğeleri DOM'a koyan ve kaydırmaya göre bunları güncelleyen tekniktir. Binlerce satırı tek seferde render etmek hem açılış süresini hem bellek kullanımını bozar. Bu yüzden görünür aralığı ve birkaç satırlık tamponu hesaplayıp toplam yüksekliği boşluklarla korurum. Artısı, liste boyutundan bağımsız sabit bir çizim maliyeti; eksisi ise değişken yükseklikli satırlarda ölçüm karmaşıklığı, Ctrl+F gibi tarayıcı özelliklerinin çalışmaması ve odak yönetiminin zorlaşmasıdır. Küçük listelerde bunu uygulamaz, önce ölçümle karar veririm.",
+      "keyPoints": [
+        {
+          "label": "Yalnızca görünen öğeler",
+          "match": [
+            "görünen",
+            "visible",
+            "ekranda"
+          ]
+        },
+        {
+          "label": "Büyük liste",
+          "match": [
+            "büyük",
+            "binlerce",
+            "satır"
+          ]
+        },
+        {
+          "label": "Bellek ve açılış",
+          "match": [
+            "bellek",
+            "açılış",
+            "memory"
+          ]
+        },
+        {
+          "label": "Tampon",
+          "match": [
+            "tampon",
+            "buffer",
+            "overscan"
+          ]
+        },
+        {
+          "label": "Değişken yükseklik",
+          "match": [
+            "değişken yükseklik",
+            "variable height",
+            "ölçüm"
+          ]
+        },
+        {
+          "label": "Ctrl+F ve odak",
+          "match": [
+            "ctrl+f",
+            "odak",
+            "focus"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Sabit ve değişken yükseklikli satırlar neden farklı hesaplanır?",
@@ -1371,6 +2206,53 @@
         "note": "Sayaç Liste'nin state'i olduğundan Liste yeniden çalışır; ama Satir'ın props'u aynı kaldığı için atlanır."
       },
       "interview": "Sanal DOM, React gibi kütüphanelerde bileşenin ürettiği yeni ağacı öncekiyle karşılaştırıp yalnızca farklı kısımları gerçek DOM'a uygulayan yaklaşımdır. Ancak asıl performans sorunu çoğu zaman bu karşılaştırmadan değil, gereksiz render'lardan gelir. Ben önce React DevTools Profiler ile hangi bileşenin neden render olduğunu bulur, state'i ihtiyaç duyan en alt bileşene taşır, pahalı alt ağaçları memo ile korur ve props'taki referansları useCallback ile sabitlerim. Artısı, ölçülebilir ve kontrollü render maliyeti; eksisi ise memo ve hook'ların bağımlılık karşılaştırmasının da maliyet getirdiğinden her yere uygulanmamasıdır.",
+      "keyPoints": [
+        {
+          "label": "Sanal DOM karşılaştırma",
+          "match": [
+            "sanal dom",
+            "virtual dom",
+            "karşılaştır"
+          ]
+        },
+        {
+          "label": "Gereksiz render",
+          "match": [
+            "gereksiz render",
+            "unnecessary render",
+            "rerender"
+          ]
+        },
+        {
+          "label": "React Profiler",
+          "match": [
+            "profiler",
+            "devtools"
+          ]
+        },
+        {
+          "label": "State aşağı taşıma",
+          "match": [
+            "state",
+            "alt bileşen"
+          ]
+        },
+        {
+          "label": "memo",
+          "match": [
+            "memo",
+            "pahalı alt ağaç"
+          ]
+        },
+        {
+          "label": "useCallback",
+          "match": [
+            "usecallback",
+            "referans",
+            "reference"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir bileşen memo ile sarılsa da neden render olabilir?",
@@ -1451,6 +2333,57 @@
         "note": "İfade indeksi oluşturulduktan sonra ilk sorgu planlayıcı tarafından indeksle çalıştırılabilir; üçüncü sorgu OFFSET maliyetinden kaçınır."
       },
       "interview": "Veritabanı sorgu optimizasyonu, yavaş sorguyu bulup veritabanının onu nasıl çalıştırdığını anlayarak düzeltme işidir. Önce EXPLAIN ile tam tarama, yanlış indeks ya da N+1 gibi sorunları görürüm. Sonra uygun bileşik indeksi eklerim, gereksiz kolonları kaldırırım, ilişkili verileri tek sorguda çekerim ve büyük listelerde OFFSET yerine keyset sayfalama kullanırım. Bunu her zaman ölçerek yaparım, çünkü her indeksin yazma maliyeti vardır. Artısı çoğu zaman kod değiştirmeden büyük bir kazanç; eksisi ise yanlış indekslerin yazma performansını ve depolamayı zorlamasıdır.",
+      "keyPoints": [
+        {
+          "label": "EXPLAIN",
+          "match": [
+            "explain",
+            "sorgu planı"
+          ]
+        },
+        {
+          "label": "Tam tarama ve N+1",
+          "match": [
+            "tam tarama",
+            "full scan",
+            "n+1"
+          ]
+        },
+        {
+          "label": "Bileşik indeks",
+          "match": [
+            "bileşik",
+            "composite",
+            "indeks",
+            "index"
+          ]
+        },
+        {
+          "label": "Kolon azaltma",
+          "match": [
+            "kolon",
+            "column",
+            "gereksiz"
+          ]
+        },
+        {
+          "label": "Keyset sayfalama",
+          "match": [
+            "keyset",
+            "offset",
+            "sayfalama",
+            "pagination"
+          ]
+        },
+        {
+          "label": "Yazma maliyeti",
+          "match": [
+            "yazma",
+            "write",
+            "depolama"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "EXPLAIN ile EXPLAIN ANALYZE arasındaki fark nedir?",
@@ -1528,6 +2461,55 @@
       ],
       "example": null,
       "interview": "CDN, statik ve uygun dinamik içeriği kullanıcıya coğrafi olarak yakın edge sunucularda tutan dağıtım ağıdır. Kullanıcının isteği önce en yakın edge'e gider; isabet varsa doğrudan yanıtlanır, ıska varsa origin'den alınıp saklanır. Önbellek davranışını Cache-Control ile tanımlarım: kullanıcıya özel içerik için private, statik dosyalar için uzun max-age ve dosya adına hash ekleyerek güncellemeyi çözerim. Artısı gecikmenin ve origin yükünün ciddi biçimde düşmesi; eksisi ise yanlış önbelleğe alınmış kişisel verinin sızma riski ve purge'ün her yere yayılmasının zaman alabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Edge sunucu",
+          "match": [
+            "edge",
+            "coğrafi",
+            "yakın"
+          ]
+        },
+        {
+          "label": "Cache hit miss",
+          "match": [
+            "isabet",
+            "ıska",
+            "hit",
+            "miss"
+          ]
+        },
+        {
+          "label": "Origin yükü",
+          "match": [
+            "origin",
+            "yük"
+          ]
+        },
+        {
+          "label": "private ve max-age",
+          "match": [
+            "private",
+            "max-age",
+            "cache-control"
+          ]
+        },
+        {
+          "label": "Hash ile güncelleme",
+          "match": [
+            "hash",
+            "dosya adı"
+          ]
+        },
+        {
+          "label": "Purge ve kişisel veri",
+          "match": [
+            "purge",
+            "kişisel",
+            "sızma"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir içerik CDN'de eskidiğinde nasıl güncellenir?",
@@ -1607,6 +2589,55 @@
         "note": "Ana iş parçacığı işi worker'a verir ve sonucu olayla alır; toplama işi arayüzü bloklamaz."
       },
       "interview": "Web Worker, JavaScript'in ana iş parçacığından ayrı bir iş parçacığında çalışmasını sağlayan tarayıcı özelliğidir. Büyük veri işleme gibi uzun hesaplamaları ana iş parçacığından çıkarıp arayüzün takılmasını engellemek için kullanırım. İletişim postMessage ile olur ve veri kopyalanır; bu yüzden büyük nesneleri transferable olarak taşımaya dikkat ederim. Artısı, kullanıcı etkileşiminin akıcı kalması; eksisi, DOM erişiminin olmaması, mesajlaşma maliyeti ve worker'ın yaşam döngüsünü (terminate) yönetme yükü. Kısa işler için bunu gereksiz bulur ve kullanmam.",
+      "keyPoints": [
+        {
+          "label": "Ayrı iş parçacığı",
+          "match": [
+            "iş parçacığı",
+            "thread",
+            "ayrı"
+          ]
+        },
+        {
+          "label": "Uzun hesaplama",
+          "match": [
+            "uzun",
+            "hesaplama",
+            "büyük veri"
+          ]
+        },
+        {
+          "label": "postMessage",
+          "match": [
+            "postmessage",
+            "mesaj",
+            "iletişim"
+          ]
+        },
+        {
+          "label": "Transferable",
+          "match": [
+            "transferable",
+            "kopyalan"
+          ]
+        },
+        {
+          "label": "DOM erişimi yok",
+          "match": [
+            "dom erişim",
+            "dom",
+            "access"
+          ]
+        },
+        {
+          "label": "terminate",
+          "match": [
+            "terminate",
+            "yaşam döngüsü",
+            "lifecycle"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Worker ile ana iş parçacığı arasında veri nasıl taşınır?",
@@ -1687,6 +2718,56 @@
         "note": "Komut laboratuvar ölçümü yapar; aynı komutu değişiklik öncesi ve sonrası çalıştırıp skorları karşılaştırmak gerekir."
       },
       "interview": "Performans ölçümü, bir sorunu tahmin etmek yerine doğrulamak için yapılan işin tamamıdır. Laboratuvar tarafında Lighthouse ve DevTools Performance paneliyle uzun görevleri ve ana iş parçacığı yükünü bulurum; saha tarafında CrUX ya da kendi RUM verimle gerçek kullanıcıdaki etkiyi izlerim. Bunu yaparken ortamı sabitlemeye ve birkaç çalıştırmanın medyanını almaya dikkat ederim. Artısı, optimizasyon kararlarını veriyle savunabilmek; eksisi, lab ve saha sonuçlarının farklılaşması ve ölçüm kurulumunun ek iş getirmesidir. Her değişiklikten önce ve sonra aynı metriği karşılaştırırım.",
+      "keyPoints": [
+        {
+          "label": "Tahmin yerine ölçüm",
+          "match": [
+            "tahmin",
+            "doğrula",
+            "ölçüm"
+          ]
+        },
+        {
+          "label": "Lighthouse DevTools",
+          "match": [
+            "lighthouse",
+            "devtools",
+            "performance"
+          ]
+        },
+        {
+          "label": "Uzun görevler",
+          "match": [
+            "uzun görev",
+            "long task",
+            "ana iş parçacığı"
+          ]
+        },
+        {
+          "label": "CrUX ve RUM",
+          "match": [
+            "crux",
+            "rum",
+            "saha"
+          ]
+        },
+        {
+          "label": "Medyan ve sabit ortam",
+          "match": [
+            "medyan",
+            "median",
+            "sabitle"
+          ]
+        },
+        {
+          "label": "Önce sonra karşılaştırma",
+          "match": [
+            "önce ve sonra",
+            "karşılaştır",
+            "compare"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Lab verisi ile saha verisi neden farklı çıkar?",

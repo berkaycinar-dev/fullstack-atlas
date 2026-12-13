@@ -26,6 +26,54 @@
         "note": "Bir butona tıklandıkça sayfadaki metni güncelleyen temel bir etkileşim örneği."
       },
       "interview": "JavaScript, web tarayıcılarında çalışan ve sayfayı etkileşimli yapan bir programlama dilidir. Tarayıcıda DOM üzerinden sayfadaki öğelere erişip onları değiştirebiliyor ve olaylara tepki verebiliyorum. Tek iş parçacıklı olduğu için asenkron işleri event loop ile yönetiyor, bunu da Promise ve async/await ile yazıyorum. Node.js sayesinde aynı dili sunucu tarafında da kullandığım için full stack geliştirmede bağlam değiştirmeden çalışabiliyorum. Eksisi, tip güvenliğinin dilin kendisinde olmaması; bu yüzden büyük projelerde TypeScript ile birlikte kullanmayı tercih ederim.",
+      "keyPoints": [
+        {
+          "label": "DOM erişimi",
+          "match": [
+            "dom",
+            "document object"
+          ]
+        },
+        {
+          "label": "Tek iş parçacığı",
+          "match": [
+            "tek iş parçacıklı",
+            "single-thread",
+            "single thread"
+          ]
+        },
+        {
+          "label": "Event loop",
+          "match": [
+            "event loop",
+            "olay döngüsü"
+          ]
+        },
+        {
+          "label": "Promise ve async/await",
+          "match": [
+            "promise",
+            "async/await",
+            "async await"
+          ]
+        },
+        {
+          "label": "Node.js sunucu",
+          "match": [
+            "node.js",
+            "nodejs",
+            "sunucu tarafı"
+          ]
+        },
+        {
+          "label": "Tip güvenliği eksikliği",
+          "match": [
+            "tip güvenliği",
+            "typescript",
+            "type safety"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "JavaScript tek iş parçacıklıysa uzun süren bir işlem sayfayı nasıl dondurmaz?",
@@ -102,6 +150,46 @@
         "note": "const yeniden atamayı engeller, let blok dışına çıkamaz, var ise fonksiyon kapsamında kalır."
       },
       "interview": "Modern JavaScript'te varsayılanım const, değiştirmem gerektiğinde let kullanıyorum ve var'dan kaçınıyorum. Aralarındaki temel fark kapsam: var fonksiyon kapsamlı ve hoisting ile undefined olarak yükseltiliyor, let ve const blok kapsamlı ve tanımdan önce erişildiğinde ReferenceError veriyor. const yeniden atamayı engeller ama nesnenin içini engellemez; bunu sık yanlış anlıyorlar. Bunun önemi, yanlışlıkla global değişken oluşturmayı ve beklenmedik değer değişimlerini önlemesi. Bir eksisi, const'un kendi başına değişmezlik sağlamadığını akılda tutmak gerekiyor.",
+      "keyPoints": [
+        {
+          "label": "Blok kapsamı",
+          "match": [
+            "blok kapsam",
+            "block scope"
+          ]
+        },
+        {
+          "label": "Hoisting",
+          "match": [
+            "hoisting",
+            "yükseltil"
+          ]
+        },
+        {
+          "label": "ReferenceError / TDZ",
+          "match": [
+            "referenceerror",
+            "tdz",
+            "temporal dead zone"
+          ]
+        },
+        {
+          "label": "const nesne içi",
+          "match": [
+            "yeniden atama",
+            "nesnenin içi",
+            "reassign"
+          ]
+        },
+        {
+          "label": "Global sızıntı",
+          "match": [
+            "global değişken",
+            "global leak",
+            "global scope"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "const ile tanımlanmış bir nesnenin özelliğini değiştirebilir miyim?",
@@ -178,6 +266,56 @@
         "note": "typeof'un sınırlarını, NaN karşılaştırmasını ve == ile === farkını gösterir."
       },
       "interview": "JavaScript'te yedi ilkel tip ve nesneler var; ilkel tipler değişmezdir, nesneler ise referansla taşınır. Tipi öğrenmek için typeof kullanıyorum, ama typeof null için object döndürdüğü ve dizileri ayırt edemediği için Array.isArray gibi özel kontroller de gerekiyor. Gerçek hayatta bunun önemi, API'den gelen verinin beklenen tipte olup olmadığını doğrulamak; yoksa hatalar çok geç fark ediliyor. Karşılaştırmalarda === kullanıyorum, çünkü == gizli tip dönüşümü yapıyor. Eksisi, dinamik tipli olduğu için bu kontrollerin çalışma zamanında yapılması gerekmesi; TypeScript bu açığı büyük ölçüde kapatıyor.",
+      "keyPoints": [
+        {
+          "label": "İlkel tipler",
+          "match": [
+            "ilkel tip",
+            "primitive",
+            "değişmez"
+          ]
+        },
+        {
+          "label": "Referansla taşıma",
+          "match": [
+            "referansla",
+            "reference",
+            "nesne"
+          ]
+        },
+        {
+          "label": "typeof null",
+          "match": [
+            "typeof null",
+            "typeof",
+            "array.isarray"
+          ]
+        },
+        {
+          "label": "Katı eşitlik",
+          "match": [
+            "strict equality",
+            "katı eşit"
+          ]
+        },
+        {
+          "label": "Gizli tip dönüşümü",
+          "match": [
+            "gizli tip dönüşümü",
+            "type coercion",
+            "coercion",
+            "tip dönüşüm"
+          ]
+        },
+        {
+          "label": "Dinamik tipleme",
+          "match": [
+            "dinamik tip",
+            "dynamic typ",
+            "çalışma zamanı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "typeof null neden 'object' döner?",
@@ -256,6 +394,56 @@
         "note": "Bildirim, tek satırlık arrow function, varsayılan parametre ve map kullanımını birlikte gösterir."
       },
       "interview": "Fonksiyonu tekrar kullanılabilir bir işlem bloğu olarak düşünüyorum; parametre alıp return ile değer döndürüyor. Klasik function bildirimi hoisting nedeniyle tanımdan önce de çağrılabiliyor, arrow function ise kısa yazımı ve dizi metotlarındaki kullanımı için tercih edilmesi kolay. Arrow function'ın asıl önemli farkı, kendi this değerini oluşturmaması; bu, callback içinde this'in kaybolmasını çözerken, nesne metodu olarak yazıldığında sorun çıkarabiliyor. Ben küçük, değer döndüren yardımcı fonksiyonlarda arrow function, metot ve constructor'da ise klasik yazımı kullanıyorum. Eksisi, return'ü unutmanın sessizce undefined üretmesi.",
+      "keyPoints": [
+        {
+          "label": "Arrow function",
+          "match": [
+            "arrow function",
+            "arrow",
+            "ok fonksiyon"
+          ]
+        },
+        {
+          "label": "Kendi this yok",
+          "match": [
+            "kendi this",
+            "lexical this",
+            "this değer"
+          ]
+        },
+        {
+          "label": "Function hoisting",
+          "match": [
+            "hoisting",
+            "function bildirim",
+            "function declaration"
+          ]
+        },
+        {
+          "label": "Parametre ve return",
+          "match": [
+            "parametre",
+            "return",
+            "döndür"
+          ]
+        },
+        {
+          "label": "Callback this kaybı",
+          "match": [
+            "callback",
+            "this'in kaybol",
+            "this kayb"
+          ]
+        },
+        {
+          "label": "Constructor/metot",
+          "match": [
+            "constructor",
+            "metot",
+            "method"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Arrow function ile normal function arasında en önemli fark nedir?",
@@ -335,6 +523,51 @@
         "note": "var, let ve function bildiriminin hoisting farklarını ve blok kapsamını gösterir."
       },
       "interview": "Scope, bir değişkenin hangi kodda görülebileceğini belirleyen kuraldır; JavaScript'te sözcüksel olduğu için bir fonksiyon, yazıldığı yerdeki dış değişkenlere erişir. Hoisting ise bildirimlerin çalışma öncesinde yukarı taşınması; var undefined olarak, function bildirimi tam haliyle, let ve const ise TDZ içinde hoist edilir. Bunun pratik önemi, var kullandığında tanımdan önce okuyunca undefined görmen ve bunu hata sanmamak. Ben bu yüzden let ve const ile blok kapsamını net tutuyorum. Eksisi, hoisting kuralları ilk bakışta sezgisel olmadığı için ekip içinde karışıklık yaratabilmesi.",
+      "keyPoints": [
+        {
+          "label": "Sözcüksel kapsam",
+          "match": [
+            "sözcüksel",
+            "lexical scope",
+            "lexical"
+          ]
+        },
+        {
+          "label": "Hoisting",
+          "match": [
+            "hoisting",
+            "hoist"
+          ]
+        },
+        {
+          "label": "TDZ",
+          "match": [
+            "tdz",
+            "temporal dead zone"
+          ]
+        },
+        {
+          "label": "var undefined",
+          "match": [
+            "undefined",
+            "var"
+          ]
+        },
+        {
+          "label": "Blok kapsamı",
+          "match": [
+            "blok kapsam",
+            "block scope"
+          ]
+        },
+        {
+          "label": "Function hoisting",
+          "match": [
+            "function bildirimi",
+            "function declaration"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "var ile let'in hoisting farkı nedir?",
@@ -413,6 +646,57 @@
         "note": "sayi değişkeni dış fonksiyon bittikten sonra da içteki fonksiyon tarafından korunur ve her sayaç kendi değerini tutar."
       },
       "interview": "Closure, bir fonksiyonun tanımlandığı kapsamdaki değişkenleri dış fonksiyon bittikten sonra da hatırlaması. Bunu, iç fonksiyon hâlâ bu değişkenlere referans tuttuğu için bellekte tutulması olarak açıklıyorum. Pratikte veri gizlemek, sayaç ya da yapılandırılmış fonksiyonlar üretmek için kullanıyorum; React hook'larının çalışma mantığını da bununla açıklayabiliyorum. Önemli bir artısı, dışarıdan erişilemeyen özel durumlar oluşturması. Eksisi ise gereksiz büyük nesneleri yakalarsa bellek tüketebilmesi, bu yüzden referansları dikkatli yönetmek gerekir.",
+      "keyPoints": [
+        {
+          "label": "Dış kapsam hatırlama",
+          "match": [
+            "tanımlandığı kapsam",
+            "dış fonksiyon",
+            "lexical environment",
+            "outer scope"
+          ]
+        },
+        {
+          "label": "Referans tutma",
+          "match": [
+            "referans tut",
+            "reference"
+          ]
+        },
+        {
+          "label": "Veri gizleme",
+          "match": [
+            "veri gizle",
+            "private",
+            "encapsulation",
+            "özel durum"
+          ]
+        },
+        {
+          "label": "Fabrika/sayaç",
+          "match": [
+            "sayaç",
+            "counter",
+            "factory",
+            "yapılandırılmış fonksiyon"
+          ]
+        },
+        {
+          "label": "Bellek tüketimi",
+          "match": [
+            "bellek",
+            "memory leak",
+            "memory"
+          ]
+        },
+        {
+          "label": "React hook",
+          "match": [
+            "react hook",
+            "hook"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Döngüde closure kullanınca neden beklenmeyen değerler görülür?",
@@ -491,6 +775,58 @@
         "note": "Metot çağrısında this nesneyi gösterir; değişkene atanıp çağrılırsa bağlam kaybolur, bind ile sabitlenebilir."
       },
       "interview": "this, fonksiyonun çalışırken hangi nesne adına çalıştığını gösteren bir referans ve değeri çağrı biçimine göre belirleniyor. Metot olarak çağrıldığında nokta solundaki nesne oluyor, new ile çağrıldığında yeni nesne, call, apply ve bind ile de açıkça verilebiliyor. Arrow function ise kendi this'ini oluşturmuyor, dış kapsamdakini kullanıyor. Pratikte en çok callback içinde this'in kaybolmasıyla karşılaşıyorum ve bunu bind veya arrow function ile çözüyorum. Bu konunun önemi, kodu okurken this'in fonksiyon nerede tanımlandığına değil nasıl çağrıldığına bakılarak anlaşılması. Eksisi, bazı durumlarda kurallarının sezgisel olmaması.",
+      "keyPoints": [
+        {
+          "label": "Çağrı biçimi",
+          "match": [
+            "çağrı biçim",
+            "çağrıl",
+            "call-site",
+            "call site"
+          ]
+        },
+        {
+          "label": "Metot çağrısı",
+          "match": [
+            "metot",
+            "nokta solundaki",
+            "method call"
+          ]
+        },
+        {
+          "label": "new bağlama",
+          "match": [
+            "new ile",
+            "new binding",
+            "constructor"
+          ]
+        },
+        {
+          "label": "call/apply/bind",
+          "match": [
+            "call",
+            "apply",
+            "bind",
+            "açıkça"
+          ]
+        },
+        {
+          "label": "Arrow this",
+          "match": [
+            "arrow",
+            "lexical this",
+            "dış kapsam"
+          ]
+        },
+        {
+          "label": "Callback this kaybı",
+          "match": [
+            "callback",
+            "this'in kaybol",
+            "this kayb"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Arrow function neden this için farklı davranır?",
@@ -570,6 +906,57 @@
         "note": "Kedi sınıfı Hayvan'dan miras alır, sesCikar metodunu ezer ve prototip zinciri bu ilişkiyi kurar."
       },
       "interview": "JavaScript'te nesneler prototip zinciri üzerinden miras alıyor; bir özellik nesnede yoksa zincirde yukarı doğru aranıyor. class sözdizimi bu yapının okunabilir hâli, arkasında yine prototipler çalışıyor. Bunu bilmek önemli, çünkü metotların prototipte paylaşılması bellek açısından verimli, ama özelliklerin nesnede mi prototipte mi olduğunu karıştırmak beklenmeyen hatalara yol açabiliyor. Ben ortak davranışları sınıf hiyerarşisinde tutarken bile bu mekanizmayı göz önünde bulunduruyorum. Eksisi, kalıtım zincirinin derinleşmesi durumunda takip etmenin zorlaşması; bu yüzden çoğu zaman kompozisyonu tercih ederim.",
+      "keyPoints": [
+        {
+          "label": "Prototip zinciri",
+          "match": [
+            "prototip zinciri",
+            "prototype chain",
+            "prototip"
+          ]
+        },
+        {
+          "label": "Zincirde arama",
+          "match": [
+            "zincirde",
+            "lookup",
+            "yukarı doğru"
+          ]
+        },
+        {
+          "label": "class sözdizimi",
+          "match": [
+            "class",
+            "sınıf",
+            "syntactic sugar"
+          ]
+        },
+        {
+          "label": "Paylaşılan metot",
+          "match": [
+            "paylaşıl",
+            "bellek",
+            "shared"
+          ]
+        },
+        {
+          "label": "Own/prototype özellik",
+          "match": [
+            "hasownproperty",
+            "nesnede mi",
+            "own property",
+            "özellik"
+          ]
+        },
+        {
+          "label": "Kompozisyon",
+          "match": [
+            "kompozisyon",
+            "composition",
+            "kalıtım"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "class JavaScript'te gerçek bir sınıf mı?",
@@ -647,6 +1034,57 @@
         "note": "Senkron kod önce biter, sonra mikro görev (Promise), en son makro görev (setTimeout) çalışır."
       },
       "interview": "Event loop, JavaScript tek iş parçacıklı olduğu hâlde asenkron işleri nasıl yönettiğini açıklayan mekanizma. Call stack boşaldığında kuyruktaki callback'leri sırayla çalıştırıyor. Mikro görevler (Promise) makro görevlerden (setTimeout, olaylar) önce işleniyor ve her makro görevden sonra mikro görev kuyruğu tamamen boşalıyor. Bunun pratik önemi, uzun bir senkron döngünün tüm sayfayı dondurabilmesi ve setTimeout(fn, 0) gibi ifadelerin hemen çalışmayacağını bilmek. Bunu bir hata ayıklama sorusunda, çıktı sırasını tahmin etmek için kullanıyorum. Eksisi, kavramın ilk bakışta soyut olması ve yanlış anlaşılmaya açık olması.",
+      "keyPoints": [
+        {
+          "label": "Call stack",
+          "match": [
+            "call stack",
+            "çağrı yığın",
+            "stack"
+          ]
+        },
+        {
+          "label": "Callback kuyruğu",
+          "match": [
+            "kuyruk",
+            "callback queue",
+            "task queue"
+          ]
+        },
+        {
+          "label": "Mikro görev",
+          "match": [
+            "mikro görev",
+            "microtask",
+            "promise"
+          ]
+        },
+        {
+          "label": "Makro görev",
+          "match": [
+            "makro görev",
+            "macrotask",
+            "settimeout"
+          ]
+        },
+        {
+          "label": "Senkron bloklama",
+          "match": [
+            "senkron döngü",
+            "donma",
+            "blocking",
+            "dondur"
+          ]
+        },
+        {
+          "label": "Çıktı sırası",
+          "match": [
+            "çıktı sıra",
+            "execution order",
+            "sıra"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "setTimeout(fn, 0) neden hemen çalışmaz?",
@@ -726,6 +1164,57 @@
         "note": "Error-first callback örneği: hata varsa birinci parametre dolu gelir, yoksa null gelir."
       },
       "interview": "Callback, başka bir fonksiyona verilip iş bittiğinde ya da olay olduğunda çağrılan fonksiyon. Asenkron işlerde, örneğin zamanlayıcı ya da ağ isteğinde, sonucu nasıl işleyeceğimizi bu şekilde belirtiyoruz. Node.js'te error-first yaklaşımı yaygındır: ilk parametre hata, ikinci parametre sonuç olur. Callback'in gücü esnekliği, ama iç içe yazıldığında callback hell oluşuyor ve hata yönetimi zorlaşıyor. Bu yüzden bugün çoğunlukla Promise ve async/await kullanıyorum; callback'i ise olay dinleyicilerinde ve dizi metotlarında hâlâ sıkça görüyorum. Eksisi, kontrol akışının okunmasının zorlaşması.",
+      "keyPoints": [
+        {
+          "label": "Fonksiyon geçirme",
+          "match": [
+            "başka bir fonksiyona",
+            "higher-order",
+            "fonksiyon ver",
+            "geçilen fonksiyon"
+          ]
+        },
+        {
+          "label": "Asenkron sonuç",
+          "match": [
+            "asenkron",
+            "async",
+            "zamanlayıcı"
+          ]
+        },
+        {
+          "label": "Error-first",
+          "match": [
+            "error-first",
+            "error first",
+            "ilk parametre hata"
+          ]
+        },
+        {
+          "label": "Callback hell",
+          "match": [
+            "callback hell",
+            "iç içe",
+            "pyramid of doom"
+          ]
+        },
+        {
+          "label": "Promise alternatifi",
+          "match": [
+            "promise",
+            "async/await",
+            "async await"
+          ]
+        },
+        {
+          "label": "Olay dinleyici",
+          "match": [
+            "olay dinleyici",
+            "event listener",
+            "dizi metot"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Callback hell nedir ve nasıl önlenir?",
@@ -805,6 +1294,58 @@
         "note": "Başarılı sonuç then ile, hata catch ile ele alınır; finally her durumda çalışır."
       },
       "interview": "Promise, ileride tamamlanacak bir asenkron işin sonucunu temsil eden nesne. Üç durumu var: pending, fulfilled, rejected; bir kez sonuçlanınca değişmiyor. then ile sonucu işliyor, catch ile hatayı yakalıyor, zincirleyerek iç içe callback'ten kaçınıyoruz. Birden çok işi aynı anda beklemek için Promise.all, her sonucu görmek için allSettled, ilk tamamlananı almak için race kullanıyorum. Önemli bir artısı, hata yönetimini tek bir yerde toplayabilmesi. Eksisi, then içinde return unutmak gibi sessiz hataların olması; bu yüzden zincirleri dikkatle yazmak gerekiyor.",
+      "keyPoints": [
+        {
+          "label": "Üç durum",
+          "match": [
+            "pending",
+            "fulfilled",
+            "rejected",
+            "üç durum"
+          ]
+        },
+        {
+          "label": "Değişmez sonuç",
+          "match": [
+            "bir kez sonuçlan",
+            "settled",
+            "immutable",
+            "değişmiyor"
+          ]
+        },
+        {
+          "label": "then/catch zinciri",
+          "match": [
+            "then",
+            "catch",
+            "zincir",
+            "chaining"
+          ]
+        },
+        {
+          "label": "Promise.all",
+          "match": [
+            "promise.all",
+            "all"
+          ]
+        },
+        {
+          "label": "allSettled/race",
+          "match": [
+            "allsettled",
+            "race",
+            "any"
+          ]
+        },
+        {
+          "label": "return unutma",
+          "match": [
+            "return unut",
+            "return",
+            "sessiz hata"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Promise.all ile Promise.allSettled arasındaki fark nedir?",
@@ -884,6 +1425,57 @@
         "note": "await ile sıralı okunan kod, hata için try/catch kullanır; profilGetir bir Promise döndürür."
       },
       "interview": "async fonksiyon her zaman bir Promise döndürür, await ise bu Promise sonuçlanana kadar fonksiyonun akışını duraklatır ama event loop'u bloklamaz. Böylece asenkron kod senkron gibi okunabiliyor ve hatalar try/catch ile yakalanıyor. Pratikte en sık yaptığım hata, bağımsız istekleri art arda await etmek; bunları Promise.all ile paralel başlatmak çok daha hızlı oluyor. Bir diğer tuzak, forEach içinde await kullanmak, çünkü forEach async fonksiyonları beklemiyor. Bunun önemi, performans ve hata yönetimi üzerinde doğrudan etkisi olması. Eksisi, her await'in akışı sıraya sokabilmesi; bu yüzden paralellik gerektiğini fark etmek önemli.",
+      "keyPoints": [
+        {
+          "label": "Promise döndürür",
+          "match": [
+            "promise döndür",
+            "returns a promise",
+            "promise"
+          ]
+        },
+        {
+          "label": "await duraklatma",
+          "match": [
+            "await",
+            "duraklat",
+            "pause"
+          ]
+        },
+        {
+          "label": "Event loop bloklamaz",
+          "match": [
+            "event loop",
+            "bloklamaz",
+            "non-blocking",
+            "bloklama"
+          ]
+        },
+        {
+          "label": "try/catch",
+          "match": [
+            "try/catch",
+            "try catch",
+            "hata yönetim"
+          ]
+        },
+        {
+          "label": "Promise.all paralel",
+          "match": [
+            "promise.all",
+            "paralel",
+            "parallel"
+          ]
+        },
+        {
+          "label": "forEach tuzağı",
+          "match": [
+            "foreach",
+            "for each",
+            "for...of"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "async fonksiyon içinde await yerine then kullanmak neden gerekebilir?",
@@ -963,6 +1555,57 @@
         "note": "Named ve default export'un birlikte nasıl import edildiğini gösterir; tarayıcıda uzantı zorunludur."
       },
       "interview": "ES modülleri, kodu dosyalara bölüp import ve export ile paylaşmanın standart yolu. Named ve default export'lar var; modüller strict modda çalışıyor ve her modül bir kez yükleniyor. Import edilen değerler canlı bağlantı olduğu için kaynak değişirse yansıyor. Statik yapıları sayesinde bundler'lar tree shaking ile kullanılmayan kodu paketten çıkarabiliyor, bu da bundle boyutunu düşürüyor. Tarayıcıda uzantıyı yazmayı unutmak sık yaşadığım bir hata. Eksisi, CommonJS ile karışık kullanıldığında yapılandırma sorunları çıkabilmesi.",
+      "keyPoints": [
+        {
+          "label": "import/export",
+          "match": [
+            "import",
+            "export"
+          ]
+        },
+        {
+          "label": "Named/default",
+          "match": [
+            "named",
+            "default",
+            "isimli"
+          ]
+        },
+        {
+          "label": "Canlı bağlantı",
+          "match": [
+            "canlı bağlantı",
+            "live binding",
+            "live"
+          ]
+        },
+        {
+          "label": "Tree shaking",
+          "match": [
+            "tree shaking",
+            "tree-shaking",
+            "bundle",
+            "bundler"
+          ]
+        },
+        {
+          "label": "Strict mod",
+          "match": [
+            "strict mod",
+            "strict mode",
+            "strict"
+          ]
+        },
+        {
+          "label": "CommonJS uyumu",
+          "match": [
+            "commonjs",
+            "common js",
+            "cjs",
+            "require"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Named export ile default export arasındaki fark nedir?",
@@ -1044,6 +1687,55 @@
         "note": "Tek bir dinleyici tüm satırların silme butonlarını yönetir; sonradan eklenen satırlar da otomatik kapsanır."
       },
       "interview": "Olaylar DOM'da capture, target ve bubbling aşamalarından geçiyor. Bubbling sayesinde bir üst öğeye koyduğum tek dinleyici, alt öğelerden gelen olayları yakalayabiliyor; buna event delegation diyorum. Hangi öğeye tıklandığını event.target ile, ilgili satırı closest ile buluyorum. Bunun artısı, dinamik listelerde her yeni öğe için dinleyici eklemeden çalışması ve bellek tüketiminin azalması. Eksisi, event.target'in beklediğimiz öğe olmayabilmesi, bu yüzden closest ile doğrulama yapmak gerekiyor. Ayrıca stopPropagation kullanırsam başka delegation dinleyicilerinin de çalışmayabileceğini hesaba katıyorum.",
+      "keyPoints": [
+        {
+          "label": "Capture/bubbling",
+          "match": [
+            "capture",
+            "bubbling",
+            "bubble",
+            "yakalama aşaması"
+          ]
+        },
+        {
+          "label": "Üst öğede dinleyici",
+          "match": [
+            "üst öğe",
+            "parent",
+            "tek dinleyici"
+          ]
+        },
+        {
+          "label": "event.target",
+          "match": [
+            "event.target",
+            "target"
+          ]
+        },
+        {
+          "label": "closest",
+          "match": [
+            "closest",
+            "en yakın"
+          ]
+        },
+        {
+          "label": "Dinamik liste",
+          "match": [
+            "dinamik liste",
+            "dynamic",
+            "yeni öğe"
+          ]
+        },
+        {
+          "label": "stopPropagation",
+          "match": [
+            "stoppropagation",
+            "stop propagation",
+            "yayılımı durdur"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "event.target ile event.currentTarget arasındaki fark nedir?",
@@ -1122,6 +1814,61 @@
         "note": "POST isteğiyle JSON gönderir; HTTP hatasını response.ok ile kendimiz kontrol edip fırlatırız."
       },
       "interview": "fetch, tarayıcıda HTTP isteği göndermek için Promise tabanlı bir API. Önemli bir ayrıntı: 404 ya da 500 gibi HTTP hatalarında Promise reddedilmiyor, yalnızca ağ hatasında oluyor; bu yüzden response.ok'u kendim kontrol ediyorum. POST isteklerinde method, headers ve body'yi ayarlayıp gövdeyi JSON.stringify ile gönderiyorum. Yanıtı response.json ile okuyorum ve gerekirse AbortController ile zaman aşımı koyuyorum. Bunun önemi, hata yönetiminin yanlış yapılırsa kullanıcıya başarısız bir işlemi başarılı gibi göstermek olması. Eksisi, Axios gibi kütüphanelerin sağladığı kolaylıkların fetch'te elle yazılmasının gerekmesi.",
+      "keyPoints": [
+        {
+          "label": "Promise tabanlı",
+          "match": [
+            "promise tabanlı",
+            "promise-based",
+            "promise",
+            "promise based"
+          ]
+        },
+        {
+          "label": "response.ok",
+          "match": [
+            "response.ok",
+            "ok kontrol",
+            "ok"
+          ]
+        },
+        {
+          "label": "HTTP hata reddetmez",
+          "match": [
+            "404",
+            "500",
+            "http hata",
+            "network error",
+            "ağ hatası"
+          ]
+        },
+        {
+          "label": "POST gövdesi",
+          "match": [
+            "post",
+            "headers",
+            "body",
+            "method"
+          ]
+        },
+        {
+          "label": "JSON okuma",
+          "match": [
+            "response.json",
+            "json.stringify",
+            "json"
+          ]
+        },
+        {
+          "label": "AbortController",
+          "match": [
+            "abortcontroller",
+            "abort",
+            "zaman aşımı",
+            "timeout"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "fetch 404 yanıtında neden hata fırlatmaz?",
@@ -1200,6 +1947,62 @@
         "note": "undefined alanı metne yazılmaz; geçersiz bir JSON metni parse edilince SyntaxError oluşur."
       },
       "interview": "JSON, sunucu ile istemci arasında veri taşımak için kullanılan metin tabanlı bir format. Değer tipleri sınırlı: string, number, boolean, null, array ve object var. JavaScript tarafında JSON.stringify ile nesneyi metne, JSON.parse ile metni nesneye çeviriyorum. Dikkat edilmesi gereken nokta, undefined ve fonksiyonların kaybolması ve Date'in metne dönüşmesi. Dış kaynaktan gelen JSON'u parse ederken SyntaxError ihtimalini try/catch ile yakalıyorum, çünkü geçersiz veri uygulamayı çökertebilir. Eksisi, şema doğrulaması yapılmazsa yapısal olarak yanlış verinin sessizce geçebilmesi.",
+      "keyPoints": [
+        {
+          "label": "Metin formatı",
+          "match": [
+            "metin tabanlı",
+            "text-based",
+            "text based",
+            "veri taşı"
+          ]
+        },
+        {
+          "label": "Sınırlı tipler",
+          "match": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "tipler"
+          ]
+        },
+        {
+          "label": "stringify/parse",
+          "match": [
+            "json.stringify",
+            "json.parse",
+            "stringify",
+            "parse"
+          ]
+        },
+        {
+          "label": "Kaybolan değerler",
+          "match": [
+            "undefined",
+            "fonksiyon",
+            "date",
+            "kaybol"
+          ]
+        },
+        {
+          "label": "SyntaxError",
+          "match": [
+            "syntaxerror",
+            "try/catch",
+            "geçersiz"
+          ]
+        },
+        {
+          "label": "Şema doğrulama",
+          "match": [
+            "şema",
+            "schema",
+            "doğrula",
+            "validation"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "JSON.stringify bir alanı neden atlar?",
@@ -1279,6 +2082,61 @@
         "note": "Beklenen bir hatayı özel sınıfla ayırt eder, beklenmeyen hatayı ise yeniden fırlatır; finally her durumda çalışır."
       },
       "interview": "try/catch ile çalışma sırasında oluşan hataları yakalayıp programın çökmesini engelliyorum; finally ise temizlik için her durumda çalışıyor. Hata nesnesinin name, message ve stack alanlarını kullanıyorum, özel hatalar için Error'dan türetilmiş sınıflar yazıyorum. Önemli bir nokta, senkron try/catch'in asenkron hataları yakalamaması; bu yüzden await ile birlikte kullanıyorum. Hatayı catch içinde sessizce yutmaktan kaçınıp beklenmeyen durumu yeniden fırlatıyorum. Bunun önemi, kullanıcıya anlamlı bir mesaj gösterirken geliştirici için de hatanın kaynağını korumak. Eksisi, her yere try/catch koymanın kodu kalabalıklaştırması; bu yüzden hataları merkezi bir yerde ele almayı da düşünüyorum.",
+      "keyPoints": [
+        {
+          "label": "try/catch/finally",
+          "match": [
+            "try/catch",
+            "try catch",
+            "finally"
+          ]
+        },
+        {
+          "label": "Error alanları",
+          "match": [
+            "name",
+            "message",
+            "stack",
+            "hata nesnesi",
+            "error object"
+          ]
+        },
+        {
+          "label": "Özel hata sınıfı",
+          "match": [
+            "özel hata",
+            "custom error",
+            "türetil",
+            "extends error"
+          ]
+        },
+        {
+          "label": "Asenkron hata",
+          "match": [
+            "asenkron",
+            "async",
+            "await"
+          ]
+        },
+        {
+          "label": "Yeniden fırlatma",
+          "match": [
+            "yeniden fırlat",
+            "rethrow",
+            "re-throw",
+            "yutma",
+            "swallow"
+          ]
+        },
+        {
+          "label": "Merkezi ele alma",
+          "match": [
+            "merkezi",
+            "central",
+            "global handler"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "try/catch asenkron hataları neden yakalamaz?",
@@ -1357,6 +2215,59 @@
         "note": "Spread diziyi ya da nesneyi açar, rest ise geri kalan argümanları tek bir diziye toplar."
       },
       "interview": "Spread ve rest, aynı üç noktayla iki farklı iş yapan sözdizimidir. Spread bir dizi ya da nesnenin öğelerini açar; bunu özellikle state güncellemelerinde yeni bir nesne üretmek için kullanırım. Rest ise fonksiyon parametrelerinde geri kalan argümanları tek bir diziye toplar. Burada dikkat ettiğim şey, spread'in sığ kopya üretmesidir; iç içe nesnelerin aynı referansla kaldığını unutursam beklenmedik değişiklikler görürüm. Bir diğer nokta, nesne spread'inde sıranın önemli olmasıdır, çünkü sonraki anahtar öncekini ezer.",
+      "keyPoints": [
+        {
+          "label": "Spread açma",
+          "match": [
+            "spread",
+            "açar",
+            "genişlet"
+          ]
+        },
+        {
+          "label": "Rest toplama",
+          "match": [
+            "rest",
+            "geri kalan",
+            "kalan argüman"
+          ]
+        },
+        {
+          "label": "State güncelleme",
+          "match": [
+            "state",
+            "yeni bir nesne",
+            "immutable",
+            "güncelleme"
+          ]
+        },
+        {
+          "label": "Sığ kopya",
+          "match": [
+            "sığ kopya",
+            "shallow copy",
+            "shallow"
+          ]
+        },
+        {
+          "label": "Aynı referans",
+          "match": [
+            "aynı referans",
+            "iç içe",
+            "nested",
+            "referans"
+          ]
+        },
+        {
+          "label": "Sıra ezme",
+          "match": [
+            "sıra",
+            "sonraki anahtar",
+            "override",
+            "ezer"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Spread ile `Object.assign` arasında davranış farkı var mı?",
@@ -1437,6 +2348,59 @@
         "note": "Nesne ve dizi değerleri tek satırda ayrılır; varsayılan değer yalnızca `undefined` için geçerlidir."
       },
       "interview": "Destructuring, bir dizi ya da nesnenin içindeki değerleri tek satırda değişkenlere ayırmamı sağlayan sözdizimidir. Dizide konuma, nesnede anahtar adına göre eşleşme yapılır ve eşleşmeyen değerler için varsayılan değer verilebilir. Özellikle fonksiyon parametrelerinde kullanmayı seviyorum; `options` nesnesinden yalnızca gereken alanları okumak kodu kısaltır ve hangi ayarların beklendiğini açık hâle getirir. Dikkat ettiğim nokta, `null` ya da `undefined` bir değeri açmaya çalışırsam TypeError almam ve varsayılan değerin yalnızca `undefined` için çalışmasıdır. Derin iç içe yapılar okunabilirliği bozduğu için genelde iki seviyeyle sınırlarım.",
+      "keyPoints": [
+        {
+          "label": "Dizi konumu",
+          "match": [
+            "dizide konum",
+            "array",
+            "konuma",
+            "dizi"
+          ]
+        },
+        {
+          "label": "Nesne anahtarı",
+          "match": [
+            "anahtar adı",
+            "nesnede",
+            "key",
+            "property"
+          ]
+        },
+        {
+          "label": "Varsayılan değer",
+          "match": [
+            "varsayılan",
+            "default value",
+            "default"
+          ]
+        },
+        {
+          "label": "Fonksiyon parametresi",
+          "match": [
+            "fonksiyon parametre",
+            "parametre",
+            "options"
+          ]
+        },
+        {
+          "label": "TypeError",
+          "match": [
+            "typeerror",
+            "null",
+            "undefined"
+          ]
+        },
+        {
+          "label": "Derin iç içe",
+          "match": [
+            "iç içe",
+            "nested",
+            "derin",
+            "iki seviye"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Varsayılan değer ile `null` arasındaki fark nedir?",
@@ -1517,6 +2481,56 @@
         "note": "İlk kısım çok satırlı ve ifade gömülü metni, ikinci kısım etiketli şablonun parçalara ayrılmasını gösterir."
       },
       "interview": "Template literal, backtick ile yazılan ve `${}` içine ifade gömebildiğim string sözdizimidir. Eskiden `+` ile yapılan birleştirmelerin yerini alır ve çok satırlı metinleri okunabilir kılar. Etiketli şablonlarla da çalışabiliyor; bir etiket fonksiyonu metin parçalarını ve değerleri ayrı ayrı aldığı için styled-components gibi kütüphaneler stilleri bu yolla alır. Dikkat ettiğim şey, kullanıcı girdisini HTML ya da SQL içine şablonla gömmemek; bu XSS ve SQL injection riski demektir. Bu durumda `textContent` ya da parametreli sorgu kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Backtick",
+          "match": [
+            "backtick",
+            "back-tick",
+            "ters tırnak"
+          ]
+        },
+        {
+          "label": "İfade gömme",
+          "match": [
+            "ifade göm",
+            "interpolation",
+            "expression"
+          ]
+        },
+        {
+          "label": "Çok satır",
+          "match": [
+            "çok satır",
+            "multiline",
+            "multi-line"
+          ]
+        },
+        {
+          "label": "Etiketli şablon",
+          "match": [
+            "etiketli",
+            "tagged",
+            "etiket fonksiyon"
+          ]
+        },
+        {
+          "label": "XSS riski",
+          "match": [
+            "xss",
+            "injection",
+            "sql"
+          ]
+        },
+        {
+          "label": "textContent/parametreli",
+          "match": [
+            "textcontent",
+            "parametreli sorgu",
+            "parameterized"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Template literal ile normal string arasındaki temel fark nedir?",
@@ -1598,6 +2612,55 @@
         "note": "`?.` eksik değerde hata vermez; `??` yalnızca null ve undefined için yedek verir, `||` ise 0 ve boş string'i de eler."
       },
       "interview": "Optional chaining, bir ara değer null ya da undefined olabildiğinde zincirin hata vermeden undefined dönmesini sağlar. Örneğin API cevabında bir alan yoksa `response.data?.user?.ad` yazarım ve TypeError yerine temiz bir sonuç alırım. Nullish coalescing ise `??` ile varsayılan değer vermek içindir; `||` yerine kullanmamın sebebi, 0 ya da boş string gibi geçerli değerleri yanlışlıkla elememektir. Eksi tarafı, bu operatörlerin bir hatayı gizleyebilmesidir; değerin neden eksik olduğunu bilmiyorsam sessizce yutmak yerine kontrol ederim. Zinciri çok uzatmamaya da dikkat ederim, çünkü okunabilirlik düşer.",
+      "keyPoints": [
+        {
+          "label": "Optional chaining",
+          "match": [
+            "optional chaining",
+            "zincir"
+          ]
+        },
+        {
+          "label": "Null/undefined",
+          "match": [
+            "null",
+            "undefined"
+          ]
+        },
+        {
+          "label": "TypeError önleme",
+          "match": [
+            "typeerror",
+            "hata vermeden",
+            "hata ver"
+          ]
+        },
+        {
+          "label": "Nullish ??",
+          "match": [
+            "nullish",
+            "varsayılan değer",
+            "default"
+          ]
+        },
+        {
+          "label": "|| farkı",
+          "match": [
+            "0",
+            "boş string",
+            "falsy"
+          ]
+        },
+        {
+          "label": "Hata gizleme",
+          "match": [
+            "gizle",
+            "hide",
+            "okunabilirlik",
+            "sessizce"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "`||` ile `??` arasındaki fark nedir?",
@@ -1675,6 +2738,60 @@
         "note": "Map nesne anahtarı kabul eder; Set tekrarları otomatik olarak eler."
       },
       "interview": "Map ve Set'i, anahtar tipi ya da tekillik gerektiğinde nesne ve diziye tercih ederim. Map, anahtarı herhangi bir tip olabilen ve eklenme sırasını koruyan bir sözlüktür; örneğin bir DOM elemanını anahtar yapıp üzerine meta bilgi saklayabilirim. Set ise tekrarsız koleksiyon içindir ve `has` ile üyelik kontrolü ortalama sabit zamanda yapılır. Dizide `includes` her seferinde taramak zorundadır, bu büyük veride belirgin fark yaratır. Dikkat ettiğim nokta, Map'in `JSON.stringify` ile doğrudan serileşmemesidir; bunu `Object.fromEntries` ile çeviririm.",
+      "keyPoints": [
+        {
+          "label": "Her tip anahtar",
+          "match": [
+            "herhangi bir tip",
+            "any type",
+            "anahtar tipi",
+            "anahtarı"
+          ]
+        },
+        {
+          "label": "Eklenme sırası",
+          "match": [
+            "eklenme sırası",
+            "insertion order",
+            "sıra"
+          ]
+        },
+        {
+          "label": "Set tekrarsız",
+          "match": [
+            "tekrarsız",
+            "unique",
+            "tekillik",
+            "benzersiz"
+          ]
+        },
+        {
+          "label": "has sabit zaman",
+          "match": [
+            "has",
+            "sabit zaman",
+            "o(1)",
+            "constant time"
+          ]
+        },
+        {
+          "label": "includes taraması",
+          "match": [
+            "includes",
+            "tarama",
+            "taramak"
+          ]
+        },
+        {
+          "label": "JSON serileşme",
+          "match": [
+            "json.stringify",
+            "serileş",
+            "object.fromentries",
+            "fromentries"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Map ile normal bir nesne arasındaki temel fark nedir?",
@@ -1756,6 +2873,57 @@
         "note": "Zincir, işlemi adım adım okunur hâle getirir; `parseInt` doğrudan map'e verildiğinde ikinci argüman olarak indeksi alır ve sonuç bozulur."
       },
       "interview": "Döngü yazmak yerine dizinin yüksek mertebeden metotlarını tercih ederim, çünkü her adımın amacı adıyla okunur: filter eler, map dönüştürür, reduce toplar. Bu metotların her biri callback alır ve orijinal diziyi değiştirmez; bu da veriyi yan etkisiz biçimde işlemeyi kolaylaştırır. Dikkat ettiğim yerler, `reduce`'a başlangıç değeri vermek, `sort` gibi orijinali değiştiren metotları fark etmek ve `map(parseInt)` gibi indeks argümanı tuzaklarından kaçınmaktır. Çok adımlı zincirlerde her adım yeni dizi ürettiği için büyük verilerde bunu ölçerim.",
+      "keyPoints": [
+        {
+          "label": "filter/map/reduce",
+          "match": [
+            "filter",
+            "map",
+            "reduce"
+          ]
+        },
+        {
+          "label": "Callback alır",
+          "match": [
+            "callback",
+            "fonksiyon alır"
+          ]
+        },
+        {
+          "label": "Orijinali değiştirmez",
+          "match": [
+            "orijinal",
+            "değiştirmez",
+            "immutable",
+            "mutate"
+          ]
+        },
+        {
+          "label": "reduce başlangıç",
+          "match": [
+            "başlangıç değer",
+            "initial value",
+            "initial",
+            "accumulator"
+          ]
+        },
+        {
+          "label": "sort mutasyonu",
+          "match": [
+            "sort",
+            "değiştiren",
+            "in-place"
+          ]
+        },
+        {
+          "label": "parseInt tuzağı",
+          "match": [
+            "parseint",
+            "indeks",
+            "index"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "`forEach` ile `map` arasındaki fark nedir?",
@@ -1837,6 +3005,54 @@
         "note": "`==` tip dönüşümü yapar ve sonuç sezgisel olmayabilir; `===` tip ve değeri birlikte kontrol eder."
       },
       "interview": "Eşitlik kontrolünde varsayılan olarak `===` kullanırım, çünkü tip dönüşümü yapmaz ve sonucu öngörmek kolaydır. `==` ise karşılaştırmadan önce değerleri ortak bir tipe çevirir; `'' == 0` gibi sonuçlar okunurluğu bozar. Bu yüzden ESLint'te `eqeqeq` kuralını açık tutarım. Tek istisna olarak `value == null` yazarım, çünkü bu hem `null` hem `undefined` değerini tek seferde yakalar. NaN için `===` her zaman false döndüğü için `Number.isNaN` kullanırım. Bu konuda en çok `[] == false` örneğini hatırlatırım, çünkü sonuç sezgiye ters düşer.",
+      "keyPoints": [
+        {
+          "label": "=== katı",
+          "match": [
+            "strict equality",
+            "katı"
+          ]
+        },
+        {
+          "label": "== dönüşümü",
+          "match": [
+            "tip dönüşümü",
+            "coercion",
+            "ortak bir tip"
+          ]
+        },
+        {
+          "label": "eqeqeq",
+          "match": [
+            "eqeqeq",
+            "eslint",
+            "lint"
+          ]
+        },
+        {
+          "label": "== null istisnası",
+          "match": [
+            "== null",
+            "value == null",
+            "null ve undefined"
+          ]
+        },
+        {
+          "label": "NaN",
+          "match": [
+            "nan",
+            "number.isnan",
+            "isnan"
+          ]
+        },
+        {
+          "label": "[] == false",
+          "match": [
+            "[] == false",
+            "false"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "`null == undefined` neden true, `null == 0` neden false?",
@@ -1917,6 +3133,58 @@
         "note": "Primitif değer kopyalanır, nesne referansı paylaşılır; sığ kopya yalnızca üst seviyeyi çoğaltır."
       },
       "interview": "Bir değişkene atama yaptığımda primitif değerlerin kopyalandığını, nesne ve dizilerin ise aynı belleğe işaret eden bir referansın kopyalandığını bilmek hataları önlüyor. Örneğin bir state nesnesini doğrudan değiştirip yeni değer gibi verirsem, eski değeri tutan kodlar sessizce bozulabilir. Bu yüzden güncellemelerde spread ile yeni bir nesne üretmeyi tercih ederim. İç içe yapılarda sığ kopyanın yetmediğini unutmamak gerekir; bu durumda `structuredClone` kullanırım. Bu bilgi, React ve Redux gibi durum yönetimi araçlarında neden değişmezliğin önemli olduğunu da açıklar.",
+      "keyPoints": [
+        {
+          "label": "Primitif kopya",
+          "match": [
+            "primitif",
+            "primitive",
+            "kopyalan"
+          ]
+        },
+        {
+          "label": "Referans kopyası",
+          "match": [
+            "referans",
+            "reference",
+            "aynı bellek"
+          ]
+        },
+        {
+          "label": "State mutasyonu",
+          "match": [
+            "state",
+            "doğrudan değiştir",
+            "mutation",
+            "mutate"
+          ]
+        },
+        {
+          "label": "Spread ile yeni nesne",
+          "match": [
+            "spread",
+            "yeni bir nesne",
+            "yeni nesne"
+          ]
+        },
+        {
+          "label": "Sığ kopya",
+          "match": [
+            "sığ kopya",
+            "shallow",
+            "iç içe"
+          ]
+        },
+        {
+          "label": "structuredClone",
+          "match": [
+            "structuredclone",
+            "structured clone",
+            "deep copy",
+            "derin kopya"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Fonksiyona nesne verilip içinde değişiklik yapılırsa dışarıda görünür mü?",
@@ -1996,6 +3264,59 @@
         "note": "Map anahtarını güçlü, WeakMap ise zayıf tutar; nesne anahtarlı önbelleklerde WeakMap sızıntıyı önler."
       },
       "interview": "Garbage collection, JavaScript'te belleği elle yönetmeme gerek bırakan mekanizmadır. Motor, köklerden erişilemeyen nesneleri bulup temizler; bu yüzden C'deki gibi bir `free` çağrısı yazmam. Yine de sızıntı olabiliyor: unutulmuş event listener, durdurulmayan `setInterval` ya da sürekli büyüyen bir Map bunların tipik nedenleri. Bunları DevTools'taki Memory sekmesi ve heap snapshot ile buluyorum. Nesne anahtarlı bir önbellek gerektiğinde WeakMap seçerim, çünkü anahtar başka yerde kullanılmadığında kayıt kendiliğinden düşer.",
+      "keyPoints": [
+        {
+          "label": "Otomatik bellek",
+          "match": [
+            "belleği elle",
+            "otomatik",
+            "manual memory",
+            "free"
+          ]
+        },
+        {
+          "label": "Erişilebilirlik",
+          "match": [
+            "köklerden",
+            "erişilemeyen",
+            "reachab",
+            "root"
+          ]
+        },
+        {
+          "label": "Bellek sızıntısı",
+          "match": [
+            "sızıntı",
+            "memory leak",
+            "leak"
+          ]
+        },
+        {
+          "label": "Unutulan listener",
+          "match": [
+            "event listener",
+            "setinterval",
+            "dinleyici"
+          ]
+        },
+        {
+          "label": "Heap snapshot",
+          "match": [
+            "heap snapshot",
+            "devtools",
+            "memory sekme",
+            "heap"
+          ]
+        },
+        {
+          "label": "WeakMap",
+          "match": [
+            "weakmap",
+            "weak map",
+            "weakref"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Döngüsel referanslar neden sızıntıya yol açmaz?",
@@ -2077,6 +3398,57 @@
         "note": "`yield` her çağrıda bir değer üretip fonksiyonu duraklatır; sonsuz üretici yalnızca istenen kadar çalışır."
       },
       "interview": "Iterator, `next()` ile sırayla değer veren bir arayüzdür; generator ise bunu `function*` ve `yield` ile yazmamı sağlayan araçtır. Değerleri tembel ürettikleri için büyük ya da sonsuz diziler bellek harcamadan işlenebilir. Örneğin sayfalı bir API'yi generator ile gezebilirim; sonraki sayfayı yalnızca ihtiyaç olunca çekerim. `for...of` döngüsü `break` ile erken çıktığında generator'ın `finally` bloğu çalışır ve kaynaklar temizlenebilir. Dezavantajı, akış mantığının bazen okunmasının zor olması ve generator'ın yalnızca bir kez tüketilebilmesidir.",
+      "keyPoints": [
+        {
+          "label": "next()",
+          "match": [
+            "next",
+            "iterator",
+            "yineleyici"
+          ]
+        },
+        {
+          "label": "function* / yield",
+          "match": [
+            "function*",
+            "yield"
+          ]
+        },
+        {
+          "label": "Tembel üretim",
+          "match": [
+            "tembel",
+            "lazy",
+            "laziness"
+          ]
+        },
+        {
+          "label": "Sonsuz dizi",
+          "match": [
+            "sonsuz",
+            "infinite",
+            "büyük"
+          ]
+        },
+        {
+          "label": "for...of / finally",
+          "match": [
+            "for...of",
+            "for of",
+            "finally",
+            "break"
+          ]
+        },
+        {
+          "label": "Tek kullanımlık",
+          "match": [
+            "bir kez tüket",
+            "tek kullan",
+            "one-shot",
+            "tüketil"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Generator fonksiyonu çağrıldığında kod hemen çalışır mı?",
@@ -2158,6 +3530,57 @@
         "note": "`set` ve `get` trap'leri doğrulama ve gözlem ekler; `Reflect` varsayılan davranışı doğru bağlamla çalıştırır."
       },
       "interview": "Proxy, bir nesnenin özelliklerine yapılan erişimi yakalayıp araya kendi mantığımı koymamı sağlayan bir sarmalayıcıdır. `set` trap'i ile tip doğrulaması, `get` ile erişim izleme yapabilirim; Vue 3 reaktivitesinin de bu temelde çalıştığını biliyorum. Reflect ise trap içinde varsayılan davranışı standart ve doğru `this` bağlamıyla çağırmak için kullanılır. Eksi tarafı performans maliyetidir, bu yüzden sık çağrılan yollarda gereksiz yere kullanmam. Ayrıca invariant kurallarını bilmek gerekir: hedefin sabit özelliklerini trap farklı yorumlayamaz.",
+      "keyPoints": [
+        {
+          "label": "Sarmalayıcı",
+          "match": [
+            "sarmalayıcı",
+            "wrapper",
+            "proxy"
+          ]
+        },
+        {
+          "label": "get/set trap",
+          "match": [
+            "trap",
+            "get",
+            "set"
+          ]
+        },
+        {
+          "label": "Doğrulama/izleme",
+          "match": [
+            "doğrulama",
+            "izleme",
+            "validation",
+            "tracking"
+          ]
+        },
+        {
+          "label": "Vue reaktivite",
+          "match": [
+            "vue",
+            "reaktivite",
+            "reactivity"
+          ]
+        },
+        {
+          "label": "Reflect",
+          "match": [
+            "reflect",
+            "varsayılan davranış",
+            "default behavior"
+          ]
+        },
+        {
+          "label": "Performans/invariant",
+          "match": [
+            "performans",
+            "invariant",
+            "performance"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Proxy ile `Object.defineProperty` arasındaki fark nedir?",
@@ -2239,6 +3662,57 @@
         "note": "Ağır döngü ana thread yerine worker'da çalışır; sayfa sonuç beklerken etkileşime yanıt vermeye devam eder."
       },
       "interview": "Web Worker, ağır bir hesabı ana thread'den ayırıp arka planda çalıştırmamı sağlar; böylece arayüz donmaz. Worker'ın DOM'a erişimi yoktur, iletişim `postMessage` ile yapılır ve veri varsayılan olarak kopyalanır. Büyük ArrayBuffer'larda transferable kullanarak kopyalama maliyetini düşürebilirim. Eksi tarafı, worker oluşturmanın ve mesajlaşmanın maliyeti olduğu için küçük işlerde anlamsız olmasıdır. Bu yüzden önce profil alıp darboğazı görürsem worker kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Arka plan thread",
+          "match": [
+            "arka plan",
+            "background",
+            "ana thread",
+            "main thread"
+          ]
+        },
+        {
+          "label": "DOM erişimi yok",
+          "match": [
+            "dom",
+            "erişimi yok"
+          ]
+        },
+        {
+          "label": "postMessage",
+          "match": [
+            "postmessage",
+            "post message",
+            "mesajlaşma"
+          ]
+        },
+        {
+          "label": "Veri kopyalama",
+          "match": [
+            "kopyalan",
+            "structured clone",
+            "copy"
+          ]
+        },
+        {
+          "label": "Transferable",
+          "match": [
+            "transferable",
+            "arraybuffer",
+            "transfer"
+          ]
+        },
+        {
+          "label": "Mesaj maliyeti",
+          "match": [
+            "maliyet",
+            "overhead",
+            "profil",
+            "darboğaz"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Worker içinden neden DOM'a erişilemez?",

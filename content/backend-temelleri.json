@@ -28,6 +28,55 @@
         "note": "Yalnızca Node.js'in yerleşik modülüyle yazılmış, /merhaba adresine JSON cevap veren en küçük backend örneği."
       },
       "interview": "Backend, istemcinin göremediği sunucu tarafıdır ve veriyi, iş kurallarını ve güvenliği yönetir. Bir istek geldiğinde sunucu önce yolu ve metodu inceler, gerekiyorsa doğrulama ve yetki kontrolü yapar, veritabanıyla işlemi gerçekleştirir ve uygun durum koduyla bir cevap döner. Bunun önemi, güvenlik ve tutarlılık kararlarının tek bir yerde alınmasıdır; frontend'de yapılan kontroller tek başına güvenlik sağlamaz. Dezavantajı, her şeyin ağ üzerinden geçmesi nedeniyle gecikme ve hata yönetimi yükünün artmasıdır. Ben bunu, iş kurallarını backend'de tutup frontend'i yalnızca sunum ve kullanıcı deneyimi için kullandığım bir ayrım olarak özetlerim.",
+      "keyPoints": [
+        {
+          "label": "İş kuralları",
+          "match": [
+            "iş kuralları",
+            "iş kuralı",
+            "business logic"
+          ]
+        },
+        {
+          "label": "Güvenlik tek yerde",
+          "match": [
+            "güvenlik",
+            "security"
+          ]
+        },
+        {
+          "label": "Doğrulama ve yetki",
+          "match": [
+            "doğrulama",
+            "yetki kontrolü",
+            "authorization",
+            "validation"
+          ]
+        },
+        {
+          "label": "Durum kodu",
+          "match": [
+            "durum kodu",
+            "status code"
+          ]
+        },
+        {
+          "label": "Gecikme ve hata yönetimi",
+          "match": [
+            "gecikme",
+            "latency",
+            "hata yönetimi"
+          ]
+        },
+        {
+          "label": "Frontend ayrımı",
+          "match": [
+            "frontend",
+            "sunum",
+            "presentation"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Frontend'de zaten form kontrolü yapıyorsak backend'de neden tekrar kontrol ederiz?",
@@ -111,6 +160,52 @@
         "note": "Dosya okuma asenkron çalışır; okuma beklenirken ana akış ilerler ve konsol satırı önce yazılabilir."
       },
       "interview": "Node.js, JavaScript'i tarayıcı dışında çalıştıran bir çalışma zamanıdır; V8 motoru üzerine kuruludur ve olay döngüsüne dayanır. Önemi, frontend ile backend'in aynı dili kullanabilmesi ve I/O yoğun işlerde çok sayıda eşzamanlı bağlantıyı tek süreçle yönetebilmesidir. Nasıl çalıştığını şöyle anlatırım: dosya ya da ağ çağrısı yapıldığında Node işi arka plana bırakır, ana iş parçacığı serbest kalır ve sonuç hazır olunca ilgili callback ya da Promise çalışır. Artısı geliştirme hızı ve geniş npm ekosistemidir. Eksisi ise CPU yoğun işlerde ana iş parçacığının tıkanabilmesidir; bu durumda işi worker'a taşımak gerekir.",
+      "keyPoints": [
+        {
+          "label": "V8 motoru",
+          "match": [
+            "v8",
+            "v8 motoru"
+          ]
+        },
+        {
+          "label": "Olay döngüsü",
+          "match": [
+            "olay döngüsü",
+            "event loop"
+          ]
+        },
+        {
+          "label": "Eşzamanlı bağlantı",
+          "match": [
+            "eşzamanlı",
+            "concurrent",
+            "concurrency"
+          ]
+        },
+        {
+          "label": "Callback/Promise",
+          "match": [
+            "callback",
+            "promise"
+          ]
+        },
+        {
+          "label": "CPU yoğun iş",
+          "match": [
+            "cpu yoğun",
+            "cpu bound",
+            "cpu intensive"
+          ]
+        },
+        {
+          "label": "Worker",
+          "match": [
+            "worker",
+            "worker thread"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Node.js'te event loop nedir?",
@@ -194,6 +289,53 @@
         "note": "Yol parametresi okuyan bir GET ve JSON gövdesi alan bir POST endpoint'i; REST benzeri bir yapının en küçük hali."
       },
       "interview": "Express, Node.js üzerinde HTTP sunucusu kurmayı kolaylaştıran minimal bir web framework'üdür. Yönlendirmeyi (app.get, app.post gibi) ve middleware zincirini sağlar; gövde, parametre ve durum kodlarıyla çalışmak için kısa bir API sunar. Bunun önemi, sunucu kodunu tekrar etmeden ve okunabilir biçimde yazabilmemizdir. Nasıl çalıştığını şöyle anlatırım: bir istek geldiğinde Express route'u eşleştirir, kayıtlı middleware'leri sırayla çalıştırır ve son handler cevabı üretir. Artısı hafifliği ve büyük ekosistemi; eksisi ise yapıyı kendimizin kurmasının gerekmesidir, bu yüzden büyük projelerde katman kurallarını bilinçli tasarlamak gerekir.",
+      "keyPoints": [
+        {
+          "label": "Yönlendirme",
+          "match": [
+            "yönlendirme",
+            "routing",
+            "route"
+          ]
+        },
+        {
+          "label": "Middleware zinciri",
+          "match": [
+            "middleware",
+            "ara katman"
+          ]
+        },
+        {
+          "label": "Minimal yapı",
+          "match": [
+            "minimal",
+            "hafiflik",
+            "lightweight"
+          ]
+        },
+        {
+          "label": "Durum kodları",
+          "match": [
+            "durum kodu",
+            "status code"
+          ]
+        },
+        {
+          "label": "Handler",
+          "match": [
+            "handler",
+            "işleyici"
+          ]
+        },
+        {
+          "label": "Yapıyı kendin kurmak",
+          "match": [
+            "yapıyı",
+            "katman kuralları",
+            "katman"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Express'te route ile middleware arasındaki fark nedir?",
@@ -278,6 +420,55 @@
         "note": "Her isteği loglayan ve next() ile route'a devam ettiren bir middleware; route kodu bu işten habersizdir."
       },
       "interview": "Middleware, bir HTTP isteği route handler'a ulaşmadan önce ya da sonra çalışan ve next() ile zinciri ilerleten fonksiyonlardır. Bunun önemi, loglama, yetkilendirme ve doğrulama gibi her route'da tekrar eden ilgileri tek yerde toplamamızı sağlamasıdır. Nasıl çalıştığını anlatırken şunu vurgularım: her middleware ya cevap göndererek zinciri keser ya da next() ile devam eder, sıra ise tanımlama sırasıyla belirlenir. Artısı kodun yeniden kullanımı ve okunabilirliktir. Eksisi ise sıra hatalarının fark edilmesinin zor olması ve uzun zincirlerde hata ayıklamanın güçleşmesidir.",
+      "keyPoints": [
+        {
+          "label": "next() ile ilerleme",
+          "match": [
+            "next",
+            "next()"
+          ]
+        },
+        {
+          "label": "Zinciri kesme",
+          "match": [
+            "zinciri keser",
+            "cevap göndererek",
+            "zincir"
+          ]
+        },
+        {
+          "label": "Sıra önemi",
+          "match": [
+            "tanımlama sırası",
+            "sıra",
+            "order"
+          ]
+        },
+        {
+          "label": "Loglama/yetkilendirme",
+          "match": [
+            "loglama",
+            "yetkilendirme",
+            "logging",
+            "authorization"
+          ]
+        },
+        {
+          "label": "Yeniden kullanım",
+          "match": [
+            "yeniden kullanım",
+            "reuse",
+            "tekrar"
+          ]
+        },
+        {
+          "label": "Hata ayıklama",
+          "match": [
+            "hata ayıklama",
+            "debugging"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "next() çağırmadan cevap göndermenin anlamı nedir?",
@@ -362,6 +553,57 @@
         "note": "Liste, tek kayıt ve silme route'larını gösterir; spesifik yolun genel yoldan önce yazılmasının neden gerektiğini de gösterir."
       },
       "interview": "Routing, bir isteğin metoduna ve URL yoluna bakarak onu doğru handler'a yönlendiren mekanizmadır. Bunun önemi, API'nin dış dünyaya açtığı her işlemin net ve tek bir adresle temsil edilmesini sağlamasıdır. Nasıl çalıştığını şöyle anlatırım: sunucu gelen isteği route tablosundaki metod ve yollarla karşılaştırır, ilk eşleşen handler'ı çalıştırır ve yoldaki parametreleri req.params'a koyar. Artısı açık ve okunabilir bir endpoint yapısıdır. Eksisi ise route sayısı arttıkça sıranın ve çakışan yolların dikkat gerektirmesidir; bu yüzden route'ları kaynağa göre modüllere ayırmak iyi bir alışkanlıktır.",
+      "keyPoints": [
+        {
+          "label": "Metod ve yol",
+          "match": [
+            "metod",
+            "method",
+            "url yolu",
+            "yol"
+          ]
+        },
+        {
+          "label": "Route tablosu",
+          "match": [
+            "route tablosu",
+            "route table",
+            "route"
+          ]
+        },
+        {
+          "label": "req.params",
+          "match": [
+            "req.params",
+            "params",
+            "yol parametresi"
+          ]
+        },
+        {
+          "label": "İlk eşleşme",
+          "match": [
+            "ilk eşleşen",
+            "first match",
+            "eşleşme"
+          ]
+        },
+        {
+          "label": "Çakışan yollar",
+          "match": [
+            "çakışan",
+            "conflict",
+            "çakışma"
+          ]
+        },
+        {
+          "label": "Modüllere ayırma",
+          "match": [
+            "modül",
+            "modules",
+            "kaynağa göre"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "GET ile POST aynı yolda nasıl farklı davranır?",
@@ -446,6 +688,52 @@
         "note": "Üç katmanın birbirini nasıl çağırdığını ve hatanın service'ten controller'a taşınıp HTTP cevabına çevrilmesini gösterir."
       },
       "interview": "Katmanlı mimari, backend kodunu controller, service ve repository olarak üç sorumluluğa ayırmaktır. Controller HTTP isteğini alıp cevabı yazar, service iş kurallarını uygular, repository ise veritabanı erişimini yapar. Bunun önemi, kuralların HTTP ve veritabanı ayrıntılarından bağımsız olması; böylece değişiklik yapmak ve test etmek kolaylaşır. Nasıl ilerlediğini anlatırken şunu söylerim: istek controller'a gelir, controller service'i çağırır, service repository'den veriyi alıp kuralı uygular ve sonuç yukarı döner. Artısı sorumlulukların net olması ve yeniden kullanılabilirliktir. Eksisi ise basit işlerde gereksiz dosya ve dolaylama yaratmasıdır; bu yüzden katman sayısını projenin büyüklüğüne göre seçmek gerekir.",
+      "keyPoints": [
+        {
+          "label": "Controller",
+          "match": [
+            "controller",
+            "denetleyici"
+          ]
+        },
+        {
+          "label": "Service",
+          "match": [
+            "service",
+            "servis"
+          ]
+        },
+        {
+          "label": "Repository",
+          "match": [
+            "repository",
+            "depo"
+          ]
+        },
+        {
+          "label": "Sorumlulukların ayrımı",
+          "match": [
+            "sorumluluk",
+            "separation of concerns"
+          ]
+        },
+        {
+          "label": "Test edilebilirlik",
+          "match": [
+            "test",
+            "testability"
+          ]
+        },
+        {
+          "label": "Gereksiz dolaylama",
+          "match": [
+            "gereksiz",
+            "dolaylama",
+            "over-engineering",
+            "indirection"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Controller içinde iş kuralı yazmak neden yanlıştır?",
@@ -530,6 +818,54 @@
         "note": "İsteğin parçalarını okuyan ve tek bir yanıtla döngüyü tamamlayan en küçük sunucu."
       },
       "interview": "Request-response döngüsü, istemcinin bir istek gönderip sunucunun bu isteğe bir yanıtla cevap verdiği temel web modelidir. Bunun önemi, her etkileşimin bu yapıya oturmasıdır: istek metod, yol, header ve gövdeden oluşur; sunucu middleware'lerden geçirip handler'ı çalıştırır ve durum koduyla bir yanıt döner. Nasıl anlatacağım: istek alınır, ayrıştırılır, zincirden geçer, route işler, yanıt yazılır ve tur tamamlanır. Artısı sadelik ve önbellekleme gibi mekanizmaların bu modele oturmasıdır. Eksisi ise her turun ağ gecikmesi taşımasıdır; bu yüzden gereksiz istekleri azaltmak performans açısından önemlidir.",
+      "keyPoints": [
+        {
+          "label": "İstek yapısı",
+          "match": [
+            "header",
+            "metod",
+            "gövde",
+            "body"
+          ]
+        },
+        {
+          "label": "Middleware zinciri",
+          "match": [
+            "middleware",
+            "zincir"
+          ]
+        },
+        {
+          "label": "Handler",
+          "match": [
+            "handler",
+            "route"
+          ]
+        },
+        {
+          "label": "Durum kodu",
+          "match": [
+            "durum kodu",
+            "status code"
+          ]
+        },
+        {
+          "label": "Önbellekleme",
+          "match": [
+            "önbellekleme",
+            "caching",
+            "cache"
+          ]
+        },
+        {
+          "label": "Ağ gecikmesi",
+          "match": [
+            "ağ gecikmesi",
+            "latency",
+            "gecikme"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir istek sunucuya ulaştıktan sonra hangi sırayla işlenir?",
@@ -614,6 +950,52 @@
         "note": "Kuralları elle yazılmış bir doğrulama ve beyaz liste ile yalnızca beklenen alanların alınması. Gerçek projelerde bu iş genellikle Zod gibi bir kütüphaneyle yapılır."
       },
       "interview": "Doğrulama, dışarıdan gelen verinin tür, biçim ve kurallara uyup uymadığını işlemeden önce kontrol etmektir. Bunun önemi, hataların erken yakalanması ve güvenlik açıklarının (yetki yükseltme, enjeksiyon) kapanmasıdır. Nasıl yaptığımı anlatırken şunu söylerim: gelen gövde bir şemaya göre kontrol edilir, geçersiz alanlar için 400 cevabında hangi alanın neden reddedildiği belirtilir, geçerli veriden yalnızca beklenen alanlar alınır. Artısı güvenli ve öngörülebilir veri akışıdır. Eksisi, kuralların frontend ve backend'de tekrar yazılmasıyla gelen bakım yüküdür; şema kütüphaneleri bu yükü azaltır.",
+      "keyPoints": [
+        {
+          "label": "Şema kontrolü",
+          "match": [
+            "şema",
+            "schema"
+          ]
+        },
+        {
+          "label": "400 yanıtı",
+          "match": [
+            "400",
+            "bad request"
+          ]
+        },
+        {
+          "label": "Alan bazlı hata",
+          "match": [
+            "alan",
+            "field"
+          ]
+        },
+        {
+          "label": "Enjeksiyon",
+          "match": [
+            "enjeksiyon",
+            "injection"
+          ]
+        },
+        {
+          "label": "Beklenen alanlar",
+          "match": [
+            "beklenen alan",
+            "whitelist",
+            "allowlist"
+          ]
+        },
+        {
+          "label": "Frontend/backend tekrarı",
+          "match": [
+            "frontend",
+            "tekrar",
+            "duplication"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Frontend'de doğrulama varken backend'de neden tekrar yaparız?",
@@ -698,6 +1080,56 @@
         "note": "next(err) ile iletilen hataları tek bir yerde durum koduna çeviren ve 500 detaylarını istemciden saklayan merkezi yakalayıcı."
       },
       "interview": "Hata yönetimi middleware'i, uygulamanın her yerinde oluşan hataları tek bir noktada yakalayıp tutarlı bir HTTP cevabına çeviren katmandır. Bunun önemi, her route'da tekrar eden try/catch yazmak yerine hata biçimini standartlaştırmak ve iç ayrıntıların istemciye sızmasını engellemektir. Nasıl çalıştığını şöyle anlatırım: route hata oluştuğunda next(err) çağırır, Express bunu dört parametreli hata middleware'ine iletir, orada hata türüne göre durum kodu seçilir ve güvenli bir mesaj döner; detay ise loglara yazılır. Artısı tutarlılık ve bakım kolaylığıdır. Eksisi, hata sınıflarının baştan iyi tasarlanmasını gerektirmesidir; aksi halde her hata 500 olarak görünür.",
+      "keyPoints": [
+        {
+          "label": "Merkezi yakalama",
+          "match": [
+            "tek bir noktada",
+            "merkezi",
+            "centralized"
+          ]
+        },
+        {
+          "label": "next(err)",
+          "match": [
+            "next",
+            "next(err)"
+          ]
+        },
+        {
+          "label": "Dört parametreli",
+          "match": [
+            "dört parametreli",
+            "four parameter",
+            "error middleware",
+            "hata middleware"
+          ]
+        },
+        {
+          "label": "Durum kodu seçimi",
+          "match": [
+            "durum kodu",
+            "status code"
+          ]
+        },
+        {
+          "label": "İç detay sızıntısı",
+          "match": [
+            "sızması",
+            "sızıntı",
+            "leak",
+            "iç ayrıntı"
+          ]
+        },
+        {
+          "label": "Hata sınıfları",
+          "match": [
+            "hata sınıfları",
+            "error class",
+            "hata türü"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Hata middleware'i neden en sonda tanımlanır?",
@@ -782,6 +1214,55 @@
         "note": "Her kaydın zaman ve seviye bilgisi taşıdığı, makine tarafından okunabilir JSON satırları üreten küçük bir logger."
       },
       "interview": "Loglama, uygulamanın çalışma sırasında önemli olayları ve hataları kayıt altına almasıdır. Bunun önemi, canlı ortamda sunucuya doğrudan bakamadığımız için olayı sonradan analiz edebilmemizdir. Nasıl yaptığımı anlatırken şunu söylerim: her kayıt bir seviye, zaman damgası, mesaj ve istek kimliği taşır ve JSON gibi yapılandırılmış olur ki merkezi bir sistemde aranabilsin. Artısı, sorun anında hızlı teşhis ve izlenebilirliktir. Eksisi ise maliyet ve gürültüdür; bu yüzden seviye ayarı yapılır ve şifre gibi hassas veriler asla yazılmaz.",
+      "keyPoints": [
+        {
+          "label": "Seviye",
+          "match": [
+            "seviye",
+            "log level",
+            "level"
+          ]
+        },
+        {
+          "label": "Zaman damgası",
+          "match": [
+            "zaman damgası",
+            "timestamp"
+          ]
+        },
+        {
+          "label": "İstek kimliği",
+          "match": [
+            "istek kimliği",
+            "request id",
+            "correlation id"
+          ]
+        },
+        {
+          "label": "Yapılandırılmış JSON",
+          "match": [
+            "yapılandırılmış",
+            "json",
+            "structured"
+          ]
+        },
+        {
+          "label": "Merkezi sistem",
+          "match": [
+            "merkezi",
+            "centralized"
+          ]
+        },
+        {
+          "label": "Hassas veri",
+          "match": [
+            "hassas veri",
+            "şifre",
+            "sensitive",
+            "pii"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Log seviyeleri arasındaki fark nedir?",
@@ -866,6 +1347,57 @@
         "note": "Tek bir dosyayı 'avatar' alanından alan, boyutunu sınırlayan ve dest ile Multer'ın rastgele ad verdiği bir yükleme endpoint'i."
       },
       "interview": "Dosya yükleme, istemcinin bir dosyayı multipart/form-data ile sunucuya gönderip güvenli biçimde saklamasıdır. Bunun önemi, dosyaların hem büyük olabilmesi hem de kötü niyetli içerik taşıyabilmesi nedeniyle boyut, tür ve isim kontrollerinin şart olmasıdır. Nasıl ilerlediğini anlatırken şunu söylerim: istek bir middleware ile ayrıştırılır, boyut ve tür kontrol edilir, dosya rastgele bir adla kaydedilir ve veritabanına yalnızca yolu ya da anahtarı yazılır. Büyük dosyalarda ise istemci doğrudan nesne depolamaya ön imzalı bir URL ile yükleyebilir. Artısı kolay kullanım, eksisi ise güvenlik ve depolama yönetiminin ek iş çıkarmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Multipart",
+          "match": [
+            "multipart",
+            "form-data"
+          ]
+        },
+        {
+          "label": "Boyut/tür kontrolü",
+          "match": [
+            "boyut",
+            "tür kontrol",
+            "size limit",
+            "file type"
+          ]
+        },
+        {
+          "label": "Rastgele isim",
+          "match": [
+            "rastgele ad",
+            "random name",
+            "rastgele"
+          ]
+        },
+        {
+          "label": "Yalnızca yol saklama",
+          "match": [
+            "yolu ya da anahtarı",
+            "yolunu",
+            "anahtar",
+            "path"
+          ]
+        },
+        {
+          "label": "Presigned URL",
+          "match": [
+            "ön imzalı",
+            "presigned",
+            "pre-signed"
+          ]
+        },
+        {
+          "label": "Nesne depolama",
+          "match": [
+            "nesne depolama",
+            "object storage",
+            "s3"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Content-Type kontrolü tek başına neden yeterli değildir?",
@@ -951,6 +1483,52 @@
         "note": "Üretici ve tüketicinin ayrıldığı en küçük kuyruk örneği; BullMQ çalışması için Redis gerektirir."
       },
       "interview": "Arka plan işi, cevabı isteğin beklemesi gerekmeyen uzun ya da dış servise bağlı işleri ayrı bir worker'da çalıştırma yöntemidir. Bunun önemi, kullanıcı isteğinin hızlı kalması ve dış servisteki bir sorunun ana akışı bozmamasıdır. Nasıl çalıştığını anlatırken şunu söylerim: istek işi bir kuyruğa ekler ve hızlı bir cevap döner; worker kuyruktan işi alır, çalıştırır ve başarısız olursa yeniden dener. Artısı dayanıklılık ve ölçeklenebilirliktir. Eksisi ise Redis gibi ek altyapı gerektirmesi ve işlerin idempotent yazılması zorunluluğudur, çünkü aynı iş iki kez çalışabilir.",
+      "keyPoints": [
+        {
+          "label": "Kuyruk",
+          "match": [
+            "kuyruk",
+            "queue"
+          ]
+        },
+        {
+          "label": "Worker",
+          "match": [
+            "worker",
+            "işçi"
+          ]
+        },
+        {
+          "label": "Yeniden deneme",
+          "match": [
+            "yeniden dener",
+            "retry",
+            "tekrar dene"
+          ]
+        },
+        {
+          "label": "Idempotent",
+          "match": [
+            "idempotent",
+            "idempotency"
+          ]
+        },
+        {
+          "label": "Hızlı cevap",
+          "match": [
+            "hızlı cevap",
+            "fast response",
+            "hızlı"
+          ]
+        },
+        {
+          "label": "Redis altyapısı",
+          "match": [
+            "redis",
+            "ek altyapı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir işi neden isteğin içinde değil de kuyrukta çalıştırırız?",
@@ -1036,6 +1614,57 @@
         "note": "node-cron ile beş alanlı bir ifadeyle her gün çalışan görevin en küçük hali."
       },
       "interview": "Cron job, belirli bir zaman ifadesine göre otomatik çalışan görevdir; yedekleme, temizlik ve rapor üretimi gibi işler için kullanılır. Bunun önemi, işlerin insan tetiklemesine gerek kalmadan düzenli ve öngörülebilir biçimde yapılmasını sağlamasıdır. Nasıl çalıştığını şöyle anlatırım: beş alanlı bir ifade (dakika, saat, gün, ay, haftanın günü) zamanlamayı belirler ve zamanı gelince görev çalışır. Dikkat edilmesi gereken nokta, birden çok sunucuda aynı görevin çoğalabilmesi ve çakışmalardır; bunu kilit ya da tek bir zamanlayıcıyla çözerim. Artısı basitlik, eksisi ise hataların fark edilmesinin zor olmasıdır; bu yüzden loglama ve izleme şarttır.",
+      "keyPoints": [
+        {
+          "label": "Zaman ifadesi",
+          "match": [
+            "zaman ifadesi",
+            "cron expression",
+            "cron ifadesi"
+          ]
+        },
+        {
+          "label": "Beş alan",
+          "match": [
+            "beş alanlı",
+            "five field",
+            "dakika"
+          ]
+        },
+        {
+          "label": "Çoklu sunucu çakışması",
+          "match": [
+            "birden çok sunucu",
+            "çakışma",
+            "çoğalabilir",
+            "duplicate"
+          ]
+        },
+        {
+          "label": "Kilit",
+          "match": [
+            "kilit",
+            "lock",
+            "distributed lock"
+          ]
+        },
+        {
+          "label": "Tek zamanlayıcı",
+          "match": [
+            "tek bir zamanlayıcı",
+            "scheduler",
+            "zamanlayıcı"
+          ]
+        },
+        {
+          "label": "İzleme",
+          "match": [
+            "izleme",
+            "monitoring",
+            "loglama"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "'0 3 * * *' ifadesi ne anlama gelir?",
@@ -1119,6 +1748,53 @@
         "note": "Ana kod bitince önce nextTick, sonra promise kuyruğu, en son timer çalışır."
       },
       "interview": "Event loop, Node.js'in tek thread'li yapısına rağmen yüksek eşzamanlılık sağlayan mekanizmadır. Veritabanı sorgusu ya da dosya okuma gibi I/O işlemleri başlatıldığında Node bunları işletim sistemine ya da thread pool'a devreder ve ana thread'i serbest bırakır. İşlem tamamlanınca callback kuyruğa girer ve call stack boşaldığında event loop bunu çalıştırır. Bu yüzden Node I/O yoğun servislerde verimlidir. Ama CPU yoğun bir işi ana thread'de yaparsam tüm istekler bloke olur. Bu nedenle ağır hesapları worker thread'e ya da bir kuyruğa taşırım ve production'da event loop gecikmesini izlerim.",
+      "keyPoints": [
+        {
+          "label": "Tek thread",
+          "match": [
+            "tek thread",
+            "single thread",
+            "single-threaded"
+          ]
+        },
+        {
+          "label": "Thread pool",
+          "match": [
+            "thread pool",
+            "iş parçacığı havuzu"
+          ]
+        },
+        {
+          "label": "Callback kuyruğu",
+          "match": [
+            "callback",
+            "kuyruk",
+            "callback queue"
+          ]
+        },
+        {
+          "label": "Call stack",
+          "match": [
+            "call stack",
+            "çağrı yığını"
+          ]
+        },
+        {
+          "label": "CPU yoğun bloke",
+          "match": [
+            "cpu yoğun",
+            "bloke",
+            "blocking"
+          ]
+        },
+        {
+          "label": "Worker thread",
+          "match": [
+            "worker thread",
+            "worker"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Node.js tek thread olduğu halde nasıl binlerce bağlantıyı yönetebiliyor?",
@@ -1198,6 +1874,52 @@
         "note": "Dosyanın tamamı belleğe alınmadan sıkıştırılır; bir hata olursa zincirdeki tüm stream'ler kapatılır."
       },
       "interview": "Stream, veriyi tamamı bellekte toplamadan parça parça işleme modelidir; Buffer ise bu parçaların ham byte tutucusudur. Büyük bir dosyayı `fs.readFile` ile okursam dosya boyutu kadar RAM harcarım ve eşzamanlı istek sayısıyla bellek katlanır. Stream ile `createReadStream` üzerinden veriyi chunk'lar hâlinde akıtırım, bellek sabit kalır. Önemli nokta backpressure'dır: yazma tarafı yavaşsa `pipeline` üreticiyi otomatik duraklatır. Eksisi, akış hata yönetiminin elle yazılmasının zor olması; bu yüzden `pipe` yerine `pipeline` kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Parça parça işleme",
+          "match": [
+            "parça parça",
+            "chunk",
+            "streaming"
+          ]
+        },
+        {
+          "label": "Buffer",
+          "match": [
+            "buffer",
+            "byte"
+          ]
+        },
+        {
+          "label": "Sabit bellek",
+          "match": [
+            "bellek",
+            "memory",
+            "ram"
+          ]
+        },
+        {
+          "label": "Backpressure",
+          "match": [
+            "backpressure",
+            "back pressure"
+          ]
+        },
+        {
+          "label": "pipeline",
+          "match": [
+            "pipeline",
+            "pipe"
+          ]
+        },
+        {
+          "label": "Hata yönetimi",
+          "match": [
+            "hata yönetimi",
+            "error handling"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Buffer ile stream arasındaki fark nedir?",
@@ -1277,6 +1999,53 @@
         "note": "Her worker aynı 3000 portunu dinler; primary süreç bağlantıları worker'lara dağıtır."
       },
       "interview": "Node'un varsayılan modeli tek event loop olduğu için çok çekirdekli bir makinede işin büyük kısmı boşta kalabilir. Web trafiğini ölçeklemek için `cluster` ile süreç bazında replika açarım ya da container ortamında replika sayısını yatay olarak artırırım. Ancak süreçler bellek paylaşmadığı için session ya da cache'i süreç içinde tutamam; bunu Redis gibi dış bir store'a taşırım. Tek bir ağır hesabı, örneğin görüntü işleme ya da büyük bir hash hesabını, worker thread'e vererek ana event loop'u serbest bırakırım. Worker başlatma maliyeti yüksek olduğu için bir havuz kurarım. Hangisinin gerektiğini sorunun I/O mu yoksa CPU mu olduğuna bakarak seçerim.",
+      "keyPoints": [
+        {
+          "label": "Cluster",
+          "match": [
+            "cluster",
+            "süreç bazında"
+          ]
+        },
+        {
+          "label": "Çok çekirdek",
+          "match": [
+            "çok çekirdekli",
+            "multi-core",
+            "çekirdek"
+          ]
+        },
+        {
+          "label": "Yatay ölçekleme",
+          "match": [
+            "yatay",
+            "horizontal",
+            "replika"
+          ]
+        },
+        {
+          "label": "Dış store",
+          "match": [
+            "redis",
+            "dış bir store",
+            "external store"
+          ]
+        },
+        {
+          "label": "Worker thread",
+          "match": [
+            "worker thread",
+            "worker"
+          ]
+        },
+        {
+          "label": "Worker havuzu",
+          "match": [
+            "havuz",
+            "pool"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Cluster ile worker threads arasındaki temel fark nedir?",
@@ -1357,6 +2126,57 @@
         "note": "Zorunlu bir değişken yoksa uygulama açılışta durur; PORT sayıya çevrilir ve varsayılanı vardır."
       },
       "interview": "Ortam yapılandırmasını kodun dışında tutarım: veritabanı adresi, anahtarlar ve port gibi değerler `process.env`'den gelir, böylece aynı build geliştirme, test ve canlı ortamda değişmeden çalışır. En sık yaptığım şey açılışta zorunlu değişkenleri doğrulamaktır; eksik bir değer ilk isteğe kadar fark edilmezse hata çok geç ortaya çıkar. Değerler string geldiği için sayı ve boolean'ları açıkça çeviririm. Sırları repoya koymam; `.env` dosyasını gitignore'a eklerim ve canlıda değerleri platformun secret mekanizmasından veririm. Dezavantajı, değişikliğin uygulamanın yeniden başlatılmasını gerektirmesidir.",
+      "keyPoints": [
+        {
+          "label": "process.env",
+          "match": [
+            "process.env",
+            "env",
+            "environment variable"
+          ]
+        },
+        {
+          "label": "Kod dışı yapılandırma",
+          "match": [
+            "kodun dışında",
+            "config",
+            "yapılandırma"
+          ]
+        },
+        {
+          "label": "Açılışta doğrulama",
+          "match": [
+            "açılışta",
+            "doğrula",
+            "startup validation",
+            "fail fast"
+          ]
+        },
+        {
+          "label": "Tip dönüşümü",
+          "match": [
+            "string",
+            "çeviri",
+            "çeviririm",
+            "parse"
+          ]
+        },
+        {
+          "label": ".env gitignore",
+          "match": [
+            ".env",
+            "gitignore"
+          ]
+        },
+        {
+          "label": "Secret yönetimi",
+          "match": [
+            "secret",
+            "sır",
+            "gizli"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Yapılandırmayı neden koda değil ortam değişkenlerine koyuyoruz?",
@@ -1436,6 +2256,56 @@
         "note": "SIGTERM gelince yeni bağlantılar reddedilir, açık istekler bitince süreç çıkar; 10 saniyede hâlâ açıksa zorla kapanır."
       },
       "interview": "Graceful shutdown, sunucu kapanırken yeni istek almayı bırakıp devam eden işleri bitirmek, sonra kaynakları düzgünce kapatmaktır. Container ortamında deploy sırasında süreç SIGTERM alır; bu sinyali yakalayıp önce `server.close()` çağırırım ve boşta kalan bağlantıları kapatırım. Veritabanı havuzu ve kuyruk bağlantılarını en son kapatırım, çünkü açık istekler hâlâ onları kullanıyor olabilir. Bir zaman sınırı koyarım ve süre dolunca süreci zorla sonlandırırım. Health check'i de kapanma başlar başlamaz 503 dönecek şekilde ayarlarım ki yük dengeleyici trafiği önceden çeksin. Bunu atlarsam deploy sırasında kullanıcılar yarım yanıt ya da 502 alır.",
+      "keyPoints": [
+        {
+          "label": "SIGTERM",
+          "match": [
+            "sigterm",
+            "sinyal",
+            "signal"
+          ]
+        },
+        {
+          "label": "server.close",
+          "match": [
+            "server.close",
+            "close",
+            "yeni istek almayı bırak"
+          ]
+        },
+        {
+          "label": "Devam eden işler",
+          "match": [
+            "devam eden",
+            "in-flight",
+            "in flight"
+          ]
+        },
+        {
+          "label": "Bağlantı havuzu",
+          "match": [
+            "havuz",
+            "pool",
+            "veritabanı havuzu"
+          ]
+        },
+        {
+          "label": "Zaman sınırı",
+          "match": [
+            "zaman sınırı",
+            "timeout"
+          ]
+        },
+        {
+          "label": "Health check 503",
+          "match": [
+            "health check",
+            "503",
+            "yük dengeleyici",
+            "load balancer"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "SIGTERM ile SIGKILL arasındaki fark nedir?",
@@ -1516,6 +2386,54 @@
         "note": "Liveness yalnızca sürecin yanıt verdiğine bakar; readiness açılış tamamlanana kadar 503 döner."
       },
       "interview": "Health check, servisin hem yaşadığını hem de trafik almaya hazır olduğunu dışarıya bildiren bir endpoint'tir. Kubernetes'te bunu iki ayrı şekilde kurarım: liveness süreç takıldıysa konteyneri yeniden başlatır, readiness ise hazır olmayan instance'a trafiği keser. Liveness'e veritabanı gibi dış bağımlılıkları koymam, çünkü veritabanı kısa süre düşerse tüm pod'lar gereksiz yere yeniden başlar. Readiness'te kritik bağımlılıkları yoklarım ve kapanış başladığında hemen 503 dönerim. Endpoint'i hafif tutar, iç bilgiyi dışarı açmam. Eksisi, kötü tasarlanmış bir health check'in kendisinin de hata kaynağı olabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Liveness",
+          "match": [
+            "liveness",
+            "canlılık"
+          ]
+        },
+        {
+          "label": "Readiness",
+          "match": [
+            "readiness",
+            "hazır"
+          ]
+        },
+        {
+          "label": "Bağımlılık yoklama",
+          "match": [
+            "bağımlılık",
+            "dependency",
+            "veritabanı"
+          ]
+        },
+        {
+          "label": "Gereksiz restart",
+          "match": [
+            "yeniden başla",
+            "restart",
+            "gereksiz"
+          ]
+        },
+        {
+          "label": "503 kapanışta",
+          "match": [
+            "503",
+            "kapanış",
+            "shutdown"
+          ]
+        },
+        {
+          "label": "Hafif endpoint",
+          "match": [
+            "hafif",
+            "lightweight",
+            "iç bilgi"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Liveness ve readiness probe arasındaki fark nedir?",
@@ -1596,6 +2514,57 @@
         "note": "Her satır tek bir JSON nesnesidir; aynı requestId ile bir isteğin bütün satırları filtrelenebilir."
       },
       "interview": "Yapılandırılmış loglama, her kaydı anahtar-değer alanlarıyla, genelde JSON olarak yazmaktır. Düz metin logda bir hatayı bulmak için metin araması yapmak gerekir; JSON logda `requestId` ya da `userId` alanına göre doğrudan filtre yaparım. Her istek için bir request id üretip bütün satırlara eklerim, böylece bir isteğin servisler arası izi çıkar. Logları stdout'a JSON olarak yazıp toplayıcıya bırakırım ve seviyeyi ortam değişkeniyle ayarlarım. Dikkat ettiğim şey hassas verinin, yani şifre ve token'ın maskelenmesidir. Eksisi, log hacmi büyüdükçe maliyetin artmasıdır; bu yüzden gereksiz logları azaltırım.",
+      "keyPoints": [
+        {
+          "label": "JSON log",
+          "match": [
+            "json",
+            "anahtar-değer",
+            "key-value"
+          ]
+        },
+        {
+          "label": "Alana göre filtre",
+          "match": [
+            "filtre",
+            "filter",
+            "alan"
+          ]
+        },
+        {
+          "label": "Request id",
+          "match": [
+            "request id",
+            "requestid",
+            "istek kimliği"
+          ]
+        },
+        {
+          "label": "stdout toplayıcı",
+          "match": [
+            "stdout",
+            "toplayıcı",
+            "collector"
+          ]
+        },
+        {
+          "label": "Log seviyesi",
+          "match": [
+            "seviye",
+            "log level",
+            "level"
+          ]
+        },
+        {
+          "label": "Hassas veri maskeleme",
+          "match": [
+            "maskele",
+            "mask",
+            "hassas",
+            "redact"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Düz metin log ile yapılandırılmış log arasındaki temel fark nedir?",
@@ -1676,6 +2645,56 @@
         "note": "Bilinen hatalar kodla birlikte döner; beklenmeyen hatanın iç ayrıntısı istemciye sızmaz."
       },
       "interview": "Hata sınıfları, uygulamanın kendi hatalarını türüne göre tanımladığım `AppError` tabanlı sınıflardır. Her sınıf bir HTTP durumu ve sabit bir kod taşır; kayıt bulunamadığında 404 ve `USER_NOT_FOUND` dönerim. İstemci mesaj metnine değil koda bakar, böylece metin değişse de entegrasyon bozulmaz. Bu eşlemeyi tek bir error middleware'de yaparım, controller'larda her hata için ayrı `res.status` yazmam. Beklenen hatalarla programcı hatalarını ayırırım: birincisi istemciye anlamlı yanıt, ikincisi 500 ve alarm olur. Eksisi, hata kataloğunun zamanla büyümesidir; bu yüzden kodları tek bir dosyada tutarım.",
+      "keyPoints": [
+        {
+          "label": "AppError",
+          "match": [
+            "apperror",
+            "hata sınıfı",
+            "error class"
+          ]
+        },
+        {
+          "label": "HTTP durumu",
+          "match": [
+            "http durumu",
+            "durum",
+            "status code"
+          ]
+        },
+        {
+          "label": "Sabit hata kodu",
+          "match": [
+            "sabit",
+            "kod",
+            "error code"
+          ]
+        },
+        {
+          "label": "Mesaj değil kod",
+          "match": [
+            "metne",
+            "mesaj metni",
+            "kod"
+          ]
+        },
+        {
+          "label": "Tek error middleware",
+          "match": [
+            "error middleware",
+            "tek bir",
+            "merkezi"
+          ]
+        },
+        {
+          "label": "Beklenen/programcı hatası",
+          "match": [
+            "beklenen",
+            "programcı",
+            "operational"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden mesaja göre değil hata koduna göre karar veriyoruz?",
@@ -1756,6 +2775,57 @@
         "note": "sifreHash ve role cevaba girmez; güncelleme girdisinde de yalnızca ad alınır."
       },
       "interview": "DTO, katmanlar ve ağ arasında taşınan veriyi yalnızca gereken alanlarla tanımlayan nesnedir. Veritabanı modelini doğrudan dışarı vermem, çünkü parola hash'i ya da rol gibi alanlar sızabilir ve API sözleşmem şemaya bağlanır. Giriş ve çıkış için ayrı DTO kullanırım; giriş tarafında izinli alanları açıkça seçerim, böylece mass assignment açığı oluşmaz. Dönüşümü tek bir mapper fonksiyonunda yaparım ki değişiklik tek yerde olsun. Tarih, para ve BigInt gibi tiplerin serileştirilmesine de dikkat ederim. Eksisi, alan sayısı arttıkça kod tekrarının artmasıdır; bunu şema kütüphaneleriyle azaltırım.",
+      "keyPoints": [
+        {
+          "label": "DTO",
+          "match": [
+            "dto",
+            "data transfer object"
+          ]
+        },
+        {
+          "label": "Alan sızıntısı",
+          "match": [
+            "sızabilir",
+            "sızıntı",
+            "leak",
+            "parola hash"
+          ]
+        },
+        {
+          "label": "Giriş/çıkış DTO",
+          "match": [
+            "giriş ve çıkış",
+            "input",
+            "output"
+          ]
+        },
+        {
+          "label": "Mass assignment",
+          "match": [
+            "mass assignment",
+            "izinli alan",
+            "allowlist"
+          ]
+        },
+        {
+          "label": "Mapper",
+          "match": [
+            "mapper",
+            "dönüşüm",
+            "transformer"
+          ]
+        },
+        {
+          "label": "Serileştirme",
+          "match": [
+            "serileştir",
+            "serialization",
+            "bigint",
+            "tarih"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden veritabanı kaydını doğrudan response olarak dönmüyoruz?",
@@ -1835,6 +2905,59 @@
         "note": "Service veritabanına ve HTTP'ye bağlı değildir; bağımlılıklar sahte nesnelerle değiştirilerek doğrudan test edilir."
       },
       "interview": "Controller, service ve repository üç katmanlı mimaride her katmanın tek sorumluluğunu ayırır. Controller HTTP isteğini okuyup doğrular, service iş kuralını uygular, repository veriye erişir. Bağımlılık yönü tek yönlüdür: service `req` ya da `res` görmez, repository HTTP kodu bilmez. Bunun pratik faydası, iş kuralını HTTP olmadan test edebilmek ve aynı service'i API, kuyruk işçisi ya da CLI'dan çağırabilmektir. Transaction'ı service'te açarım, çünkü tek bir iş birimi birden çok repository çağrısından oluşabilir. Eksisi, küçük CRUD işlerinde service'in yalnızca delege eden bir katmana dönüşmesidir; orada katmanı gereksiz karmaşa sayarım.",
+      "keyPoints": [
+        {
+          "label": "Tek sorumluluk",
+          "match": [
+            "tek sorumluluk",
+            "single responsibility",
+            "sorumluluk"
+          ]
+        },
+        {
+          "label": "Tek yönlü bağımlılık",
+          "match": [
+            "bağımlılık yönü",
+            "tek yönlü",
+            "dependency direction"
+          ]
+        },
+        {
+          "label": "HTTP'den bağımsız test",
+          "match": [
+            "http olmadan",
+            "test",
+            "bağımsız"
+          ]
+        },
+        {
+          "label": "Yeniden kullanım",
+          "match": [
+            "kuyruk işçisi",
+            "cli",
+            "yeniden kullan",
+            "api"
+          ]
+        },
+        {
+          "label": "Transaction",
+          "match": [
+            "transaction",
+            "işlem",
+            "iş birimi",
+            "unit of work"
+          ]
+        },
+        {
+          "label": "İnce delegasyon",
+          "match": [
+            "delege",
+            "gereksiz",
+            "küçük crud",
+            "over-engineering"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "İş kuralı neden controller'a değil service'e konur?",
@@ -1915,6 +3038,60 @@
         "note": "Şemada tanımlı olmayan sifreHash alanı cevaba yazılmaz; şema aynı zamanda serileştirmeyi hızlandırır."
       },
       "interview": "Framework seçimi için önce projenin ömrünü, ekibin büyüklüğünü ve performans ihtiyacını konuşurum. Küçük bir servis ya da prototip için Express yeterlidir ve kaynak havuzu en geniştir; ama doğrulama, yapı ve kuralları ekip kendisi belirler. Yüksek trafikli, JSON ağırlıklı bir API'de Fastify'ın şema tabanlı serileştirmesi ve hızı avantajdır. Birden çok ekibin çalıştığı, uzun ömürlü bir kod tabanında NestJS'in modül, DI ve decorator yapısı kuralları standartlaştırır. Genelde ekibin tanıdığı ve kuralları netleştirmek için yeterli olan çatıyı seçerim. Eksisi, NestJS'in öğrenme eğrisi ve bağımlılık sayısının artmasıdır; framework değişikliği pahalı olduğu için bunu erken konuşurum.",
+      "keyPoints": [
+        {
+          "label": "Ekip ve proje ömrü",
+          "match": [
+            "ekip",
+            "proje ömrü",
+            "ömür",
+            "team size"
+          ]
+        },
+        {
+          "label": "Express yeterliliği",
+          "match": [
+            "express",
+            "prototip",
+            "küçük servis"
+          ]
+        },
+        {
+          "label": "Fastify şema serileştirme",
+          "match": [
+            "fastify",
+            "şema",
+            "schema",
+            "serileştirme"
+          ]
+        },
+        {
+          "label": "NestJS DI/modül",
+          "match": [
+            "nestjs",
+            "modül",
+            "dependency injection",
+            "di",
+            "decorator"
+          ]
+        },
+        {
+          "label": "Standartlaşma",
+          "match": [
+            "standartlaş",
+            "kurallar",
+            "convention"
+          ]
+        },
+        {
+          "label": "Öğrenme eğrisi",
+          "match": [
+            "öğrenme eğrisi",
+            "learning curve",
+            "bağımlılık"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Fastify'ın Express'e göre temel avantajı nedir?",
@@ -1994,6 +3171,56 @@
         "note": "uploads/ klasörü önceden var olmalı. fileFilter yalnızca istemcinin gönderdiği MIME türüne bakar; gerçek içerik kontrolü ayrıca yapılmalıdır."
       },
       "interview": "Multipart form data, metin alanlarıyla dosyayı aynı HTTP isteğinde göndermemi sağlayan biçimdir; her parça bir sınır dizesiyle ayrılır ve kendi header'larını taşır. Sunucuda bunu Express'te `multer`, Fastify'da `@fastify/multipart` ile çözümlerim. Önce boyut ve dosya sayısı limitlerini koyarım, çünkü limit yoksa tek bir istek belleği doldurabilir. Dosyayı rastgele bir adla diske ya da nesne depolamaya yazarım; orijinal adı kullanmam. Uzantı ve `Content-Type` istemciden geldiği için gerçek türü magic byte'lardan doğrularım. Eksisi, büyük dosyalarda yükleme süresi ve kesilen bağlantılardır; bu durumda presigned URL ile istemciyi doğrudan depolamaya yönlendirmek daha iyi olabilir.",
+      "keyPoints": [
+        {
+          "label": "Sınır dizesi",
+          "match": [
+            "sınır dizesi",
+            "boundary",
+            "parça"
+          ]
+        },
+        {
+          "label": "Multer/multipart",
+          "match": [
+            "multer",
+            "@fastify/multipart",
+            "fastify/multipart"
+          ]
+        },
+        {
+          "label": "Boyut limiti",
+          "match": [
+            "limit",
+            "size limit",
+            "dosya sayısı"
+          ]
+        },
+        {
+          "label": "Rastgele isim",
+          "match": [
+            "rastgele",
+            "random",
+            "orijinal ad"
+          ]
+        },
+        {
+          "label": "Magic byte",
+          "match": [
+            "magic byte",
+            "content-type",
+            "gerçek tür"
+          ]
+        },
+        {
+          "label": "Presigned URL",
+          "match": [
+            "presigned",
+            "presigned url",
+            "nesne depolama"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Dosya yüklemede neden application/json kullanmıyoruz?",

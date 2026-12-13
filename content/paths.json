@@ -1,0 +1,590 @@
+{
+  "paths": [
+    {
+      "id": "web-temelleri",
+      "title": "Web temelleri",
+      "desc": "Bir tarayıcı adresi yazılınca arada olanlar: adresleme, DNS, HTTP, TLS ve tarayıcı güvenlik sınırları.",
+      "category": "web-temelleri",
+      "steps": [
+        {
+          "id": "i-nternet-ve-web-farki",
+          "note": "Önce iki kavramı ayır: internet altyapıdır, web onun üstündeki bir hizmettir."
+        },
+        {
+          "id": "i-stemci-sunucu-modeli"
+        },
+        {
+          "id": "ip-adresi",
+          "note": "Makinelerin birbirini bulması adresle başlar."
+        },
+        {
+          "id": "port-ve-soket"
+        },
+        {
+          "id": "dns",
+          "note": "İnsan okuyabilen adı IP adresine çeviren katman."
+        },
+        {
+          "id": "dns-cozumleme-sureci"
+        },
+        {
+          "id": "url-yapisi"
+        },
+        {
+          "id": "tcp-ve-udp",
+          "note": "HTTP bu taşıma katmanının üstünde çalışır; önce taşıyıcıyı bil."
+        },
+        {
+          "id": "http",
+          "note": "Web'in ortak dili. Sonraki adımların hepsi bunun üstüne kurulu."
+        },
+        {
+          "id": "http-metotlari"
+        },
+        {
+          "id": "http-durum-kodlari"
+        },
+        {
+          "id": "redirect-301-302-307-308"
+        },
+        {
+          "id": "http-header-lari"
+        },
+        {
+          "id": "cookie",
+          "note": "HTTP durumsuzdur; oturum bilgisini taşımanın en yaygın yolu."
+        },
+        {
+          "id": "https-ve-tls",
+          "note": "Düz HTTP'yi bildikten sonra şifrelemeyi ekle."
+        },
+        {
+          "id": "tls-el-sikismasi"
+        },
+        {
+          "id": "http-keep-alive"
+        },
+        {
+          "id": "http-2-ve-http-3",
+          "note": "Keep-alive'dan sonra protokolün hız için nasıl evrildiğine bak."
+        },
+        {
+          "id": "http-onbellek-dogrulama-etag"
+        },
+        {
+          "id": "cdn"
+        },
+        {
+          "id": "same-origin-policy",
+          "note": "Tarayıcının temel güvenlik kuralı; CORS bunun istisnasıdır."
+        },
+        {
+          "id": "cors-preflight-istegi"
+        },
+        {
+          "id": "tarayici-nasil-sayfa-cizer",
+          "note": "Ağdan gelen bayt tarayıcıda sayfaya nasıl dönüşür: yolculuğun son durağı."
+        }
+      ]
+    },
+    {
+      "id": "junior-frontend",
+      "title": "Junior frontend",
+      "desc": "HTML ve CSS ile yapı ve görünüm, JavaScript ile davranış, sonra React ile bileşen tabanlı arayüz.",
+      "category": "frontend-frameworkleri",
+      "steps": [
+        {
+          "id": "html",
+          "note": "Her şey belgenin yapısıyla başlar."
+        },
+        {
+          "id": "semantik-html"
+        },
+        {
+          "id": "dom",
+          "note": "Tarayıcının HTML'i nesne ağacına çevirmiş hâli; JavaScript onunla konuşur."
+        },
+        {
+          "id": "css"
+        },
+        {
+          "id": "css-secicileri-ve-ozgulluk"
+        },
+        {
+          "id": "kutu-modeli",
+          "note": "Her eleman bir kutudur; yerleşim sorunlarının çoğu buradan çıkar."
+        },
+        {
+          "id": "flexbox"
+        },
+        {
+          "id": "css-grid"
+        },
+        {
+          "id": "responsive-tasarim"
+        },
+        {
+          "id": "erisilebilirlik",
+          "note": "Sonradan eklemek zordur; yapıyı öğrenirken alışkanlık yap."
+        },
+        {
+          "id": "javascript",
+          "note": "Sayfaya davranış kazandıran dil."
+        },
+        {
+          "id": "degiskenler-var-let-const"
+        },
+        {
+          "id": "veri-tipleri"
+        },
+        {
+          "id": "fonksiyonlar-ve-arrow-function"
+        },
+        {
+          "id": "scope-ve-hoisting",
+          "note": "Closure'ı anlamak için önce kapsamı bilmen gerekir."
+        },
+        {
+          "id": "closure"
+        },
+        {
+          "id": "event-ler-ve-event-delegation"
+        },
+        {
+          "id": "promise",
+          "note": "Asenkron işin temel yapı taşı."
+        },
+        {
+          "id": "async-await",
+          "note": "Promise'in okunması kolay sözdizimi."
+        },
+        {
+          "id": "fetch-api"
+        },
+        {
+          "id": "json"
+        },
+        {
+          "id": "npm-ve-package-json"
+        },
+        {
+          "id": "vite",
+          "note": "Modern projeyi ayağa kaldıran hızlı geliştirme aracı."
+        },
+        {
+          "id": "react",
+          "note": "Temeller tamam; şimdi arayüzü bileşenlerle kur."
+        },
+        {
+          "id": "bilesen"
+        },
+        {
+          "id": "jsx"
+        },
+        {
+          "id": "props"
+        },
+        {
+          "id": "state"
+        },
+        {
+          "id": "useeffect",
+          "note": "Yan etkiler en çok hata çıkan yerdir; state'i oturttuktan sonra gel."
+        }
+      ]
+    },
+    {
+      "id": "junior-backend",
+      "title": "Junior backend",
+      "desc": "İstek-cevap döngüsünden katmanlı bir API yazmaya: sunucu, veri, kimlik doğrulama ve ilk testler.",
+      "category": "backend-temelleri",
+      "steps": [
+        {
+          "id": "backend",
+          "note": "Sunucu tarafının ne iş yaptığını çerçevele."
+        },
+        {
+          "id": "node-js"
+        },
+        {
+          "id": "express"
+        },
+        {
+          "id": "request-response-dongusu",
+          "note": "Her backend kodunun özü: gelen isteği alıp cevap üretmek."
+        },
+        {
+          "id": "routing"
+        },
+        {
+          "id": "middleware",
+          "note": "İstek ve cevap arasındaki zincir; kimlik, loglama, hata yönetimi hep burada."
+        },
+        {
+          "id": "rest",
+          "note": "API'yi tutarlı biçimde tasarlamanın en yaygın stili."
+        },
+        {
+          "id": "kaynak-ve-endpoint-tasarimi"
+        },
+        {
+          "id": "http-durum-kodu-secimi"
+        },
+        {
+          "id": "sayfalama"
+        },
+        {
+          "id": "dogrulama"
+        },
+        {
+          "id": "hata-yonetimi-middleware-i"
+        },
+        {
+          "id": "katmanli-mimari",
+          "note": "Kod büyümeden önce sorumlulukları ayır."
+        },
+        {
+          "id": "controller-service-repository"
+        },
+        {
+          "id": "veritabani",
+          "note": "Kalıcı veri olmadan backend yarım kalır."
+        },
+        {
+          "id": "sql"
+        },
+        {
+          "id": "orm"
+        },
+        {
+          "id": "migration"
+        },
+        {
+          "id": "authentication-ve-authorization",
+          "note": "Kim olduğunu doğrulamak ile ne yapabileceğine karar vermek ayrı işlerdir."
+        },
+        {
+          "id": "parola-hash-leme"
+        },
+        {
+          "id": "session-tabanli-auth"
+        },
+        {
+          "id": "jwt"
+        },
+        {
+          "id": "cors"
+        },
+        {
+          "id": "loglama"
+        },
+        {
+          "id": "ortam-degiskenleri"
+        },
+        {
+          "id": "yazilim-testi",
+          "note": "Yazdığın şeyin çalıştığını otomatik göstermenin yolu."
+        },
+        {
+          "id": "unit-test"
+        }
+      ]
+    },
+    {
+      "id": "veritabani-ve-veri",
+      "title": "Veritabanı ve veri",
+      "desc": "İlişkisel modelden sorgu performansına, transaction garantilerinden NoSQL ve ölçeklemeye.",
+      "category": "veritabanlari",
+      "steps": [
+        {
+          "id": "veritabani",
+          "note": "Verinin neden dosya yerine veritabanında tutulduğundan başla."
+        },
+        {
+          "id": "i-liskisel-veritabani"
+        },
+        {
+          "id": "sql"
+        },
+        {
+          "id": "primary-key-ve-foreign-key"
+        },
+        {
+          "id": "join"
+        },
+        {
+          "id": "normalizasyon",
+          "note": "Tabloları tekrar etmeden tasarlamanın kuralları."
+        },
+        {
+          "id": "i-ndeks",
+          "note": "Sorgu yavaşladığında ilk bakılan yer."
+        },
+        {
+          "id": "index-turleri-b-tree-hash"
+        },
+        {
+          "id": "sorgu-plani-explain"
+        },
+        {
+          "id": "transaction",
+          "note": "Birden çok işlemi tek bir bütün gibi çalıştırmak."
+        },
+        {
+          "id": "acid"
+        },
+        {
+          "id": "i-zolasyon-seviyeleri"
+        },
+        {
+          "id": "deadlock"
+        },
+        {
+          "id": "optimistic-ve-pessimistic-locking"
+        },
+        {
+          "id": "orm",
+          "note": "SQL'i bildikten sonra: kodla tablolar arasındaki köprü."
+        },
+        {
+          "id": "n-1-sorgu-problemi",
+          "note": "ORM kullanırken en sık düşülen performans tuzağı."
+        },
+        {
+          "id": "migration"
+        },
+        {
+          "id": "baglanti-havuzu"
+        },
+        {
+          "id": "postgresql",
+          "note": "İlişkisel dünyanın yaygın ve güçlü örneği."
+        },
+        {
+          "id": "nosql",
+          "note": "İlişkisel model her işe uymaz; alternatiflere bak."
+        },
+        {
+          "id": "dokuman-veritabani"
+        },
+        {
+          "id": "mongodb"
+        },
+        {
+          "id": "anahtar-deger-deposu"
+        },
+        {
+          "id": "redis"
+        },
+        {
+          "id": "denormalizasyon"
+        },
+        {
+          "id": "full-text-search"
+        },
+        {
+          "id": "replikasyon-ve-sharding",
+          "note": "Tek makine yetmediğinde veriyi nasıl çoğaltır ve bölersin."
+        },
+        {
+          "id": "cap-teoremi"
+        }
+      ]
+    },
+    {
+      "id": "devops-ve-yayin",
+      "title": "DevOps ve yayın",
+      "desc": "Kodu güvenle yayına almak: sürüm kontrolü, CI/CD, konteyner, sunucu ayarı ve yayın sonrası izleme.",
+      "category": "devops-deploy",
+      "steps": [
+        {
+          "id": "devops",
+          "note": "Geliştirme ve işletmenin neden birlikte düşünüldüğünü gör."
+        },
+        {
+          "id": "linux-temel-komutlari"
+        },
+        {
+          "id": "git",
+          "note": "Her yayın hattı bir commit ile başlar."
+        },
+        {
+          "id": "branch-merge-ve-rebase"
+        },
+        {
+          "id": "pull-request-ve-code-review"
+        },
+        {
+          "id": "ortamlar-dev-staging-prod",
+          "note": "Kodun hangi aşamalardan geçerek kullanıcıya ulaştığı."
+        },
+        {
+          "id": "ortam-degiskenleri"
+        },
+        {
+          "id": "ci-cd",
+          "note": "Test, derleme ve yayını otomatiğe bağla."
+        },
+        {
+          "id": "github-actions"
+        },
+        {
+          "id": "ortam-sirlari-secrets-ve-ci"
+        },
+        {
+          "id": "docker",
+          "note": "Uygulamayı her yerde aynı çalışan pakete çevir."
+        },
+        {
+          "id": "container-ve-image-farki"
+        },
+        {
+          "id": "dockerfile-ve-katmanli-build"
+        },
+        {
+          "id": "docker-compose"
+        },
+        {
+          "id": "reverse-proxy",
+          "note": "Dış dünya ile uygulaman arasındaki kapı."
+        },
+        {
+          "id": "nginx"
+        },
+        {
+          "id": "domain-ve-dns-kayitlari"
+        },
+        {
+          "id": "https-ve-tls"
+        },
+        {
+          "id": "bulut-saglayicilari-ve-paas",
+          "note": "Kodu nerede çalıştıracağını seç."
+        },
+        {
+          "id": "serverless"
+        },
+        {
+          "id": "rolling-update",
+          "note": "Kesintisiz yayının en basit yolu."
+        },
+        {
+          "id": "blue-green-deployment"
+        },
+        {
+          "id": "canary-release"
+        },
+        {
+          "id": "feature-flag"
+        },
+        {
+          "id": "rollback-stratejisi",
+          "note": "Yayın bozulursa geri dönüş planı."
+        },
+        {
+          "id": "gozlemlenebilirlik",
+          "note": "Yayından sonra neler olduğunu görebilmek."
+        },
+        {
+          "id": "metrik-log-ve-trace"
+        },
+        {
+          "id": "infrastructure-as-code",
+          "note": "Altyapıyı da kod gibi sürümle."
+        },
+        {
+          "id": "terraform"
+        },
+        {
+          "id": "kubernetes",
+          "note": "Konteynerleri ölçekte yönetmek; temeller oturduktan sonra."
+        }
+      ]
+    },
+    {
+      "id": "guvenlik-temelleri",
+      "title": "Güvenlik temelleri",
+      "desc": "Kimlik doğrulama, oturum ve token yönetimi, sık görülen saldırılar ve alınacak önlemler.",
+      "category": "guvenlik-auth",
+      "steps": [
+        {
+          "id": "authentication-ve-authorization",
+          "note": "Güvenliğin iki temel sorusu: kimsin, neye iznin var."
+        },
+        {
+          "id": "parola-hash-leme",
+          "note": "Parolayı asla düz saklama."
+        },
+        {
+          "id": "salt-ve-pepper"
+        },
+        {
+          "id": "bcrypt-ve-argon2"
+        },
+        {
+          "id": "session-tabanli-auth",
+          "note": "Sunucu tarafında tutulan oturum."
+        },
+        {
+          "id": "cookie-guvenlik-bayraklari-httponly-secure"
+        },
+        {
+          "id": "jwt",
+          "note": "Durumsuz token; oturumdan farkını ve sınırlarını bil."
+        },
+        {
+          "id": "access-ve-refresh-token"
+        },
+        {
+          "id": "oauth-2-0"
+        },
+        {
+          "id": "openid-connect"
+        },
+        {
+          "id": "cok-faktorlu-kimlik-dogrulama-mfa"
+        },
+        {
+          "id": "same-origin-policy",
+          "note": "Tarayıcı güvenliğinin temeli; CORS ve CSRF bunun üstüne anlam kazanır."
+        },
+        {
+          "id": "cors"
+        },
+        {
+          "id": "xss",
+          "note": "Kullanıcı girdisinin sayfada çalışması."
+        },
+        {
+          "id": "csrf"
+        },
+        {
+          "id": "sql-injection",
+          "note": "Girdinin sorguya karışması; parametreli sorgu ile önlenir."
+        },
+        {
+          "id": "input-sanitization-ve-output-encoding"
+        },
+        {
+          "id": "content-security-policy"
+        },
+        {
+          "id": "https-zorunlulugu-ve-hsts"
+        },
+        {
+          "id": "guvenlik-header-lari"
+        },
+        {
+          "id": "rate-limiting-ve-brute-force-korumasi"
+        },
+        {
+          "id": "gizli-bilgi-yonetimi"
+        },
+        {
+          "id": "owasp-top-10",
+          "note": "Hepsini gördükten sonra sık risklerin resmi listesine bak."
+        }
+      ]
+    }
+  ]
+}

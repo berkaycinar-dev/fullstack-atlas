@@ -4,7 +4,7 @@
 const CONTENT = 'content/';
 
 /** @type {{categories: any[], terms: Map<string, any>, order: string[]}} */
-export const atlas = { categories: [], terms: new Map(), order: [] };
+export const atlas = { categories: [], terms: new Map(), order: [], paths: [] };
 
 async function getJSON(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -46,6 +46,9 @@ export async function loadAtlas() {
     if (merged > 0) atlas.categories[i].available = true;
   });
 
+  // Öğrenme rotaları isteğe bağlıdır: dosya yoksa ya da bozuksa site rotasız çalışır.
+  try { atlas.paths = normalizePaths(await getJSON(CONTENT + 'paths.json')); } catch { atlas.paths = []; }
+
   // Yalnızca geliştirme: index.html?dev ile content/_sample.json da yüklenir.
   if (/[?&]dev\b/.test(location.search)) {
     try {
@@ -59,6 +62,19 @@ export async function loadAtlas() {
     cat.available = cat.readyCount > 0;
   }
   return atlas;
+}
+
+/** Katalogda olmayan terimleri ayıklar; boş kalan rotayı düşürür. */
+function normalizePaths(raw) {
+  if (!raw || !Array.isArray(raw.paths)) return [];
+  return raw.paths.map((p, i) => {
+    const cat = getCategory(p.category);
+    const steps = (Array.isArray(p.steps) ? p.steps : [])
+      .filter((s) => s && atlas.terms.has(s.id))
+      .map((s) => ({ id: s.id, note: typeof s.note === 'string' ? s.note : '' }));
+    return { id: String(p.id), title: String(p.title || p.id), desc: String(p.desc || ''), index: i + 1,
+      color: cat ? cat.color : 'var(--c1)', steps };
+  }).filter((p) => p.id && p.steps.length);
 }
 
 function mergeTerms(list, onlyMissing = false) {
@@ -91,6 +107,7 @@ function normalize(t) {
     technical: Array.isArray(t.technical) ? t.technical.filter((x) => typeof x === 'string') : [],
     example: t.example && typeof t.example.code === 'string' ? t.example : null,
     interview: typeof t.interview === 'string' ? t.interview : '',
+    keyPoints: Array.isArray(t.keyPoints) ? t.keyPoints.filter((k) => k && typeof k.label === 'string' && Array.isArray(k.match) && k.match.some((m) => typeof m === 'string' && m.trim())) : [],
     questions: Array.isArray(t.questions) ? t.questions.filter((q) => q && q.q && q.a) : [],
     quiz: Array.isArray(t.quiz) ? t.quiz.filter(isValidQuiz) : [],
     related: Array.isArray(t.related) ? t.related.filter((x) => typeof x === 'string') : [],
@@ -99,6 +116,16 @@ function normalize(t) {
 
 export const getCategory = (id) => atlas.categories.find((c) => c.id === id);
 export const getTerm = (id) => atlas.terms.get(id);
+export const getPath = (id) => atlas.paths.find((p) => p.id === id);
+/** Terimin bulunduğu rotalar: [{ path, i }] (i: rotadaki sıra, 0'dan) */
+export function pathsOfTerm(id) {
+  const out = [];
+  for (const path of atlas.paths) {
+    const i = path.steps.findIndex((s) => s.id === id);
+    if (i > -1) out.push({ path, i });
+  }
+  return out;
+}
 export const readyTerms = (catId) =>
   (catId ? getCategory(catId)?.termIds || [] : atlas.order)
     .map((id) => atlas.terms.get(id))

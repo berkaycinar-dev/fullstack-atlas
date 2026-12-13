@@ -25,6 +25,56 @@
       ],
       "example": null,
       "interview": "Veritabanını, verinin kalıcı, düzenli ve eşzamanlı erişime uygun şekilde saklandığı sistem olarak tanımlarım. Dosyayla saklamaya göre farkı; birden çok işlem aynı veriye dokunduğunda tutarlılığı, hızlı aramayı ve kuralların uygulanmasını motorun üstlenmesidir. Veriyi gerçekten bir kez yazıp çok kez okuduğumuz uygulamalarda indeks ve kısıtlar ana farkı yaratır. Eksi tarafı, yanlış tasarlanmış bir şemanın ilerde değiştirmesinin pahalı olmasıdır. Bu yüzden veri modelini baştan düşünürüm.",
+      "keyPoints": [
+        {
+          "label": "Kalıcılık",
+          "match": [
+            "kalıcı",
+            "persistent",
+            "durability"
+          ]
+        },
+        {
+          "label": "Eşzamanlı erişim",
+          "match": [
+            "eşzamanlı",
+            "concurrent",
+            "concurrency"
+          ]
+        },
+        {
+          "label": "Tutarlılık",
+          "match": [
+            "tutarlılık",
+            "consistency",
+            "tutarlı"
+          ]
+        },
+        {
+          "label": "İndeks ve hızlı arama",
+          "match": [
+            "indeks",
+            "index",
+            "hızlı arama"
+          ]
+        },
+        {
+          "label": "Kısıtlar",
+          "match": [
+            "kısıt",
+            "constraint",
+            "kuralların uygulanması"
+          ]
+        },
+        {
+          "label": "Şema tasarımı",
+          "match": [
+            "şema",
+            "schema",
+            "veri modeli"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Veritabanı ile dosya tabanlı saklama arasındaki temel fark nedir?",
@@ -99,6 +149,54 @@
       ],
       "example": null,
       "interview": "İlişkisel veritabanını, verinin tablolarda ve tablolar arası anahtar ilişkileriyle tutulduğu, SQL ile sorgulandığı sistem olarak anlatırım. Çalışma şekli şöyle: her varlık için bir tablo açılır, bağlantılar foreign key ile kurulur, sorgularda JOIN ile birleştirilir. Önemli olmasının sebebi, ACID garantileri ve veri bütünlüğü kurallarıdır; özellikle finans ya da sipariş gibi tutarlılığın kritik olduğu yerlerde ilk tercihtir. Eksi tarafı ise yatay ölçeklemenin daha zor olmasıdır, bu da bazı projelerde NoSQL'i daha uygun kılar.",
+      "keyPoints": [
+        {
+          "label": "Tablolar ve satırlar",
+          "match": [
+            "tablo",
+            "table",
+            "relation"
+          ]
+        },
+        {
+          "label": "Foreign key",
+          "match": [
+            "foreign key",
+            "yabancı anahtar",
+            "anahtar ilişki"
+          ]
+        },
+        {
+          "label": "JOIN",
+          "match": [
+            "join",
+            "birleştir"
+          ]
+        },
+        {
+          "label": "SQL sorgulama",
+          "match": [
+            "sql",
+            "structured query"
+          ]
+        },
+        {
+          "label": "ACID",
+          "match": [
+            "acid",
+            "atomicity",
+            "transaction garanti"
+          ]
+        },
+        {
+          "label": "Yatay ölçekleme zorluğu",
+          "match": [
+            "yatay ölçekleme",
+            "horizontal scaling",
+            "horizontal scale"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "İlişkisel veritabanını ne zaman tercih edersin?",
@@ -177,6 +275,49 @@
         "note": "Aktif kullanıcılardan en son kayıt olan 10 kişinin adını ve e-postasını getirir."
       },
       "interview": "SQL'i, ilişkisel veritabanlarından veri okumak ve değiştirmek için kullanılan standart dil olarak tanımlarım. Nasıl çalıştığını anlatırken, SQL'in bildirimsel olduğunu, yani ne istediğini söylediğimizi, motorun ise nasıl çalıştıracağına karar verdiğini vurgularım. Neden önemli: neredeyse her backend bir noktada veritabanıyla konuşur ve SQL bilgisi performans sorunlarını teşhis etmeyi sağlar. Bir sınır olarak, sorgu büyüdükçe okunması zorlaşır ve yanlış indeks ya da JOIN çok yavaş sonuç verebilir.",
+      "keyPoints": [
+        {
+          "label": "Standart dil",
+          "match": [
+            "standart dil",
+            "standard",
+            "ansi sql"
+          ]
+        },
+        {
+          "label": "Bildirimsel",
+          "match": [
+            "bildirimsel",
+            "declarative",
+            "ne istediğini"
+          ]
+        },
+        {
+          "label": "Sorgu motoru kararı",
+          "match": [
+            "motor",
+            "engine",
+            "optimizer",
+            "planlayıcı"
+          ]
+        },
+        {
+          "label": "Performans teşhisi",
+          "match": [
+            "performans",
+            "performance",
+            "teşhis"
+          ]
+        },
+        {
+          "label": "İndeks ve JOIN etkisi",
+          "match": [
+            "indeks",
+            "index",
+            "join"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir SELECT sorgusu hangi sırayla çalışır?",
@@ -257,6 +398,56 @@
         "note": "PostgreSQL sözdizimiyle iki tablo; siparisler.kullanici_id, kullanicilar.id'ye foreign key ile bağlanır."
       },
       "interview": "Primary key'i bir satırı tekil olarak tanımlayan alan, foreign key'i ise başka bir tablonun primary key'ine yapılan referans olarak anlatırım. Nasıl çalıştığını şöyle özetlerim: primary key tekrar etmez ve boş olamaz, foreign key ise veritabanına 'bu değer mutlaka karşı tabloda var olmalı' kuralını uygulatır. Bu önemlidir çünkü veri bütünlüğünü uygulama kodu yerine veritabanı garanti eder. Artısı, hatalı veriyi en başta engellemesidir; eksisi ise yüksek yazma hacminde ek kontrol maliyeti getirmesidir.",
+      "keyPoints": [
+        {
+          "label": "Tekil tanımlayıcı",
+          "match": [
+            "tekil",
+            "unique",
+            "benzersiz"
+          ]
+        },
+        {
+          "label": "Boş olamaz",
+          "match": [
+            "boş olamaz",
+            "not null",
+            "null olamaz"
+          ]
+        },
+        {
+          "label": "Referans",
+          "match": [
+            "referans",
+            "reference",
+            "başka bir tablo"
+          ]
+        },
+        {
+          "label": "Veri bütünlüğü",
+          "match": [
+            "veri bütünlüğü",
+            "integrity",
+            "referential integrity"
+          ]
+        },
+        {
+          "label": "Hatalı veri engeli",
+          "match": [
+            "hatalı veri",
+            "invalid data",
+            "bad data"
+          ]
+        },
+        {
+          "label": "Yazma maliyeti",
+          "match": [
+            "yazma hacm",
+            "write overhead",
+            "ek kontrol"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Primary key neden değişmemeli?",
@@ -334,6 +525,58 @@
         "note": "Hiç siparişi olmayan kullanıcılar da listelenir; onların siparis_sayisi değeri 0 olur."
       },
       "interview": "JOIN'i, ortak bir sütun değerine göre iki ya da daha fazla tabloyu birleştiren SQL yapısı olarak anlatırım. Mantığı şöyle: veritabanı her soldaki satır için sağdaki tabloda eşleşen satırları bulur ve bunları birleştirir. Bunun önemi, normalize edilmiş veriyi tekrar bir araya getirerek tek sorguda cevap verebilmemizdir. Dikkat edilmesi gereken yan, yanlış JOIN türü seçildiğinde veri kaybı olabilmesi ve büyük tablolarda JOIN sütunlarının indekslenmemesinin ciddi yavaşlığa yol açmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Ortak sütun",
+          "match": [
+            "ortak sütun",
+            "ortak kolon",
+            "common column"
+          ]
+        },
+        {
+          "label": "Tabloları birleştirme",
+          "match": [
+            "tabloyu birleştir",
+            "tabloları birleştir",
+            "merge tables",
+            "join tables"
+          ]
+        },
+        {
+          "label": "Normalize veri",
+          "match": [
+            "normalize",
+            "normalized",
+            "normalizasyon"
+          ]
+        },
+        {
+          "label": "JOIN türü seçimi",
+          "match": [
+            "join türü",
+            "join type",
+            "inner join",
+            "left join"
+          ]
+        },
+        {
+          "label": "Veri kaybı",
+          "match": [
+            "veri kaybı",
+            "data loss",
+            "kayıp"
+          ]
+        },
+        {
+          "label": "Sütun indeksleme",
+          "match": [
+            "indeks",
+            "index",
+            "indekslen"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "INNER JOIN ile LEFT JOIN arasındaki fark nedir?",
@@ -411,6 +654,57 @@
         "note": "kullanici_id sütununa indeks açar ve sorgunun planını gösterir; planda indeks taraması görmek beklenir."
       },
       "interview": "İndeksi, sorgu performansını artırmak için bir sütun üzerinde tutulan, aramayı hızlandıran ek bir veri yapısı olarak tanımlarım. Çalışma prensibi, veritabanının tüm tabloyu taramak yerine sıralı yapıdan doğrudan satıra gitmesidir. Önemli olmasının sebebi, yavaş sorguların çoğunun doğru indeksle çözülebilmesidir. Bir eksisi ise yazma maliyetini artırması ve gereksiz indekslerin disk ve bakım yükü getirmesidir. Bu yüzden indeksi koymadan önce EXPLAIN ile sorgu planına bakarım.",
+      "keyPoints": [
+        {
+          "label": "Ek veri yapısı",
+          "match": [
+            "veri yapısı",
+            "data structure",
+            "b-tree"
+          ]
+        },
+        {
+          "label": "Tam tablo taraması",
+          "match": [
+            "tüm tabloyu tara",
+            "full table scan",
+            "tablo tarama",
+            "seq scan"
+          ]
+        },
+        {
+          "label": "Arama hızı",
+          "match": [
+            "aramayı hızlandır",
+            "hızlandır",
+            "speed up"
+          ]
+        },
+        {
+          "label": "Yazma maliyeti",
+          "match": [
+            "yazma maliyeti",
+            "write cost",
+            "write overhead"
+          ]
+        },
+        {
+          "label": "Disk ve bakım yükü",
+          "match": [
+            "disk",
+            "bakım",
+            "maintenance"
+          ]
+        },
+        {
+          "label": "EXPLAIN ile sorgu planı",
+          "match": [
+            "explain",
+            "sorgu planı",
+            "query plan"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bileşik indeksi nasıl tasarlarsın?",
@@ -488,6 +782,54 @@
         "note": "Para transferi: iki güncelleme birlikte kalıcı olur. Hata olursa COMMIT yerine ROLLBACK çalıştırılır."
       },
       "interview": "Transaction'ı, birden çok veritabanı işlemini bölünmez bir birim olarak çalıştıran yapı olarak anlatırım. Nasıl çalıştığını şöyle açıklarım: BEGIN ile başlar, adımlar yapılır, hepsi başarılıysa COMMIT, aksi halde ROLLBACK ile geri alınır. Bu önemlidir çünkü para transferi ya da stok düşme gibi işlemlerde yarım kalmış bir durum veriyi bozar. Artısı veri tutarlılığını garanti etmesidir; eksisi ise uzun transaction'ların kilitlenmelere ve bekleyen işlemlere yol açmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Bölünmez birim",
+          "match": [
+            "bölünmez",
+            "atomic",
+            "atomik"
+          ]
+        },
+        {
+          "label": "BEGIN",
+          "match": [
+            "begin",
+            "start transaction"
+          ]
+        },
+        {
+          "label": "COMMIT",
+          "match": [
+            "commit",
+            "onayla"
+          ]
+        },
+        {
+          "label": "ROLLBACK",
+          "match": [
+            "rollback",
+            "geri al"
+          ]
+        },
+        {
+          "label": "Yarım kalan durum",
+          "match": [
+            "yarım kalmış",
+            "yarım kal",
+            "partial",
+            "half-finished"
+          ]
+        },
+        {
+          "label": "Kilitlenme riski",
+          "match": [
+            "kilitlen",
+            "lock",
+            "bekleyen işlem"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Transaction kullanmazsak ne olabilir?",
@@ -561,6 +903,56 @@
       ],
       "example": null,
       "interview": "ACID'i, güvenilir veritabanı işlemlerinin dört garantisi olarak anlatırım: Atomicity, Consistency, Isolation ve Durability. Her birini kısaca açıklarım: işlem ya hep ya hiç uygulanır, veri kurallara uygun kalır, eşzamanlı işlemler birbirini bozmaz ve commit edilen veri kalıcıdır. Bunun önemi, finans ve sipariş gibi alanlarda yarım kalmış işlemlerin ciddi zarara yol açmasıdır. Eksi tarafı, bu garantilerin dağıtık sistemlerde pahalıya gelmesi ve bu yüzden bazı sistemlerin tutarlılık yerine performansı seçmesidir.",
+      "keyPoints": [
+        {
+          "label": "Atomicity",
+          "match": [
+            "atomicity",
+            "atomiklik",
+            "hep ya hiç",
+            "all or nothing"
+          ]
+        },
+        {
+          "label": "Consistency",
+          "match": [
+            "consistency",
+            "tutarlılık",
+            "kurallara uygun"
+          ]
+        },
+        {
+          "label": "Isolation",
+          "match": [
+            "isolation",
+            "izolasyon",
+            "yalıtım",
+            "birbirini bozmaz"
+          ]
+        },
+        {
+          "label": "Durability",
+          "match": [
+            "durability",
+            "kalıcılık",
+            "kalıcı"
+          ]
+        },
+        {
+          "label": "Dağıtık sistem maliyeti",
+          "match": [
+            "dağıtık",
+            "distributed"
+          ]
+        },
+        {
+          "label": "Performans ödünü",
+          "match": [
+            "performans",
+            "performance"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Atomicity ile Consistency arasındaki fark nedir?",
@@ -634,6 +1026,58 @@
       ],
       "example": null,
       "interview": "İzolasyon seviyesini, eşzamanlı transaction'ların birbirinin ara sonuçlarını ne kadar görebileceğini belirleyen ayar olarak anlatırım. Dört seviye vardır ve her biri belirli anomalilere karşı koruma sağlar. Önemli olmasının sebebi, varsayılan seviyenin her senaryoda yeterli olmayabilmesidir; örneğin bir stok kontrolünde iki kişinin aynı son ürünü alması bu yüzden olabilir. Artısı tutarlılığı güçlendirmesi, eksisi ise eşzamanlılığı düşürmesi ve daha fazla bekleme ya da iptal üretmesidir.",
+      "keyPoints": [
+        {
+          "label": "Ara sonuç görünürlüğü",
+          "match": [
+            "ara sonuç",
+            "intermediate",
+            "uncommitted",
+            "dirty read"
+          ]
+        },
+        {
+          "label": "Dört seviye",
+          "match": [
+            "dört seviye",
+            "four levels",
+            "read committed",
+            "serializable"
+          ]
+        },
+        {
+          "label": "Anomalilerden koruma",
+          "match": [
+            "anomali",
+            "anomaly",
+            "phantom"
+          ]
+        },
+        {
+          "label": "Varsayılan seviye yetersizliği",
+          "match": [
+            "varsayılan",
+            "default"
+          ]
+        },
+        {
+          "label": "Eşzamanlılık düşüşü",
+          "match": [
+            "eşzamanlılığı düşür",
+            "concurrency",
+            "eşzamanlılık"
+          ]
+        },
+        {
+          "label": "Bekleme ve iptal",
+          "match": [
+            "bekleme",
+            "iptal",
+            "abort",
+            "serialization failure"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Dirty read ile non-repeatable read arasındaki fark nedir?",
@@ -709,6 +1153,57 @@
       ],
       "example": null,
       "interview": "Normalizasyonu, veri tekrarını azaltıp tutarsızlığı önlemek için tabloları anlamlı parçalara ayırma süreci olarak anlatırım. Nasıl çalıştığını, 1NF, 2NF ve 3NF kurallarıyla açıklarım: her hücre tek değer, tekrar eden gruplar yok ve sütunlar yalnızca anahtara bağlı. Bunun önemi, güncelleme anomalilerinin ortadan kalkmasıdır. Eksisi ise bazı sorguların çok sayıda JOIN gerektirmesidir. Bu yüzden okuma performansı kritikse bilinçli denormalizasyon yapılabileceğini de belirtirim.",
+      "keyPoints": [
+        {
+          "label": "Veri tekrarını azaltma",
+          "match": [
+            "veri tekrar",
+            "redundancy",
+            "tekrarını azalt"
+          ]
+        },
+        {
+          "label": "1NF 2NF 3NF",
+          "match": [
+            "1nf",
+            "2nf",
+            "3nf",
+            "normal form"
+          ]
+        },
+        {
+          "label": "Tek değerli hücre",
+          "match": [
+            "tek değer",
+            "atomic value",
+            "atomik değer"
+          ]
+        },
+        {
+          "label": "Anahtara bağlılık",
+          "match": [
+            "anahtara bağlı",
+            "depend on the key",
+            "key dependency"
+          ]
+        },
+        {
+          "label": "Güncelleme anomalisi",
+          "match": [
+            "güncelleme anomali",
+            "update anomal",
+            "tutarsızlık"
+          ]
+        },
+        {
+          "label": "Çok JOIN maliyeti",
+          "match": [
+            "join",
+            "denormalizasyon",
+            "denormalization"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "3NF'e neden ihtiyaç duyulur?",
@@ -782,6 +1277,57 @@
       ],
       "example": null,
       "interview": "NoSQL'i, sabit tablo şeması yerine doküman, anahtar-değer, sütun ailesi veya graf gibi esnek modeller kullanan veritabanı ailesi olarak anlatırım. Çalışma mantığı, veriyi sorgu desenine göre tasarlayıp dağıtık olarak ölçeklemek üzerine kuruludur. Önemli olmasının sebebi, şema değişikliklerinin hızlı olması ve büyük yazma hacimlerinde yatay ölçekleme kolaylığıdır. Eksi tarafı, JOIN ve güçlü transaction garantilerinin sınırlı olabilmesidir. Bu yüzden veri modelinin ilişkisel mi yoksa belge yapısına uygun mu olduğuna göre karar veririm.",
+      "keyPoints": [
+        {
+          "label": "Esnek şema",
+          "match": [
+            "şema",
+            "schema",
+            "schemaless"
+          ]
+        },
+        {
+          "label": "Veri modelleri",
+          "match": [
+            "doküman",
+            "document",
+            "anahtar-değer",
+            "key-value",
+            "graf",
+            "graph"
+          ]
+        },
+        {
+          "label": "Sorgu desenine göre tasarım",
+          "match": [
+            "sorgu desen",
+            "query pattern",
+            "access pattern"
+          ]
+        },
+        {
+          "label": "Yatay ölçekleme",
+          "match": [
+            "yatay ölçekleme",
+            "horizontal scal",
+            "dağıtık"
+          ]
+        },
+        {
+          "label": "JOIN sınırı",
+          "match": [
+            "join"
+          ]
+        },
+        {
+          "label": "Transaction garantisi sınırı",
+          "match": [
+            "transaction garanti",
+            "güçlü transaction",
+            "acid"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "SQL ile NoSQL arasında nasıl karar verirsin?",
@@ -860,6 +1406,55 @@
         "note": "Tek bir belgede iç içe adres ve etiket dizisi saklanır; okuma tek sorguyla yapılır."
       },
       "interview": "Doküman veritabanını, verileri JSON benzeri belgeler halinde, esnek şemayla saklayan NoSQL türü olarak anlatırım. MongoDB bunun en yaygın örneğidir. Çalışma mantığı, ilgili verinin tek bir belgede gömülü tutulması ve tek okumayla getirilmesi üzerine kuruludur. Bunun önemi, uygulamadaki nesnelerle veri yapısının birbirine yakın olmasıdır, bu da geliştirmeyi hızlandırır. Eksi tarafı, belge boyutunun sınırlı olması ve ilişkiler için JOIN'in zayıf olmasıdır; bu yüzden erişim desenini baştan düşünmek gerekir.",
+      "keyPoints": [
+        {
+          "label": "JSON benzeri belge",
+          "match": [
+            "json",
+            "belge",
+            "document"
+          ]
+        },
+        {
+          "label": "Esnek şema",
+          "match": [
+            "esnek şema",
+            "flexible schema",
+            "schemaless"
+          ]
+        },
+        {
+          "label": "Gömülü veri",
+          "match": [
+            "gömülü",
+            "embedded",
+            "embed"
+          ]
+        },
+        {
+          "label": "Tek okuma",
+          "match": [
+            "tek okuma",
+            "single read",
+            "tek sorgu"
+          ]
+        },
+        {
+          "label": "Nesne uyumu",
+          "match": [
+            "nesne",
+            "object"
+          ]
+        },
+        {
+          "label": "Belge boyutu sınırı",
+          "match": [
+            "belge boyutu",
+            "document size",
+            "boyut"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Belgeyi gömmek mi (embedding) yoksa referans mı tutmak mı daha iyidir?",
@@ -938,6 +1533,55 @@
         "note": "Oturum verisini 3600 saniyelik TTL ile saklar; süre dolunca kayıt otomatik silinir."
       },
       "interview": "Anahtar-değer deposunu, veriye anahtar üzerinden çok hızlı erişen ve genelde bellekte çalışan veritabanı türü olarak anlatırım. Redis'i örnek veririm. Çalışma mantığı basittir: bir anahtar verilir, değer doğrudan döner. Bunun önemi, önbellek, oturum ve hız sınırlama gibi yüksek hız gerektiren yerlerde kullanılmasıdır. Eksi tarafı, sorgu yeteneğinin sınırlı olması ve bellek maliyetidir. Bu yüzden ana veriyi ilişkisel veritabanında tutup sıcak veriyi Redis'te önbelleklemeyi tercih ederim.",
+      "keyPoints": [
+        {
+          "label": "Anahtarla hızlı erişim",
+          "match": [
+            "anahtar",
+            "key",
+            "hızlı erişim"
+          ]
+        },
+        {
+          "label": "Bellek içi",
+          "match": [
+            "bellek",
+            "memory",
+            "in-memory"
+          ]
+        },
+        {
+          "label": "Önbellek",
+          "match": [
+            "önbellek",
+            "cache",
+            "caching"
+          ]
+        },
+        {
+          "label": "Oturum saklama",
+          "match": [
+            "oturum",
+            "session"
+          ]
+        },
+        {
+          "label": "Hız sınırlama",
+          "match": [
+            "hız sınırlama",
+            "rate limit",
+            "rate limiting"
+          ]
+        },
+        {
+          "label": "Sınırlı sorgu",
+          "match": [
+            "sorgu yeteneği",
+            "sınırlı sorgu",
+            "limited query"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Redis'i kalıcı veritabanı olarak kullanmak doğru mudur?",
@@ -1016,6 +1660,57 @@
         "note": "Arka planda JOIN içeren bir SQL üretilir; kodda SQL yazılmaz."
       },
       "interview": "ORM'i, veritabanı tablolarını ve satırlarını uygulamadaki nesnelere eşleyen ve SQL'i soyutlayan katman olarak anlatırım. Çalışma mantığı, model tanımları üzerinden sorguların ve kayıt işlemlerinin otomatik üretilmesidir. Bunun önemi, geliştirme hızını artırması, şema yönetimini kolaylaştırması ve SQL injection riskini azaltmasıdır. Eksi tarafı ise üretilen sorguların gözden kaçabilmesi; özellikle N+1 problemi gibi performans sorunlarının sessizce oluşabilmesidir. Bu yüzden ORM kullanırken üretilen sorguları loglayıp kontrol ederim.",
+      "keyPoints": [
+        {
+          "label": "Tablo-nesne eşleme",
+          "match": [
+            "nesne",
+            "object",
+            "mapping",
+            "eşle"
+          ]
+        },
+        {
+          "label": "SQL soyutlama",
+          "match": [
+            "sql",
+            "soyutla",
+            "abstract"
+          ]
+        },
+        {
+          "label": "Model tanımı",
+          "match": [
+            "model tanım",
+            "model",
+            "entity"
+          ]
+        },
+        {
+          "label": "Geliştirme hızı",
+          "match": [
+            "geliştirme hızı",
+            "productivity",
+            "development speed"
+          ]
+        },
+        {
+          "label": "SQL injection",
+          "match": [
+            "sql injection",
+            "enjeksiyon",
+            "injection"
+          ]
+        },
+        {
+          "label": "N+1 problemi",
+          "match": [
+            "n+1",
+            "n 1",
+            "n+1 problemi"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "ORM kullanmanın en büyük riski nedir?",
@@ -1094,6 +1789,56 @@
         "note": "Bir migration'ın ileri ve geri adımları; geri adım değişikliği tersine çevirir."
       },
       "interview": "Migration'ı, veritabanı şemasındaki değişiklikleri sürümlenmiş ve tekrarlanabilir script'lerle yönetme yöntemi olarak anlatırım. Çalışma mantığı, uygulanan migration'ların bir tabloda takip edilmesi ve her ortamda aynı sırayla uygulanmasıdır. Bunun önemi, ekipte ve farklı ortamlarda şemanın tutarlı kalmasıdır. Eksi tarafı, büyük tablolarda yapılan değişikliklerin kilitlenmeye yol açabilmesi ve veri silen adımların geri alınamamasıdır. Bu yüzden canlı sistemde değişikliği aşamalı ve geriye dönük uyumlu yaparım.",
+      "keyPoints": [
+        {
+          "label": "Sürümlü script",
+          "match": [
+            "sürümlenmiş",
+            "script",
+            "versioned"
+          ]
+        },
+        {
+          "label": "Tekrarlanabilirlik",
+          "match": [
+            "tekrarlanabilir",
+            "repeatable",
+            "reproducible"
+          ]
+        },
+        {
+          "label": "Takip tablosu",
+          "match": [
+            "takip",
+            "tracking",
+            "track"
+          ]
+        },
+        {
+          "label": "Ortamlar arası tutarlılık",
+          "match": [
+            "ortam",
+            "environment",
+            "tutarlı"
+          ]
+        },
+        {
+          "label": "Büyük tablo kilidi",
+          "match": [
+            "kilitlen",
+            "lock",
+            "büyük tablo"
+          ]
+        },
+        {
+          "label": "Geri alınamayan adımlar",
+          "match": [
+            "geri alınamayan",
+            "irreversible",
+            "veri silen"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Çalışmış bir migration dosyası neden değiştirilmemelidir?",
@@ -1171,6 +1916,57 @@
         "note": "Birinci kalıp 1 + N sorgu atar; ikinci kalıp ilişkiyi tek sorguda getirir."
       },
       "interview": "N+1 problemini, bir liste sorgusundan sonra her eleman için ayrı ilişki sorgusu atılması olarak anlatırım. Döngü içinde lazy loading kullanıldığında bu durum oluşur: 1 sorgu ile N eleman gelir ve her biri için N ek sorgu gider. Bunun önemi, veri büyüdükçe ağ gecikmesi yüzünden sayfanın ciddi biçimde yavaşlamasıdır. Çözüm olarak JOIN, eager loading veya IN ile toplu sorgu kullanırım. Eksi tarafı, bu hatanın küçük veride fark edilmemesi; bu yüzden sorgu sayısını izlemeyi alışkanlık haline getiririm.",
+      "keyPoints": [
+        {
+          "label": "Liste sorgusu",
+          "match": [
+            "liste sorgusu",
+            "list query",
+            "ilk sorgu"
+          ]
+        },
+        {
+          "label": "Eleman başına sorgu",
+          "match": [
+            "her eleman için",
+            "per item",
+            "ayrı ilişki sorgusu",
+            "ek sorgu"
+          ]
+        },
+        {
+          "label": "Lazy loading",
+          "match": [
+            "lazy loading",
+            "lazy",
+            "tembel yükleme"
+          ]
+        },
+        {
+          "label": "Ağ gecikmesi",
+          "match": [
+            "ağ gecikmesi",
+            "network latency",
+            "latency"
+          ]
+        },
+        {
+          "label": "Eager loading",
+          "match": [
+            "eager loading",
+            "eager",
+            "preload"
+          ]
+        },
+        {
+          "label": "Toplu sorgu",
+          "match": [
+            "toplu sorgu",
+            "batch",
+            "in ile"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "N+1 problemini nasıl tespit edersin?",
@@ -1248,6 +2044,59 @@
         "note": "node-postgres ile en fazla 10 bağlantılık havuz; sorgu boştaki bir bağlantıyı alır ve işi bitince geri verir."
       },
       "interview": "Bağlantı havuzunu, veritabanı bağlantılarını önceden açıp yeniden kullanan ve sayısını sınırlayan yapı olarak anlatırım. Çalışma mantığı, istek başına yeni bağlantı açmak yerine havuzdan ödünç alıp geri vermektir. Bunun önemi, bağlantı kurma maliyetini ortadan kaldırması ve veritabanını aşırı bağlantıyla boğmamasıdır. Eksi tarafı, havuz boyutu yanlış ayarlanırsa bekleme ya da sızıntı oluşabilmesidir. Bu yüzden sunucu sayısını da hesaba katarak maksimum değeri dikkatle seçerim.",
+      "keyPoints": [
+        {
+          "label": "Önceden açık bağlantı",
+          "match": [
+            "önceden aç",
+            "pre-open",
+            "preopen",
+            "önceden"
+          ]
+        },
+        {
+          "label": "Yeniden kullanım",
+          "match": [
+            "yeniden kullan",
+            "reuse",
+            "reuses"
+          ]
+        },
+        {
+          "label": "Sayı sınırı",
+          "match": [
+            "sayısını sınırla",
+            "limit",
+            "sınırla"
+          ]
+        },
+        {
+          "label": "Ödünç alıp geri verme",
+          "match": [
+            "ödünç",
+            "borrow",
+            "acquire",
+            "release"
+          ]
+        },
+        {
+          "label": "Bağlantı kurma maliyeti",
+          "match": [
+            "bağlantı kurma",
+            "connection setup",
+            "handshake"
+          ]
+        },
+        {
+          "label": "Sızıntı ve bekleme",
+          "match": [
+            "sızıntı",
+            "leak",
+            "bekleme",
+            "wait"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Havuz boyutu büyük tutulursa her zaman daha iyi olur mu?",
@@ -1322,6 +2171,59 @@
       ],
       "example": null,
       "interview": "Replikasyonu, veriyi birden çok sunucuya kopyalayarak okuma kapasitesini ve dayanıklılığı artırmak; sharding'i ise veriyi bir anahtara göre parçalara bölüp yükü dağıtmak olarak anlatırım. Replikasyonda okumalar kopyalara gider, bir sunucu çöktüğünde başka biri ana olabilir. Sharding ise yazma ve depolama yükünü de böler. Önemli olmasının sebebi, tek sunucunun sınırına ulaşıldığında ölçeklemenin bu yöntemlerle sağlanmasıdır. Eksi tarafı, replika gecikmesi ve birden çok shard'ı kapsayan sorguların karmaşıklığıdır. Bu yüzden önce okuma replikasyonunu, ancak gerçekten gerekirse sharding'i uygularım.",
+      "keyPoints": [
+        {
+          "label": "Kopyalama",
+          "match": [
+            "kopyala",
+            "copy",
+            "replica",
+            "replika"
+          ]
+        },
+        {
+          "label": "Okuma kapasitesi",
+          "match": [
+            "okuma kapasitesi",
+            "read capacity",
+            "read scaling",
+            "okumalar"
+          ]
+        },
+        {
+          "label": "Dayanıklılık ve failover",
+          "match": [
+            "dayanıklılık",
+            "failover",
+            "çöktüğünde",
+            "availability"
+          ]
+        },
+        {
+          "label": "Anahtara göre parçalama",
+          "match": [
+            "anahtara göre",
+            "shard key",
+            "partition",
+            "parça"
+          ]
+        },
+        {
+          "label": "Yazma yükünü bölme",
+          "match": [
+            "yazma",
+            "write"
+          ]
+        },
+        {
+          "label": "Replika gecikmesi",
+          "match": [
+            "replika gecikme",
+            "replication lag",
+            "lag"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Replika gecikmesi uygulamada hangi soruna yol açar?",
@@ -1396,6 +2298,56 @@
       ],
       "example": null,
       "interview": "CAP teoremini, dağıtık bir sistemde ağ bölünmesi olduğunda tutarlılık ile erişilebilirlik arasında seçim yapılması gerektiğini söyleyen teorem olarak anlatırım. Bölünme gerçekleşebilir bir durumdur, bu yüzden asıl karar bölünme anında verilir: ya cevap vermeyip veri tutarlılığını korursun, ya da eski veriyle cevap verip erişilebilirliği korursun. Bunun önemi, sistem tasarlarken hangi tercihin iş gereksinimine uyduğunu bilinçli seçmektir. Eksi tarafı, bu seçimin her zaman bir ödün içermesidir. Bu yüzden bir bankada tutarlılığı, bir sosyal medya akışında erişilebilirliği öne alırım.",
+      "keyPoints": [
+        {
+          "label": "Ağ bölünmesi",
+          "match": [
+            "ağ bölünmesi",
+            "network partition",
+            "bölünme",
+            "partition"
+          ]
+        },
+        {
+          "label": "Tutarlılık",
+          "match": [
+            "tutarlılık",
+            "consistency"
+          ]
+        },
+        {
+          "label": "Erişilebilirlik",
+          "match": [
+            "erişilebilirlik",
+            "availability"
+          ]
+        },
+        {
+          "label": "Karar bölünme anında",
+          "match": [
+            "bölünme anında",
+            "during partition",
+            "bölünme gerçekleş"
+          ]
+        },
+        {
+          "label": "Eski veriyle cevap",
+          "match": [
+            "eski veri",
+            "stale",
+            "stale data"
+          ]
+        },
+        {
+          "label": "İş gereksinimi",
+          "match": [
+            "iş gereksinim",
+            "business requirement",
+            "banka",
+            "sosyal medya"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "P neden seçilemez gibi düşünülür?",
@@ -1475,6 +2427,58 @@
         "note": "Pahalı toplam bir kez hesaplanır ve saklanır; sonraki okumalar özet veriden gelir."
       },
       "interview": "View ile materialized view arasındaki farkı, sonucun saklanıp saklanmadığıyla anlatırım. View yalnızca sorgunun adını tutar, her okumada sorgu yeniden çalışır; bu yüzden sorguyu sadeleştirir ama hızlandırmaz. Materialized view sonucu diske yazar, bu da okumayı belirgin biçimde hızlandırır ama veriyi bir yenileme noktasına kadar eski tutar. Bu yüzden günlük özetler ve raporlar gibi anlık olmayan ama ağır hesaplar için kullanırım. Eksi tarafı, yenilemeyi unutursanız kullanıcıya sessizce eski veri gösterilmesidir; bu yüzden yenilemeyi zamanlanmış bir iş olarak tanımlarım.",
+      "keyPoints": [
+        {
+          "label": "Sonucun saklanması",
+          "match": [
+            "saklanıp",
+            "stored",
+            "saklan",
+            "sonucu diske"
+          ]
+        },
+        {
+          "label": "Sorgu yeniden çalışır",
+          "match": [
+            "yeniden çalış",
+            "re-run",
+            "recompute"
+          ]
+        },
+        {
+          "label": "Sorguyu sadeleştirme",
+          "match": [
+            "sadeleştir",
+            "simplif",
+            "abstraction"
+          ]
+        },
+        {
+          "label": "Okuma hızı",
+          "match": [
+            "okumayı",
+            "hızlandır",
+            "read speed",
+            "faster"
+          ]
+        },
+        {
+          "label": "Eski veri",
+          "match": [
+            "eski veri",
+            "stale",
+            "outdated"
+          ]
+        },
+        {
+          "label": "Zamanlanmış yenileme",
+          "match": [
+            "yenileme",
+            "refresh",
+            "zamanlanmış"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "View performans sorununu çözer mi?",
@@ -1554,6 +2558,59 @@
         "note": "Uygulama updated_at alanını hiç doldurmasa bile her güncellemede değer veritabanı tarafından yazılır."
       },
       "interview": "Stored procedure ile trigger'ı çağrılma biçimlerine göre ayırırım: prosedürü uygulama açıkça çağırır, trigger ise bir tablodaki olaya bağlı olarak kendiliğinden çalışır. Stored procedure birden çok adımı tek çağrıda veritabanı içinde yaparak ağ gidiş-gelişlerini azaltır. Trigger ise updated_at gibi alanları ya da denetim kayıtlarını her yazmada garanti eder, uygulamanın bunu unutma riski kalmaz. Eksi tarafı, mantığın kod tabanında görünmez olmasıdır. Bu yüzden trigger'ı yalnızca veritabanı seviyesinde garanti edilmesi gereken işler için kullanır, ağır iş mantığını uygulama katmanında bırakırım.",
+      "keyPoints": [
+        {
+          "label": "Açık çağrı",
+          "match": [
+            "açıkça çağır",
+            "explicit call",
+            "call"
+          ]
+        },
+        {
+          "label": "Olaya bağlı otomatik çalışma",
+          "match": [
+            "kendiliğinden",
+            "otomatik",
+            "event",
+            "olaya bağlı"
+          ]
+        },
+        {
+          "label": "Ağ gidiş-gelişi",
+          "match": [
+            "gidiş-geliş",
+            "gidiş gelişi",
+            "round trip",
+            "roundtrip"
+          ]
+        },
+        {
+          "label": "updated_at ve denetim",
+          "match": [
+            "updated at",
+            "updated_at",
+            "denetim",
+            "audit"
+          ]
+        },
+        {
+          "label": "Görünmez mantık",
+          "match": [
+            "görünmez",
+            "hidden",
+            "invisible"
+          ]
+        },
+        {
+          "label": "İş mantığı uygulamada",
+          "match": [
+            "uygulama katman",
+            "application layer",
+            "iş mantığı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Trigger ile uygulama katmanındaki bir hook arasındaki fark nedir?",
@@ -1633,6 +2690,57 @@
         "note": "Kısmi unique indeks, silinmiş bir hesabın e-postasını yeniden kullanmayı mümkün kılar."
       },
       "interview": "Soft delete'i kaydı yok etmek yerine silindi diye işaretlemek olarak tanımlarım. En büyük faydası geri alınabilirlik ve denetim izidir; yanlışlıkla silinen bir sipariş ya da kullanıcı geri getirilebilir. Uygulamada deleted_at alanı tutar ve okuma sorgularında bu alanı boş olan kayıtları filtreleriz. Bunun bedeli, filtre bir sorguda unutulursa silinmiş verinin görünmesi ve benzersizlik kurallarının dikkatle yeniden kurulmasıdır. Bu yüzden kişisel verinin gerçekten silinmesi gereken durumlarda soft delete'in yetmeyeceğini baştan planlarım.",
+      "keyPoints": [
+        {
+          "label": "Silindi işareti",
+          "match": [
+            "işaretle",
+            "mark",
+            "flag"
+          ]
+        },
+        {
+          "label": "Geri alınabilirlik",
+          "match": [
+            "geri alınabilir",
+            "geri getir",
+            "restore",
+            "recover"
+          ]
+        },
+        {
+          "label": "Denetim izi",
+          "match": [
+            "denetim",
+            "audit",
+            "audit trail"
+          ]
+        },
+        {
+          "label": "deleted_at alanı",
+          "match": [
+            "deleted at",
+            "deleted_at",
+            "silinme zaman"
+          ]
+        },
+        {
+          "label": "Sorgu filtresi",
+          "match": [
+            "filtre",
+            "filter",
+            "where"
+          ]
+        },
+        {
+          "label": "Benzersizlik kuralları",
+          "match": [
+            "benzersizlik",
+            "unique",
+            "uniqueness"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Soft delete ile hard delete ne zaman tercih edilmeli?",
@@ -1713,6 +2821,55 @@
         "note": "İndeks türü, sorgunun karşılaştırma biçimine göre seçilir: aralık için B-tree, eşitlik için hash."
       },
       "interview": "İndeks türünü sorgunun biçimine göre seçerim. B-tree PostgreSQL'de varsayılan türdür; eşitlik, aralık ve sıralama sorgularının hepsini desteklediği için çoğu kolonda ilk tercihimdir. Hash indeks yalnızca eşitlik araması yapar; aralık sorgusu yapamadığı için genelde B-tree'nin yerini almaz. Bir indeks eklemenin bedeli okuma kazancına karşılık yazma yavaşlığı ve disk kullanımıdır. Bu yüzden önce EXPLAIN ile sorgunun gerçekten indeksi kullanıp kullanmadığına bakar, sonra indeks eklerim.",
+      "keyPoints": [
+        {
+          "label": "B-tree varsayılan",
+          "match": [
+            "b-tree",
+            "btree",
+            "b tree"
+          ]
+        },
+        {
+          "label": "Eşitlik ve aralık",
+          "match": [
+            "eşitlik",
+            "aralık",
+            "equality",
+            "range"
+          ]
+        },
+        {
+          "label": "Hash yalnız eşitlik",
+          "match": [
+            "hash"
+          ]
+        },
+        {
+          "label": "Sıralama desteği",
+          "match": [
+            "sıralama",
+            "sort",
+            "order by"
+          ]
+        },
+        {
+          "label": "Yazma ve disk maliyeti",
+          "match": [
+            "yazma yavaş",
+            "disk",
+            "write overhead"
+          ]
+        },
+        {
+          "label": "EXPLAIN ile doğrulama",
+          "match": [
+            "explain",
+            "query plan",
+            "sorgu planı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden çoğu zaman B-tree tercih edilir?",
@@ -1793,6 +2950,58 @@
         "note": "Çıktıda Index Scan ya da Seq Scan görünümü ve her adımın gerçek süresi, sorgunun nerede zaman harcadığını gösterir."
       },
       "interview": "Yavaş bir sorguyu incelerken önce EXPLAIN ANALYZE ile planı alırım. Planlayıcının tablo taraması mı yoksa indeks mi kullandığına ve tahmin edilen satır sayısıyla gerçek sayının uyuşup uyuşmadığına bakarım. Bu uyuşmazlık genellikle eski istatistiklerden kaynaklanır, bu yüzden önce ANALYZE çalıştırırım. Eksi tarafı, EXPLAIN ANALYZE sorguyu gerçekten çalıştırdığı için yazma sorgularında dikkatli olmak gerekir. Bu yüzden bu tür sorguları transaction içinde ve geri alarak test ederim.",
+      "keyPoints": [
+        {
+          "label": "EXPLAIN ANALYZE",
+          "match": [
+            "explain analyze",
+            "explain"
+          ]
+        },
+        {
+          "label": "Tablo taraması mı indeks mi",
+          "match": [
+            "tablo tarama",
+            "seq scan",
+            "indeks",
+            "index scan"
+          ]
+        },
+        {
+          "label": "Tahmin vs gerçek satır",
+          "match": [
+            "tahmin",
+            "estimate",
+            "gerçek sayı",
+            "actual rows"
+          ]
+        },
+        {
+          "label": "Eski istatistikler",
+          "match": [
+            "istatistik",
+            "statistics",
+            "stats"
+          ]
+        },
+        {
+          "label": "ANALYZE komutu",
+          "match": [
+            "analyze",
+            "vacuum analyze"
+          ]
+        },
+        {
+          "label": "Yazma sorgusu riski",
+          "match": [
+            "yazma sorgu",
+            "write quer",
+            "gerçekten çalıştır",
+            "rollback",
+            "geri alarak"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "EXPLAIN ile EXPLAIN ANALYZE arasındaki fark nedir?",
@@ -1872,6 +3081,59 @@
         "note": "Kilitler her zaman aynı sırada alındığı için iki transfer birbirinin kilidini ters sırada beklemez."
       },
       "interview": "Deadlock'u, iki işlemin birbirinin tuttuğu kilidi beklemesiyle oluşan döngü olarak tanımlarım. Veritabanı bu döngüyü algılayıp bir işlemi hatayla iptal eder, bu yüzden verinin bozulmasına değil, bir işlemin başarısız olmasına yol açar. Önlemek için kilitleri her zaman aynı sırada aldığımdan ve transaction'ları kısa tuttuğumdan emin olurum. Uygulamada 40P01 hatasını yakalayıp işlemi kısa bir gecikmeyle yeniden denerim. Eksi tarafı, deadlock'un sık tekrarlandığı durumlarda sorunun genellikle sorgu sırası ya da eksik indeks olduğunu kabul etmek gerekir.",
+      "keyPoints": [
+        {
+          "label": "Karşılıklı kilit bekleme",
+          "match": [
+            "birbirinin tuttuğu",
+            "karşılıklı",
+            "circular wait",
+            "döngü"
+          ]
+        },
+        {
+          "label": "Algılama ve iptal",
+          "match": [
+            "algıla",
+            "detect",
+            "iptal",
+            "abort"
+          ]
+        },
+        {
+          "label": "Aynı sırada kilit",
+          "match": [
+            "aynı sırada",
+            "same order",
+            "kilit sırası",
+            "lock ordering"
+          ]
+        },
+        {
+          "label": "Kısa transaction",
+          "match": [
+            "kısa tut",
+            "short transaction",
+            "kısa"
+          ]
+        },
+        {
+          "label": "40P01 ve yeniden deneme",
+          "match": [
+            "40p01",
+            "yeniden dene",
+            "retry"
+          ]
+        },
+        {
+          "label": "Eksik indeks",
+          "match": [
+            "eksik indeks",
+            "missing index",
+            "indeks"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Deadlock oluştuğunda veritabanı ne yapar?",
@@ -1953,6 +3215,55 @@
         "note": "Güncelleme yalnızca okunduğundan beri versiyon değişmediyse uygulanır; aksi hâlde kayıp güncelleme önlenir."
       },
       "interview": "Eşzamanlı güncellemelerde kayıp güncellemeyi önlemek için iki yaklaşımdan birini seçerim. Pessimistic locking, veriyi okurken kilitleyip çakışmayı baştan engeller; çakışmanın sık olduğu kritik işlemlerde, örneğin stok düşümünde, bunu tercih ederim. Optimistic locking ise kilit tutmaz, güncelleme sırasında versiyonu kontrol eder ve çakışma olursa hata döner. Çakışma nadir olan ve kullanıcıya hatayı gösterebildiğim formlarda bunu seçerim. Eksi tarafı, optimistic yaklaşımda uygulamanın yeniden deneme mantığını da yazmasının gerekmesidir.",
+      "keyPoints": [
+        {
+          "label": "Kayıp güncelleme",
+          "match": [
+            "kayıp güncelleme",
+            "lost update"
+          ]
+        },
+        {
+          "label": "Pessimistic kilit",
+          "match": [
+            "pessimistic",
+            "kötümser",
+            "select for update"
+          ]
+        },
+        {
+          "label": "Optimistic versiyon kontrolü",
+          "match": [
+            "optimistic",
+            "iyimser",
+            "versiyon",
+            "version"
+          ]
+        },
+        {
+          "label": "Çakışma sıklığı",
+          "match": [
+            "çakışma",
+            "conflict",
+            "collision"
+          ]
+        },
+        {
+          "label": "Stok düşümü",
+          "match": [
+            "stok",
+            "stock",
+            "inventory"
+          ]
+        },
+        {
+          "label": "Yeniden deneme mantığı",
+          "match": [
+            "yeniden deneme",
+            "retry"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Optimistic locking ne zaman yanlış seçimdir?",
@@ -2032,6 +3343,57 @@
         "note": "Yorum sayısı her okumada toplanmaz; yazma anında tek satırda artırılır, bu da okumayı hızlandırır."
       },
       "interview": "Denormalizasyonu, okuma performansı için verinin bilerek tekrarlanması olarak tanımlarım. Normalize şemada her okuma birden çok tabloyu birleştirmek zorunda kalabilir; bu yoğun sistemlerde yavaşlık yaratır. Bir yazının yorum sayısını yazı kaydında tutmak gibi kopyalar okumayı tek tabloya indirir. Ama her kopya, kaynak değiştiğinde güncellenmek zorundadır ve bu, tutarsızlık riskini getirir. Bu yüzden önce ölçüm yapıp gerçek bir darboğaz gördüğümde denormalizasyona giderim ve güncellemeyi trigger ya da atomik UPDATE ile sağlarım.",
+      "keyPoints": [
+        {
+          "label": "Bilinçli tekrar",
+          "match": [
+            "tekrarla",
+            "duplicate",
+            "redundan",
+            "kopya"
+          ]
+        },
+        {
+          "label": "Okuma performansı",
+          "match": [
+            "okuma performans",
+            "read performance",
+            "okumayı"
+          ]
+        },
+        {
+          "label": "JOIN azaltma",
+          "match": [
+            "join",
+            "birleştir"
+          ]
+        },
+        {
+          "label": "Tutarsızlık riski",
+          "match": [
+            "tutarsızlık",
+            "inconsistency",
+            "consistency"
+          ]
+        },
+        {
+          "label": "Önce ölçüm",
+          "match": [
+            "ölçüm",
+            "measure",
+            "darboğaz",
+            "bottleneck"
+          ]
+        },
+        {
+          "label": "Trigger veya atomik UPDATE",
+          "match": [
+            "trigger",
+            "atomik update",
+            "atomic update"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Denormalizasyon ne zaman yanlış bir karardır?",
@@ -2111,6 +3473,52 @@
         "note": "JSONB sütununda belirli bir anahtar değerine göre arama, GIN indeksiyle hızlandırılır."
       },
       "interview": "PostgreSQL'i ilişkisel veri için varsayılan seçeneğim olarak tanımlarım; ACID uyumlu işlemleri, zengin SQL'i ve güçlü indeks türlerini bir arada sunar. Veri tutarlılığının önemli olduğu uygulamalarda, örneğin ödeme ya da sipariş akışlarında, bunu tercih ederim. JSONB sayesinde yarı yapısal veriyi de aynı veritabanında tutabilirim. Eksi tarafı, MVCC nedeniyle VACUUM bakımını ihmal etmemek gerektiğidir. Bu yüzden izleme ve autovacuum ayarlarını baştan planlarım.",
+      "keyPoints": [
+        {
+          "label": "ACID işlemler",
+          "match": [
+            "acid",
+            "işlem",
+            "transaction"
+          ]
+        },
+        {
+          "label": "Zengin SQL",
+          "match": [
+            "zengin sql",
+            "rich sql",
+            "sql"
+          ]
+        },
+        {
+          "label": "İndeks türleri",
+          "match": [
+            "indeks",
+            "index"
+          ]
+        },
+        {
+          "label": "JSONB",
+          "match": [
+            "jsonb",
+            "json"
+          ]
+        },
+        {
+          "label": "MVCC",
+          "match": [
+            "mvcc",
+            "multiversion"
+          ]
+        },
+        {
+          "label": "VACUUM",
+          "match": [
+            "vacuum",
+            "autovacuum"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "PostgreSQL'de varsayılan izolasyon seviyesi nedir?",
@@ -2189,6 +3597,54 @@
         "note": "Sipariş kalemleri tek belge içinde tutulur; sorgu ayrı bir birleştirme gerektirmez."
       },
       "interview": "MongoDB'yi belge tabanlı, esnek şemalı bir veritabanı olarak tanımlarım. Verinin birlikte okunduğu ve yapısının zamanla değişebildiği durumlarda, örneğin ürün kataloglarında, belge modeli işi kolaylaştırır. Replica set ile yüksek erişilebilirlik, sharding ile yatay ölçekleme sağlanır. Eksi tarafı, veri ilişkileri çoğaldığında birden çok belgeyi birleştirmenin pahalı olması ve tutarlılık kurallarının uygulama tarafında yazılmasının gerekmesidir. Bu yüzden ilişkisel yapısı yoğun veriyi MongoDB'ye koymam.",
+      "keyPoints": [
+        {
+          "label": "Belge modeli",
+          "match": [
+            "belge",
+            "document"
+          ]
+        },
+        {
+          "label": "Esnek şema",
+          "match": [
+            "esnek şema",
+            "flexible schema",
+            "şema"
+          ]
+        },
+        {
+          "label": "Replica set",
+          "match": [
+            "replica set",
+            "yüksek erişilebilirlik",
+            "high availability"
+          ]
+        },
+        {
+          "label": "Sharding",
+          "match": [
+            "sharding",
+            "yatay ölçekleme",
+            "horizontal"
+          ]
+        },
+        {
+          "label": "Belgeleri birleştirme maliyeti",
+          "match": [
+            "birleştirmenin",
+            "lookup",
+            "join"
+          ]
+        },
+        {
+          "label": "Tutarlılık uygulamada",
+          "match": [
+            "tutarlılık",
+            "consistency"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "MongoDB ile ilişkisel veritabanı arasında nasıl karar verirsin?",
@@ -2268,6 +3724,56 @@
         "note": "Ürün 300 saniye boyunca Redis'ten okunur; süre dolduğunda veri yeniden veritabanından alınıp önbelleğe yazılır."
       },
       "interview": "Redis'i bellek içi, çok hızlı bir anahtar-değer deposu olarak tanımlarım. Sık okunan verileri önbelleğe almak, oturum saklamak ya da rate limit sayaçları tutmak için kullanırım. Her kayda TTL vererek bellek kullanımını kontrol ederim. Ancak kalıcılık ayarlarını bilinçli seçmek gerekir; bunlar kapalıysa yeniden başlatmada veri kaybolur. Önbellek kullanırken ana verinin kaynağı veritabanı olduğu için geçersiz kılma stratejisini baştan planlarım.",
+      "keyPoints": [
+        {
+          "label": "Bellek içi",
+          "match": [
+            "bellek içi",
+            "in-memory",
+            "in memory"
+          ]
+        },
+        {
+          "label": "Önbellek",
+          "match": [
+            "önbellek",
+            "cache",
+            "caching"
+          ]
+        },
+        {
+          "label": "Rate limit",
+          "match": [
+            "rate limit",
+            "hız sınırla"
+          ]
+        },
+        {
+          "label": "TTL",
+          "match": [
+            "ttl",
+            "time to live",
+            "expire"
+          ]
+        },
+        {
+          "label": "Kalıcılık ayarı",
+          "match": [
+            "kalıcılık",
+            "persistence",
+            "rdb",
+            "aof"
+          ]
+        },
+        {
+          "label": "Geçersiz kılma",
+          "match": [
+            "geçersiz kıl",
+            "invalidation",
+            "invalidate"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Redis verisi kaybolmadan saklanabilir mi?",
@@ -2347,6 +3853,56 @@
         "note": "Arama metni üretilmiş kolonda tutulur ve GIN indeksiyle sorgulanır; Türkçe kök indirgeme uygulanır."
       },
       "interview": "Full-text search'ü, metni kelime ve kök düzeyinde indeksleyip alaka sırasına göre arama olarak tanımlarım. LIKE ile yapılan aramanın hem yavaş olduğunu hem de çekimli kelimeleri eşleştiremediğini bu yüzden söylerim. PostgreSQL'de tsvector kolonu ve GIN indeks ile bunu veritabanı içinde çözebilirim; Türkçe yapılandırma kök indirgemeyi sağlar. Eksi tarafı, yazım hatalarına karşı dayanıklı değildir ve arama metninin indeksinin güncel tutulması gerekir. Bu nedenle ihtiyaç büyüdüğünde ayrı bir arama motoru değerlendiririm.",
+      "keyPoints": [
+        {
+          "label": "Kök düzeyinde indeks",
+          "match": [
+            "kök",
+            "stem",
+            "stemming",
+            "lexeme"
+          ]
+        },
+        {
+          "label": "Alaka sırası",
+          "match": [
+            "alaka",
+            "relevance",
+            "rank"
+          ]
+        },
+        {
+          "label": "LIKE yetersizliği",
+          "match": [
+            "like",
+            "ilike"
+          ]
+        },
+        {
+          "label": "tsvector ve GIN",
+          "match": [
+            "tsvector",
+            "gin"
+          ]
+        },
+        {
+          "label": "Türkçe yapılandırma",
+          "match": [
+            "türkçe",
+            "turkish",
+            "yapılandırma",
+            "configuration"
+          ]
+        },
+        {
+          "label": "Yazım hatası zayıflığı",
+          "match": [
+            "yazım hata",
+            "typo",
+            "fuzzy"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "LIKE ile full-text search arasındaki temel fark nedir?",

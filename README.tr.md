@@ -2,7 +2,7 @@
 
 [English](README.md) | **Türkçe**
 
-Full stack temelleri için Türkçe çalışma rehberi. 16 bölgede 397 terim var. Her terimde kısa tanım, benzetme, basit anlatım, teknik detay, örnek kod, "mülakatta böyle anlatırdım" cevabı ve mülakat soruları bulunuyor. Flash kartlar (Leitner aralıklı tekrar), çoktan seçmeli test ve anlık arama da var. İlerleme yalnızca tarayıcının `localStorage`'ında tutulur.
+Full stack temelleri için Türkçe çalışma rehberi. 16 bölgede 397 terim var. Her terimde kısa tanım, benzetme, basit anlatım, teknik detay, örnek kod, "mülakatta böyle anlatırdım" cevabı ve mülakat soruları bulunuyor. Flash kartlar (Leitner aralıklı tekrar), çoktan seçmeli test ve anlık arama da var. Ayrıca mülakat provası modu ve sıralı öğrenme rotaları bulunuyor. İlerleme yalnızca tarayıcının `localStorage`'ında tutulur.
 
 Build adımı ve bağımlılık yok: düz HTML, CSS ve ES modülleri.
 
@@ -19,6 +19,14 @@ Mobil görünüm (390 px genişlik):
 
 ![Mobil görünümde ana sayfa](docs/screenshots/mobile-home.png)
 
+## Mülakat modu ve öğrenme rotaları
+
+**Mülakat modu** (`#mulakat`): kategori (ya da tümü) ve soru sayısı seçilir, istenirse geri sayım açılır. Her soruda rastgele bir terim gelir; cevabını kutuya yazıp "Göster"e basınca (ya da `Ctrl+Enter`) terimin örnek mülakat cevabı ve teknik detayı seninkinin yanında görünür, site cevabı otomatik puanlar (zayıf, idare eder, iyi); kapsama yüzdesi ile karşılanan ve eksik anahtar kavramlar gösterilir. Oturum sonunda özet ve zayıf terimler listelenir, zayıflar hemen tekrar edilebilir. Oturum geçmişi `localStorage`'da tutulur (son 50 oturum). Zayıf puanlanan terimler Leitner flash kartlarında da "bilmiyorum" olarak işaretlenir, böylece tekrar gelir.
+
+Puanlama yereldir ve kelime bazlıdır: her terimin 4-6 anahtar kavramı (`keyPoints`, Türkçe ve İngilizce eşanlamlılarıyla) vardır; varyantlardan biri cevapta geçiyorsa kavram karşılanmış sayılır. Türkçe ekler kök eşleşmesiyle tolere edilir. Anlama bakmaz: aynı fikri başka kelimelerle anlatan doğru bir cevap eksik sayılabilir, bir kelimeyi anmak da anladığın anlamına gelmez. Çok kısa cevaplar (8 kelimeden az) ceza alır. Eşikler: %40 altı zayıf, %40-74 idare eder, %75 ve üstü iyi. Küçük bir "Puana itiraz et / değiştir" seçeneğiyle puanı kendin değiştirebilirsin. Puanlamayı `node scripts/test-score.mjs` ile denetle.
+
+**Öğrenme rotaları** (`#rotalar`): `content/paths.json` içinde, mevcut terim id'lerinden kurulmuş sıralı yollar (web temelleri, junior frontend, junior backend, veritabanı ve veri, DevOps ve yayın, güvenlik temelleri). Rota sayfasında "öğrendim" işaretlerinden hesaplanan ilerleme, sıradaki öğrenilmemiş terime giden düğme ve adımların neden bu sırada olduğunu anlatan kısa notlar var. Bir rotada yer alan terimin sayfasında "bu rotada önceki / sonraki" bağlantıları görünür.
+
 ## Çalıştırma
 
 İçerik `fetch` ile okunduğu için `index.html` dosyasını çift tıklayarak açma, bir statik sunucu kullan:
@@ -29,7 +37,7 @@ python -m http.server 8000    # sonra http://localhost:8000
 npx serve .
 ```
 
-Rotalar hash ile çalışır: `#k-<kategori-id>`, `#t-<terim-id>`, `#kartlar`, `#kartlar-<kategori-id>`, `#test`, `#test-<kategori-id>`, `#arama`. Tüm yollar göreli olduğu için çok dosyalı bir artifact olarak da çalışır.
+Rotalar hash ile çalışır: `#k-<kategori-id>`, `#t-<terim-id>`, `#kartlar`, `#kartlar-<kategori-id>`, `#test`, `#test-<kategori-id>`, `#mulakat`, `#mulakat-<kategori-id>`, `#rotalar`, `#rota-<rota-id>`, `#arama`. Tüm yollar göreli olduğu için çok dosyalı bir artifact olarak da çalışır.
 
 Kısayollar: `/` arama. Kartlarda `Boşluk` çevir, `1` `2` `3` bilmiyorum, zor, kolay, `←` önceki, `→` atla. Testte `1`-`4` seçer.
 
@@ -39,9 +47,9 @@ Kısayollar: `/` arama. Kartlarda `Boşluk` çevir, `1` `2` `3` bilmiyorum, zor,
 index.html
 assets/css/   tokens.css (renkler, yazı, 16 kategori rengi) · base.css · views.css
 assets/js/    app.js (yönlendirme, tema) · data.js (içerik yükleme) · md.js (Markdown + vurgu)
-              views.js (ana sayfa, bölge, terim) · cards.js · quiz.js · search.js · store.js · ui.js
-content/      catalog.json (bölgeler ve terim id'leri) · <kategori-id>.json · SCHEMA.md
-scripts/      validate-content.mjs
+              views.js (ana sayfa, bölge, terim) · cards.js · quiz.js · interview.js · paths.js · search.js · store.js · ui.js
+content/      catalog.json (bölgeler ve terim id'leri) · <kategori-id>.json · paths.json (öğrenme rotaları) · SCHEMA.md
+scripts/      validate-content.mjs · validate-paths.mjs
 ```
 
 Bir kategori dosyası yoksa ya da bozuksa uygulama çalışmaya devam eder, o bölgeyi "yakında" olarak gösterir.
@@ -61,3 +69,9 @@ node scripts/validate-content.mjs --quiet            # yalnızca özet
 Hata varsa çıkış kodu 1 olur. Uyarılar (madde sayısı, eksik terim, backtick dışındaki HTML etiketi gibi) çıkışı bozmaz.
 
 Geliştirme için `content/_sample.json` (git'e girmez) içine örnek terimler konabilir; `index.html?dev` ile açınca yalnızca içeriği olmayan terimleri doldurur.
+
+Rotalar `content/paths.json` içinde tanımlanır: `paths` dizisi; her rotada `id`, `title`, `desc`, `category` (rengi) ve `steps` (`{ "id": "<terim-id>", "note": "isteğe bağlı" }`) var. Bütün id'lerin katalogda olduğunu denetlemek için:
+
+```sh
+node scripts/validate-paths.mjs
+```

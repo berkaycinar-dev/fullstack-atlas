@@ -5,7 +5,9 @@
     {
       "id": "devops",
       "term": "DevOps",
-      "aka": ["Development ve Operations"],
+      "aka": [
+        "Development ve Operations"
+      ],
       "level": "temel",
       "card": "DevOps, yazılım geliştirme (Dev) ile operasyonun (Ops) birlikte çalışmasını hedefleyen bir kültür ve pratikler bütünüdür. Amaç, kodu sık ve güvenle canlıya taşımaktır.",
       "analogy": "Bir restoranda şefle servis ekibinin aynı takım gibi çalışması gibi düşünebilirsin. Şef yemeği hazırlar, servis ekibi müşteriye ulaştırır; bir sorun çıkarsa iki taraf birlikte çözer, birbirine suçu atmaz.",
@@ -21,6 +23,56 @@
       ],
       "example": null,
       "interview": "DevOps'u, geliştirme ile operasyon arasındaki sürtünmeyi azaltan bir kültür ve pratikler bütünü olarak tanımlarım. Bunu pratikte otomasyon, küçük ve sık sürümler ve altyapının kod olarak yönetilmesiyle yaparız. Bu yaklaşım önemlidir çünkü hatalar küçük değişikliklerde yakalanır ve geri alınması kolaydır. Bir artısı, ekibin hem kodu hem de canlı ortamı sahiplenmesidir. Eksisi ise başlangıçta araç ve süreç kurma maliyetinin olmasıdır. Bu yüzden DevOps'u bir unvan değil, ekip alışkanlığı olarak görmek gerektiğini düşünüyorum.",
+      "keyPoints": [
+        {
+          "label": "Kültür",
+          "match": [
+            "kültür",
+            "culture",
+            "pratik"
+          ]
+        },
+        {
+          "label": "Otomasyon",
+          "match": [
+            "otomasyon",
+            "automation",
+            "otomatik"
+          ]
+        },
+        {
+          "label": "Küçük sık sürüm",
+          "match": [
+            "küçük ve sık",
+            "sık sürüm",
+            "small releases"
+          ]
+        },
+        {
+          "label": "Kod olarak altyapı",
+          "match": [
+            "kod olarak",
+            "infrastructure as code",
+            "iac"
+          ]
+        },
+        {
+          "label": "Kolay geri alma",
+          "match": [
+            "geri al",
+            "rollback",
+            "revert"
+          ]
+        },
+        {
+          "label": "Sahiplenme",
+          "match": [
+            "sahiplen",
+            "ownership",
+            "sorumluluk"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "DevOps bir meslek mi yoksa kültür mü?",
@@ -35,7 +87,11 @@
           "a": "Her sürümde değişen kod azaldığı için hatanın nerede olduğu daha kolay bulunur. Bir sorun çıkarsa geri alınacak değişiklik de küçük olur. Büyük ve nadir sürümlerde ise hatalar birbirine karışır."
         }
       ],
-      "related": ["ci-cd", "ortamlar-dev-staging-prod", "gozlemlenebilirlik"],
+      "related": [
+        "ci-cd",
+        "ortamlar-dev-staging-prod",
+        "gozlemlenebilirlik"
+      ],
       "quiz": [
         {
           "q": "DevOps'un temel amacı nedir?",
@@ -95,6 +151,56 @@
         "note": "Yeni bir depo oluşturup ilk commit'i atar, ardından yeni bir dal açıp geçmişi tek satırda listeler."
       },
       "interview": "Git'i dosya değişikliklerini commit adı verilen anlık görüntülerle kaydeden dağıtık bir sürüm kontrol sistemi olarak tanımlarım. Her geliştiricinin tam bir depo kopyası olduğu için çevrimdışı çalışabilir ve geçmişi her zaman inceleyebilirim. Bunu günlük işte dal açarak yeni özellikleri izole etmek ve pull request ile incelemeye sunmak için kullanırım. Önemli bir artısı, hatalı değişiklikleri güvenle geri alabilmemizdir. Eksisi ise ilk öğrenirken kavramların, özellikle staging alanı ve reset ile revert farkının, kafa karıştırmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Commit anlık görüntü",
+          "match": [
+            "commit",
+            "snapshot",
+            "anlık görüntü"
+          ]
+        },
+        {
+          "label": "Dağıtık sürüm kontrol",
+          "match": [
+            "dağıtık",
+            "distributed",
+            "sürüm kontrol"
+          ]
+        },
+        {
+          "label": "Dal izolasyonu",
+          "match": [
+            "dal aç",
+            "branch",
+            "izole"
+          ]
+        },
+        {
+          "label": "Pull request",
+          "match": [
+            "pull request",
+            "pr",
+            "inceleme"
+          ]
+        },
+        {
+          "label": "Geri alma",
+          "match": [
+            "geri al",
+            "revert",
+            "undo"
+          ]
+        },
+        {
+          "label": "Staging alanı",
+          "match": [
+            "staging",
+            "index",
+            "reset"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "git reset ile git revert farkı nedir?",
@@ -109,7 +215,11 @@
           "a": "SVN merkezi bir sistemdir; geçmiş ve sürüm merkezdeki sunucudadır. Git dağıtıktır: her geliştiricinin tam geçmişi yerelindedir. Bu sayede Git çevrimdışı çalışabilir ve dallar çok daha ucuz oluşturulabilir."
         }
       ],
-      "related": ["branch-merge-ve-rebase", "pull-request-ve-code-review", "ci-cd"],
+      "related": [
+        "branch-merge-ve-rebase",
+        "pull-request-ve-code-review",
+        "ci-cd"
+      ],
       "quiz": [
         {
           "q": "Git'te bir commit neyi saklar?",
@@ -149,7 +259,11 @@
     {
       "id": "branch-merge-ve-rebase",
       "term": "Branch, merge ve rebase",
-      "aka": ["dal (branch)", "birleştirme (merge)", "yeniden temellendirme (rebase)"],
+      "aka": [
+        "dal (branch)",
+        "birleştirme (merge)",
+        "yeniden temellendirme (rebase)"
+      ],
       "level": "orta",
       "card": "Branch bağımsız bir çalışma hattıdır, merge iki hattı birleştirir, rebase ise bir dalın temelini başka bir commit'e taşıyarak geçmişi doğrusallaştırır.",
       "analogy": "Bir kitabın taslağını ana metinden ayrı bir dosyada yazmak branch'tir. Taslağı ana metne eklemek merge, taslağı ana metnin son haline göre yeniden yazıp sıraya koymak ise rebase'dir.",
@@ -169,6 +283,48 @@
         "note": "Aynı işi merge ile de rebase ile de yapabilirsin; farkı geçmişin görünümünde ve paylaşım durumunda yaşarsın."
       },
       "interview": "Branch'i ana koddan izole bir çalışma hattı olarak tanımlarım; her özelliği ayrı bir dalda geliştiririm. İş bitince merge ile değişiklikleri ana dala alırım, bu yöntem geçmişi olduğu gibi korur. Rebase'i ise kendi dalımı güncel main'in üstüne taşıyıp geçmişi temiz tutmak için kullanırım. Bunun önemli olması, ekip çalışmasında herkesin aynı geçmişi görmesini sağlamasıdır. Eksisi, paylaşılmış bir dalda rebase yapıldığında ciddi çakışmalar çıkabilmesidir. Bu yüzden rebase'i yalnızca kendi özel dallarımda uygularım.",
+      "keyPoints": [
+        {
+          "label": "İzole dal",
+          "match": [
+            "izole",
+            "branch",
+            "dal"
+          ]
+        },
+        {
+          "label": "Merge geçmişi korur",
+          "match": [
+            "merge",
+            "birleştir",
+            "geçmişi olduğu gibi"
+          ]
+        },
+        {
+          "label": "Rebase",
+          "match": [
+            "rebase",
+            "yeniden temellendir",
+            "main in üstüne"
+          ]
+        },
+        {
+          "label": "Temiz geçmiş",
+          "match": [
+            "temiz",
+            "linear",
+            "düzgün geçmiş"
+          ]
+        },
+        {
+          "label": "Paylaşılan dalda rebase riski",
+          "match": [
+            "paylaşılmış",
+            "çakışma",
+            "conflict"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Merge ile rebase arasındaki fark nedir?",
@@ -183,7 +339,11 @@
           "a": "Rebase commit'lerin hash değerlerini değiştirir. Diğer geliştiriciler bu geçmişi zaten çekmişse, onların kopyaları ile uzak depo çakışır ve ciddi karışıklık oluşur. Bu yüzden paylaşılmış geçmişi yeniden yazmamak kuralı önemlidir."
         }
       ],
-      "related": ["git", "pull-request-ve-code-review", "ci-cd"],
+      "related": [
+        "git",
+        "pull-request-ve-code-review",
+        "ci-cd"
+      ],
       "quiz": [
         {
           "q": "Rebase işleminin temel sonucu nedir?",
@@ -223,7 +383,10 @@
     {
       "id": "pull-request-ve-code-review",
       "term": "Pull request ve code review",
-      "aka": ["PR", "merge request (GitLab'de)"],
+      "aka": [
+        "PR",
+        "merge request (GitLab'de)"
+      ],
       "level": "temel",
       "card": "Pull request, bir dalın ana dala birleşmeden önce incelenmek üzere sunulmasıdır. Code review ise ekip arkadaşlarının kodu okuyup geri bildirim vermesidir.",
       "analogy": "Bir mimarın inşaata başlamadan önce projeyi meslektaşlarına gösterip onay alması gibidir. Diğerleri eksikleri ve riskleri görür, son karar ise onaylandıktan sonra verilir.",
@@ -239,6 +402,57 @@
       ],
       "example": null,
       "interview": "Pull request'i bir dalın ana dala girmeden önce incelenmek üzere sunulması olarak tanımlarım. Her PR'da ne değiştiğini, neden değiştiğini ve nasıl test ettiğimi açıklarım, böylece inceleyen kişi bağlamı hızlıca anlar. Code review'da doğruluk, güvenlik, test ve okunabilirliğe bakarım. Bunun önemli olmasının nedeni, hataların canlıya çıkmadan yakalanması ve bilginin ekipte yayılmasıdır. Bir eksisi, incelemenin zaman almasıdır; bu yüzden PR'ları küçük tutmaya çalışırım.",
+      "keyPoints": [
+        {
+          "label": "İnceleme öncesi sunum",
+          "match": [
+            "incelen",
+            "review",
+            "pull request"
+          ]
+        },
+        {
+          "label": "Ne ve neden açıklaması",
+          "match": [
+            "ne değiştiğini",
+            "neden değiştiğini",
+            "description"
+          ]
+        },
+        {
+          "label": "Test bilgisi",
+          "match": [
+            "test",
+            "doğrulama",
+            "verification"
+          ]
+        },
+        {
+          "label": "Güvenlik ve okunabilirlik",
+          "match": [
+            "güvenlik",
+            "security",
+            "okunabilirlik",
+            "readability"
+          ]
+        },
+        {
+          "label": "Küçük PR",
+          "match": [
+            "küçük",
+            "small",
+            "boyut"
+          ]
+        },
+        {
+          "label": "Bilgi paylaşımı",
+          "match": [
+            "bilgi",
+            "yayıl",
+            "knowledge"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Code review'da neye bakarsın?",
@@ -253,7 +467,11 @@
           "a": "Ana dala doğrudan push yapılmasını engeller ve birleştirme için onay ile geçen CI kontrollerini şart koşar. Böylece kontrolsüz değişikliklerin canlı kodu bozması önlenir. Ekiplerin kalite kapısı olarak kullandığı bir ayardır."
         }
       ],
-      "related": ["branch-merge-ve-rebase", "ci-cd", "git"],
+      "related": [
+        "branch-merge-ve-rebase",
+        "ci-cd",
+        "git"
+      ],
       "quiz": [
         {
           "q": "Code review'in temel amacı nedir?",
@@ -293,7 +511,10 @@
     {
       "id": "ci-cd",
       "term": "CI/CD",
-      "aka": ["Continuous Integration (sürekli entegrasyon)", "Continuous Delivery / Deployment (sürekli teslimat / dağıtım)"],
+      "aka": [
+        "Continuous Integration (sürekli entegrasyon)",
+        "Continuous Delivery / Deployment (sürekli teslimat / dağıtım)"
+      ],
       "level": "orta",
       "card": "CI, her değişiklikte kodun otomatik derlenip test edilmesidir. CD, test geçen sürümün ortamlara otomatik teslim edilmesidir; son adımı ya onayla ya da tamamen otomatik yapılır.",
       "analogy": "Bir fabrika bandında her parçanın kalite kontrolden geçip paketlenmesi ve sevkiyata hazır hale gelmesi gibidir. Hatalı parça bantta durdurulur, sağlam olanlar otomatik olarak sevk edilir.",
@@ -309,6 +530,55 @@
       ],
       "example": null,
       "interview": "CI'ı her değişiklikte kodun otomatik derlenip test edilmesi, CD'yi ise test geçen sürümün ortamlara otomatik taşınması olarak tanımlarım. Pratikte push ya da pull request ile bir pipeline tetiklenir, testler koşar ve başarılıysa staging'e deploy edilir. Bunun önemli olmasının nedeni, hataların birleştirme anında yakalanması ve sürümlerin tekrarlanabilir olmasıdır. Bir eksisi, pipeline'ın yavaşlamasıyla geliştiricinin beklemesidir; bu yüzden testleri hızlı tutmaya çalışırım. Ayrıca gizli bilgileri koddan uzak tutmak da pipeline tasarımının önemli bir parçasıdır.",
+      "keyPoints": [
+        {
+          "label": "Otomatik derleme ve test",
+          "match": [
+            "derlen",
+            "build",
+            "test"
+          ]
+        },
+        {
+          "label": "Otomatik dağıtım",
+          "match": [
+            "deploy",
+            "dağıtım",
+            "taşın"
+          ]
+        },
+        {
+          "label": "Pipeline tetikleme",
+          "match": [
+            "pipeline",
+            "tetikle",
+            "trigger"
+          ]
+        },
+        {
+          "label": "Staging ortamı",
+          "match": [
+            "staging",
+            "ara ortam"
+          ]
+        },
+        {
+          "label": "Hızlı testler",
+          "match": [
+            "hızlı",
+            "yavaşla",
+            "fast"
+          ]
+        },
+        {
+          "label": "Gizli bilgiler",
+          "match": [
+            "gizli",
+            "secret",
+            "sır"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Continuous Delivery ile Continuous Deployment arasındaki fark nedir?",
@@ -323,7 +593,12 @@
           "a": "Her ortamda yeniden derlemek, bağımlılık sürümü ya da ortam farkı yüzünden farklı bir çıktı üretebilir. Aynı artifact'ı taşımak, staging'de test edilen şeyin prod'da da birebir çalışmasını garanti etmeye yardımcı olur."
         }
       ],
-      "related": ["github-actions", "devops", "ortamlar-dev-staging-prod", "pull-request-ve-code-review"],
+      "related": [
+        "github-actions",
+        "devops",
+        "ortamlar-dev-staging-prod",
+        "pull-request-ve-code-review"
+      ],
       "quiz": [
         {
           "q": "CI ile CD arasındaki temel fark nedir?",
@@ -384,6 +659,57 @@
         "note": "Her push ve pull request'te kodu alıp Node.js ile bağımlılıkları kuran ve testleri çalıştıran basit bir CI akışı."
       },
       "interview": "GitHub Actions'ı depodaki olaylara bağlı olarak YAML ile tanımlanan işleri GitHub'ın çalıştırdığı bir CI/CD aracı olarak tanımlarım. Bir workflow dosyasında tetikleyiciyi, job'ları ve adımları yazarım; her push ya da pull request'te testler otomatik çalışır. Bunu kullanmamın nedeni, kodun birleştirilmeden önce otomatik kontrolden geçmesini sağlamaktır. Güçlü yanı, GitHub ile doğal entegrasyonu ve hazır action'ların çokluğudur. Eksisi ise karmaşıklaştıkça YAML dosyasının okunmasının zorlaşması ve kota ile ücretlendirmeyi takip etme gerekliliğidir.",
+      "keyPoints": [
+        {
+          "label": "YAML workflow",
+          "match": [
+            "yaml",
+            "workflow",
+            "iş akışı"
+          ]
+        },
+        {
+          "label": "Tetikleyici",
+          "match": [
+            "tetikleyici",
+            "trigger",
+            "olay",
+            "event"
+          ]
+        },
+        {
+          "label": "Job ve adımlar",
+          "match": [
+            "job",
+            "step",
+            "adım"
+          ]
+        },
+        {
+          "label": "Otomatik test",
+          "match": [
+            "otomatik",
+            "test",
+            "kontrol"
+          ]
+        },
+        {
+          "label": "Hazır action",
+          "match": [
+            "hazır",
+            "marketplace",
+            "action"
+          ]
+        },
+        {
+          "label": "Kota ve ücret",
+          "match": [
+            "kota",
+            "ücret",
+            "billing"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir workflow'un ne zaman çalışacağını nasıl belirlersin?",
@@ -398,7 +724,11 @@
           "a": "Token'ı depo ayarlarında secret olarak tanımlarım ve workflow'da secrets.ADI biçiminde okurum. Değer koda ya da YAML dosyasına yazılmaz, loglarda da maskelenir."
         }
       ],
-      "related": ["ci-cd", "docker", "pull-request-ve-code-review"],
+      "related": [
+        "ci-cd",
+        "docker",
+        "pull-request-ve-code-review"
+      ],
       "quiz": [
         {
           "q": "GitHub Actions'ta workflow dosyaları nerede durur?",
@@ -459,6 +789,56 @@
         "note": "Bağımlılıklar kaynak kod kopyalanmadan önce kurulur ki katman önbelleği her kod değişikliğinde yeniden kullanılabilsin."
       },
       "interview": "Docker'ı uygulamayı ve bağımlılıklarını container adı verilen taşınabilir bir birimde paketleyen bir araç olarak tanımlarım. Dockerfile ile image'ı tarif eder, docker run ile container'ı başlatırım. Bunu kullanmamın nedeni, geliştirme, test ve canlı ortamlarda aynı çalışma ortamını garanti etmektir. Bir artısı, uygulamaların birbirinden izole kalmasıdır. Eksisi ise yanlış yapılandırılmış image'ların boyutunun büyümesi ve root olarak çalışma gibi güvenlik açıklarına yol açabilmesidir; bu yüzden katman sırasına ve USER ayarına dikkat ederim.",
+      "keyPoints": [
+        {
+          "label": "Container paketleme",
+          "match": [
+            "container",
+            "konteyner",
+            "paket"
+          ]
+        },
+        {
+          "label": "Dockerfile ve image",
+          "match": [
+            "dockerfile",
+            "image",
+            "imaj"
+          ]
+        },
+        {
+          "label": "Ortam tutarlılığı",
+          "match": [
+            "aynı çalışma ortam",
+            "tutarlı",
+            "consistency"
+          ]
+        },
+        {
+          "label": "İzolasyon",
+          "match": [
+            "izole",
+            "isolation",
+            "yalıtım"
+          ]
+        },
+        {
+          "label": "Image boyutu",
+          "match": [
+            "boyut",
+            "size",
+            "büyü"
+          ]
+        },
+        {
+          "label": "Root kullanıcı riski",
+          "match": [
+            "root",
+            "user",
+            "güvenlik"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Container ile sanal makine (VM) arasındaki fark nedir?",
@@ -473,7 +853,11 @@
           "a": "Container içinde root olan bir süreç, bir açık bulunursa daha fazla yetkiye sahip olur ve host'a zarar verme riski artar. USER talimatıyla düşük yetkili bir kullanıcı kullanmak en az yetki ilkesine uyar."
         }
       ],
-      "related": ["container-ve-image-farki", "docker-compose", "ci-cd"],
+      "related": [
+        "container-ve-image-farki",
+        "docker-compose",
+        "ci-cd"
+      ],
       "quiz": [
         {
           "q": "Docker container'ı bir sanal makineden (VM) hafif kılan temel nedir?",
@@ -513,7 +897,10 @@
     {
       "id": "container-ve-image-farki",
       "term": "Container ve image farkı",
-      "aka": ["image (imaj)", "container (konteyner)"],
+      "aka": [
+        "image (imaj)",
+        "container (konteyner)"
+      ],
       "level": "temel",
       "card": "Image, bir uygulamanın salt okunur şablonudur. Container ise o image'dan başlatılmış, çalışan ve yazılabilir bir örnektir.",
       "analogy": "Kek kalıbı ve tarifi image gibidir; kalıp bir kez hazırlanır. Her seferinde o kalıptan yeni bir kek (container) çıkarılır ve her kek ayrı ayrı yenip bitebilir.",
@@ -533,6 +920,57 @@
         "note": "Bir image'ı indirip ondan geçici bir container çalıştırmanın ve yerel durumu listelemenin temel komutları."
       },
       "interview": "Image'ı bir uygulamanın salt okunur şablonu, container'ı ise o şablondan başlatılmış çalışan bir örnek olarak tanımlarım. Benzetme olarak kek kalıbı ile çıkan keki düşünürüm: Kalıp bir kez yapılır, her seferinde yeni bir kek çıkar. Bunu bilmek önemli çünkü container silindiğinde içindeki veri gider ve kalıcı veriyi volume ile ayırmak gerekir. Bir artısı, aynı image'ı farklı ortamlarda tekrar kullanabilmektir. Eksisi ise latest etiketi gibi sabitlenmemiş sürümlerin canlıda beklenmedik değişikliklere yol açabilmesidir; bu yüzden sabit etiket kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Image şablon",
+          "match": [
+            "şablon",
+            "template",
+            "salt okunur"
+          ]
+        },
+        {
+          "label": "Container çalışan örnek",
+          "match": [
+            "çalışan",
+            "örnek",
+            "instance"
+          ]
+        },
+        {
+          "label": "Volume kalıcılık",
+          "match": [
+            "volume",
+            "kalıcı",
+            "persistent"
+          ]
+        },
+        {
+          "label": "Veri kaybı",
+          "match": [
+            "veri gider",
+            "silindiğinde",
+            "veri kaybı"
+          ]
+        },
+        {
+          "label": "Sabit etiket",
+          "match": [
+            "sabit",
+            "pin",
+            "etiket",
+            "tag"
+          ]
+        },
+        {
+          "label": "Latest tuzağı",
+          "match": [
+            "latest",
+            "sabitlenmemiş",
+            "beklenmedik"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Image ve container arasındaki fark nedir?",
@@ -547,7 +985,11 @@
           "a": "Container'ın yazılabilir katmanındaki veriler container ile birlikte silinir. Veritabanı gibi kalıcı verinin korunması için volume ya da bind mount kullanılır; bu alan container'ın yaşam döngüsünden bağımsızdır."
         }
       ],
-      "related": ["docker", "docker-compose", "bulut-saglayicilari-ve-paas"],
+      "related": [
+        "docker",
+        "docker-compose",
+        "bulut-saglayicilari-ve-paas"
+      ],
       "quiz": [
         {
           "q": "Image ile container arasındaki temel fark nedir?",
@@ -587,7 +1029,9 @@
     {
       "id": "docker-compose",
       "term": "Docker Compose",
-      "aka": ["docker compose"],
+      "aka": [
+        "docker compose"
+      ],
       "level": "orta",
       "card": "Docker Compose, birden çok container'dan oluşan bir uygulamayı (web, veritabanı, cache gibi) tek bir YAML dosyasıyla tanımlayıp tek komutla ayağa kaldıran araçtır.",
       "analogy": "Bir restoran açılışında mutfağı, kasayı ve depoyu tek tek kurmak yerine, her bölümün nerede ve nasıl çalışacağını yazan tek bir plan kullanmaya benzer. Plan hazırsa 'aç' komutu hepsini birlikte başlatır.",
@@ -607,6 +1051,58 @@
         "note": "web servisi veritabanına 'db' servis adıyla bağlanır; veritabanı verisi adlandırılmış bir volume'da saklanır."
       },
       "interview": "Docker Compose'u, birden çok container'lı bir uygulamanın servislerini tek bir YAML dosyasında tanımlayıp tek komutla başlatmak için kullanırım. Servisler aynı ağda olduğu için birbirine servis adıyla erişir, bu da ayar yönetimini kolaylaştırır. Geliştirme ortamında veritabanı ve cache'i bu şekilde kurarak herkesin aynı altyapıyı kullanmasını sağlarım. Bir artısı kurulumun tek dosyada tekrarlanabilir olmasıdır. Eksisi ise tek makine ile sınırlı olmasıdır; ölçeklenen canlı sistemler için orkestrasyon araçlarına bakmak gerekir.",
+      "keyPoints": [
+        {
+          "label": "Çok container",
+          "match": [
+            "birden çok",
+            "multi",
+            "container"
+          ]
+        },
+        {
+          "label": "Tek YAML dosyası",
+          "match": [
+            "yaml",
+            "compose.yml",
+            "tek dosya"
+          ]
+        },
+        {
+          "label": "Tek komut",
+          "match": [
+            "tek komut",
+            "single command",
+            "up"
+          ]
+        },
+        {
+          "label": "Servis adıyla erişim",
+          "match": [
+            "servis adı",
+            "service name",
+            "aynı ağ",
+            "network"
+          ]
+        },
+        {
+          "label": "Geliştirme ortamı",
+          "match": [
+            "geliştirme",
+            "development",
+            "veritabanı"
+          ]
+        },
+        {
+          "label": "Tek makine sınırı",
+          "match": [
+            "tek makine",
+            "single host",
+            "orkestrasyon",
+            "orchestration"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "depends_on yeterli mi, veritabanı hazır olmadan web başlamaz mı?",
@@ -621,7 +1117,11 @@
           "a": "Dosya commit edilirse şifre depoda herkesin görebileceği bir yere girer. Bunun yerine ${DB_PASSWORD} gibi değişkenler kullanılır ve değerleri .env dosyasında tutulur; .env dosyası .gitignore ile takip dışı bırakılır."
         }
       ],
-      "related": ["docker", "container-ve-image-farki", "ortamlar-dev-staging-prod"],
+      "related": [
+        "docker",
+        "container-ve-image-farki",
+        "ortamlar-dev-staging-prod"
+      ],
       "quiz": [
         {
           "q": "Docker Compose'un temel işlevi nedir?",
@@ -683,6 +1183,57 @@
         "note": "Günlük sunucu işlerinde en sık kullanılan komutların kısa bir kesiti."
       },
       "interview": "Linux komut satırını sunucu yönetiminin günlük dili olarak görüyorum. Bir deploy sonrası sorun olduğunda önce tail -f ile logları izler, ss ile portu kimin dinlediğine, df ve free ile kaynakların durumuna bakarım. Bu komutları bilmek önemlidir çünkü grafik arayüzü olmayan sunucularda sorunu bu araçlarla teşhis etmek zorundasın. Bir artısı, bu komutların her Linux dağıtımında aynı şekilde çalışmasıdır. Eksisi ise yanlış yapıldığında geri dönüşü olmayan işlemlere, örneğin yanlış dizinde silmeye, yol açabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Log izleme",
+          "match": [
+            "tail",
+            "log",
+            "günlük"
+          ]
+        },
+        {
+          "label": "Port dinleme",
+          "match": [
+            "port",
+            "ss",
+            "netstat"
+          ]
+        },
+        {
+          "label": "Disk ve bellek",
+          "match": [
+            "df",
+            "free",
+            "disk",
+            "bellek"
+          ]
+        },
+        {
+          "label": "Sunucu teşhisi",
+          "match": [
+            "teşhis",
+            "diagnose",
+            "sunucu"
+          ]
+        },
+        {
+          "label": "Her dağıtımda aynı",
+          "match": [
+            "dağıtım",
+            "distro",
+            "aynı şekilde"
+          ]
+        },
+        {
+          "label": "Silme riski",
+          "match": [
+            "silme",
+            "rm",
+            "geri dönüşü olmayan"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "chmod 755 ne anlama gelir?",
@@ -697,7 +1248,11 @@
           "a": "Pipe, soldaki komutun standart çıktısını sağdaki komutun standart girdisine bağlar. Böylece küçük, tek işi olan komutlar birleştirilerek karmaşık işler yapılabilir. Örneğin süreç listesini grep ile süzmek bunun tipik bir örneğidir."
         }
       ],
-      "related": ["reverse-proxy", "bulut-saglayicilari-ve-paas", "gozlemlenebilirlik"],
+      "related": [
+        "reverse-proxy",
+        "bulut-saglayicilari-ve-paas",
+        "gozlemlenebilirlik"
+      ],
       "quiz": [
         {
           "q": "ls -la komutu hangi bilgiyi ek olarak gösterir?",
@@ -737,7 +1292,9 @@
     {
       "id": "reverse-proxy",
       "term": "Reverse proxy (Nginx)",
-      "aka": ["ters vekil sunucu"],
+      "aka": [
+        "ters vekil sunucu"
+      ],
       "level": "orta",
       "card": "Reverse proxy, dışarıdan gelen istekleri karşılayıp uygun arka uç (backend) uygulamaya ileten sunucudur. Nginx bunun en yaygın örneklerinden biridir.",
       "analogy": "Bir apartmanın resepsiyonu gibidir. Ziyaretçi önce resepsiyona gelir, resepsiyon kimin kiminle görüşeceğine karar verir; daireler (uygulamalar) doğrudan dış dünyaya açık değildir.",
@@ -758,6 +1315,57 @@
         "note": "Gelen tüm istekleri 127.0.0.1:3000 üzerindeki uygulamaya ileten minimal bir Nginx yapılandırması."
       },
       "interview": "Reverse proxy'yi dışarıdan gelen istekleri karşılayıp uygun arka uç uygulamaya ileten bir ara katman olarak tanımlarım. Nginx ile HTTPS sonlandırmayı, alan adı bazlı yönlendirmeyi ve statik dosya sunumunu bu katmanda yaparım. Bunu yapmamın nedeni, uygulamayı doğrudan internete açmadan güvenlik ve yönetilebilirliği artırmaktır. Bir artısı, arka uç uygulamanın port ve sertifika ayrıntılarını bilmesine gerek kalmamasıdır. Eksisi ise yapılandırma hatalarının tüm siteyi etkileyebilmesi ve X-Forwarded başlıklarına körü körüne güvenmenin güvenlik açığı doğurmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Arka uca iletme",
+          "match": [
+            "ileten",
+            "forward",
+            "arka uç",
+            "backend"
+          ]
+        },
+        {
+          "label": "HTTPS sonlandırma",
+          "match": [
+            "https",
+            "tls",
+            "sonlandırma",
+            "termination"
+          ]
+        },
+        {
+          "label": "Alan adı yönlendirme",
+          "match": [
+            "alan adı",
+            "domain",
+            "yönlendirme"
+          ]
+        },
+        {
+          "label": "Statik dosya",
+          "match": [
+            "statik",
+            "static"
+          ]
+        },
+        {
+          "label": "Doğrudan açmama",
+          "match": [
+            "doğrudan",
+            "internete",
+            "expose"
+          ]
+        },
+        {
+          "label": "X-Forwarded başlıkları",
+          "match": [
+            "x-forwarded",
+            "başlık",
+            "header"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Reverse proxy ile forward proxy arasındaki fark nedir?",
@@ -772,7 +1380,11 @@
           "a": "Önce nginx -t ile sözdizimini doğrularım. Hata yoksa nginx -s reload ile yeniden yükleyerek mevcut bağlantıları kesmeden değişikliği uygularım. Bu sırayı izlemek yanlış bir ayarın servisi düşürmesini engeller."
         }
       ],
-      "related": ["linux-temel-komutlari", "domain-ve-dns-kayitlari", "bulut-saglayicilari-ve-paas"],
+      "related": [
+        "linux-temel-komutlari",
+        "domain-ve-dns-kayitlari",
+        "bulut-saglayicilari-ve-paas"
+      ],
       "quiz": [
         {
           "q": "Reverse proxy'nin temel görevi nedir?",
@@ -812,7 +1424,11 @@
     {
       "id": "ortamlar-dev-staging-prod",
       "term": "Ortamlar: dev, staging, prod",
-      "aka": ["development (dev)", "staging", "production (prod)"],
+      "aka": [
+        "development (dev)",
+        "staging",
+        "production (prod)"
+      ],
       "level": "temel",
       "card": "Dev, geliştiricinin kendi makinesindeki deneme ortamıdır. Staging canlıya benzeyen test ortamıdır. Prod ise gerçek kullanıcıların kullandığı canlı ortamdır.",
       "analogy": "Bir tiyatro oyununda provanın yapıldığı sahne (dev), genel provanın yapıldığı ve sahnenin gerçek sahneye benzediği salon (staging) ve gerçek seyircinin oturduğu asıl salon (prod) gibidir.",
@@ -833,6 +1449,56 @@
         "note": "Uygulama hangi veritabanına bağlanacağını ve hangi modda çalışacağını ortam değişkenlerinden öğrenir; kod değişmez."
       },
       "interview": "Ortamları dev, staging ve prod olarak ayırırım. Geliştirme dev'de yapılır, staging'de canlıya yakın ortamda son testler koşulur ve prod gerçek kullanıcıya açılır. Bu ayrımı yapmamın nedeni, hataların kullanıcıya ulaşmadan yakalanması ve veri güvenliğidir. Ayarları ortam değişkenleriyle yönetirim, böylece aynı kod her ortamda çalışır. Bir eksisi, staging'in prod'dan farklılaşmasıdır; bu yüzden sürüm ve yapılandırma farklarını düzenli takip etmek gerekir.",
+      "keyPoints": [
+        {
+          "label": "Dev ortamı",
+          "match": [
+            "dev",
+            "geliştirme",
+            "development"
+          ]
+        },
+        {
+          "label": "Staging ortamı",
+          "match": [
+            "staging",
+            "canlıya yakın",
+            "preprod"
+          ]
+        },
+        {
+          "label": "Prod ortamı",
+          "match": [
+            "prod",
+            "production",
+            "canlı"
+          ]
+        },
+        {
+          "label": "Ortam değişkenleri",
+          "match": [
+            "ortam değişken",
+            "environment variable",
+            "env"
+          ]
+        },
+        {
+          "label": "Veri güvenliği",
+          "match": [
+            "veri güvenliği",
+            "data safety",
+            "güvenlik"
+          ]
+        },
+        {
+          "label": "Ortam farklılaşması",
+          "match": [
+            "farklılaş",
+            "drift",
+            "sürüm ve yapılandırma"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Staging ortamı neden gereklidir?",
@@ -847,7 +1513,11 @@
           "a": "Staging'de test edilmiş aynı artifact'ı kullanırım ve onay adımından geçiririm. Geri alma planımın hazır olmasını ve sorun çıkarsa izleme metriklerine bakmayı önemserim. Prod anahtarlarının dev'de kullanılmamasına da dikkat ederim."
         }
       ],
-      "related": ["ci-cd", "docker-compose", "gozlemlenebilirlik"],
+      "related": [
+        "ci-cd",
+        "docker-compose",
+        "gozlemlenebilirlik"
+      ],
       "quiz": [
         {
           "q": "Staging ortamının temel amacı nedir?",
@@ -887,7 +1557,11 @@
     {
       "id": "bulut-saglayicilari-ve-paas",
       "term": "Bulut sağlayıcıları ve PaaS",
-      "aka": ["IaaS (Infrastructure as a Service)", "PaaS (Platform as a Service)", "SaaS (Software as a Service)"],
+      "aka": [
+        "IaaS (Infrastructure as a Service)",
+        "PaaS (Platform as a Service)",
+        "SaaS (Software as a Service)"
+      ],
       "level": "orta",
       "card": "Bulut sağlayıcıları sunucu, veritabanı ve ağ kaynaklarını kiralamanızı sağlar. PaaS ise altyapıyı sağlayıcının yönettiği, sadece kodu yüklediğiniz platform modelidir.",
       "analogy": "Mutfağı kendin kurmak IaaS, mutfağı hazır kiralayıp yemeği kendin pişirmek PaaS, hazır yemek sipariş etmek ise SaaS gibidir. Ne kadar hazır bir hizmet alırsan, o kadar az şeyle uğraşırsın.",
@@ -904,6 +1578,55 @@
       ],
       "example": null,
       "interview": "Bulut sağlayıcılarını sunucu ve ağ kaynaklarını ihtiyaç kadar kiralamak için kullanırım. IaaS ile altyapıyı kendim yönetebilirim, PaaS ile ise sadece uygulamamı deploy edip platformun ölçeklemesine ve bakımına güvenirim. Küçük bir projede PaaS seçerim çünkü hızlı yayına çıkarır ve operasyon yükünü azaltır. Bunun önemli olmasının nedeni, doğru seviyeyi seçmenin hem maliyeti hem de ekibin ilgilenmesi gereken işi belirlemesidir. Eksisi, platformun kısıtlarına bağlı kalmak ve kontrolsüz kaynaklardan doğan faturalardır.",
+      "keyPoints": [
+        {
+          "label": "Kaynak kiralama",
+          "match": [
+            "kirala",
+            "rent",
+            "kaynak"
+          ]
+        },
+        {
+          "label": "IaaS",
+          "match": [
+            "iaas",
+            "altyapı"
+          ]
+        },
+        {
+          "label": "PaaS",
+          "match": [
+            "paas",
+            "platform"
+          ]
+        },
+        {
+          "label": "Otomatik ölçekleme",
+          "match": [
+            "ölçekleme",
+            "scaling",
+            "scale"
+          ]
+        },
+        {
+          "label": "Operasyon yükü",
+          "match": [
+            "operasyon",
+            "ops",
+            "bakım"
+          ]
+        },
+        {
+          "label": "Maliyet ve fatura",
+          "match": [
+            "maliyet",
+            "cost",
+            "fatura",
+            "billing"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "IaaS ile PaaS arasındaki fark nedir?",
@@ -918,7 +1641,11 @@
           "a": "Yedekleme, yama ve bazı ölçekleme işleri sağlayıcı tarafından yapılır, böylece veritabanı operasyonu ile uğraşmazsın. Buna karşılık erişim kuralları, ağ kısıtlamaları ve güvenlik ayarlarını yine sen yönetirsin."
         }
       ],
-      "related": ["serverless", "docker", "reverse-proxy"],
+      "related": [
+        "serverless",
+        "docker",
+        "reverse-proxy"
+      ],
       "quiz": [
         {
           "q": "PaaS modelinde kullanıcıya hangi sorumluluk kalır?",
@@ -958,7 +1685,9 @@
     {
       "id": "serverless",
       "term": "Serverless",
-      "aka": ["FaaS (Function as a Service)"],
+      "aka": [
+        "FaaS (Function as a Service)"
+      ],
       "level": "ileri",
       "card": "Serverless, sunucuyu siz yönetmeden kodun bir olay (istek, zamanlayıcı, kuyruk mesajı) geldiğinde çalıştığı modeldir. Ücret genellikle çalışma süresine göre alınır.",
       "analogy": "İhtiyaç duyduğunda taksi çağırmak gibidir. Araç almazsın, bakımını yapmazsın; yolculuk olduğunda ödersin ve yolculuk bitince araç gider.",
@@ -979,6 +1708,56 @@
         "note": "Sunucu kurmadan, yalnızca istek geldiğinde çalışan bir HTTP handler örneği."
       },
       "interview": "Serverless'ı sunucuyu yönetmeden, kodun olay geldiğinde çalıştığı bir model olarak tanımlarım. Küçük fonksiyonlar yazar, sağlayıcının tetikleyip ölçeklemesine izin veririm. Bu modeli düşük ve değişken trafikli işler için seçerim, çünkü boşta ücret ödenmez ve ölçekleme otomatiktir. Bunu bilmem önemli çünkü her mimari için doğru aracı seçmek gerekir. Bir artısı operasyon yükünün azalmasıdır. Eksisi ise soğuk başlangıç gecikmeleri, durumsuzluk ve sağlayıcıya bağımlılıktır.",
+      "keyPoints": [
+        {
+          "label": "Sunucu yönetimi yok",
+          "match": [
+            "sunucuyu yönetmeden",
+            "serverless",
+            "sunucusuz"
+          ]
+        },
+        {
+          "label": "Olay tetiklemeli",
+          "match": [
+            "olay",
+            "event",
+            "tetikle"
+          ]
+        },
+        {
+          "label": "Küçük fonksiyonlar",
+          "match": [
+            "fonksiyon",
+            "function",
+            "faas"
+          ]
+        },
+        {
+          "label": "Otomatik ölçekleme",
+          "match": [
+            "ölçekleme",
+            "scaling",
+            "scale"
+          ]
+        },
+        {
+          "label": "Kullandığın kadar ödeme",
+          "match": [
+            "ücret",
+            "boşta",
+            "pay"
+          ]
+        },
+        {
+          "label": "Cold start",
+          "match": [
+            "soğuk başlangıç",
+            "cold start",
+            "gecikme"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Cold start nedir ve nasıl azaltılır?",
@@ -993,7 +1772,11 @@
           "a": "Her fonksiyon örneği ayrı bağlantı açabildiği için yoğun trafikte veritabanının bağlantı sınırı aşılabilir. Bunu önlemek için bağlantı havuzu ya da veritabanı önündeki bir bağlantı yöneticisi kullanılır. Bağlantıyı örnek yaşam süresince yeniden kullanmak da önemlidir."
         }
       ],
-      "related": ["bulut-saglayicilari-ve-paas", "ci-cd", "gozlemlenebilirlik"],
+      "related": [
+        "bulut-saglayicilari-ve-paas",
+        "ci-cd",
+        "gozlemlenebilirlik"
+      ],
       "quiz": [
         {
           "q": "Serverless'ta soğuk başlangıç (cold start) nedir?",
@@ -1033,7 +1816,9 @@
     {
       "id": "domain-ve-dns-kayitlari",
       "term": "Domain ve DNS kayıtları",
-      "aka": ["DNS (Domain Name System)"],
+      "aka": [
+        "DNS (Domain Name System)"
+      ],
       "level": "orta",
       "card": "Domain akılda kalan bir addır. DNS ise bu adı IP adresine çeviren dağıtık sistemdir. A, CNAME, MX ve TXT gibi kayıtlar bu çevirinin kurallarını tutar.",
       "analogy": "Telefon rehberi gibidir. Adını hatırlarsın (domain), rehber sana numarayı (IP) bulur. Her rehber satırı ise bu ismin hangi numaraya, hangi posta kutusuna gideceğini belirtir (DNS kaydı).",
@@ -1054,6 +1839,57 @@
         "note": "Bir alan adının DNS kayıtlarını terminalden kısaca sorgulama."
       },
       "interview": "Domain'i insanların hatırlayabildiği bir ad, DNS'i ise bu adı IP adresine çeviren sistem olarak tanımlarım. Bir uygulamayı yayınlarken alan adını sunucuya A ya da CNAME kaydı ile bağlarım, e-posta için MX ve TXT kayıtlarını ayarlarım. Bunu bilmem önemli çünkü bir yönlendirme sorunu çoğu zaman uygulamanın değil DNS'in hatasıdır. Bir artısı, IP değişse bile alan adını koruyarak geçiş yapabilmemizdir. Eksisi ise TTL nedeniyle değişikliklerin hemen yansımaması ve kök alan adında CNAME kullanılamaması gibi kısıtlardır.",
+      "keyPoints": [
+        {
+          "label": "DNS ad çözümleme",
+          "match": [
+            "dns",
+            "ip adres",
+            "çevir"
+          ]
+        },
+        {
+          "label": "A ve CNAME kaydı",
+          "match": [
+            "a ya da cname",
+            "cname",
+            "a kayd"
+          ]
+        },
+        {
+          "label": "MX ve TXT",
+          "match": [
+            "mx",
+            "txt",
+            "e-posta",
+            "email"
+          ]
+        },
+        {
+          "label": "DNS kaynaklı sorunlar",
+          "match": [
+            "yönlendirme sorunu",
+            "dns in hatas",
+            "routing"
+          ]
+        },
+        {
+          "label": "TTL gecikmesi",
+          "match": [
+            "ttl",
+            "yansımama",
+            "propagation"
+          ]
+        },
+        {
+          "label": "Kök alan CNAME kısıtı",
+          "match": [
+            "kök alan",
+            "apex",
+            "root domain"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "A kaydı ile CNAME kaydı arasındaki fark nedir?",
@@ -1068,7 +1904,11 @@
           "a": "Terminalde dig ya da nslookup kullanarak ilgili kayıt türünü sorgularım. Örneğin dig example.com A +short ile IP adresini görürüm. Sorgu sonucunu beklediğim değerle karşılaştırarak sorunun DNS'te mi uygulamada mı olduğunu anlarım."
         }
       ],
-      "related": ["reverse-proxy", "bulut-saglayicilari-ve-paas", "serverless"],
+      "related": [
+        "reverse-proxy",
+        "bulut-saglayicilari-ve-paas",
+        "serverless"
+      ],
       "quiz": [
         {
           "q": "Bir alan adını IPv4 adresine bağlayan DNS kaydı hangisidir?",
@@ -1108,7 +1948,9 @@
     {
       "id": "gozlemlenebilirlik",
       "term": "Gözlemlenebilirlik (logs, metrics, traces)",
-      "aka": ["observability"],
+      "aka": [
+        "observability"
+      ],
       "level": "ileri",
       "card": "Gözlemlenebilirlik, bir sistemin içinde ne olduğunu dışarıdan okunabilir sinyallerle (log, metrik, iz) anlayabilme yeteneğidir.",
       "analogy": "Bir hastanedeki monitöre benzer. Nabız ve tansiyon (metrik), doktorun notları (log) ve hastanın hangi bölümlerden geçtiği (trace) birlikte bakılınca sorunun nerede olduğu anlaşılır.",
@@ -1129,6 +1971,56 @@
         "note": "Aynı requestId ile iki log satırı bağlanır; olay sırasında hangi isteğin etkilendiği tek bakışta görülür."
       },
       "interview": "Gözlemlenebilirliği bir sistemin içini dışarıdan okunabilir sinyallerle anlayabilme yeteneği olarak tanımlarım. Bunu log, metrik ve trace üçlüsüyle sağlarım: Log olayı, metrik eğilimi, trace ise isteğin yolunu gösterir. Pratikte her isteğe bir request id verir, yapılandırılmış log yazar ve kritik metrikler için uyarı kurarım. Bunun önemli olmasının nedeni, canlıdaki sorunların kullanıcı fark etmeden tespit edilebilmesidir. Bir artısı, olayların kök nedenine hızlıca inmektir. Eksisi ise çok veri üretmenin maliyeti ve hassas bilgilerin loglara sızma riskidir.",
+      "keyPoints": [
+        {
+          "label": "Log",
+          "match": [
+            "log",
+            "olay",
+            "event"
+          ]
+        },
+        {
+          "label": "Metrik",
+          "match": [
+            "metrik",
+            "metric",
+            "eğilim"
+          ]
+        },
+        {
+          "label": "Trace",
+          "match": [
+            "trace",
+            "izleme",
+            "isteğin yolu"
+          ]
+        },
+        {
+          "label": "Request id",
+          "match": [
+            "request id",
+            "correlation",
+            "istek kimliği"
+          ]
+        },
+        {
+          "label": "Yapılandırılmış log",
+          "match": [
+            "yapılandırılmış",
+            "structured",
+            "json"
+          ]
+        },
+        {
+          "label": "Uyarı",
+          "match": [
+            "uyarı",
+            "alert",
+            "alarm"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Log, metrik ve trace arasındaki fark nedir?",
@@ -1143,7 +2035,11 @@
           "a": "Parola, token ve kişisel veri gibi hassas bilgileri asla loglamam ya da maskelerim. Logları JSON gibi yapılandırılmış yazarım ve her isteğe bir request id eklerim. Seviyeleri doğru kullanarak üretimde gereksiz gürültüyü azaltırım."
         }
       ],
-      "related": ["ortamlar-dev-staging-prod", "serverless", "devops"],
+      "related": [
+        "ortamlar-dev-staging-prod",
+        "serverless",
+        "devops"
+      ],
       "quiz": [
         {
           "q": "Gözlemlenebilirliğin üç temel sinyali hangileridir?",
@@ -1206,6 +2102,57 @@
         "note": "Üç kopyalı bir Deployment: Kubernetes her zaman üç Pod'un çalışmasını ister, biri düşerse yenisini başlatır."
       },
       "interview": "Kubernetes'i konteynerleri birden çok makinede çalıştırmak, ölçeklemek ve sağlığını korumak için kullanılan bir orkestrasyon sistemi olarak tanımlarım. Temel mantığı istenen durum modelidir: Deployment ile üç kopya istersin ve kontrol döngüsü gerçek durumu bu isteğe sürekli uyarlar. Bir Pod çöktüğünde yenisi başlatılır, trafik ise Service üzerinden yalnızca hazır Pod'lara gider. Bunun önemi, operasyonun elle müdahaleden çıkıp bildirime dayanmasıdır. Eksisi ise karmaşıklıktır: küçük bir uygulama için ağır bir çözümdür ve doğru kurmak için ağ, depolama ve RBAC bilgisi gerekir. Bu yüzden önce gerçekten ölçek ihtiyacı olup olmadığına bakarım.",
+      "keyPoints": [
+        {
+          "label": "Orkestrasyon",
+          "match": [
+            "orkestrasyon",
+            "orchestration",
+            "çoklu makine"
+          ]
+        },
+        {
+          "label": "İstenen durum",
+          "match": [
+            "istenen durum",
+            "desired state",
+            "bildirim"
+          ]
+        },
+        {
+          "label": "Deployment ve Pod",
+          "match": [
+            "deployment",
+            "pod",
+            "kopya",
+            "replica"
+          ]
+        },
+        {
+          "label": "Kontrol döngüsü",
+          "match": [
+            "kontrol döngü",
+            "control loop",
+            "controller"
+          ]
+        },
+        {
+          "label": "Service ve hazır Pod",
+          "match": [
+            "service",
+            "hazır",
+            "ready"
+          ]
+        },
+        {
+          "label": "Karmaşıklık",
+          "match": [
+            "karmaşıklık",
+            "complexity",
+            "ağır"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Liveness ve readiness probe arasındaki fark nedir?",
@@ -1285,6 +2232,56 @@
         "note": "Derleme aşamasında geliştirme bağımlılıkları kurulur; son imaja yalnızca derlenmiş çıktı ve üretim bağımlılıkları girer."
       },
       "interview": "Dockerfile'ı imajın tekrarlanabilir tarifi olarak görürüm. Her talimat bir katman üretir ve bu katmanlar önbelleğe alınır, o yüzden sıralama önemlidir: bağımlılık dosyasını önce kopyalayıp kurarım, kaynak kodu sonra eklerim. Multi-stage build ile derleme araçlarını son imajdan ayırırım; imaj küçülür ve saldırı yüzeyi azalır. Önemli bir tuzak, katmanların silinen dosyaları da saklamasıdır, bu yüzden secret'ları asla bir RUN ile yazıp silmem. Bir artısı tekrar üretilebilirliktir, eksisi ise yanlış sıralamanın build süresini sessizce uzatmasıdır. Bu yüzden imaj boyutunu ve önbellek isabetini değişikliklerden sonra kontrol ederim.",
+      "keyPoints": [
+        {
+          "label": "Katman önbelleği",
+          "match": [
+            "katman",
+            "layer",
+            "önbellek"
+          ]
+        },
+        {
+          "label": "Talimat sıralaması",
+          "match": [
+            "sıralama",
+            "order",
+            "bağımlılık dosya"
+          ]
+        },
+        {
+          "label": "Multi-stage build",
+          "match": [
+            "multi-stage",
+            "multistage",
+            "çok aşamalı"
+          ]
+        },
+        {
+          "label": "Küçük imaj",
+          "match": [
+            "küçül",
+            "imaj",
+            "boyut"
+          ]
+        },
+        {
+          "label": "Secret katmanda kalır",
+          "match": [
+            "secret",
+            "sır",
+            "silin"
+          ]
+        },
+        {
+          "label": "Tekrar üretilebilirlik",
+          "match": [
+            "tekrar üretilebilir",
+            "reproducible",
+            "tarif"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir dosyayı Dockerfile'da RUN ile silmek imaj boyutunu azaltır mı?",
@@ -1365,6 +2362,56 @@
         "note": "Aynı komut ikinci kez çalıştığında hata vermeyen hâli idempotent olur; otomasyonda kritik olan budur."
       },
       "interview": "Infrastructure as Code'u altyapıyı elle değil dosya olarak tanımlama pratiği olarak anlatırım. Sunucu, ağ ve veritabanı ayarları Git'te durur, değişiklik pull request ile incelenir ve aynı kodla dev, staging ve prod aynı yapıda kurulur. Bu sayede configuration drift azalır ve bir ortam bozulduğunda yeniden üretilebilir. Bildirimsel araçlarda istenen durumu yazar, uygulamadan önce plan çıktısını kontrol ederim. Eksisi ise state dosyası ve kimlik bilgilerinin dikkatle yönetilmesi gerektiğidir. Kodda olmayan bir elle değişiklik fark edilmezse de avantajın büyük kısmı kaybolur.",
+      "keyPoints": [
+        {
+          "label": "Altyapı dosya olarak",
+          "match": [
+            "dosya",
+            "kod",
+            "code"
+          ]
+        },
+        {
+          "label": "Git ve PR inceleme",
+          "match": [
+            "git",
+            "pull request",
+            "inceleme"
+          ]
+        },
+        {
+          "label": "Ortam tekrarlanabilirliği",
+          "match": [
+            "aynı yapıda",
+            "yeniden üret",
+            "reproducible"
+          ]
+        },
+        {
+          "label": "Configuration drift",
+          "match": [
+            "drift",
+            "configuration drift",
+            "sapma"
+          ]
+        },
+        {
+          "label": "Bildirimsel plan",
+          "match": [
+            "bildirimsel",
+            "declarative",
+            "plan"
+          ]
+        },
+        {
+          "label": "State ve kimlik bilgisi",
+          "match": [
+            "state",
+            "kimlik bilgi",
+            "credential"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Configuration drift nedir, nasıl önlenir?",
@@ -1444,6 +2491,57 @@
         "note": "Bir S3 bucket tanımı; prevent_destroy ile yanlışlıkla silinmesi engellenir. Bucket adı dünya genelinde benzersiz olmalıdır, bu yüzden örnek bir addır."
       },
       "interview": "Terraform'u bulut altyapısını bildirimsel olarak tanımlamak için kullanırım. HCL ile kaynakları yazarım, plan ile farkı görür, onaylayınca apply ile uygularım. Bu akış sayesinde değişikliğin etkisini uygulamadan önce bilirim. State dosyasını uzak bir backend'de ve kilitli tutarım, çünkü ekipte eşzamanlı apply ciddi tutarsızlık yaratır. Kritik kaynaklarda prevent_destroy kullanır, module ile ortamlar arasındaki tekrarı azaltırım. Eksisi, state yönetimi ve provider sürümlerinin uyumuyla uğraştırmasıdır. Bir kaynağı elle silip Terraform'a bildirmemek de drift yaratır; bu yüzden değişikliği her zaman koddan yaparım.",
+      "keyPoints": [
+        {
+          "label": "HCL ve bildirimsel",
+          "match": [
+            "hcl",
+            "bildirimsel",
+            "declarative"
+          ]
+        },
+        {
+          "label": "Plan ve apply",
+          "match": [
+            "plan",
+            "apply",
+            "onay"
+          ]
+        },
+        {
+          "label": "Uzak kilitli state",
+          "match": [
+            "state",
+            "backend",
+            "kilitli",
+            "lock"
+          ]
+        },
+        {
+          "label": "Prevent destroy",
+          "match": [
+            "prevent_destroy",
+            "prevent destroy",
+            "kritik kaynak"
+          ]
+        },
+        {
+          "label": "Module",
+          "match": [
+            "module",
+            "modül",
+            "tekrar"
+          ]
+        },
+        {
+          "label": "Provider uyumu",
+          "match": [
+            "provider",
+            "sürüm",
+            "uyum"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "plan ile apply arasındaki fark nedir?",
@@ -1522,6 +2620,56 @@
         "note": "Service seçicisini değiştirmek trafiği tek hamlede yeşile çevirir; geri dönüş de aynı yöntemle yapılır."
       },
       "interview": "Blue-green deployment'ı, canlı ve boştaki iki eşit ortam üzerinden güvenli yayın yapma yöntemi olarak anlatırım. Yeni sürümü boştaki ortama kurar, test eder ve hazır olduğunda trafiği load balancer ya da Service seçicisi üzerinden tek hamlede çeviririm. Asıl değeri, sorun çıkarsa trafiği eski ortama döndürerek saniyeler içinde geri dönebilmesidir. Eksisi ise iki ortamın maliyeti ve veritabanı şemasının iki sürümle uyumlu tasarlanması gerekliliğidir. Bu yüzden geriye dönük uyumlu migration yazmaya özen gösteririm. Açık oturumların kopmaması için oturum durumunu ortam dışında tutarım.",
+      "keyPoints": [
+        {
+          "label": "İki eşit ortam",
+          "match": [
+            "iki eşit",
+            "iki ortam",
+            "blue",
+            "green"
+          ]
+        },
+        {
+          "label": "Trafik anahtarı",
+          "match": [
+            "trafik",
+            "load balancer",
+            "traffic switch"
+          ]
+        },
+        {
+          "label": "Hızlı geri dönüş",
+          "match": [
+            "geri dön",
+            "rollback",
+            "saniye"
+          ]
+        },
+        {
+          "label": "Çift maliyet",
+          "match": [
+            "maliyet",
+            "cost"
+          ]
+        },
+        {
+          "label": "Şema uyumu",
+          "match": [
+            "şema",
+            "schema",
+            "migration"
+          ]
+        },
+        {
+          "label": "Oturum durumu",
+          "match": [
+            "oturum",
+            "session",
+            "açık oturum"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Blue-green ile rolling update arasındaki temel fark nedir?",
@@ -1600,6 +2748,58 @@
         "note": "Trafik adım adım yüzde 5, 25 ve 100 olarak yeni sürüme verilir; her adım arasında belirli bir süre beklenir."
       },
       "interview": "Canary release'i yeni sürümü önce trafiğin küçük bir dilimine açarak riski azaltma yöntemi olarak anlatırım. Örneğin yüzde beşlik bir kısmı yeni sürüme veririm, hata oranı ve gecikme metriklerini izlerim ve sonuç iyiyse oranı kademeli artırırım. Gücü, bir hatanın tüm kullanıcılara ulaşmadan küçük bir kitlede yakalanmasıdır. Ancak metriklerin ve geri dönüş eşiklerinin önceden belirlenmesi şarttır; aksi halde kararlar göz kararına kalır. Eksisi, trafik düşükse sonucun anlamlı olmamasıdır. Bu yüzden canary'yi test ve staging'in yerine değil, onların üzerine ekleyerek kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Küçük trafik dilimi",
+          "match": [
+            "küçük bir dilim",
+            "yüzde",
+            "percent",
+            "trafik"
+          ]
+        },
+        {
+          "label": "Kademeli artış",
+          "match": [
+            "kademeli",
+            "gradual",
+            "artır"
+          ]
+        },
+        {
+          "label": "Hata ve gecikme metriği",
+          "match": [
+            "hata oranı",
+            "gecikme",
+            "metrik",
+            "metric"
+          ]
+        },
+        {
+          "label": "Önceden eşik",
+          "match": [
+            "eşik",
+            "threshold",
+            "önceden"
+          ]
+        },
+        {
+          "label": "Düşük trafik sorunu",
+          "match": [
+            "trafik düşük",
+            "düşükse",
+            "anlamlı"
+          ]
+        },
+        {
+          "label": "Test yerine geçmez",
+          "match": [
+            "staging",
+            "yerine değil",
+            "üzerine"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Canary ile blue-green arasında ne zaman hangisini seçersin?",
@@ -1678,6 +2878,56 @@
         "note": "Imaj değiştirmek rolling update'i tetikler; izleme ve geri alma aynı araçla yapılır."
       },
       "interview": "Rolling update'i Kubernetes'in varsayılan sürüm güncelleme yöntemi olarak kullanırım. Eski kopyaları yenileriyle kademeli değiştirir ve her yeni Pod readiness probe'unu geçmeden eski olanı kapatmaz, bu yüzden kullanıcı kesinti hissetmez. maxSurge ve maxUnavailable ile hız ve kaynak dengesini ayarlarım. Güçlü yanı ek altyapı gerektirmemesidir; blue-green'e göre çok daha az kaynak harcar. Eksisi, bir süre iki sürümün birlikte çalışmasıdır; bu da API ve veritabanı değişikliklerinin geriye dönük uyumlu olmasını zorunlu kılar. Hatalı bir sürümde rollout undo ile hızlıca dönerim, ama bu da aynı uyumluluk şartına dayanır.",
+      "keyPoints": [
+        {
+          "label": "Kademeli değiştirme",
+          "match": [
+            "kademeli",
+            "rolling",
+            "değiştir"
+          ]
+        },
+        {
+          "label": "Readiness probe",
+          "match": [
+            "readiness",
+            "probe",
+            "hazır"
+          ]
+        },
+        {
+          "label": "Kesintisiz",
+          "match": [
+            "kesinti",
+            "downtime",
+            "zero-downtime"
+          ]
+        },
+        {
+          "label": "maxSurge ve maxUnavailable",
+          "match": [
+            "maxsurge",
+            "maxunavailable",
+            "surge"
+          ]
+        },
+        {
+          "label": "Az kaynak",
+          "match": [
+            "kaynak",
+            "altyapı gerektirmemesi",
+            "resource"
+          ]
+        },
+        {
+          "label": "İki sürüm uyumu",
+          "match": [
+            "iki sürüm",
+            "uyumlu",
+            "compatib"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Rolling update sırasında readiness probe neden önemlidir?",
@@ -1758,6 +3008,57 @@
         "note": "Kullanıcı kimliğinden üretilen sabit değer, kullanıcıyı her istekte aynı tarafta tutar."
       },
       "interview": "Feature flag'i yayınla kullanıma açmayı birbirinden ayırmak için kullanırım. Kod canlıya gider ama özellik kapalı kalır; açma kararı ayar değişikliğiyle, yüzde ya da kullanıcı grubu bazında verilir. Bu, hata çıktığında kodu geri almadan özelliği anında kapatabilmek demektir. Güçlü yanı yayın riskini kullanıcı kontrolüne ayırmasıdır. Eksisi ise zamanla biriken flag'lerin kodu karmaşıklaştırması ve kapalı yolların da test edilmesi gerektiğidir. Bu yüzden her flag'e sahip ve kaldırma tarihi atar, varsayılan değeri de güvenli tutarım. Kalıcı veri değişikliklerinin flag ile geri alınamayacağını da hep akılda tutarım.",
+      "keyPoints": [
+        {
+          "label": "Yayın ile açmayı ayırma",
+          "match": [
+            "yayın",
+            "release",
+            "ayır",
+            "decouple"
+          ]
+        },
+        {
+          "label": "Kapalı özellik",
+          "match": [
+            "kapalı",
+            "off",
+            "disabled"
+          ]
+        },
+        {
+          "label": "Kademeli açma",
+          "match": [
+            "yüzde",
+            "kullanıcı grubu",
+            "percent"
+          ]
+        },
+        {
+          "label": "Anında kapatma",
+          "match": [
+            "anında",
+            "kill switch",
+            "kapat"
+          ]
+        },
+        {
+          "label": "Flag borcu",
+          "match": [
+            "biriken",
+            "debt",
+            "karmaşıklaş"
+          ]
+        },
+        {
+          "label": "Sahip ve kaldırma tarihi",
+          "match": [
+            "sahip",
+            "owner",
+            "kaldırma"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Feature flag ile rollback arasındaki fark nedir?",
@@ -1837,6 +3138,56 @@
         "note": "/api/ isteklerini 3000 portundaki uygulamaya, diğer istekleri statik build çıktısına yönlendirir; try_files bilinmeyen yollarda index.html döner."
       },
       "interview": "Nginx'i uygulamaların önünde ters proxy ve statik sunucu olarak kullanırım. TLS sonlandırmayı, yolları farklı servislere yönlendirmeyi ve sıkıştırmayı burada yaparım; uygulama sunucusu da internete doğrudan açılmış olmaz. Olay tabanlı mimarisi sayesinde az kaynakla çok bağlantı taşır. Bir değişikliği uygulamadan önce `nginx -t` ile kontrol edip reload ile uygularım, böylece bağlantılar kopmaz. Eksisi, yapılandırmanın düz metin olması ve küçük bir hatanın siteyi etkileyebilmesidir. Proxy arkasında uygulamanın gerçek IP adresini görmesi için X-Forwarded başlıklarını mutlaka ayarlarım.",
+      "keyPoints": [
+        {
+          "label": "Ters proxy",
+          "match": [
+            "ters proxy",
+            "reverse proxy",
+            "proxy"
+          ]
+        },
+        {
+          "label": "Statik sunucu",
+          "match": [
+            "statik",
+            "static",
+            "sunucu"
+          ]
+        },
+        {
+          "label": "TLS sonlandırma",
+          "match": [
+            "tls",
+            "sonlandırma",
+            "termination"
+          ]
+        },
+        {
+          "label": "Yol yönlendirme",
+          "match": [
+            "yol",
+            "route",
+            "routing"
+          ]
+        },
+        {
+          "label": "Olay tabanlı mimari",
+          "match": [
+            "olay tabanlı",
+            "event-driven",
+            "event"
+          ]
+        },
+        {
+          "label": "nginx -t ve reload",
+          "match": [
+            "nginx -t",
+            "reload",
+            "test"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Nginx location kurallarında eşleşme nasıl seçilir?",
@@ -1917,6 +3268,56 @@
         "note": "Sır değeri repoda yoktur; GitHub onu çalışma anında ortam değişkeni olarak verir. deploy.sh içinde bu değer yazdırılmamalıdır."
       },
       "interview": "Sırları kodun dışında tutmayı ve çalışma anında vermeyi temel kural olarak görürüm. Yerelde Git'e girmeyen .env, CI'da pipeline'ın gizli değişkenleri, canlıda ise secret manager kullanırım. Sırları en az yetkiyle üretir, dev ve prod için ayrı tutarım. En çok dikkat ettiğim nokta, sır sızdığında önce rotasyon yapmaktır; dosyayı silmek Git geçmişindeki kopyayı ortadan kaldırmaz. Artısı, erişimin ve değişikliklerin merkezi olarak denetlenebilmesidir. Eksisi, sır yönetiminin ek bir sorumluluk ve ek bir bağımlılık olmasıdır. Bu yüzden CI loglarına sır yazdırmamaya ve commit öncesi tarama yapmaya özen gösteririm.",
+      "keyPoints": [
+        {
+          "label": "Sırlar kodun dışında",
+          "match": [
+            "kodun dışında",
+            "outside code",
+            "koddan"
+          ]
+        },
+        {
+          "label": ".env ve secret manager",
+          "match": [
+            "env",
+            "secret manager",
+            "gizli değişken"
+          ]
+        },
+        {
+          "label": "En az yetki",
+          "match": [
+            "en az yetki",
+            "least privilege",
+            "ayrı"
+          ]
+        },
+        {
+          "label": "Rotasyon",
+          "match": [
+            "rotasyon",
+            "rotation",
+            "rotate"
+          ]
+        },
+        {
+          "label": "Git geçmişi",
+          "match": [
+            "git geçmiş",
+            "history",
+            "silmek"
+          ]
+        },
+        {
+          "label": "Log ve tarama",
+          "match": [
+            "log",
+            "tarama",
+            "scan"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir API anahtarı yanlışlıkla commit edildi. Ne yaparsın?",
@@ -1997,6 +3398,56 @@
         "note": "Her satır JSON ve requestId taşır; aynı isteğin logları birleştirilebilir, süre alanı gecikme analizine girdi olur."
       },
       "interview": "Gözlemlenebilirliği metrik, log ve trace üçlüsü olarak anlatırım. Metrik bir şeyin ters gittiğini alarmla söyler, trace isteğin hangi serviste yavaşladığını gösterir, log ise o anda ne olduğunun ayrıntısını verir. Üçünü ortak bir correlation ID ile bağlarım ki bir alarmdan ilgili log satırına kolayca inebileyim. Standart olarak OpenTelemetry kullanırım; böylece backend değişse bile kod değişmez. Eksisi, veri hacminin ve maliyetin hızla büyümesidir. Bu yüzden yüksek kardinaliteli etiketlerden kaçınır, hassas veriyi maskelerim ve alarmları semptoma göre kurarım.",
+      "keyPoints": [
+        {
+          "label": "Metrik alarm",
+          "match": [
+            "metrik",
+            "alarm",
+            "alert"
+          ]
+        },
+        {
+          "label": "Trace yavaş servis",
+          "match": [
+            "trace",
+            "servis",
+            "yavaşla"
+          ]
+        },
+        {
+          "label": "Log ayrıntısı",
+          "match": [
+            "log",
+            "ayrıntı",
+            "detail"
+          ]
+        },
+        {
+          "label": "Correlation ID",
+          "match": [
+            "correlation",
+            "korelasyon",
+            "id"
+          ]
+        },
+        {
+          "label": "OpenTelemetry",
+          "match": [
+            "opentelemetry",
+            "otel",
+            "standart"
+          ]
+        },
+        {
+          "label": "Yüksek kardinalite",
+          "match": [
+            "kardinalite",
+            "cardinality",
+            "etiket"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Metrik ile log ne zaman tercih edilir?",
@@ -2076,6 +3527,56 @@
         "note": "Önceki revizyona dönülür; ardından rollout'un tamamlanması ve sağlık ucunun yanıt vermesi doğrulanır. set -e ile herhangi bir adım başarısız olursa betik durur."
       },
       "interview": "Rollback'i yayın planının ayrılmaz parçası olarak düşünürüm; sürümü çıkarmadan önce nasıl geri döneceğimi yazarım. Kod için yayın yöntemine göre hızlı yolu seçerim: rolling update'te rollout undo, blue-green'de trafik anahtarı. Asıl zorluk veritabanı tarafındadır; migration'ları ileri uyumlu yazarım ki eski kod yeni şemayla da çalışabilsin. Tetikleyici metrikleri önceden belirlerim ki karar gecikmesin. Artısı, sorunun kullanıcıya yansıma süresini dakikalara indirmesidir. Eksisi, veri yazılmışsa geri dönüşün her zaman tam olmamasıdır. Bu yüzden her olaydan sonra kök neden analizi yaparım.",
+      "keyPoints": [
+        {
+          "label": "Geri dönüş planı",
+          "match": [
+            "plan",
+            "yayın planı",
+            "önceden"
+          ]
+        },
+        {
+          "label": "Hızlı yol",
+          "match": [
+            "rollout undo",
+            "trafik anahtarı",
+            "hızlı yol"
+          ]
+        },
+        {
+          "label": "Veritabanı migration",
+          "match": [
+            "veritabanı",
+            "migration",
+            "şema"
+          ]
+        },
+        {
+          "label": "İleri uyumlu",
+          "match": [
+            "ileri uyum",
+            "forward compatible",
+            "uyumlu"
+          ]
+        },
+        {
+          "label": "Tetikleyici metrik",
+          "match": [
+            "tetikleyici",
+            "metrik",
+            "trigger"
+          ]
+        },
+        {
+          "label": "Kök neden analizi",
+          "match": [
+            "kök neden",
+            "root cause",
+            "rca"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Veritabanı migration'ı olan bir sürümü nasıl geri alırsın?",

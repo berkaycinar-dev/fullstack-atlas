@@ -29,6 +29,52 @@
         "note": "İstemcinin bir API'ye HTTP isteği gönderip durum kodunu kontrol ederek JSON cevabı okumasının en sade hali."
       },
       "interview": "API'yi, iki yazılımın birbirleriyle konuşmasını sağlayan ve önceden tanımlanmış kurallara dayanan bir sözleşme olarak tanımlarım. Bir web API'sinde istemci belirli bir uç noktaya HTTP isteği gönderir, sunucu da durum kodu ve genelde JSON gövdeli bir cevap döner. Bunun önemi, arayüz sabit kaldığı sürece frontend ve backend'in birbirinden bağımsız geliştirilebilmesidir. Aynı API'yi bir mobil uygulama da bir web sitesi de kullanabilir. Eksisi ise sözleşme bozulursa tüm istemcilerin etkilenmesidir; bu yüzden değişikliklerde sürümleme ve dikkatli belgeleme gerekir.",
+      "keyPoints": [
+        {
+          "label": "Sözleşme",
+          "match": [
+            "sozlesme",
+            "contract"
+          ]
+        },
+        {
+          "label": "Uç nokta",
+          "match": [
+            "uc nokta",
+            "endpoint"
+          ]
+        },
+        {
+          "label": "HTTP isteği ve JSON",
+          "match": [
+            "http",
+            "json"
+          ]
+        },
+        {
+          "label": "Bağımsız geliştirme",
+          "match": [
+            "bagimsiz",
+            "independent"
+          ]
+        },
+        {
+          "label": "Sürümleme",
+          "match": [
+            "surumleme",
+            "versioning",
+            "versiyon"
+          ]
+        },
+        {
+          "label": "Belgeleme",
+          "match": [
+            "belgeleme",
+            "dokuman",
+            "documentation"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "API ile kütüphane arasındaki fark nedir?",
@@ -110,6 +156,51 @@
         "note": "Kaynak /users üzerinden okunup oluşturuluyor; GET ile okuma, POST ile oluşturma yapılır ve kayıt yoksa 404 döner."
       },
       "interview": "REST'i, HTTP'nin zaten sunduğu metotları ve URL'leri kaynaklar üzerinde kullanan bir mimari stil olarak anlatırım. Her kaynağın bir adresi olur, işlem GET, POST, PUT, PATCH, DELETE gibi metotlarla yapılır ve sunucu her isteği kendi başına işler, yani durumsuzdur. Bunun faydası yatay ölçeklemeyi kolaylaştırmasıdır, çünkü istek herhangi bir sunucuya gidebilir. GET cevaplarının önbelleğe alınması da doğal olarak çalışır. Eksisi ise her şeyi kaynak gibi modellemenin bazen zorlaşmasıdır; 'şifre sıfırla' gibi bir eylemi bir kaynağa oturtmak gerekebilir. Bu yüzden pratikte REST'i katı değil, pragmatik uygularım.",
+      "keyPoints": [
+        {
+          "label": "Kaynak adresi",
+          "match": [
+            "kaynak",
+            "resource"
+          ]
+        },
+        {
+          "label": "HTTP metotları",
+          "match": [
+            "get",
+            "post",
+            "metot"
+          ]
+        },
+        {
+          "label": "Durumsuz",
+          "match": [
+            "durumsuz",
+            "stateless"
+          ]
+        },
+        {
+          "label": "Yatay ölçekleme",
+          "match": [
+            "yatay olcek",
+            "horizontal"
+          ]
+        },
+        {
+          "label": "GET önbellekleme",
+          "match": [
+            "onbellek",
+            "cache"
+          ]
+        },
+        {
+          "label": "Pragmatik uygulama",
+          "match": [
+            "pragmatik",
+            "pragmatic"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "PUT ile PATCH arasındaki fark nedir?",
@@ -190,6 +281,54 @@
         "note": "Adres yapısı kaynağa odaklanır, metot ise yapılacak işlemi belirtir; altta görülen adresler ise tipik hatalardır."
       },
       "interview": "Endpoint tasarımında önce kaynakları ve aralarındaki ilişkileri belirlerim, sonra URL'leri isim olarak kurarım. Koleksiyonlar çoğul isimle, eylemler HTTP metotlarıyla ifade edilir; böylece /users üzerinde GET listeler, POST ise yeni kayıt ekler. İlişkiler için /users/42/orders gibi yollar kullanırım ama derinliği iki seviyeyle sınırlarım. Filtre ve sıralamayı sorgu parametresiyle yaparım. Bu yaklaşımın artısı, API'nin öğrenilmesinin kolay ve ekip içinde tutarlı olmasıdır. Eksisi ise iptal gibi bazı iş eylemlerinin kaynağa oturtulmasının zorlaşabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "İsim tabanlı URL",
+          "match": [
+            "isim",
+            "noun"
+          ]
+        },
+        {
+          "label": "Çoğul koleksiyon",
+          "match": [
+            "cogul",
+            "plural"
+          ]
+        },
+        {
+          "label": "Metotla eylem",
+          "match": [
+            "metot",
+            "method"
+          ]
+        },
+        {
+          "label": "İç içe yol sınırı",
+          "match": [
+            "/users/42/orders",
+            "derinlik",
+            "nested",
+            "iliski"
+          ]
+        },
+        {
+          "label": "Sorgu parametresi",
+          "match": [
+            "sorgu parametre",
+            "query param",
+            "filtre"
+          ]
+        },
+        {
+          "label": "Tutarlılık",
+          "match": [
+            "tutarli",
+            "consistent",
+            "tutarlilik"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden /getUser yerine GET /users/42 tercih edilir?",
@@ -272,6 +411,56 @@
         "note": "Aynı Idempotency-Key ile gelen tekrar istekte ödeme yeniden oluşturulmaz, ilk sonuç döner. Bu örnek eşzamanlı istekleri kilitlemez; gerçek sistemde bu gerekir."
       },
       "interview": "İdempotency'yi, aynı isteğin tekrar gelmesinin sonucu değiştirmemesi olarak tanımlarım. Ağlar güvenilir olmadığı için istemciler zaman aşımında isteği tekrar gönderir, bu yüzden özellikle ödeme ve sipariş gibi yan etkili işlemlerde bu kritiktir. GET, PUT ve DELETE doğası gereği idempotenttir, POST ise değildir. POST için bunu çözmenin yolu, istemcinin her işlem için benzersiz bir Idempotency-Key göndermesi ve sunucunun ilk sonucu bu anahtarla saklamasıdır. Tekrarda sunucu işlemi yeniden yapmaz ve kayıtlı cevabı döner. Dikkat edilmesi gereken nokta eşzamanlı tekrarlardır; bunu veritabanı kısıtı ya da kilitle çözerim.",
+      "keyPoints": [
+        {
+          "label": "Aynı sonuç",
+          "match": [
+            "ayni istek",
+            "sonucu degistirmemesi",
+            "same result"
+          ]
+        },
+        {
+          "label": "Zaman aşımı tekrarı",
+          "match": [
+            "zaman asimi",
+            "timeout",
+            "tekrar"
+          ]
+        },
+        {
+          "label": "Doğası gereği idempotent",
+          "match": [
+            "get",
+            "put",
+            "delete"
+          ]
+        },
+        {
+          "label": "Idempotency-Key",
+          "match": [
+            "idempotency-key",
+            "idempotency key"
+          ]
+        },
+        {
+          "label": "Kayıtlı cevap",
+          "match": [
+            "saklar",
+            "kayitli",
+            "stored"
+          ]
+        },
+        {
+          "label": "Eşzamanlı tekrar",
+          "match": [
+            "eszamanli",
+            "concurrent",
+            "kilit",
+            "kisit"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "PUT neden idempotent sayılır, POST neden sayılmaz?",
@@ -355,6 +544,45 @@
         "note": "Gerçek bir veritabanında aynı mantık WHERE id > after ORDER BY id LIMIT n sorgusuyla yapılır; burada bellekte simüle ediliyor."
       },
       "interview": "Sayfalamayı, büyük bir listeyi istemciye parça parça vermek olarak tanımlarım. Tüm veriyi tek istekte göndermek hem performansı hem de ağ kullanımını olumsuz etkiler. En basit yöntem offset ve limit kullanmaktır, ama veri büyüdükçe derin sayfalar yavaşlar ve araya eklenen kayıtlar sayfalarda tutarsızlık yaratır. Bu yüzden büyük veri setlerinde imleç tabanlı sayfalama tercih ederim; son öğenin kimliğini alıp bir sonraki aralığı veritabanından okurum. Bunun eksisi, kullanıcının rastgele bir sayfa numarasına doğrudan gidememesidir.",
+      "keyPoints": [
+        {
+          "label": "Offset/limit",
+          "match": [
+            "offset",
+            "limit"
+          ]
+        },
+        {
+          "label": "Derin sayfa yavaşlığı",
+          "match": [
+            "derin sayfa",
+            "yavaslar",
+            "deep page"
+          ]
+        },
+        {
+          "label": "Tutarsızlık",
+          "match": [
+            "tutarsizlik",
+            "inconsistent"
+          ]
+        },
+        {
+          "label": "İmleç tabanlı",
+          "match": [
+            "imlec",
+            "cursor"
+          ]
+        },
+        {
+          "label": "Rastgele sayfa kısıtı",
+          "match": [
+            "rastgele sayfa",
+            "random page",
+            "dogrudan"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Offset sayfalama neden büyük tablolarda yavaşlar?",
@@ -437,6 +665,44 @@
         "note": "Aynı kaynak iki sürümde farklı bir cevap şekliyle sunulur; v1 istemcileri çalışmaya devam eder, v2'ye geçiş kademeli olur."
       },
       "interview": "API sürümlemeyi, kırıcı değişikliklerin mevcut istemcileri bozmasını önlemek için kullandığım bir strateji olarak anlatırım. Önce hangi değişikliğin kırıcı olduğunu ayırt ederim; yeni opsiyonel bir alan genelde sürüm gerektirmez, alan silmek ise gerektirir. Sürümü çoğunlukla URL'de tutarım, çünkü görünür ve test etmesi kolaydır. Eski sürüme kullanımdan kaldırma duyurusu yapar ve kapanış tarihini bildiririm. Eksisi, her sürümün bakım yükü getirmesidir, bu yüzden sürüm sayısını düşük tutmaya çalışırım.",
+      "keyPoints": [
+        {
+          "label": "Kırıcı değişiklik",
+          "match": [
+            "kirici",
+            "breaking"
+          ]
+        },
+        {
+          "label": "Opsiyonel alan",
+          "match": [
+            "opsiyonel",
+            "optional"
+          ]
+        },
+        {
+          "label": "URL'de sürüm",
+          "match": [
+            "url",
+            "/v1"
+          ]
+        },
+        {
+          "label": "Kullanımdan kaldırma",
+          "match": [
+            "kullanimdan kaldirma",
+            "deprecat",
+            "sunset"
+          ]
+        },
+        {
+          "label": "Bakım yükü",
+          "match": [
+            "bakim yuk",
+            "maintenance"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Hangi değişiklik kırıcı (breaking) sayılır?",
@@ -519,6 +785,53 @@
         "note": "Bir uç nokta için parametre ve başarılı cevap, şema ile birlikte tanımlanmış minimal bir OpenAPI 3.0 dosyası."
       },
       "interview": "OpenAPI'yi, bir REST API'nin uç noktalarını, parametrelerini ve cevaplarını makine tarafından okunabilir bir dosyada tanımlayan standart olarak anlatırım. Bu dosya hem dokümantasyon üretir, hem de istemci kodu ya da test iskeleti için kaynak olur. Swagger, bu şartnamenin ilk adı ve araç ailesinin bilinen adıdır. Pratikte şartnameyi kodla senkron tutmak önemlidir, çünkü yanlış bir şartname, herkesin yanlış bir API'ye güvenmesine yol açar. Bu yüzden şartnameyi test ve doğrulama adımlarına bağlarım.",
+      "keyPoints": [
+        {
+          "label": "Makine okunur şartname",
+          "match": [
+            "makine",
+            "sarname",
+            "sartname",
+            "spec"
+          ]
+        },
+        {
+          "label": "Dokümantasyon üretimi",
+          "match": [
+            "dokumantasyon",
+            "documentation"
+          ]
+        },
+        {
+          "label": "İstemci kodu üretimi",
+          "match": [
+            "istemci kod",
+            "client code",
+            "client"
+          ]
+        },
+        {
+          "label": "Swagger",
+          "match": [
+            "swagger"
+          ]
+        },
+        {
+          "label": "Kodla senkron",
+          "match": [
+            "senkron",
+            "sync"
+          ]
+        },
+        {
+          "label": "Test ve doğrulama",
+          "match": [
+            "test",
+            "dogrulama",
+            "validation"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "OpenAPI dosyasında components bölümünün amacı nedir?",
@@ -601,6 +914,52 @@
         "note": "Yalnızca kullanıcının adı ile son üç siparişin kimlik ve toplam alanları istenir; şemada user ve orders alanlarının bulunduğu varsayılır."
       },
       "interview": "GraphQL'i, istemcinin ihtiyacı olan alanları sorguda belirttiği ve tek bir uç noktadan çalışan bir API modeli olarak anlatırım. REST'te sık görülen fazla veri çekme ya da birden çok istek yapma sorunlarını azaltır, çünkü cevap istenen şekle birebir uyar. Şema, istemci ve sunucu arasında güçlü bir sözleşme sağlar. Eksisi ise sunucu tarafında N+1 gibi performans sorunlarının ve sorgu karmaşıklığının dikkatli yönetilmesi gerektiğidir. Ayrıca HTTP önbelleğinden doğal olarak yararlanamaz. Bu yüzden her ihtiyaca göre GraphQL seçmem; basit kaynak API'lerinde REST'i tercih ederim.",
+      "keyPoints": [
+        {
+          "label": "Alan seçimi",
+          "match": [
+            "alan",
+            "fields"
+          ]
+        },
+        {
+          "label": "Tek uç nokta",
+          "match": [
+            "tek bir uc nokta",
+            "single endpoint",
+            "tek uc"
+          ]
+        },
+        {
+          "label": "Over-fetching",
+          "match": [
+            "fazla veri",
+            "over-fetch",
+            "overfetch"
+          ]
+        },
+        {
+          "label": "Şema sözleşmesi",
+          "match": [
+            "sema",
+            "schema"
+          ]
+        },
+        {
+          "label": "N+1",
+          "match": [
+            "n+1",
+            "n 1"
+          ]
+        },
+        {
+          "label": "HTTP önbellek yok",
+          "match": [
+            "http onbellek",
+            "cache"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "GraphQL'de over-fetching ve under-fetching nedir?",
@@ -684,6 +1043,50 @@
         "note": "Bir servis ve iki mesajın tanımlandığı minimal .proto dosyası; bu dosyadan istemci ve sunucu kodu üretilir."
       },
       "interview": "gRPC'yi, Protocol Buffers ile ikili veri taşıyan ve HTTP/2 üzerinde çalışan bir RPC sistemi olarak anlatırım. Servis ve mesajları .proto dosyasında tanımlarım, böylece farklı dillerde tip güvenli istemci ve sunucu kodu üretilir. Mikroservisler arası iç iletişimde küçük veri boyutu ve çoklu akış sayesinde performans avantajı sağlar. Eksisi, tarayıcı desteğinin sınırlı olması ve ikili verinin hata ayıklamasının zor olmasıdır. Bu yüzden dışarıya açık API'lerde REST, iç servislerde gRPC tercih ederim.",
+      "keyPoints": [
+        {
+          "label": "Protocol Buffers",
+          "match": [
+            "protocol buffers",
+            "protobuf"
+          ]
+        },
+        {
+          "label": "HTTP/2",
+          "match": [
+            "http/2",
+            "http2"
+          ]
+        },
+        {
+          "label": ".proto tanımı",
+          "match": [
+            "proto"
+          ]
+        },
+        {
+          "label": "Tip güvenli kod üretimi",
+          "match": [
+            "tip guvenli",
+            "type-safe",
+            "kod uretil"
+          ]
+        },
+        {
+          "label": "Mikroservis iletişimi",
+          "match": [
+            "mikroservis",
+            "microservice"
+          ]
+        },
+        {
+          "label": "Tarayıcı desteği",
+          "match": [
+            "tarayici",
+            "browser"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "gRPC'de alan numaraları neden önemlidir?",
@@ -767,6 +1170,51 @@
         "note": "Gönderenin HMAC imzası doğrulanır, aynı olay kimliği ikinci kez işlenmez ve alıcı hızlıca 200 döner."
       },
       "interview": "Webhook'u, bir olay gerçekleştiğinde sağlayıcının önceden verilen bir adrese HTTP isteği göndermesi olarak anlatırım. Bu, sürekli sorgulamaya göre hem gecikmeyi hem de gereksiz istekleri azaltır; ödeme sonucu ya da sipariş durumu gibi durumlarda çok işe yarar. Güvenlik için gelen isteğin HMAC imzasını doğrularım. Sağlayıcı olayı tekrar gönderebileceği için işlemi idempotent yazarım, olay kimliğini kontrol ederim. Alıcı hızlı 2xx dönmeli ve ağır işi kuyruğa atmalıdır. Eksisi, dışarıdan gelen isteklerin yönetimi ve tekrar gelen olaylarla başa çıkmanın gerekliliğidir.",
+      "keyPoints": [
+        {
+          "label": "Olay bildirimi",
+          "match": [
+            "olay",
+            "event"
+          ]
+        },
+        {
+          "label": "Polling karşıtı",
+          "match": [
+            "sorgulama",
+            "polling"
+          ]
+        },
+        {
+          "label": "HMAC imza",
+          "match": [
+            "hmac",
+            "imza",
+            "signature"
+          ]
+        },
+        {
+          "label": "Idempotent işleme",
+          "match": [
+            "idempotent",
+            "olay kimligi"
+          ]
+        },
+        {
+          "label": "Hızlı 2xx",
+          "match": [
+            "2xx",
+            "hizli"
+          ]
+        },
+        {
+          "label": "Kuyruk",
+          "match": [
+            "kuyruk",
+            "queue"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Webhook ile polling arasındaki fark nedir?",
@@ -850,6 +1298,50 @@
         "note": "Sabit pencere mantığıyla IP başına istek sayan basit bir ara katman; çok sunucuda sayaç Redis gibi ortak bir depoda tutulmalıdır."
       },
       "interview": "Rate limiting'i, bir istemcinin belirli sürede yapabileceği istek sayısını sınırlayarak sistemi aşırı yük ve kötüye kullanıma karşı koruma olarak anlatırım. Sınır aşıldığında 429 döner ve Retry-After ile ne zaman tekrar denenebileceği bildirilir. Algoritma olarak burst'e izin veren token bucket'ı sık tercih ederim. Dağıtık bir sistemde sayacı ortak bir depoda, örneğin Redis'te tutmak gerekir; aksi halde her sunucu ayrı sayar. Eksisi, meşru yoğun kullanımı da bazen engelleyebilmesi ve doğru limitin bulunmasının zaman almasıdır.",
+      "keyPoints": [
+        {
+          "label": "İstek sınırı",
+          "match": [
+            "istek sayisi",
+            "sinirla",
+            "limit"
+          ]
+        },
+        {
+          "label": "429",
+          "match": [
+            "429"
+          ]
+        },
+        {
+          "label": "Retry-After",
+          "match": [
+            "retry-after",
+            "retry after"
+          ]
+        },
+        {
+          "label": "Token bucket",
+          "match": [
+            "token bucket"
+          ]
+        },
+        {
+          "label": "Dağıtık sayaç/Redis",
+          "match": [
+            "redis",
+            "dagitik",
+            "distributed"
+          ]
+        },
+        {
+          "label": "Meşru kullanım engeli",
+          "match": [
+            "mesru",
+            "legitimate"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Token bucket ile sabit pencere arasındaki fark nedir?",
@@ -933,6 +1425,51 @@
         "note": "Gerçek bir cevabın sözleşmedeki alan ve tiplere uyup uymadığını kontrol eden basit bir test; ESM ortamında top-level await kullanılır."
       },
       "interview": "Sözleşme öncelikli yaklaşımda, API'yi kodlamadan önce OpenAPI gibi bir şartnameyle tanımlar ve ekiplerin bu şartname üzerinde anlaşmasını sağlarım. Bunun en büyük faydası, frontend ve backend'in paralel çalışabilmesidir; şartnameden mock sunucu üretilerek gerçek servis beklenmez. Şartname tek doğruluk kaynağı olduğu için dokümantasyon ve istemci kodu da oradan beslenir. Değişiklikleri Git üzerinden incelerim ve gerçek cevapları şartnameye karşı otomatik testle doğrularım. Eksisi, iyi bir sözleşme tasarlamanın zaman almasıdır; ama yayınlandıktan sonra değiştirmenin maliyeti bunu fazlasıyla dengeler.",
+      "keyPoints": [
+        {
+          "label": "OpenAPI şartname",
+          "match": [
+            "openapi",
+            "sartname",
+            "sema"
+          ]
+        },
+        {
+          "label": "Paralel çalışma",
+          "match": [
+            "paralel",
+            "parallel"
+          ]
+        },
+        {
+          "label": "Mock sunucu",
+          "match": [
+            "mock"
+          ]
+        },
+        {
+          "label": "Tek doğruluk kaynağı",
+          "match": [
+            "tek dogruluk",
+            "single source"
+          ]
+        },
+        {
+          "label": "Git incelemesi",
+          "match": [
+            "git",
+            "review"
+          ]
+        },
+        {
+          "label": "Otomatik sözleşme testi",
+          "match": [
+            "otomatik test",
+            "contract test",
+            "automated"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Contract-first ile code-first arasındaki temel fark nedir?",
@@ -1009,6 +1546,51 @@
       ],
       "example": null,
       "interview": "HTTP durum kodu seçimi, bir isteğin sonucunu doğru sınıftaki kodla bildirme işidir: başarı için 2xx, istemci hatası için 4xx, sunucu hatası için 5xx. Kodlar tarayıcılar, proxy'ler, cache'ler ve istemci kütüphaneleri tarafından yorumlandığı için anlamını kaydırmamak önemlidir. Oluşturma işlemlerinde 201 ve Location header'ı, yetkisiz erişimde 401 ile 403 ayrımını bilinçli yaparım. Her hatayı 200 ile döndüren API'ler en sık gördüğüm sorunlardandır; retry mantığı ve izleme yanlış çalışır. Bu yüzden her uç noktanın olası kodlarını OpenAPI belgesinde açıkça yazarım.",
+      "keyPoints": [
+        {
+          "label": "2xx/4xx/5xx sınıfları",
+          "match": [
+            "2xx",
+            "4xx",
+            "5xx"
+          ]
+        },
+        {
+          "label": "201 ve Location",
+          "match": [
+            "201",
+            "location"
+          ]
+        },
+        {
+          "label": "401/403 ayrımı",
+          "match": [
+            "401",
+            "403"
+          ]
+        },
+        {
+          "label": "Her hata 200",
+          "match": [
+            "200"
+          ]
+        },
+        {
+          "label": "Retry ve izleme",
+          "match": [
+            "retry",
+            "izleme",
+            "monitoring"
+          ]
+        },
+        {
+          "label": "OpenAPI'de kodlar",
+          "match": [
+            "openapi",
+            "belge"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "401 ile 403 arasındaki fark nedir?",
@@ -1088,6 +1670,54 @@
         "note": "Fazladan bir satır (`limit + 1`) çekilir; o satır varsa sonraki sayfanın var olduğu anlaşılır ve imleç son gösterilen kayıttan üretilir."
       },
       "interview": "Cursor tabanlı sayfalamada istemciye sayfa numarası yerine, son görülen kaydın sıralama anahtarını taşıyan opak bir imleç veririm. Sonraki istekte veritabanı `(created_at, id) < (...)` koşuluyla oradan devam eder; böylece `OFFSET` ile binlerce satırı okuyup atmak gerekmez. Liste sürekli değişiyorsa da kayıtlar atlanmaz ya da tekrarlanmaz. Bedeli, doğrudan sayfa 7'ye gidememek ve toplam sayıyı vermenin ayrı bir sorgu gerektirmesidir. Bu yüzden sıralamayı benzersiz bir tiebreaker ile sabitlemeyi ve ilgili indeksi eklemeyi zorunlu adım sayarım.",
+      "keyPoints": [
+        {
+          "label": "Opak imleç",
+          "match": [
+            "opak",
+            "opaque",
+            "imlec",
+            "cursor"
+          ]
+        },
+        {
+          "label": "Sıralama anahtarı",
+          "match": [
+            "siralama anahtar",
+            "sort key",
+            "created_at"
+          ]
+        },
+        {
+          "label": "OFFSET maliyeti",
+          "match": [
+            "offset"
+          ]
+        },
+        {
+          "label": "Kayıt atlamaz",
+          "match": [
+            "atlanmaz",
+            "tekrarlanmaz",
+            "skip"
+          ]
+        },
+        {
+          "label": "Tiebreaker",
+          "match": [
+            "tiebreaker",
+            "benzersiz",
+            "tie-breaker"
+          ]
+        },
+        {
+          "label": "İndeks",
+          "match": [
+            "indeks",
+            "index"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "OFFSET ile sayfalama büyük tablolarda neden yavaşlar?",
@@ -1166,6 +1796,53 @@
         "note": "Kolon adı yalnızca beyaz listeden gelir; kullanıcı girdisi SQL metnine doğrudan girmez. `Map` kullanmak, `__proto__` gibi nesne özelliklerinin yanlış eşleşmesini de önler."
       },
       "interview": "Filtre ve sıralama parametrelerini koleksiyon uç noktasının sözleşmesinin parçası sayarım. Her alan için hangi operatörlerin ve sıralama yönlerinin geçerli olduğunu önceden tanımlarım; beyaz listeye uymayan istek 400 ile reddedilir. Tarih ve enum değerlerini parse edip doğrularım, böylece veritabanına ham girdi gitmez ve SQL injection riski kapanır. `?durum=acik&sirala=-olusturma` gibi bir istekte ilgili kolonların indeksli olmasını da kontrol ederim, yoksa büyük tabloda her istek tam tarama yapar. Parametre adlarını erken dondurmak da önemlidir, çünkü sonradan değişirse istemciler kırılır.",
+      "keyPoints": [
+        {
+          "label": "Sözleşme parçası",
+          "match": [
+            "sozlesme",
+            "contract"
+          ]
+        },
+        {
+          "label": "Beyaz liste",
+          "match": [
+            "beyaz liste",
+            "whitelist",
+            "allowlist"
+          ]
+        },
+        {
+          "label": "400 reddi",
+          "match": [
+            "400",
+            "reddedilir"
+          ]
+        },
+        {
+          "label": "SQL injection",
+          "match": [
+            "sql injection",
+            "injection",
+            "enjeksiyon"
+          ]
+        },
+        {
+          "label": "İndeksli kolon",
+          "match": [
+            "indeks",
+            "index"
+          ]
+        },
+        {
+          "label": "Parametre adını dondurma",
+          "match": [
+            "parametre ad",
+            "dondurmak",
+            "freeze"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Geçersiz bir sıralama alanı gelince neden 400 dönmeli, sessizce yok saymak neden kötü?",
@@ -1241,6 +1918,53 @@
       ],
       "example": null,
       "interview": "HATEOAS, yanıtın içine o anki duruma göre mümkün olan sonraki işlemlerin bağlantılarını koyma ilkesidir. Örneğin bir siparişin yanıtında `cancel` bağlantısı yalnızca iptal edilebilir durumdaysa bulunur. Bunun faydası, istemcinin URL'leri sabit kodlamak yerine yanıttan okuyarak ilerlemesi ve sunucunun adres yapısını değiştirebilmesidir. Bedeli yanıt boyutu, bağlantı üretme mantığı ve istemci tarafında doğru kullanımı gerektirmesidir. Gerçekte çoğu API olgunluk modelinin ikinci seviyesinde kalır. Ben bunu yalnızca uzun ömürlü ve çok istemcili, halka açık API'lerde uygularım.",
+      "keyPoints": [
+        {
+          "label": "Bağlantılar",
+          "match": [
+            "baglanti",
+            "link"
+          ]
+        },
+        {
+          "label": "Duruma göre işlem",
+          "match": [
+            "duruma gore",
+            "state",
+            "iptal edilebilir"
+          ]
+        },
+        {
+          "label": "Sabit kodlamama",
+          "match": [
+            "sabit kod",
+            "hardcode",
+            "hard-code"
+          ]
+        },
+        {
+          "label": "Yanıt boyutu maliyeti",
+          "match": [
+            "yanit boyut",
+            "response size",
+            "maliyet"
+          ]
+        },
+        {
+          "label": "Olgunluk modeli",
+          "match": [
+            "olgunluk",
+            "maturity"
+          ]
+        },
+        {
+          "label": "Halka açık API",
+          "match": [
+            "halka acik",
+            "public"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "HATEOAS olmadan bir API REST sayılır mı?",
@@ -1321,6 +2045,56 @@
         "note": "500 hatalarında iç mesaj istemciye gönderilmez; `detail` alanı boş bırakılır ve asıl hata yalnızca loglanır."
       },
       "interview": "Hata cevabını Problem Details (RFC 9457) formatında dönerim: `application/problem+json` içerik türüyle `type`, `title`, `status`, `detail` ve `instance` alanları. Amaç, her uç noktanın hatasını aynı biçimde okunabilir kılmaktır; istemci tek bir hata ayrıştırıcısı yazar. Dallanmayı `type` üzerinden yaparım, çünkü `detail` metni dile göre değişebilir. Doğrulama hatalarında alan bazlı bir `errors` dizisi eklerim. Stack trace ve iç mesajları istemciye koymam; onları sunucu logunda, istek kimliğiyle eşleştirerek tutarım.",
+      "keyPoints": [
+        {
+          "label": "RFC 9457",
+          "match": [
+            "rfc 9457",
+            "9457",
+            "rfc9457"
+          ]
+        },
+        {
+          "label": "problem+json",
+          "match": [
+            "problem+json",
+            "application/problem"
+          ]
+        },
+        {
+          "label": "type/title/status",
+          "match": [
+            "type",
+            "title",
+            "status",
+            "detail"
+          ]
+        },
+        {
+          "label": "Tek ayrıştırıcı",
+          "match": [
+            "ayristirici",
+            "parser",
+            "tek bir"
+          ]
+        },
+        {
+          "label": "Alan bazlı errors",
+          "match": [
+            "errors",
+            "dogrulama",
+            "alan bazli"
+          ]
+        },
+        {
+          "label": "Stack trace gizleme",
+          "match": [
+            "stack trace",
+            "ic mesaj",
+            "istek kimlig"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Hata için neden düz bir 'error' metni yerine Problem Details kullanılır?",
@@ -1399,6 +2173,55 @@
         "note": "Anahtar düz metin olarak karşılaştırılmaz; gelen değerin hash'i kayıtla eşleşir. Kayıt sızsa bile anahtarın kendisi açığa çıkmaz."
       },
       "interview": "API anahtarını uygulamayı tanımlamak için kullanırım, kullanıcıyı değil. İstemci onu `X-API-Key` header'ında gönderir, sunucu yalnızca hash'ini saklar ve kota ile izinleri anahtara bağlarım. Sınırı açık: anahtar tarayıcı kodunda ya da mobil uygulamada gizli kalamaz, bu yüzden son kullanıcı kimliği için OAuth ya da oturum kullanırım. Anahtarları ortam bazında ayırır, döndürme sırasında eski ve yeni anahtarı kısa süre birlikte geçerli tutarım. Sızıntı olduğunda yalnızca ilgili anahtarı iptal etmek yeterli olur.",
+      "keyPoints": [
+        {
+          "label": "Uygulama kimliği",
+          "match": [
+            "uygulamayi",
+            "application",
+            "tanimla"
+          ]
+        },
+        {
+          "label": "X-API-Key",
+          "match": [
+            "x-api-key",
+            "api-key header",
+            "header"
+          ]
+        },
+        {
+          "label": "Hash saklama",
+          "match": [
+            "hash"
+          ]
+        },
+        {
+          "label": "Kota ve izin",
+          "match": [
+            "kota",
+            "quota",
+            "izin"
+          ]
+        },
+        {
+          "label": "Gizli kalamaz",
+          "match": [
+            "gizli kalamaz",
+            "tarayici",
+            "mobil"
+          ]
+        },
+        {
+          "label": "Döndürme/iptal",
+          "match": [
+            "dondurme",
+            "rotation",
+            "iptal",
+            "revoke"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "API anahtarı kullanıcı kimlik doğrulaması yerine geçer mi?",
@@ -1473,6 +2296,53 @@
       ],
       "example": null,
       "interview": "API gateway, istemci ile arka uç servisler arasında duran tek giriş noktasıdır. Yönlendirme, token doğrulama, hız sınırı, TLS sonlandırma ve loglama gibi ortak işleri her servise tekrar yazmak yerine oraya koyarım. İstemci tek bir adrese istek atar ve hangi servisin ne yaptığını bilmek zorunda kalmaz. Riskini de bilirim: gateway tek nokta olur ve iş mantığı sızarsa tüm ekip ona bağımlı hâle gelir. Bu yüzden gateway'i ince tutar, yatay ölçeklerim ve zaman aşımı ile devre kesici eklerim.",
+      "keyPoints": [
+        {
+          "label": "Tek giriş noktası",
+          "match": [
+            "tek giris",
+            "single entry",
+            "entry point"
+          ]
+        },
+        {
+          "label": "Yönlendirme",
+          "match": [
+            "yonlendirme",
+            "routing"
+          ]
+        },
+        {
+          "label": "Token doğrulama",
+          "match": [
+            "token",
+            "dogrulama"
+          ]
+        },
+        {
+          "label": "Hız sınırı",
+          "match": [
+            "hiz siniri",
+            "rate limit"
+          ]
+        },
+        {
+          "label": "TLS sonlandırma",
+          "match": [
+            "tls",
+            "sonlandirma",
+            "termination"
+          ]
+        },
+        {
+          "label": "Tek nokta riski",
+          "match": [
+            "tek nokta",
+            "single point",
+            "spof"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "API gateway ile yük dengeleyici (load balancer) arasındaki fark nedir?",
@@ -1549,6 +2419,52 @@
         "note": "Gönderilmeyen `email` alanı korunur; aynı istek PUT olsaydı bu alan kaldırılırdı. İzinli alan listesi istemcinin rastgele alan göndermesini engeller."
       },
       "interview": "PUT'u kaynağın tam temsilini göndermek için, PATCH'i yalnızca değişen alanları göndermek için kullanırım. PUT idempotenttir: aynı isteği tekrar etmek sonucu değiştirmez. PATCH ise gövde biçimine göre davranır; JSON Merge Patch ile JSON Patch arasında seçim yapar ve PATCH'in her zaman idempotent olmadığını unutmam. Eşzamanlı güncellemelerde kayıp yazmayı önlemek için ETag ve If-Match kullanırım; uyuşmazlıkta 412 döner. Gönderilmeyen alanları silmemek için PATCH'te her zaman izinli alan listesi uygularım.",
+      "keyPoints": [
+        {
+          "label": "Tam temsil",
+          "match": [
+            "tam temsil",
+            "full representation",
+            "tam"
+          ]
+        },
+        {
+          "label": "Kısmi alan",
+          "match": [
+            "degisen alan",
+            "partial",
+            "yalnizca"
+          ]
+        },
+        {
+          "label": "PUT idempotent",
+          "match": [
+            "idempotent"
+          ]
+        },
+        {
+          "label": "JSON Merge Patch",
+          "match": [
+            "merge patch",
+            "json patch"
+          ]
+        },
+        {
+          "label": "ETag/If-Match",
+          "match": [
+            "etag",
+            "if-match",
+            "if match"
+          ]
+        },
+        {
+          "label": "412",
+          "match": [
+            "412",
+            "precondition"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "PUT neden idempotent sayılır, PATCH neden her zaman sayılmaz?",
@@ -1627,6 +2543,53 @@
         "note": "Ağ hatası sonrası tekrar gönderilen istek, sunucuda ikinci bir ödeme yerine ilk işlemin sonucunu alır."
       },
       "interview": "Idempotency key'i, ağ kesintisinde tekrar gönderilen POST isteklerinin çift işlem yaratmasını önlemek için kullanırım. İstemci her mantıksal işlem için bir UUID üretir ve tüm denemelerde aynı `Idempotency-Key` header'ını gönderir. Sunucu ilk sonucu anahtarla birlikte saklar ve aynı anahtar geldiğinde yeni işlem yapmadan o sonucu döner. Anahtarı kullanıcıya ve istek parmak iziyle kapsamlandırırım ki başka bir istemcinin anahtarı çakışmasın. Eşzamanlı iki isteği de bir kilitle yönetirim. Ödeme ve sipariş gibi yan etkili endpoint'lerde bu olmadan güvenli yeniden deneme yapılamaz.",
+      "keyPoints": [
+        {
+          "label": "Çift işlem önleme",
+          "match": [
+            "cift islem",
+            "duplicate",
+            "double"
+          ]
+        },
+        {
+          "label": "UUID",
+          "match": [
+            "uuid"
+          ]
+        },
+        {
+          "label": "Idempotency-Key header",
+          "match": [
+            "idempotency-key",
+            "idempotency key"
+          ]
+        },
+        {
+          "label": "Sonucu saklama",
+          "match": [
+            "saklar",
+            "stored",
+            "sonucu"
+          ]
+        },
+        {
+          "label": "Kapsamlandırma",
+          "match": [
+            "kapsamlandir",
+            "scope",
+            "parmak izi",
+            "fingerprint"
+          ]
+        },
+        {
+          "label": "Kilit",
+          "match": [
+            "kilit",
+            "lock"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Yeniden denemede neden aynı anahtar kullanılır, her denemede yeni anahtar üretilirse ne olur?",
@@ -1702,6 +2665,53 @@
       ],
       "example": null,
       "interview": "Uzun süren işleri senkron bir isteğin içinde tutmam; sunucu isteği kabul eder, `202 Accepted` ve bir işlem kaynağı döner. İstemci durumu `queued`, `running`, `succeeded` gibi alanlardan okur; gerekirse `Retry-After` ile aralıklı sorgular yapar ya da webhook ile haberdar olur. Bu tasarım zaman aşımı ve yeniden deneme riskini azaltır. Başlatan POST'u `Idempotency-Key` ile korur ve işlem kaynağının saklama süresini belgelerim. Eksi tarafı, istemci tarafında durum yönetimi ve ilerleme gösterme gibi ek karmaşıklık getirmesidir.",
+      "keyPoints": [
+        {
+          "label": "202 Accepted",
+          "match": [
+            "202",
+            "accepted"
+          ]
+        },
+        {
+          "label": "İşlem kaynağı",
+          "match": [
+            "islem kaynag",
+            "operation resource",
+            "operation"
+          ]
+        },
+        {
+          "label": "Durum alanları",
+          "match": [
+            "queued",
+            "running",
+            "succeeded",
+            "durum"
+          ]
+        },
+        {
+          "label": "Retry-After polling",
+          "match": [
+            "retry-after",
+            "retry after",
+            "sorgu"
+          ]
+        },
+        {
+          "label": "Webhook",
+          "match": [
+            "webhook"
+          ]
+        },
+        {
+          "label": "Saklama süresi",
+          "match": [
+            "saklama",
+            "retention"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "202 Accepted ile 201 Created arasındaki fark nedir?",
@@ -1782,6 +2792,51 @@
         "note": "`User.gonderiler` resolver'ı, bir listedeki her kullanıcı için tek tek sorgu atmak yerine DataLoader ile istekleri birleştirir."
       },
       "interview": "GraphQL'de şemayı API'nin sözleşmesi, resolver'ları ise her alanın nasıl üretileceği olarak görürüm. Şema tip sistemiyle hangi alanların ve null olabilirliğinin ne olduğunu tanımlar; istemci de bu şemaya göre sorgu yazar. Resolver'da en çok dikkat ettiğim şey N+1 problemidir: listedeki her öğe için ayrı sorgu atmamak için DataLoader kullanırım. Yetkilendirmeyi yalnızca üst sorguda değil, hassas alanların resolver'ında da kontrol ederim. Esnekliğin bedeli, sorgu maliyetini derinlik ve karmaşıklık sınırlarıyla kontrol etme zorunluluğudur.",
+      "keyPoints": [
+        {
+          "label": "Şema sözleşmesi",
+          "match": [
+            "sema",
+            "schema"
+          ]
+        },
+        {
+          "label": "Resolver",
+          "match": [
+            "resolver"
+          ]
+        },
+        {
+          "label": "N+1",
+          "match": [
+            "n+1",
+            "n 1"
+          ]
+        },
+        {
+          "label": "DataLoader",
+          "match": [
+            "dataloader",
+            "data loader"
+          ]
+        },
+        {
+          "label": "Alan yetkilendirmesi",
+          "match": [
+            "yetkilendirme",
+            "authorization"
+          ]
+        },
+        {
+          "label": "Derinlik sınırı",
+          "match": [
+            "derinlik",
+            "depth",
+            "karmasiklik",
+            "complexity"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "N+1 problemi nedir ve GraphQL'de neden ortaya çıkar?",
@@ -1860,6 +2915,53 @@
         "note": "Dönen değerin tipi `AppRouter`'dan otomatik çıkar. Kod v11 API'sine göre yazılmıştır; v10'da istemci kurucusu farklı bir isimle (createTRPCProxyClient) çağrılır."
       },
       "interview": "tRPC'yi aynı TypeScript monorepo'sunda hem istemcinin hem sunucunun çalıştığı iç uygulamalarda seçerim. Sunucu prosedürlerini Zod ile girdi doğrulamasıyla tanımlarım; router tipini istemci import eder, böylece API değişikliği istemcide derleme hatası olarak görünür. Ayrı bir şema ya da kod üretim adımı gerekmediği için geliştirme hızı artar. Eksisi, sözleşmenin TypeScript'e bağlı olmasıdır: farklı dilde yazılan ya da dış geliştiricilerin kullandığı bir API için OpenAPI ya da GraphQL daha uygundur. Bu yüzden tRPC'yi dış API değil iç iletişim için düşünürüm.",
+      "keyPoints": [
+        {
+          "label": "TypeScript monorepo",
+          "match": [
+            "typescript",
+            "monorepo"
+          ]
+        },
+        {
+          "label": "Zod doğrulama",
+          "match": [
+            "zod",
+            "dogrulama",
+            "validation"
+          ]
+        },
+        {
+          "label": "Router tipi",
+          "match": [
+            "router"
+          ]
+        },
+        {
+          "label": "Derleme hatası",
+          "match": [
+            "derleme hatasi",
+            "compile"
+          ]
+        },
+        {
+          "label": "Kod üretimi yok",
+          "match": [
+            "kod uretim",
+            "codegen",
+            "code generation"
+          ]
+        },
+        {
+          "label": "Dil bağımlılığı",
+          "match": [
+            "farkli dil",
+            "dil",
+            "language",
+            "openapi"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "tRPC ile REST arasındaki temel fark nedir?",

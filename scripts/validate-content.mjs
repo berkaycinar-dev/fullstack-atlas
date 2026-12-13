@@ -27,7 +27,7 @@ for (const c of catalog.categories) {
 const files = fileArgs.length
   ? fileArgs.map((f) => resolve(f))
   : readdirSync(CONTENT)
-      .filter((f) => f.endsWith('.json') && f !== 'catalog.json' && !f.startsWith('_'))
+      .filter((f) => f.endsWith('.json') && f !== 'catalog.json' && f !== 'paths.json' && !f.startsWith('_'))
       .sort()
       .map((f) => join(CONTENT, f));
 
@@ -101,6 +101,20 @@ function validateTerm(term, i, fileCat, seen, err, warn) {
     if (sentences < 3 || sentences > 9) warn(`${tag}: interview yaklaşık ${sentences} cümle (4-7 bekleniyor)`);
   }
 
+  if (!Array.isArray(term.keyPoints)) err(`${tag}: keyPoints dizi olmalı (4-6 madde)`);
+  else {
+    if (term.keyPoints.length < 4 || term.keyPoints.length > 6) err(`${tag}: keyPoints ${term.keyPoints.length} madde (4-6 olmalı)`);
+    term.keyPoints.forEach((k, j) => {
+      const at = `${tag}: keyPoints[${j}]`;
+      if (!k || typeof k !== 'object' || Array.isArray(k)) return err(`${at} nesne değil`);
+      if (!isStr(k.label)) err(`${at}.label boş`);
+      if (!Array.isArray(k.match) || !k.match.length) return err(`${at}.match boş olmayan dizi olmalı`);
+      if (k.match.some((m) => !isStr(m) || !/[\p{L}\p{N}]/u.test(m))) err(`${at}.match içinde boş ya da harfsiz varyant var`);
+      else if (new Set(k.match.map((m) => m.trim().toLocaleLowerCase('tr-TR'))).size !== k.match.length) warn(`${at}.match içinde tekrar var`);
+      checkText(tag, `keyPoints[${j}]`, `${k.label} ${k.match.join(' ')}`, warn);
+    });
+  }
+
   if (!Array.isArray(term.questions)) err(`${tag}: questions dizi olmalı`);
   else {
     if (term.questions.length < 2 || term.questions.length > 3) warn(`${tag}: ${term.questions.length} soru (2-3 bekleniyor)`);
@@ -142,7 +156,7 @@ function validateTerm(term, i, fileCat, seen, err, warn) {
   for (const f of ['card', 'analogy', 'explain', 'interview']) checkText(tag, f, term[f], warn);
   if (Array.isArray(term.technical)) term.technical.forEach((x, k) => checkText(tag, `technical[${k}]`, x, warn));
 
-  const known = new Set(['id', 'term', 'aka', 'level', 'card', 'analogy', 'explain', 'technical', 'example', 'interview', 'questions', 'quiz', 'related']);
+  const known = new Set(['id', 'term', 'aka', 'level', 'card', 'analogy', 'explain', 'technical', 'example', 'interview', 'keyPoints', 'questions', 'quiz', 'related']);
   const extra = Object.keys(term).filter((k) => !known.has(k));
   if (extra.length) warn(`${tag}: şemada olmayan alan: ${extra.join(', ')}`);
 }

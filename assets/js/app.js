@@ -1,11 +1,13 @@
 // Giriş noktası: hash yönlendirme, tema, sekme dizini.
-// Rotalar: #  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #arama
-import { atlas, loadAtlas, getCategory, getTerm } from './data.js';
+// Rotalar: #  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama
+import { atlas, loadAtlas, getCategory, getTerm, getPath } from './data.js';
 import { getTheme, setTheme, onChange } from './store.js';
 import { homeView, categoryView, termView, mountTerm, notFoundView } from './views.js';
 import { cardsView, mountCards } from './cards.js';
 import { quizView, mountQuiz } from './quiz.js';
 import { searchView, mountSearch } from './search.js';
+import { interviewView, mountInterview } from './interview.js';
+import { pathsView, pathView } from './paths.js';
 import { pad2, isTyping } from './ui.js';
 import { esc } from './md.js';
 
@@ -60,6 +62,10 @@ function parse(hash) {
   if (h === 'test') return { name: 'quiz', id: 'hepsi' };
   if (h.startsWith('test-')) return { name: 'quiz', id: h.slice(5) };
   if (h === 'arama') return { name: 'search' };
+  if (h === 'mulakat') return { name: 'interview', id: 'hepsi' };
+  if (h.startsWith('mulakat-')) return { name: 'interview', id: h.slice(8) };
+  if (h === 'rotalar') return { name: 'paths' };
+  if (h.startsWith('rota-')) return { name: 'path', id: h.slice(5) };
   if (h === 'main') return null; // "İçeriğe geç" bağlantısı
   return { name: 'missing' };
 }
@@ -101,6 +107,20 @@ function route() {
       r.id = id;
       break;
     }
+    case 'interview': {
+      const id = getCategory(r.id) ? r.id : 'hepsi';
+      html = interviewView(id); title = 'Mülakat | Fullstack Atlas';
+      if (id !== 'hepsi') currentCat = id;
+      r.id = id;
+      break;
+    }
+    case 'paths': html = pathsView(); title = 'Rotalar | Fullstack Atlas'; break;
+    case 'path': {
+      const p = getPath(r.id);
+      html = pathView(r.id);
+      if (p) title = `${p.title} | Fullstack Atlas`;
+      break;
+    }
     case 'search': html = searchView(); title = 'Ara | Fullstack Atlas'; break;
     default: html = notFoundView(); title = 'Bulunamadı | Fullstack Atlas';
   }
@@ -111,13 +131,14 @@ function route() {
   document.title = title;
   markThumb(currentCat);
   document.querySelectorAll('[data-nav]').forEach((a) => {
-    const on = (r.name === 'cards' && a.dataset.nav === 'kartlar') || (r.name === 'quiz' && a.dataset.nav === 'test') || (r.name === 'search' && a.dataset.nav === 'arama');
+    const on = (r.name === 'cards' && a.dataset.nav === 'kartlar') || (r.name === 'quiz' && a.dataset.nav === 'test') || (r.name === 'interview' && a.dataset.nav === 'mulakat') || ((r.name === 'paths' || r.name === 'path') && a.dataset.nav === 'rotalar') || (r.name === 'search' && a.dataset.nav === 'arama');
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 
   if (r.name === 'term') cleanup = mountTerm(main, r.id);
   else if (r.name === 'cards') cleanup = mountCards(main, r.id);
   else if (r.name === 'quiz') cleanup = mountQuiz(main, r.id);
+  else if (r.name === 'interview') cleanup = mountInterview(main, r.id);
   else if (r.name === 'search') cleanup = mountSearch(main);
 
   window.scrollTo(0, 0);

@@ -5,7 +5,10 @@
     {
       "id": "authentication-ve-authorization",
       "term": "Authentication ve authorization",
-      "aka": ["Kimlik doğrulama", "Yetkilendirme"],
+      "aka": [
+        "Kimlik doğrulama",
+        "Yetkilendirme"
+      ],
       "level": "temel",
       "card": "Authentication kullanıcının kim olduğunu doğrulamaktır; authorization ise doğrulanmış kullanıcının hangi kaynağa ve işleme erişebileceğine karar vermektir.",
       "analogy": "Havalimanında pasaportunu göstermek authentication'dır: kim olduğun kontrol edilir. Uçak biletinin hangi kapıya ve hangi koltuğa gidebileceğini belirlemesi ise authorization'dır: ne yapabileceğin kontrol edilir.",
@@ -25,6 +28,56 @@
         "note": "req.user önceki bir authentication middleware'i tarafından doldurulmuş varsayılır; 401 ve 403 ayrımı gösterilir."
       },
       "interview": "Authentication, bir kullanıcının kim olduğunu doğrulama adımıdır; authorization ise doğrulanmış bu kullanıcının hangi kaynağa ya da işleme erişebileceğine karar verme adımıdır. Bu iki adım sırayla çalışır: önce kimlik doğrulanır, sonra yetki kontrol edilir. Bir API'de bunu genellikle giriş sırasında kimlik kontrolü, her korumalı endpoint'te ise yetki kontrolü olarak uygularım. Önemli olan yetki kontrolünü her zaman sunucu tarafında yapmaktır, çünkü arayüzde gizlenen bir buton API'ye doğrudan istek atılarak aşılabilir. Rol ve izin mantığını ayırmak sistemi hem daha esnek hem de daha güvenli kılar. Eksisi ise her endpoint için kuralları doğru tanımlamanın dikkat isteyen bir iş olmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Kimlik doğrulama",
+          "match": [
+            "kimlik doğrula",
+            "kimlik kontrol",
+            "authentication"
+          ]
+        },
+        {
+          "label": "Yetkilendirme",
+          "match": [
+            "yetki kontrol",
+            "authorization",
+            "erişebileceğine karar"
+          ]
+        },
+        {
+          "label": "Sıralama",
+          "match": [
+            "sırayla",
+            "önce kimlik",
+            "sıra"
+          ]
+        },
+        {
+          "label": "Sunucu tarafı kontrol",
+          "match": [
+            "sunucu tarafında",
+            "sunucuda",
+            "server side"
+          ]
+        },
+        {
+          "label": "Arayüzde gizleme yetmez",
+          "match": [
+            "gizlenen buton",
+            "arayüzde gizle",
+            "doğrudan istek"
+          ]
+        },
+        {
+          "label": "Rol ve izin ayrımı",
+          "match": [
+            "rol ve izin",
+            "rol",
+            "izin"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Authentication ile authorization arasındaki fark nedir?",
@@ -39,7 +92,12 @@
           "a": "Hayır. Arayüzde butonu gizlemek yalnızca kullanıcı deneyimi içindir. Asıl kontrol sunucuda yapılmalıdır, çünkü saldırgan isteği doğrudan API'ye gönderebilir."
         }
       ],
-      "related": ["session-tabanli-auth", "jwt", "rol-tabanli-yetki", "parola-hash-leme"],
+      "related": [
+        "session-tabanli-auth",
+        "jwt",
+        "rol-tabanli-yetki",
+        "parola-hash-leme"
+      ],
       "quiz": [
         {
           "q": "Authentication hangi soruyu yanıtlar?",
@@ -54,7 +112,12 @@
         },
         {
           "q": "Kimliği doğrulanmamış bir istek için sunucu tipik olarak hangi HTTP durum kodunu döner?",
-          "options": ["401 Unauthorized", "403 Forbidden", "404 Not Found", "500 Internal Server Error"],
+          "options": [
+            "401 Unauthorized",
+            "403 Forbidden",
+            "404 Not Found",
+            "500 Internal Server Error"
+          ],
           "answer": 0,
           "why": "401 'kimliğini kanıtla' anlamına gelir; 403, kimlik doğrulanmış ama yetkisiz istekler için kullanılır."
         },
@@ -74,7 +137,10 @@
     {
       "id": "parola-hash-leme",
       "term": "Parola hash'leme (bcrypt, argon2)",
-      "aka": ["Password hashing", "Hash fonksiyonu"],
+      "aka": [
+        "Password hashing",
+        "Hash fonksiyonu"
+      ],
       "level": "orta",
       "card": "Parolayı düz metin olarak değil, geri döndürülemeyen bir özetle (hash) saklarsın. bcrypt ve argon2 bu iş için tasarlanmış, tuz (salt) kullanan ve bilerek yavaş çalışan algoritmalardır.",
       "analogy": "Kayıtlı hash, bir parmak izine benzer: parmak izinden kişiyi geri üretemezsin, ama aynı kişinin parmak izini tanıyabilirsin. Giriş sırasında sistem girilen parolanın parmak izini çıkarıp kayıtlı olanla karşılaştırır.",
@@ -94,6 +160,55 @@
         "note": "bcrypt ile parola hash'lenip karşılaştırılır; db yalnızca örnek amaçlı bir veritabanı katmanıdır."
       },
       "interview": "Parolayı veritabanına asla düz metin olarak kaydetmem; bunun yerine bcrypt ya da argon2 gibi, tuz kullanan ve bilerek yavaş çalışan bir algoritmayla hash'lerim. Hash tek yönlüdür; giriş sırasında girilen parolayı aynı şekilde hash'leyip kayıtlı değerle karşılaştırırım. Bunun önemi, veritabanı bir gün sızarsa saldırganın parolaları doğrudan okuyamamasıdır. Tuz sayesinde aynı parolalar aynı hash'i vermez ve önceden hazırlanmış tablolar işe yaramaz. Dikkat edilmesi gereken nokta hash'in hızını ayarlamaktır: çok hızlı bir hash kaba kuvvet saldırısını kolaylaştırır, çok yavaş olursa da sunucuyu yorar. Bu yüzden maliyet parametresini donanıma göre ayarlar ve kendi algoritmamı yazmak yerine kütüphane kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Düz metin saklamama",
+          "match": [
+            "düz metin",
+            "plaintext",
+            "plain text"
+          ]
+        },
+        {
+          "label": "Tuz kullanımı",
+          "match": [
+            "tuz",
+            "salt"
+          ]
+        },
+        {
+          "label": "Yavaş algoritma",
+          "match": [
+            "yavaş",
+            "bcrypt",
+            "argon2"
+          ]
+        },
+        {
+          "label": "Tek yönlülük",
+          "match": [
+            "tek yönlü",
+            "one way",
+            "geri döndürülemez"
+          ]
+        },
+        {
+          "label": "Maliyet parametresi",
+          "match": [
+            "maliyet",
+            "cost",
+            "work factor"
+          ]
+        },
+        {
+          "label": "Hazır kütüphane",
+          "match": [
+            "kütüphane",
+            "library",
+            "kendi algoritma"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden parolaları şifrelemek yerine hash'leriz?",
@@ -108,7 +223,11 @@
           "a": "Bu algoritmalar çok hızlı çalışır ve saniyede çok sayıda deneme yapılmasına izin verir. Parola hash'lerinde ise kaba kuvvet saldırısını zorlaştırmak için bilerek yavaş ve maliyeti ayarlanabilir algoritmalar tercih edilir."
         }
       ],
-      "related": ["authentication-ve-authorization", "gizli-bilgi-yonetimi", "session-tabanli-auth"],
+      "related": [
+        "authentication-ve-authorization",
+        "gizli-bilgi-yonetimi",
+        "session-tabanli-auth"
+      ],
       "quiz": [
         {
           "q": "Parolalar veritabanında neden düz metin yerine hash olarak saklanır?",
@@ -148,7 +267,10 @@
     {
       "id": "session-tabanli-auth",
       "term": "Session tabanlı auth",
-      "aka": ["Session-based authentication", "Oturum (session) yönetimi"],
+      "aka": [
+        "Session-based authentication",
+        "Oturum (session) yönetimi"
+      ],
       "level": "temel",
       "card": "Sunucu giriş yapan kullanıcının oturum kaydını tutar; tarayıcıya yalnızca rastgele bir session ID'si cookie olarak verilir. Her istekte bu ID gönderilir ve sunucu kullanıcıyı bulur.",
       "analogy": "Otelde resepsiyon sana bir oda kartı verir. Kartın üzerinde kimlik bilgin yazmaz; sadece bir numara taşır, asıl bilgi resepsiyonun bilgisayarındadır. Kartı her gösterdiğinde kapı açılır, kart kaybolursa resepsiyon onu iptal edebilir.",
@@ -168,6 +290,48 @@
         "note": "express-session ile sunucu tarafı oturum kurulur; checkCredentials kullanıcıyı doğrulayan varsayılmış bir fonksiyondur."
       },
       "interview": "Session tabanlı auth'ta kullanıcı giriş yapınca sunucu bir oturum kaydı oluşturur ve tarayıcıya bu kaydın rastgele ID'sini cookie olarak verir. Sonraki isteklerde tarayıcı cookie'yi otomatik gönderir, sunucu ID'den oturumu bulup kullanıcıyı tanır. En büyük avantajı, oturum sunucuda tutulduğu için çıkış yapmanın ya da bir oturumu zorla kapatmanın anında yapılabilmesidir. Dezavantajı, sunucuda durum tutmanın ölçeklemeyi zorlaştırmasıdır; birden fazla sunucuda ortak bir oturum deposu gerekir. Cookie'lerde HttpOnly, Secure ve SameSite bayraklarını ayarlayarak XSS ve CSRF risklerini azaltırım. Tarayıcı tabanlı uygulamalarda bu yaklaşımı genellikle token'a tercih ederim, çünkü iptal etmesi daha kolaydır.",
+      "keyPoints": [
+        {
+          "label": "Oturum ID cookie",
+          "match": [
+            "rastgele id",
+            "cookie",
+            "session id"
+          ]
+        },
+        {
+          "label": "Anında iptal",
+          "match": [
+            "anında",
+            "iptal",
+            "zorla kapat"
+          ]
+        },
+        {
+          "label": "Sunucuda durum",
+          "match": [
+            "durum tut",
+            "stateful",
+            "sunucuda tutul"
+          ]
+        },
+        {
+          "label": "Ortak oturum deposu",
+          "match": [
+            "ortak bir oturum",
+            "oturum deposu",
+            "session store"
+          ]
+        },
+        {
+          "label": "Cookie bayrakları",
+          "match": [
+            "httponly",
+            "secure",
+            "samesite"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Session ile cookie arasındaki fark nedir?",
@@ -182,7 +346,12 @@
           "a": "Saldırganın önceden belirlediği bir session ID'yi kurbanın kullanmasını sağlayıp giriş sonrası o oturumu ele geçirme saldırısıdır. Giriş sonrası session ID'nin yenilenmesi (regenerate) bu riski önler."
         }
       ],
-      "related": ["cookie", "jwt", "csrf", "authentication-ve-authorization"],
+      "related": [
+        "cookie",
+        "jwt",
+        "csrf",
+        "authentication-ve-authorization"
+      ],
       "quiz": [
         {
           "q": "Session tabanlı kimlik doğrulamada tarayıcıda cookie olarak tutulan şey nedir?",
@@ -222,7 +391,9 @@
     {
       "id": "jwt",
       "term": "JWT",
-      "aka": ["JSON Web Token"],
+      "aka": [
+        "JSON Web Token"
+      ],
       "level": "orta",
       "card": "JWT, kullanıcı bilgisini taşıyan ve imzalanmış bir token'dır. Sunucu imzayı doğrulayarak içeriğe güvenir; ama içerik şifreli değildir, herkes okuyabilir.",
       "analogy": "İçi şeffaf ama mühürlü bir zarf gibidir. Herkes içindeki yazıyı okuyabilir, ama zarfın mührü kırılıp içerik değiştirilirse bu anlaşılır. JWT'de payload açıktır, imza ise değiştirilmediğini kanıtlar.",
@@ -243,6 +414,55 @@
         "note": "jsonwebtoken paketiyle token üretilir ve doğrulanır; algoritma doğrulamada açıkça belirtilir."
       },
       "interview": "JWT, kullanıcı bilgisini taşıyan ve sunucunun imzaladığı bir token'dır. Yapısı header, payload ve signature olmak üzere üç parçadan oluşur; payload Base64URL ile kodlanır ama şifrelenmez, bu yüzden içine hassas veri koymam. Giriş yapıldığında token üretilir, istemci bunu Authorization başlığında Bearer olarak gönderir ve sunucu imzayı doğrulayıp exp süresine bakar. Artısı, doğrulama için her istekte veritabanına gitmeyi gerektirmemesi ve servisler arasında kolay paylaşılabilmesidir. Eksisi ise token'ı süresi dolmadan iptal etmenin zor olmasıdır. Bu yüzden kısa ömürlü bir access token ile refresh token kombinasyonunu kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Üç parça yapı",
+          "match": [
+            "header",
+            "payload",
+            "signature",
+            "imza"
+          ]
+        },
+        {
+          "label": "Şifreli değil kodlu",
+          "match": [
+            "base64",
+            "şifrelenmez",
+            "encode"
+          ]
+        },
+        {
+          "label": "Bearer başlığı",
+          "match": [
+            "bearer",
+            "authorization başlığ"
+          ]
+        },
+        {
+          "label": "exp süresi",
+          "match": [
+            "exp",
+            "expire",
+            "son kullanma"
+          ]
+        },
+        {
+          "label": "İptal zorluğu",
+          "match": [
+            "iptal etmek",
+            "iptal",
+            "revoke"
+          ]
+        },
+        {
+          "label": "Access ve refresh",
+          "match": [
+            "access token",
+            "refresh token"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "JWT içeriği güvenli mi?",
@@ -257,7 +477,11 @@
           "a": "Session'da durum sunucudadır ve iptal kolaydır; JWT'de durum token içindedir, doğrulama veritabanı gerektirmez ama iptal zordur. Tek sunucu ve kolay iptal gerektiren uygulamalarda session, dağıtık API'lerde JWT daha uygun olabilir."
         }
       ],
-      "related": ["access-ve-refresh-token", "session-tabanli-auth", "authentication-ve-authorization"],
+      "related": [
+        "access-ve-refresh-token",
+        "session-tabanli-auth",
+        "authentication-ve-authorization"
+      ],
       "quiz": [
         {
           "q": "JWT'nin yapısı nedir?",
@@ -297,7 +521,10 @@
     {
       "id": "access-ve-refresh-token",
       "term": "Access ve refresh token",
-      "aka": ["Erişim belirteci", "Yenileme belirteci"],
+      "aka": [
+        "Erişim belirteci",
+        "Yenileme belirteci"
+      ],
       "level": "orta",
       "card": "Access token kısa ömürlüdür ve API isteklerinde kullanılır; refresh token daha uzun ömürlüdür ve süresi dolan access token'ı yenilemek için kullanılır.",
       "analogy": "Access token, bir günlük oda kartına benzer: her gün kullanılır ama kısa sürelidir. Refresh token ise kimlik kaydın gibidir: yeni oda kartı almak için resepsiyonda gösterilir ve sunucu tarafında iptal edilebilir.",
@@ -318,6 +545,54 @@
         "note": "getAccessToken ve setAccessToken, access token'ı bellekte tutan yardımcı fonksiyonlar olarak varsayılmıştır."
       },
       "interview": "Access ve refresh token'ı ayırmanın nedeni güvenlik ile kullanım kolaylığı arasında denge kurmaktır. Access token kısa ömürlüdür ve her API isteğinde gider; çalınsa bile zarar kısa sürede biter. Refresh token daha uzun ömürlüdür, yalnızca yeni access token almak için kullanılır ve sunucuda iptal edilebilir şekilde saklanır. Ben refresh token'ı HttpOnly cookie içinde tutar ve her yenilemede rotate ederim; eski bir refresh token tekrar kullanılırsa çalınma şüphesiyle oturumu kapatırım. Dezavantajı, istemcide 401 yakalayıp yenileme akışını doğru yönetmenin ek karmaşıklık getirmesidir. Yine de bu yapı, JWT'nin iptal zorluğunu büyük ölçüde hafifletir.",
+      "keyPoints": [
+        {
+          "label": "Kısa ömürlü access",
+          "match": [
+            "kısa ömürlü",
+            "short lived",
+            "access token"
+          ]
+        },
+        {
+          "label": "Uzun ömürlü refresh",
+          "match": [
+            "uzun ömürlü",
+            "long lived",
+            "refresh token"
+          ]
+        },
+        {
+          "label": "HttpOnly cookie",
+          "match": [
+            "httponly"
+          ]
+        },
+        {
+          "label": "Rotasyon",
+          "match": [
+            "rotate",
+            "rotasyon",
+            "rotation"
+          ]
+        },
+        {
+          "label": "Yeniden kullanım tespiti",
+          "match": [
+            "tekrar kullanılırsa",
+            "reuse",
+            "çalınma şüphe"
+          ]
+        },
+        {
+          "label": "401 yenileme akışı",
+          "match": [
+            "401",
+            "yenileme akışı",
+            "silent refresh"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden tek bir uzun ömürlü token kullanmıyoruz?",
@@ -332,7 +607,12 @@
           "a": "localStorage yerine HttpOnly, Secure ve uygun SameSite ayarlı bir cookie'de saklanması XSS riskine karşı daha güvenlidir. Access token ise çoğunlukla bellekte tutulur."
         }
       ],
-      "related": ["jwt", "session-tabanli-auth", "xss", "csrf"],
+      "related": [
+        "jwt",
+        "session-tabanli-auth",
+        "xss",
+        "csrf"
+      ],
       "quiz": [
         {
           "q": "Access token ile refresh token arasındaki temel fark nedir?",
@@ -372,7 +652,9 @@
     {
       "id": "oauth-2-0",
       "term": "OAuth 2.0",
-      "aka": ["Open Authorization"],
+      "aka": [
+        "Open Authorization"
+      ],
       "level": "orta",
       "card": "OAuth 2.0, kullanıcının parolasını paylaşmadan üçüncü bir uygulamaya sınırlı izin verebilmesini sağlayan bir yetkilendirme çerçevesidir. Birçok 'ile giriş yap' akışının temelidir.",
       "analogy": "Bir kuryeye evinin anahtarını vermek yerine, yalnızca o gün için geçerli ve sadece paketi bırakacağı kapıyı açan bir kart vermek gibidir. Kurye senin anahtarını bilmez, kart da hem sınırlı hem geçicidir.",
@@ -393,6 +675,54 @@
         "note": "Authorization Code ve PKCE akışında kullanıcıyı yetkilendirme sunucusuna gönderen URL'nin oluşturulması; ornek.com alan adları yer tutucudur."
       },
       "interview": "OAuth 2.0, bir uygulamanın kullanıcı adına başka bir servise sınırlı erişim almasını sağlayan yetkilendirme çerçevesidir. Kullanıcı parolasını uygulamaya vermez; yetkilendirme sunucusuna yönlendirilir, izinleri onaylar ve uygulama bir access token alır. Bu token'ın kapsamı scope ile sınırlıdır. Bir web uygulamasında Authorization Code akışını PKCE ile kullanırım, çünkü istemci gizli anahtarını güvenle saklayamaz ve kodun çalınma riskini azaltır. Artısı, parola paylaşmadan güvenli üçüncü taraf entegrasyonu sağlamasıdır. Eksisi ise redirect URI, state ve scope gibi ayrıntıların yanlış yapılandırılmasının ciddi açıklara yol açabilmesidir. OAuth'un tek başına kimlik doğrulamadığını, kimlik için OpenID Connect'in üstüne çıkıldığını da belirtirim.",
+      "keyPoints": [
+        {
+          "label": "Sınırlı erişim",
+          "match": [
+            "sınırlı erişim",
+            "delegated",
+            "limited access"
+          ]
+        },
+        {
+          "label": "Yetkilendirme sunucusu",
+          "match": [
+            "yetkilendirme sunucu",
+            "authorization server"
+          ]
+        },
+        {
+          "label": "Scope",
+          "match": [
+            "scope",
+            "kapsam"
+          ]
+        },
+        {
+          "label": "Authorization Code + PKCE",
+          "match": [
+            "pkce",
+            "authorization code",
+            "yetki kodu"
+          ]
+        },
+        {
+          "label": "Redirect URI ve state",
+          "match": [
+            "redirect uri",
+            "state",
+            "yönlendirme adresi"
+          ]
+        },
+        {
+          "label": "Kimlik doğrulama değil",
+          "match": [
+            "kimlik doğrulamadığ",
+            "openid connect",
+            "oidc"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "OAuth 2.0 ile parola paylaşmak arasındaki fark nedir?",
@@ -407,7 +737,12 @@
           "a": "Hayır, OAuth 2.0 bir yetkilendirme çerçevesidir; kullanıcının kim olduğunu standart olarak doğrulamaz. Kimlik bilgisi gerektiğinde OpenID Connect katmanı kullanılır."
         }
       ],
-      "related": ["openid-connect", "access-ve-refresh-token", "authentication-ve-authorization", "csrf"],
+      "related": [
+        "openid-connect",
+        "access-ve-refresh-token",
+        "authentication-ve-authorization",
+        "csrf"
+      ],
       "quiz": [
         {
           "q": "OAuth 2.0 temel olarak neyi sağlar?",
@@ -447,7 +782,9 @@
     {
       "id": "openid-connect",
       "term": "OpenID Connect",
-      "aka": ["OIDC"],
+      "aka": [
+        "OIDC"
+      ],
       "level": "orta",
       "card": "OpenID Connect, OAuth 2.0'ın üzerine kurulan bir kimlik katmanıdır. Kullanıcının kim olduğunu ID token ile standart bir biçimde doğrulamayı sağlar.",
       "analogy": "Havalimanında pasaport kimliğini kanıtlar, biniş kartı ise nereye girebileceğini söyler. OpenID Connect pasaporta, OAuth 2.0 biniş kartına benzer: biri kim olduğunu, diğeri neye izin verildiğini söyler.",
@@ -464,6 +801,55 @@
       ],
       "example": null,
       "interview": "OpenID Connect, OAuth 2.0'ın üzerine eklenen bir kimlik katmanıdır. OAuth tek başına 'bu uygulamaya izin verildi' der; OIDC ise 'bu kullanıcı şu kişi' bilgisini standart bir ID token ile taşır. Akışta openid scope'unu isterim ve gelen ID token'ın imzasını sağlayıcının açık anahtarıyla doğrularım. Ardından iss, aud, exp ve nonce kontrollerini yaparım; böylece token'ın doğru sağlayıcıdan ve bu uygulama için üretildiğinden emin olurum. Artısı, kendi parola sistemimi yazmadan güvenilir bir 'ile giriş' özelliği eklemek ve kimlik yönetimini uzman bir sağlayıcıya bırakmaktır. Eksisi ise bağımlılık oluşturması ve doğrulama adımlarını atlamanın ciddi açıklara yol açabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Kimlik katmanı",
+          "match": [
+            "kimlik katman",
+            "identity layer",
+            "kimlik"
+          ]
+        },
+        {
+          "label": "ID token",
+          "match": [
+            "id token",
+            "kimlik token"
+          ]
+        },
+        {
+          "label": "openid scope",
+          "match": [
+            "openid scope",
+            "openid",
+            "scope"
+          ]
+        },
+        {
+          "label": "İmza doğrulama",
+          "match": [
+            "imza",
+            "signature",
+            "açık anahtar"
+          ]
+        },
+        {
+          "label": "iss aud exp nonce",
+          "match": [
+            "iss",
+            "aud",
+            "nonce"
+          ]
+        },
+        {
+          "label": "Sağlayıcı bağımlılığı",
+          "match": [
+            "bağımlılık",
+            "dependency",
+            "sağlayıcı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "OAuth 2.0 ile OpenID Connect arasındaki fark nedir?",
@@ -478,7 +864,11 @@
           "a": "Access token kaynak sunucuya erişim içindir, ID token ise istemcinin kullanıcı kimliğini öğrenmesi içindir. Bu ayrım, token'ın yanlış amaçla kullanılmasını engeller."
         }
       ],
-      "related": ["oauth-2-0", "jwt", "authentication-ve-authorization"],
+      "related": [
+        "oauth-2-0",
+        "jwt",
+        "authentication-ve-authorization"
+      ],
       "quiz": [
         {
           "q": "OpenID Connect'in OAuth 2.0'a eklediği temel katman nedir?",
@@ -518,7 +908,9 @@
     {
       "id": "cors",
       "term": "CORS",
-      "aka": ["Cross-Origin Resource Sharing"],
+      "aka": [
+        "Cross-Origin Resource Sharing"
+      ],
       "level": "orta",
       "card": "CORS, tarayıcının farklı bir origin'den yapılan isteğin cevabını JavaScript'e verip vermeyeceğini belirleyen kurallardır. Sunucu, Access-Control-Allow-Origin gibi başlıklarla izin verir.",
       "analogy": "Bir kütüphanede farklı bir binadan gelen birinin kitap okumasına, kütüphane yönetimi 'bu binadan gelenlere açığız' diyerek izin verir. Tarayıcı bu izni kontrol eden görevlidir; izni veren ise sunucunun kendisidir.",
@@ -539,6 +931,56 @@
         "note": "Başlıklar elle ayarlanmıştır; frontend.ornek.com yer tutucu bir origin'dir ve pratikte cors paketi de kullanılabilir."
       },
       "interview": "CORS, tarayıcının farklı bir origin'den gelen bir isteğin cevabını JavaScript'e verip vermeyeceğini kontrol eden bir mekanizmadır. Varsayılan olarak same-origin policy bunu engeller; sunucu Access-Control-Allow-Origin gibi başlıklarla kontrollü izin verir. Frontend ve API'yi ayrı origin'lerde çalıştırdığımda CORS yapılandırmasını sunucuda yaparım. Cookie gönderiyorsam origin'i açıkça yazar, Access-Control-Allow-Credentials kullanır ve '*' ile kimlik bilgisini birlikte kullanmam. Güvenlik açısından CORS tarayıcıda çalışan bir kuraldır; saldırgan isteği curl ile yine atabilir, bu yüzden CORS'u yetkilendirmenin yerine koymam. Yanlış yapılandırılmış CORS, hassas verilerin kötü niyetli sitelere okunmasına yol açabilir.",
+      "keyPoints": [
+        {
+          "label": "Same-origin policy",
+          "match": [
+            "same origin",
+            "aynı origin",
+            "same-origin"
+          ]
+        },
+        {
+          "label": "Allow-Origin başlığı",
+          "match": [
+            "access control allow origin",
+            "allow origin",
+            "başlık"
+          ]
+        },
+        {
+          "label": "Credentials ve wildcard",
+          "match": [
+            "allow credentials",
+            "credentials",
+            "wildcard",
+            "yıldız"
+          ]
+        },
+        {
+          "label": "Tarayıcı kuralı",
+          "match": [
+            "tarayıcıda çalışan",
+            "tarayıcı kuralı",
+            "curl"
+          ]
+        },
+        {
+          "label": "Yetkilendirme değil",
+          "match": [
+            "yetkilendirmenin yerine",
+            "yetkilendirme yerine"
+          ]
+        },
+        {
+          "label": "Yanlış yapılandırma riski",
+          "match": [
+            "yanlış yapılandır",
+            "misconfig",
+            "kötü niyetli"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "CORS hatası neden oluşur ve nasıl çözülür?",
@@ -553,7 +995,11 @@
           "a": "Basit olmayan isteklerden önce tarayıcının gönderdiği OPTIONS isteğidir. Sunucu hangi method ve header'lara izin verdiğini bildirir; tarayıcı ancak bu onaydan sonra asıl isteği gönderir."
         }
       ],
-      "related": ["http-header-lari", "cookie", "csrf"],
+      "related": [
+        "http-header-lari",
+        "cookie",
+        "csrf"
+      ],
       "quiz": [
         {
           "q": "CORS nedir?",
@@ -593,7 +1039,9 @@
     {
       "id": "xss",
       "term": "XSS",
-      "aka": ["Cross-Site Scripting"],
+      "aka": [
+        "Cross-Site Scripting"
+      ],
       "level": "orta",
       "card": "XSS, saldırganın sayfaya kötü niyetli bir script enjekte etmesidir. Kullanıcı girdisi doğru kaçışlanmadığında bu script başka kullanıcıların tarayıcısında çalışır.",
       "analogy": "Bir mektupta yazılması gereken metnin, postacı tarafından talimat gibi okunup uygulanması gibidir. Veri olarak gelmesi gereken metin, tarayıcı tarafından kod olarak çalıştırılır.",
@@ -614,6 +1062,56 @@
         "note": "textContent kullanımı girdiyi metin olarak işler ve zararlı HTML'in çalışmasını engeller."
       },
       "interview": "XSS, saldırganın sayfaya kendi JavaScript kodunu enjekte etmesidir; bu kod diğer kullanıcıların tarayıcısında onların yetkisiyle çalışır. Üç türü vardır: veritabanına kaydedilen stored, URL'den yansıyan reflected ve istemci kodundaki DOM-based XSS. Benim temel savunmam, kullanıcı verisini HTML olarak değil metin olarak işlemektir; React'in varsayılan kaçışlamasına güvenir, innerHTML kullanmak zorunda kalırsam DOMPurify gibi bir sanitizer kullanırım. Ayrıca HttpOnly cookie ve Content Security Policy ile zararın büyüklüğünü sınırlarım. Girdi doğrulamanın tek başına yetmediğini ve asıl korumanın çıktıyı doğru bağlamda kaçışlamak olduğunu bilirim. Pratikte en sık hata, güvenilmeyen verinin dangerouslySetInnerHTML veya innerHTML ile basılmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Script enjeksiyonu",
+          "match": [
+            "javascript kod",
+            "script",
+            "enjekte"
+          ]
+        },
+        {
+          "label": "Üç tür",
+          "match": [
+            "stored",
+            "reflected",
+            "dom based",
+            "dom-based"
+          ]
+        },
+        {
+          "label": "Çıktı kaçışlama",
+          "match": [
+            "kaçışla",
+            "escape",
+            "encoding"
+          ]
+        },
+        {
+          "label": "DOMPurify sanitizer",
+          "match": [
+            "dompurify",
+            "sanitizer",
+            "sanitize"
+          ]
+        },
+        {
+          "label": "innerHTML riski",
+          "match": [
+            "innerhtml",
+            "dangerouslysetinnerhtml"
+          ]
+        },
+        {
+          "label": "HttpOnly ve CSP",
+          "match": [
+            "httponly",
+            "content security policy",
+            "csp"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Stored ve reflected XSS arasındaki fark nedir?",
@@ -628,7 +1126,12 @@
           "a": "Hayır. HttpOnly, saldırganın JavaScript ile cookie'yi okumasını engeller, yani token'ın doğrudan çalınmasını zorlaştırır. Ancak XSS kodu sayfada hâlâ çalışabilir ve kullanıcı adına işlem yapabilir."
         }
       ],
-      "related": ["content-security-policy", "csrf", "owasp-top-10", "cookie"],
+      "related": [
+        "content-security-policy",
+        "csrf",
+        "owasp-top-10",
+        "cookie"
+      ],
       "quiz": [
         {
           "q": "XSS saldırısının özü nedir?",
@@ -668,7 +1171,10 @@
     {
       "id": "csrf",
       "term": "CSRF",
-      "aka": ["Cross-Site Request Forgery", "Siteler arası istek sahteciliği"],
+      "aka": [
+        "Cross-Site Request Forgery",
+        "Siteler arası istek sahteciliği"
+      ],
       "level": "orta",
       "card": "CSRF, kullanıcının giriş yaptığı bir siteye, kullanıcının haberi olmadan istek gönderdiren saldırıdır. Tarayıcı cookie'yi otomatik eklediği için sunucu isteği meşru sanabilir.",
       "analogy": "Ofisinde açık bırakılmış bilgisayarından bir arkadaşının senin adına e-posta göndermesi gibidir. Bilgisayar seni tanır, ama o an işlemi yapanın sen olmadığını fark etmez.",
@@ -689,6 +1195,53 @@
         "note": "Senkron token kontrolü örneğidir; session middleware'inin kurulu olduğu varsayılır ve üretimde karşılaştırma için crypto.timingSafeEqual tercih edilir."
       },
       "interview": "CSRF, kullanıcının oturumunu kötüye kullanarak onun adına istek gönderen bir saldırıdır. Tarayıcı hedef siteye giderken cookie'leri otomatik gönderdiği için sunucu isteği meşru sanabilir; saldırgan cevabı okuyamaz ama işlemi tetikleyebilir. Bunu önlemek için önce durum değiştiren işlemleri GET'e bağlamam, cookie'lere SameSite=Lax ya da Strict vermeyi tercih ederim ve form tabanlı akışlarda CSRF token kullanırım. JSON API'lerde Authorization başlığıyla çalışmak ya da özel bir header istemek de riski azaltır. Tek bir ayara güvenmek yerine katmanlı koruma kurarım. Dikkat edilmesi gereken nokta, SameSite'ın alt alan adlarını aynı site saydığıdır; bu yüzden token kontrolü hâlâ değerlidir.",
+      "keyPoints": [
+        {
+          "label": "Oturum kötüye kullanımı",
+          "match": [
+            "oturumunu kötüye",
+            "onun adına",
+            "session riding"
+          ]
+        },
+        {
+          "label": "Otomatik cookie",
+          "match": [
+            "cookie",
+            "otomatik gönder"
+          ]
+        },
+        {
+          "label": "SameSite",
+          "match": [
+            "samesite",
+            "same site"
+          ]
+        },
+        {
+          "label": "CSRF token",
+          "match": [
+            "csrf token",
+            "anti csrf"
+          ]
+        },
+        {
+          "label": "GET ile durum değiştirmeme",
+          "match": [
+            "get e bağla",
+            "get",
+            "durum değiştiren"
+          ]
+        },
+        {
+          "label": "Katmanlı koruma",
+          "match": [
+            "katmanlı",
+            "defense in depth",
+            "layered"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "CSRF saldırısı için saldırganın parolayı bilmesi gerekir mi?",
@@ -703,7 +1256,12 @@
           "a": "Authorization başlığıyla gönderilen token'lar tarayıcı tarafından otomatik eklenmediği için klasik CSRF'e karşı daha dayanıklıdır. Ancak token'ın istemcide XSS ile çalınmamasına da dikkat etmek gerekir."
         }
       ],
-      "related": ["cookie", "xss", "cors", "session-tabanli-auth"],
+      "related": [
+        "cookie",
+        "xss",
+        "cors",
+        "session-tabanli-auth"
+      ],
       "quiz": [
         {
           "q": "CSRF saldırısı neye dayanır?",
@@ -743,7 +1301,9 @@
     {
       "id": "sql-injection",
       "term": "SQL injection",
-      "aka": ["SQL enjeksiyonu"],
+      "aka": [
+        "SQL enjeksiyonu"
+      ],
       "level": "temel",
       "card": "SQL injection, kullanıcı girdisinin SQL sorgusuna doğrudan eklenmesiyle saldırganın kendi SQL komutlarını çalıştırmasıdır. Parametreli sorgular bu riski büyük ölçüde ortadan kaldırır.",
       "analogy": "Müşterinin söylediği cümlenin, garsonun mutfağa yazdığı fişe kelimesi kelimesine kopyalanması gibidir. Mutfak fişi bir sipariş yerine talimat olarak okur ve müşterinin istediği her şeyi yapmaya çalışır.",
@@ -764,6 +1324,55 @@
         "note": "pg (node-postgres) ile parametreli sorgu kullanılır; $1 yer tutucusu değeri veri olarak bağlar ve pool bir pg Pool örneğidir."
       },
       "interview": "SQL injection, kullanıcı girdisinin SQL sorgusunun parçası hâline gelmesiyle oluşan bir açıktır. Girdi string birleştirmeyle sorguya eklendiğinde saldırgan kendi SQL'ini çalıştırabilir; bu da veri sızıntısı ya da tablo silme gibi sonuçlara yol açar. Ben bunu parametreli sorgularla önlerim: değerler SQL metninden ayrı gönderilir ve veritabanı sürücüsü bunları veri olarak işler. ORM kullanırken de ham SQL yazmamaya ve kaçışlanmamış fonksiyonlardan kaçınmaya dikkat ederim. Ek olarak veritabanı kullanıcısına yalnızca gereken yetkiyi veririm ve hata mesajlarını kullanıcıdan saklarım. Girdi doğrulaması faydalıdır ama asıl koruma sorgu katmanındadır.",
+      "keyPoints": [
+        {
+          "label": "String birleştirme",
+          "match": [
+            "string birleştir",
+            "birleştirme",
+            "concatenat"
+          ]
+        },
+        {
+          "label": "Parametreli sorgu",
+          "match": [
+            "parametreli sorgu",
+            "prepared statement",
+            "parameterized"
+          ]
+        },
+        {
+          "label": "Veri sızıntısı",
+          "match": [
+            "veri sızıntı",
+            "data leak",
+            "tablo sil"
+          ]
+        },
+        {
+          "label": "ORM ve ham SQL",
+          "match": [
+            "orm",
+            "ham sql",
+            "raw sql"
+          ]
+        },
+        {
+          "label": "En az yetki",
+          "match": [
+            "gereken yetki",
+            "en az yetki",
+            "least privilege"
+          ]
+        },
+        {
+          "label": "Hata mesajı gizleme",
+          "match": [
+            "hata mesaj",
+            "error message"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "SQL injection nasıl önlenir?",
@@ -778,7 +1387,12 @@
           "a": "Bu değerler parametre olarak bağlanamaz. Yalnızca önceden tanımlı bir listedeki (allowlist) değerlere izin verilmeli, bu listeyle eşleşmeyen değer reddedilmelidir."
         }
       ],
-      "related": ["orm", "owasp-top-10", "xss", "sql"],
+      "related": [
+        "orm",
+        "owasp-top-10",
+        "xss",
+        "sql"
+      ],
       "quiz": [
         {
           "q": "SQL injection neden oluşur?",
@@ -818,7 +1432,9 @@
     {
       "id": "content-security-policy",
       "term": "Content Security Policy (CSP)",
-      "aka": ["İçerik Güvenlik Politikası"],
+      "aka": [
+        "İçerik Güvenlik Politikası"
+      ],
       "level": "ileri",
       "card": "CSP, sayfanın hangi kaynaklardan script, stil ve görsel yükleyebileceğini tarayıcıya bildiren bir HTTP başlığıdır. XSS saldırısının zararını sınırlayan ikinci bir savunma hattıdır.",
       "analogy": "Bir binanın girişinde yazılı 'yalnızca bu listedeki firmalar girebilir' kuralı gibidir. Listede olmayan biri içeri girmeye çalışsa tarayıcı onu geri çevirir; ama binanın kapısı yine de kilitli olmalıdır.",
@@ -839,6 +1455,55 @@
         "note": "Her istekte yeni bir nonce üretilir ve yalnızca bu nonce'u taşıyan satır içi script çalışır."
       },
       "interview": "CSP, tarayıcıya hangi kaynakların yüklenip çalıştırılabileceğini söyleyen bir HTTP başlığıdır. Örneğin script-src 'self' yazdığımda, saldırganın enjekte ettiği satır içi script'ler tarayıcı tarafından çalıştırılmaz. Bu yüzden XSS'e karşı ikinci bir savunma hattı olarak görürüm. Uygulamada önce Report-Only modunda çalıştırıp ihlalleri izlerim, sonra kuralı sıkılaştırırım. Zorluk, mevcut satır içi script'leri ve üçüncü taraf kütüphaneleri politikaya uydurmaktır; bunun için nonce ya da hash gerekir. CSP'yi asla tek savunma olarak görmem, çünkü girdinin doğru kaçışlanması yine temel korumadır.",
+      "keyPoints": [
+        {
+          "label": "Kaynak beyaz listesi",
+          "match": [
+            "hangi kaynak",
+            "kaynakların",
+            "allowlist",
+            "script src"
+          ]
+        },
+        {
+          "label": "HTTP başlığı",
+          "match": [
+            "http başlığ",
+            "header",
+            "başlık"
+          ]
+        },
+        {
+          "label": "XSS ikinci hat",
+          "match": [
+            "xss",
+            "ikinci"
+          ]
+        },
+        {
+          "label": "Report-Only modu",
+          "match": [
+            "report only",
+            "report-only",
+            "ihlal"
+          ]
+        },
+        {
+          "label": "Nonce ve hash",
+          "match": [
+            "nonce",
+            "hash"
+          ]
+        },
+        {
+          "label": "Satır içi script",
+          "match": [
+            "satır içi",
+            "inline",
+            "unsafe inline"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "CSP XSS'i tamamen engeller mi?",
@@ -853,7 +1518,12 @@
           "a": "Politikayı engellemeden uygular ve ihlalleri raporlar. Böylece mevcut sayfa bozulmadan hangi kaynakların kuralı ihlal ettiği görülür ve politika kademeli olarak sıkılaştırılabilir."
         }
       ],
-      "related": ["xss", "https-zorunlulugu-ve-hsts", "owasp-top-10", "http-header-lari"],
+      "related": [
+        "xss",
+        "https-zorunlulugu-ve-hsts",
+        "owasp-top-10",
+        "http-header-lari"
+      ],
       "quiz": [
         {
           "q": "CSP ne işe yarar?",
@@ -893,7 +1563,9 @@
     {
       "id": "https-zorunlulugu-ve-hsts",
       "term": "HTTPS zorunluluğu ve HSTS",
-      "aka": ["HTTP Strict Transport Security"],
+      "aka": [
+        "HTTP Strict Transport Security"
+      ],
       "level": "orta",
       "card": "HSTS, tarayıcıya bu siteye belirli bir süre yalnızca HTTPS ile bağlanmasını söyleyen bir HTTP başlığıdır. Böylece HTTP'ye düşürme ve araya girme saldırıları zorlaşır.",
       "analogy": "Bir apartmanın 'bu binaya yalnızca ana kapıdan gir, yan kapı kapalıdır' kuralını, tarayıcının bir sonraki ziyarette de hatırlaması gibidir. Tarayıcı kapıyı kendisi seçer, sunucunun kuralına uyar.",
@@ -914,6 +1586,53 @@
         "note": "HSTS başlığı yalnızca HTTPS yanıtında etkili olur; HTTP isteği HTTPS'e 301 ile yönlendirilir."
       },
       "interview": "HTTPS, HTTP trafiğini TLS ile şifreler; sunucunun kimliği sertifikayla doğrulanır ve veri ağ üzerinde okunamaz ya da değiştirilemez. Ancak sitenin HTTP üzerinden erişilebilir kalması, kullanıcının ilk isteğini düz metin göndermesi anlamına gelebilir. HSTS bu boşluğu kapatır: sunucu Strict-Transport-Security başlığıyla tarayıcıya belirli bir süre yalnızca HTTPS kullanmasını söyler. Ben bu başlığı max-age ile birlikte ayarlar, HTTP'den HTTPS'e 301 yönlendirmesi kurar ve olgunlaştığında preload listesini değerlendiririm. Dikkat edilmesi gereken nokta includeSubDomains'in tüm alt alan adlarını kapsamasıdır; hepsi HTTPS'e hazır değilse kırılmaya neden olabilir. Sertifika yenilemeyi kritik kabul ederim, çünkü HSTS'li sitede sertifika hatası kullanıcı tarafından aşılamaz.",
+      "keyPoints": [
+        {
+          "label": "TLS şifreleme",
+          "match": [
+            "tls",
+            "şifrele",
+            "encrypt"
+          ]
+        },
+        {
+          "label": "Sertifika",
+          "match": [
+            "sertifika",
+            "certificate"
+          ]
+        },
+        {
+          "label": "HSTS başlığı",
+          "match": [
+            "strict transport security",
+            "hsts"
+          ]
+        },
+        {
+          "label": "max-age",
+          "match": [
+            "max age",
+            "max-age"
+          ]
+        },
+        {
+          "label": "301 yönlendirme",
+          "match": [
+            "301",
+            "yönlendirme",
+            "redirect"
+          ]
+        },
+        {
+          "label": "includeSubDomains ve preload",
+          "match": [
+            "includesubdomains",
+            "preload",
+            "alt alan"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "HSTS olmadan HTTP'den HTTPS'e yönlendirme yeterli mi?",
@@ -928,7 +1647,12 @@
           "a": "Evet. Bu seçenek, alan adının tüm alt alanlarının HTTPS üzerinden çalışmasını gerektirir. Bir alt alan HTTP'de kalıyorsa, o alan kullanıcılar için erişilemez hâle gelebilir."
         }
       ],
-      "related": ["https-ve-tls", "http-header-lari", "content-security-policy", "owasp-top-10"],
+      "related": [
+        "https-ve-tls",
+        "http-header-lari",
+        "content-security-policy",
+        "owasp-top-10"
+      ],
       "quiz": [
         {
           "q": "HSTS başlığı tarayıcıya ne söyler?",
@@ -968,7 +1692,9 @@
     {
       "id": "owasp-top-10",
       "term": "OWASP Top 10",
-      "aka": ["OWASP"],
+      "aka": [
+        "OWASP"
+      ],
       "level": "temel",
       "card": "OWASP Top 10, web uygulamalarındaki en sık ve en ciddi güvenlik risklerini listeleyen, OWASP tarafından yayınlanan bir farkındalık belgesidir. Güvenlik öğrenmek için iyi bir başlangıç noktasıdır.",
       "analogy": "Trafikte en çok kazaya yol açan hataların listesi gibidir. Tüm trafik kurallarını ezberlemeden önce bu listeyi bilmek kazaların büyük bölümünü önlemeye yardımcı olur.",
@@ -985,6 +1711,55 @@
       ],
       "example": null,
       "interview": "OWASP Top 10, web uygulamalarındaki en sık ve en ciddi güvenlik risklerini özetleyen, OWASP tarafından yayınlanan bir farkındalık belgesidir. Ben bunu bir kontrol listesi olarak değil, nerede hata yapılabileceğini gösteren bir rehber olarak kullanırım. Örneğin 2021 sürümünde ilk sırada yer alan Broken Access Control'a karşı her endpoint'te sunucu tarafında yetki kontrolü yaparım; Injection'a karşı ise parametreli sorgu kullanırım. Artısı, ekibe ortak bir güvenlik dili ve öncelik sırası sağlamasıdır. Eksisi ise tek başına her uygulamanın güvenli olduğunu garanti etmemesidir. Bu yüzden bağımlılık taraması ve kod incelemesiyle birlikte uygularım.",
+      "keyPoints": [
+        {
+          "label": "Farkındalık belgesi",
+          "match": [
+            "farkındalık",
+            "awareness",
+            "belge"
+          ]
+        },
+        {
+          "label": "Rehber olarak kullanım",
+          "match": [
+            "rehber",
+            "kontrol listesi",
+            "checklist"
+          ]
+        },
+        {
+          "label": "Broken Access Control",
+          "match": [
+            "broken access control",
+            "erişim kontrol",
+            "yetki kontrol"
+          ]
+        },
+        {
+          "label": "Injection",
+          "match": [
+            "injection",
+            "parametreli sorgu"
+          ]
+        },
+        {
+          "label": "Ortak güvenlik dili",
+          "match": [
+            "ortak",
+            "öncelik sıra",
+            "common language"
+          ]
+        },
+        {
+          "label": "Bağımlılık taraması",
+          "match": [
+            "bağımlılık tarama",
+            "kod inceleme",
+            "dependency scan"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "OWASP Top 10 nedir, neden önemlidir?",
@@ -999,7 +1774,12 @@
           "a": "Hayır. Liste bir başlangıç rehberidir ve uygulamanın tüm güvenlik gereksinimlerini kapsamaz. Kod incelemesi, bağımlılık taraması ve testle birlikte kullanılmalıdır."
         }
       ],
-      "related": ["sql-injection", "xss", "csrf", "authentication-ve-authorization"],
+      "related": [
+        "sql-injection",
+        "xss",
+        "csrf",
+        "authentication-ve-authorization"
+      ],
       "quiz": [
         {
           "q": "OWASP Top 10 nedir?",
@@ -1039,7 +1819,10 @@
     {
       "id": "gizli-bilgi-yonetimi",
       "term": "Gizli bilgi yönetimi (secrets)",
-      "aka": ["Secrets management", "Secret"],
+      "aka": [
+        "Secrets management",
+        "Secret"
+      ],
       "level": "orta",
       "card": "API anahtarı, veritabanı parolası ve token gibi gizli bilgiler koda ya da Git'e yazılmamalı; ortam değişkeni veya özel bir secret yöneticisinde saklanmalıdır.",
       "analogy": "Yedek anahtarını kapı paspasının altına değil, güvenilir bir kişiye ya da kasaya koyarsın. Anahtarı koda yazmak ise kapının üstüne asmak gibidir: kim görürse kullanabilir.",
@@ -1060,6 +1843,57 @@
         "note": ".env dosyası Git'e eklenmez; dotenv değerleri yükler ve eksik bir değişkende uygulama açık bir hatayla durur."
       },
       "interview": "Gizli bilgileri kod içine ya da Git'e koymamayı temel kural olarak görürüm. Parolalar, API anahtarları ve token'lar ortam değişkenleriyle okunur; yerelde .env dosyası .gitignore'a eklenir, üretimde ise platformun secret deposu ya da bir secret yöneticisi kullanılır. Uygulama açılışında zorunlu değişkenleri kontrol eder, eksikse sessizce çalışmak yerine hata verir. Bir anahtar yanlışlıkla sızarsa, geçmişten silmenin yetmediğini bildiğim için hemen iptal edip yenisini üretirim. Dikkat edilmesi gereken nokta, istemciye giden her değişkenin herkes tarafından görülebildiğidir. Bu yaklaşım biraz kurulum ister, ama sızıntı riskini ciddi biçimde azaltır.",
+      "keyPoints": [
+        {
+          "label": "Koda ve Git'e koymama",
+          "match": [
+            "koda",
+            "git",
+            "kod içine"
+          ]
+        },
+        {
+          "label": "Ortam değişkenleri",
+          "match": [
+            "ortam değişken",
+            "environment variable",
+            "env"
+          ]
+        },
+        {
+          "label": ".gitignore",
+          "match": [
+            "gitignore",
+            ".env"
+          ]
+        },
+        {
+          "label": "Secret yöneticisi",
+          "match": [
+            "secret deposu",
+            "secret yönetici",
+            "secret manager",
+            "vault"
+          ]
+        },
+        {
+          "label": "Sızıntıda iptal",
+          "match": [
+            "iptal",
+            "revoke",
+            "rotate",
+            "yenisini üret"
+          ]
+        },
+        {
+          "label": "İstemciye giden değişken",
+          "match": [
+            "istemciye",
+            "client",
+            "herkes tarafından"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir secret yanlışlıkla commit edilirse ne yapılır?",
@@ -1074,7 +1908,12 @@
           "a": "Genellikle hayır. Tarayıcıda çalışan kod ve istemciye gömülen ortam değişkenleri herkes tarafından görülebilir. Gizli anahtarlar sunucuda tutulmalı, istemci sunucu üzerinden istek yapmalıdır."
         }
       ],
-      "related": ["ortam-degiskenleri", "parola-hash-leme", "jwt", "owasp-top-10"],
+      "related": [
+        "ortam-degiskenleri",
+        "parola-hash-leme",
+        "jwt",
+        "owasp-top-10"
+      ],
       "quiz": [
         {
           "q": "Gizli bilgi (secret) kavramına hangisi girer?",
@@ -1114,7 +1953,9 @@
     {
       "id": "rol-tabanli-yetki",
       "term": "Rol tabanlı yetki (RBAC)",
-      "aka": ["Role-Based Access Control"],
+      "aka": [
+        "Role-Based Access Control"
+      ],
       "level": "orta",
       "card": "RBAC, izinleri tek tek kullanıcılara değil rollere (admin, editör, misafir gibi) tanımlayan yetkilendirme modelidir. Kullanıcılar uygun rollere atanarak yetkilendirilir.",
       "analogy": "Bir hastanede doktor, hemşire ve veznenin girebildiği odalar role göre belirlenir. Her çalışan için tek tek kapı listesi yazmak yerine rol verilir; biri hemşire olduğunda kapı yetkileri de otomatik gelir.",
@@ -1135,6 +1976,54 @@
         "note": "req.user, önceki bir authentication middleware'i tarafından doldurulmuş varsayılır; yetki kontrolü izin adı üzerinden yapılır."
       },
       "interview": "RBAC'te izinleri doğrudan kullanıcıya değil rollere bağlarım; kullanıcı rol alır, rol de bir izin kümesi taşır. Bu sayede yeni bir kullanıcı geldiğinde ona tek tek onlarca izin vermek yerine uygun rolü atarım. Kontrolü her zaman sunucuda, endpoint'e bağlı bir middleware ile yaparım; böylece arayüzde görünmeyen bir işlem API üzerinden de yapılamaz. Artısı yönetimin sadeleşmesi ve en az yetki ilkesinin uygulanabilmesidir. Eksisi ise rol sayısı arttıkça karmaşıklaşması ve 'kendi kaydını düzenleyebilir' gibi sahiplik kurallarını tek başına ifade edememesidir. Bu durumda RBAC'i sahiplik kontrolleriyle birlikte kullanırım.",
+      "keyPoints": [
+        {
+          "label": "İzin rollere bağlı",
+          "match": [
+            "rollere",
+            "rol",
+            "role"
+          ]
+        },
+        {
+          "label": "İzin kümesi",
+          "match": [
+            "izin küme",
+            "permission",
+            "izin"
+          ]
+        },
+        {
+          "label": "Sunucu middleware",
+          "match": [
+            "middleware",
+            "sunucuda"
+          ]
+        },
+        {
+          "label": "En az yetki",
+          "match": [
+            "en az yetki",
+            "least privilege"
+          ]
+        },
+        {
+          "label": "Rol karmaşıklığı",
+          "match": [
+            "karmaşık",
+            "role explosion",
+            "rol sayısı"
+          ]
+        },
+        {
+          "label": "Sahiplik kontrolü",
+          "match": [
+            "sahiplik",
+            "ownership",
+            "owner"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "RBAC ile ABAC arasındaki fark nedir?",
@@ -1149,7 +2038,12 @@
           "a": "JWT sunucuda saklanmadığı için içindeki rol bilgisi token süresi dolana kadar geçerli kalabilir. Kritik yetkilerde güncel rolün sunucudan kontrol edilmesi ya da kısa ömürlü token kullanılması gerekir."
         }
       ],
-      "related": ["authentication-ve-authorization", "jwt", "access-ve-refresh-token", "owasp-top-10"],
+      "related": [
+        "authentication-ve-authorization",
+        "jwt",
+        "access-ve-refresh-token",
+        "owasp-top-10"
+      ],
       "quiz": [
         {
           "q": "RBAC'ta izinler nereye atanır?",
@@ -1212,6 +2106,57 @@
         "note": "Salt kullanıcıya özel üretilir ve hash ile birlikte saklanır; bu örnekte pepper yoktur."
       },
       "interview": "Salt, her kullanıcı için rastgele üretilen ve hash ile birlikte saklanan bir değerdir. Amacı aynı parolaların aynı hash'i üretmesini engellemek ve önceden hesaplanmış tabloları işe yaramaz kılmaktır. Ben salt'ı kriptografik olarak güvenli bir kaynaktan üretip her parola değişiminde yenilerim. Pepper ise veritabanı dışında tutulan ortak bir gizli değerdir; veritabanı sızsa bile tek başına işe yaramaz. Ancak pepper'ın yönetimi zordur ve değiştirilmesi mevcut hash'leri bozar, bu yüzden çoğu zaman salt ile yetinip asıl gücü bcrypt ya da Argon2 gibi yavaş algoritmalardan alırım.",
+      "keyPoints": [
+        {
+          "label": "Kullanıcı başına rastgele salt",
+          "match": [
+            "her kullanıcı için",
+            "rastgele",
+            "random"
+          ]
+        },
+        {
+          "label": "Aynı hash önleme",
+          "match": [
+            "aynı hash",
+            "aynı parola",
+            "identical"
+          ]
+        },
+        {
+          "label": "Rainbow table",
+          "match": [
+            "önceden hesaplan",
+            "önceden hazırlan",
+            "rainbow",
+            "precomputed"
+          ]
+        },
+        {
+          "label": "Pepper veritabanı dışı",
+          "match": [
+            "veritabanı dışında",
+            "pepper",
+            "ortak gizli"
+          ]
+        },
+        {
+          "label": "Pepper yönetim zorluğu",
+          "match": [
+            "yönetimi zor",
+            "değiştirilmesi",
+            "rotation"
+          ]
+        },
+        {
+          "label": "Yavaş algoritma",
+          "match": [
+            "bcrypt",
+            "argon2",
+            "yavaş"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden her kullanıcıya ayrı salt üretiyoruz, tek bir global salt yetmez mi?",
@@ -1290,6 +2235,54 @@
         "note": "Salt kütüphane tarafından üretilip hash'in içine gömülür; ayrıca saklamaya gerek kalmaz."
       },
       "interview": "bcrypt ve Argon2, parolaları saklamak için kasıtlı olarak yavaş çalışan hash algoritmalarıdır. Hızlı hash'ler saldırganın saniyede çok sayıda tahmin denemesine izin verdiği için parola saklamada uygun değildir. bcrypt maliyet faktörüyle, Argon2 ise bellek ve zaman parametreleriyle yavaşlatır. Yeni bir projede Argon2id'yi tercih ederim, çünkü GPU ve özel donanım saldırılarına karşı daha dayanıklıdır. Parametreleri sunucuda kabul edilebilir bir gecikme olacak şekilde ölçüp ayarlarım ve zamanla yükseltilebilecek biçimde tasarlarım.",
+      "keyPoints": [
+        {
+          "label": "Kasıtlı yavaşlık",
+          "match": [
+            "kasıtlı",
+            "yavaş",
+            "slow"
+          ]
+        },
+        {
+          "label": "Hızlı hash uygunsuz",
+          "match": [
+            "hızlı hash",
+            "fast hash",
+            "saniyede çok"
+          ]
+        },
+        {
+          "label": "bcrypt maliyet faktörü",
+          "match": [
+            "maliyet faktör",
+            "cost factor",
+            "work factor"
+          ]
+        },
+        {
+          "label": "Argon2 bellek ve zaman",
+          "match": [
+            "bellek",
+            "memory",
+            "zaman parametre"
+          ]
+        },
+        {
+          "label": "Argon2id tercihi",
+          "match": [
+            "argon2id"
+          ]
+        },
+        {
+          "label": "GPU dayanıklılığı",
+          "match": [
+            "gpu",
+            "özel donanım",
+            "asic"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Neden SHA-256 parola saklamak için uygun değil?",
@@ -1370,6 +2363,54 @@
         "note": "Sunucu bu kodu üretip kullanıcının girdiği kodla karşılaştırır; gerçekte kısa bir zaman toleransı ve sabit zamanlı karşılaştırma eklenir."
       },
       "interview": "MFA, girişte parolaya ek olarak sahip olunan ya da biyometrik bir kanıt isteyen yöntemdir. Parola sızsa bile saldırganın ikinci faktörü olmadan hesaba giremez. Uygulamada TOTP'yi temel seçenek olarak görürüm, çünkü telefon uygulamasıyla çalışır ve SMS'e göre daha güvenlidir. Hassas hesaplarda FIDO2 donanım anahtarını tercih ederim, çünkü phishing'e karşı origin'e bağlı olarak çalışır. Kurtarma kodlarını ve kod denemelerinde rate limit'i mutlaka eklerim. MFA tek başına her saldırıyı durdurmaz, bu yüzden oturum ve yetki kontrolleriyle birlikte düşünürüm.",
+      "keyPoints": [
+        {
+          "label": "İkinci faktör",
+          "match": [
+            "ikinci faktör",
+            "second factor",
+            "parolaya ek"
+          ]
+        },
+        {
+          "label": "TOTP",
+          "match": [
+            "totp",
+            "tek kullanımlık kod",
+            "authenticator"
+          ]
+        },
+        {
+          "label": "SMS zayıflığı",
+          "match": [
+            "sms"
+          ]
+        },
+        {
+          "label": "FIDO2 donanım anahtarı",
+          "match": [
+            "fido2",
+            "donanım anahtar",
+            "webauthn"
+          ]
+        },
+        {
+          "label": "Phishing direnci",
+          "match": [
+            "phishing",
+            "oltalama",
+            "origin"
+          ]
+        },
+        {
+          "label": "Kurtarma kodları ve rate limit",
+          "match": [
+            "kurtarma kod",
+            "recovery code",
+            "rate limit"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "SMS ve TOTP arasındaki fark nedir?",
@@ -1444,6 +2485,54 @@
       ],
       "example": null,
       "interview": "SSO, kullanıcının bir kimlik sağlayıcıda bir kez giriş yapıp birden fazla uygulamaya parola girmeden erişmesini sağlar. Uygulama kullanıcıyı IdP'ye yönlendirir, IdP imzalı bir SAML assertion ya da OIDC ID token döner ve uygulama bunu doğrular. Bu sayede her uygulamada parola saklamak ve yönetmek gerekmez. Faydası kullanıcı deneyimi ve merkezi kontrol; eksisi IdP'nin tek bir hata noktası olması ve çıkış yönetiminin karmaşıklığıdır. Bu yüzden IdP'de MFA'yı zorunlu tutar, uygulama tarafında imza, issuer, audience ve süre kontrollerini eksiksiz yaparım.",
+      "keyPoints": [
+        {
+          "label": "Tek giriş",
+          "match": [
+            "bir kez giriş",
+            "tek giriş",
+            "single sign"
+          ]
+        },
+        {
+          "label": "Kimlik sağlayıcı",
+          "match": [
+            "idp",
+            "kimlik sağlayıcı",
+            "identity provider"
+          ]
+        },
+        {
+          "label": "SAML assertion",
+          "match": [
+            "saml",
+            "assertion"
+          ]
+        },
+        {
+          "label": "OIDC ID token",
+          "match": [
+            "oidc",
+            "id token"
+          ]
+        },
+        {
+          "label": "Tek hata noktası",
+          "match": [
+            "tek bir hata",
+            "single point",
+            "hata noktası"
+          ]
+        },
+        {
+          "label": "İmza issuer audience",
+          "match": [
+            "issuer",
+            "audience",
+            "imza"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "SAML ile OIDC arasındaki fark nedir?",
@@ -1523,6 +2612,51 @@
         "note": "Oturum cookie'sine üç güvenlik bayrağı ve kısa bir ömür verilir; değer yalnızca rastgele bir kimliktir."
       },
       "interview": "Oturum cookie'si için üç bayrağı varsayılan olarak ayarlarım. HttpOnly, cookie'nin JavaScript'ten okunmasını engeller; böylece bir XSS açığı oturum cookie'sini doğrudan sızdıramaz. Secure ile cookie'nin yalnızca HTTPS üzerinden gitmesini sağlar, HSTS ile birlikte kullanırım. SameSite'ı genelde Lax seçerim; çapraz site POST ve iframe isteklerinde gönderimi kısıtlayarak CSRF riskini azaltır. Bunlar tek başına yetmez: cookie'ye hassas veri koymam, süreyi kısa tutarım ve XSS ile CSRF'e karşı ayrı önlemler alırım.",
+      "keyPoints": [
+        {
+          "label": "HttpOnly",
+          "match": [
+            "httponly",
+            "http only"
+          ]
+        },
+        {
+          "label": "Secure",
+          "match": [
+            "secure",
+            "yalnızca https"
+          ]
+        },
+        {
+          "label": "SameSite Lax",
+          "match": [
+            "samesite",
+            "same site",
+            "lax"
+          ]
+        },
+        {
+          "label": "XSS cookie sızıntısı",
+          "match": [
+            "xss"
+          ]
+        },
+        {
+          "label": "CSRF azaltma",
+          "match": [
+            "csrf"
+          ]
+        },
+        {
+          "label": "Kısa süre",
+          "match": [
+            "süreyi kısa",
+            "kısa tut",
+            "expiry",
+            "max age"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "HttpOnly XSS'i engeller mi?",
@@ -1601,6 +2735,53 @@
         "note": "Eski tarayıcılar için X-Frame-Options, modern tarayıcılar için frame-ancestors birlikte gönderilir."
       },
       "interview": "Clickjacking, saldırganın kurbanın gerçek sitesini gizli bir iframe içinde açıp üstüne sahte bir arayüz koyarak kullanıcının tıklamasını ele geçirdiği saldırıdır. Kullanıcı görünen düğmeye bastığını sanır ama altındaki gerçek düğmeye basmış olur. Önlemi sunucu tarafında alırım: sayfaların iframe'e alınmasını `frame-ancestors` ile, eski tarayıcılar için de `X-Frame-Options` ile kısıtlarım. Hassas işlemlerde ayrıca parola ya da MFA gibi bir onay isterim. JavaScript ile yazılan frame-busting kodlarına güvenmem, çünkü atlatılabilirler.",
+      "keyPoints": [
+        {
+          "label": "Gizli iframe",
+          "match": [
+            "iframe",
+            "gizli"
+          ]
+        },
+        {
+          "label": "Sahte arayüz",
+          "match": [
+            "sahte arayüz",
+            "sahte",
+            "overlay"
+          ]
+        },
+        {
+          "label": "frame-ancestors",
+          "match": [
+            "frame ancestors",
+            "frame-ancestors"
+          ]
+        },
+        {
+          "label": "X-Frame-Options",
+          "match": [
+            "x frame options",
+            "x-frame-options"
+          ]
+        },
+        {
+          "label": "Hassas işlemde onay",
+          "match": [
+            "onay",
+            "mfa",
+            "confirm"
+          ]
+        },
+        {
+          "label": "Frame-busting güvensiz",
+          "match": [
+            "frame busting",
+            "frame-busting",
+            "atlatılabilir"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Clickjacking'i CSRF token'ı ile durdurabilir miyiz?",
@@ -1679,6 +2860,55 @@
         "note": "Yalnızca çözümlenen IP'yi kontrol eder; gerçek istekte aynı IP'ye bağlanmak ve yönlendirmeleri ayrıca denetlemek gerekir."
       },
       "interview": "SSRF, saldırganın sunucuya kendi seçtiği bir adrese istek attırmasıdır. Sunucu iç ağda olduğu için dışarıdan erişilemeyen servislere ve bulut metadata uç noktasına da ulaşabilir, bu yüzden etkisi büyük olabilir. Önlemi tek bir kontrole değil katmanlara yayarım: yalnızca izinli alan adlarına izin veririm, DNS çözümlemesi sonrası özel IP aralıklarını reddederim ve yönlendirmeleri her adımda yeniden denetlerim. Bulutta IMDSv2 gibi token gerektiren metadata erişimini zorunlu kılar, çıkış (egress) kurallarını da kısıtlarım. Metin tabanlı filtrenin DNS rebinding ile atlatılabildiğini hep akılda tutarım.",
+      "keyPoints": [
+        {
+          "label": "Sunucuya istek attırma",
+          "match": [
+            "sunucuya",
+            "istek attır",
+            "server side request"
+          ]
+        },
+        {
+          "label": "İç ağ ve metadata",
+          "match": [
+            "iç ağ",
+            "metadata",
+            "internal"
+          ]
+        },
+        {
+          "label": "Alan adı allowlist",
+          "match": [
+            "izinli alan",
+            "allowlist",
+            "beyaz liste"
+          ]
+        },
+        {
+          "label": "Özel IP reddi",
+          "match": [
+            "özel ip",
+            "private ip",
+            "dns çözümle"
+          ]
+        },
+        {
+          "label": "IMDSv2",
+          "match": [
+            "imdsv2",
+            "imds"
+          ]
+        },
+        {
+          "label": "DNS rebinding",
+          "match": [
+            "dns rebinding",
+            "rebinding",
+            "yönlendirme"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Bir URL'in alan adını beyaz listeye almak yeterli mi?",
@@ -1757,6 +2987,55 @@
         "note": "Kök yolun sonuna ayraç eklenerek 'uploads-gizli' gibi kardeş klasörlerin de kabul edilmesi engellenir."
       },
       "interview": "Path traversal, kullanıcının verdiği dosya adındaki `../` gibi dizin geçişleriyle uygulamanın izin verdiği klasörün dışına çıkılmasıdır. Önemli nokta, girdiyi bir dosya yolu değil bir tanımlayıcı gibi ele almaktır. Ben yolu `path.resolve` ile tam hâle getirir, sonra sonucun izinli kökle başladığını kontrol ederim. Sadece `../` metnini silen filtrelere güvenmem, çünkü `....//` gibi girdilerle atlatılabilir. Mümkünse dosya adı yerine sunucuda tanımlı bir kimlik kabul eder, dosyaları web kökünün dışında tutarım.",
+      "keyPoints": [
+        {
+          "label": "../ dizin geçişi",
+          "match": [
+            "dizin geçiş",
+            "directory traversal"
+          ]
+        },
+        {
+          "label": "İzinli kök dışına çıkma",
+          "match": [
+            "izinli klasör",
+            "izinli kök",
+            "kök"
+          ]
+        },
+        {
+          "label": "path.resolve",
+          "match": [
+            "path resolve",
+            "resolve",
+            "tam hâle"
+          ]
+        },
+        {
+          "label": "Kök ile başlama kontrolü",
+          "match": [
+            "başladığını",
+            "startswith",
+            "starts with"
+          ]
+        },
+        {
+          "label": "Filtre atlatma",
+          "match": [
+            "silen filtre",
+            "atlatılabilir",
+            "bypass"
+          ]
+        },
+        {
+          "label": "Web kökü dışı",
+          "match": [
+            "web kökü",
+            "web root",
+            "kimlik kabul"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "`../` karakterlerini silmek neden yetersiz?",
@@ -1836,6 +3115,52 @@
         "note": "helmet varsayılan güvenlik başlıklarını ekler ve X-Powered-By'ı kaldırır; CSP ve diğer seçenekler bu nesnede özelleştirilir."
       },
       "interview": "Güvenlik başlıkları, sunucunun tarayıcıya ek kurallar bildirme yoludur. Ben her yanıta en az CSP, HSTS, nosniff, Referrer-Policy ve frame kısıtını koyarım. CSP'yi XSS'e karşı en önemli katman olarak görürüm ve `unsafe-inline` kullanmadan kurmaya çalışırım. Başlıkları tek bir yerde, genelde middleware ya da CDN seviyesinde yönetirim; böylece yeni endpoint'ler unutulmaz. Ama başlıklar girdinin doğru işlenmesinin yerini tutmaz, bunları bir savunma katmanı olarak konumlandırırım.",
+      "keyPoints": [
+        {
+          "label": "CSP",
+          "match": [
+            "csp",
+            "content security policy"
+          ]
+        },
+        {
+          "label": "HSTS",
+          "match": [
+            "hsts",
+            "strict transport"
+          ]
+        },
+        {
+          "label": "nosniff",
+          "match": [
+            "nosniff",
+            "content type options"
+          ]
+        },
+        {
+          "label": "Referrer-Policy",
+          "match": [
+            "referrer policy",
+            "referrer"
+          ]
+        },
+        {
+          "label": "Merkezi middleware",
+          "match": [
+            "middleware",
+            "cdn",
+            "tek bir yer"
+          ]
+        },
+        {
+          "label": "Savunma katmanı",
+          "match": [
+            "savunma katman",
+            "defense in depth",
+            "yerini tutmaz"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "HSTS ile CSP arasındaki fark nedir?",
@@ -1915,6 +3240,53 @@
         "note": "Yalnızca /giris endpoint'i için IP başına 15 dakikada 10 deneme tanınır."
       },
       "interview": "Brute force ve credential stuffing'e karşı önce giriş endpoint'lerini rate limit ile sınırlarım. Sayacı hem IP hem hesap bazında tutarım, çünkü yalnız IP'ye bakmak dağıtık saldırılarda yetmez. Başarısız denemelerde kademeli gecikme ya da CAPTCHA gibi bir yanıt verir, hesabı kolay kolay kilitlemem; yoksa saldırgan kullanıcıların hesaplarını kilitleyip hizmeti aksatabilir. Limit aşıldığında 429 ve Retry-After dönerim. Ayrıca hata mesajlarını ayırt edilemez tutar, MFA kodu endpoint'lerini de limitlerim.",
+      "keyPoints": [
+        {
+          "label": "Brute force ve stuffing",
+          "match": [
+            "brute force",
+            "credential stuffing",
+            "kaba kuvvet"
+          ]
+        },
+        {
+          "label": "IP ve hesap bazlı sayaç",
+          "match": [
+            "ip ve hesap",
+            "hesap bazında",
+            "ip"
+          ]
+        },
+        {
+          "label": "Kademeli gecikme CAPTCHA",
+          "match": [
+            "kademeli",
+            "captcha",
+            "backoff"
+          ]
+        },
+        {
+          "label": "Hesap kilidi riski",
+          "match": [
+            "kilitle",
+            "lockout"
+          ]
+        },
+        {
+          "label": "429 Retry-After",
+          "match": [
+            "429",
+            "retry after",
+            "retry-after"
+          ]
+        },
+        {
+          "label": "MFA endpoint limiti",
+          "match": [
+            "mfa"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Hesap kilitleme mi, gecikme mi tercih edilir?",
@@ -1994,6 +3366,53 @@
         "note": "textContent girdiyi metin olarak yazar; innerHTML ise etiketleri HTML olarak yorumlar."
       },
       "interview": "Girdi doğrulama ile çıktı kodlamayı ayrı işler olarak düşünürüm. Girdide allowlist ile beklenen biçimi kontrol ederim: tür, uzunluk, izinli karakterler. Asıl XSS savunmasını ise çıktı kodlamada yaparım; veriyi HTML, attribute, URL ya da JavaScript bağlamına göre kodlarım. React gibi çerçevelerde metin varsayılan olarak kaçırılır, bu yüzden `dangerouslySetInnerHTML` gibi ham HTML yazan yerleri özellikle denetlerim. Zengin metin gerektiğinde DOMPurify kullanırım ama onu da sürüm takibiyle yönetirim.",
+      "keyPoints": [
+        {
+          "label": "Allowlist doğrulama",
+          "match": [
+            "allowlist",
+            "beyaz liste",
+            "izinli karakter"
+          ]
+        },
+        {
+          "label": "Tür ve uzunluk",
+          "match": [
+            "tür",
+            "uzunluk",
+            "length"
+          ]
+        },
+        {
+          "label": "Çıktı kodlama",
+          "match": [
+            "çıktı kodla",
+            "output encoding",
+            "kaçır"
+          ]
+        },
+        {
+          "label": "Bağlama göre kodlama",
+          "match": [
+            "bağlam",
+            "context"
+          ]
+        },
+        {
+          "label": "dangerouslySetInnerHTML",
+          "match": [
+            "dangerouslysetinnerhtml",
+            "ham html"
+          ]
+        },
+        {
+          "label": "DOMPurify",
+          "match": [
+            "dompurify",
+            "sanitize"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Girdi temizleme yeterli mi, çıktı kodlama neden gerekli?",
@@ -2074,6 +3493,55 @@
         "note": "npm ci lock dosyasındaki sürümleri kurar; npm audit yüksek ve üzeri bir açık varsa işi başarısız yapar."
       },
       "interview": "Bağımlılık denetimini CI'a koyarım: npm ci ile lock dosyasından kurulum yapıp npm audit --audit-level=high ile yüksek ve üstü açıklarda pipeline'ı durdururum. Dependabot ya da Renovate ile düzeltme sürümlerini otomatik PR olarak alırım. Yalnızca CVE taraması yetmez, çünkü tedarik zinciri saldırıları ve kötü niyetli paketler bu taramada görünmeyebilir; bu yüzden yeni eklenen bağımlılıkların kaynağını da incelerim. Her bulguyu ciddiyet ve gerçek etkiye göre önceliklendirir, etkisiz olanları gerekçesiyle kayda geçiririm.",
+      "keyPoints": [
+        {
+          "label": "npm audit CI",
+          "match": [
+            "npm audit",
+            "audit",
+            "ci"
+          ]
+        },
+        {
+          "label": "Lock dosyası npm ci",
+          "match": [
+            "npm ci",
+            "lock dosya",
+            "lockfile"
+          ]
+        },
+        {
+          "label": "Dependabot Renovate",
+          "match": [
+            "dependabot",
+            "renovate"
+          ]
+        },
+        {
+          "label": "Tedarik zinciri",
+          "match": [
+            "tedarik zincir",
+            "supply chain",
+            "kötü niyetli paket"
+          ]
+        },
+        {
+          "label": "Kaynak incelemesi",
+          "match": [
+            "kaynağını",
+            "inceler",
+            "provenance"
+          ]
+        },
+        {
+          "label": "Önceliklendirme",
+          "match": [
+            "önceliklendir",
+            "ciddiyet",
+            "severity"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "npm audit sıfır bulgu verirse güvende miyiz?",

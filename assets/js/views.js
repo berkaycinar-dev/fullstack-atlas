@@ -3,6 +3,7 @@ import { esc, md, inline, codeBlock } from './md.js';
 import { atlas, getCategory, getTerm, readyTerms } from './data.js';
 import { isLearned, learnedCount, setLearned, isDue, cardState } from './store.js';
 import { NEW_PER_SESSION } from './cards.js';
+import { routeNavFor } from './paths.js';
 import { levelBadge, coord, tab, pad2, learnedTick, toast } from './ui.js';
 
 const TOTAL = () => atlas.order.length;
@@ -55,6 +56,8 @@ export function homeView() {
       <p class="hero-lede">Full stack temellerinin Türkçe saha rehberi. ${total} terim, ${atlas.categories.length} bölge. Her terimde kısa tanım, bir benzetme, teknik detay, örnek kod ve mülakatta nasıl anlatacağın var.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#kartlar">Bugünün kartları <span class="btn-count">${ready.length ? `${due} kart` : 'içerik bekleniyor'}</span></a>
+        <a class="btn" href="#rotalar">Öğrenme rotaları</a>
+        <a class="btn" href="#mulakat">Mülakat provası</a>
         <a class="btn" href="#test">Kendini test et</a>
       </div>
     </div>
@@ -140,7 +143,7 @@ export function termView(id) {
   if (!t.ready) {
     return `<article class="term" style="--c:${c.color}">${head}
       <div class="term-body"><section class="sec"><p class="notice">Bu terimin sayfası henüz yazılmadı. Yakında burada kısa tanım, benzetme, teknik detay ve mülakat cevabı olacak.</p></section></div>
-      ${pager}</article>`;
+      ${routeNavFor(id)}${pager}</article>`;
   }
 
   const sections = [];
@@ -191,6 +194,7 @@ export function termView(id) {
   return `<article class="term" style="--c:${c.color}">${head}
     <div class="term-body">${sections.join('')}</div>
     <div class="term-foot">${learnButton(learned)}</div>
+    ${routeNavFor(id)}
     ${pager}
   </article>`;
 }

@@ -108,6 +108,11 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .topnav a { padding: 0 var(--s2); }
 }
 @media (max-width: 420px) { .brand-name { display: none; } }
+@media (max-width: 560px) {
+  .topnav { gap: 0; }
+  .topnav a { padding: 0 7px; font-size: 1rem; min-width: 40px; }
+  .masthead { padding-right: var(--s1); }
+}
 @media (min-width: 720px) {
   .nav-search-label { display: inline; }
   .masthead { padding-right: var(--s4); }

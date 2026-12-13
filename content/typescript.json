@@ -27,6 +27,58 @@
         "note": "Parametre tipleri çağrı yapılırken kontrol edilir; yanlış tipteki veri çalıştırılmadan yakalanır."
       },
       "interview": "TypeScript'i, JavaScript'e statik tip sistemi ekleyen ve derlendiğinde tipleri silip düz JavaScript üreten bir dil olarak anlatırım. Değişkenlerin ve fonksiyonların hangi tipte veri aldığını ve döndürdüğünü tanımlarız, derleyici de kuralları çiğneyen kodu çalıştırmadan önce gösterir. Bunun önemini, bir fonksiyonun parametresini değiştirdiğimizde onu kullanan tüm yerlerin editörde hata olarak işaretlenmesiyle örneklerim. Artısı refactor güvenliği ve editör desteğidir; eksisi ise derleme adımı eklemesi ve tiplerin çalışma zamanında garanti edilmemesidir, bu yüzden dış veriyi ayrıca doğrulamak gerekir.",
+      "keyPoints": [
+        {
+          "label": "Statik tip sistemi",
+          "match": [
+            "statik tip",
+            "static typ",
+            "tip sistemi"
+          ]
+        },
+        {
+          "label": "Tip silinir",
+          "match": [
+            "tipleri sil",
+            "düz javascript",
+            "type erasure",
+            "derlendiğinde"
+          ]
+        },
+        {
+          "label": "Derleyici hata yakalama",
+          "match": [
+            "derleyici",
+            "compiler",
+            "çalıştırmadan önce"
+          ]
+        },
+        {
+          "label": "Refactor güvenliği",
+          "match": [
+            "refactor",
+            "editör",
+            "editor"
+          ]
+        },
+        {
+          "label": "Derleme adımı",
+          "match": [
+            "derleme adım",
+            "build step",
+            "derleme"
+          ]
+        },
+        {
+          "label": "Dış veri doğrulama",
+          "match": [
+            "dış veri",
+            "doğrulamak",
+            "runtime",
+            "çalışma zamanında"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "TypeScript çalışma zamanında tip kontrolü yapar mı?",
@@ -104,6 +156,56 @@
         "note": "Tipler yazılmadan çıkarılır; const ile let arasındaki fark ve sonraki atamalardaki kontrol bu örnekte görülür."
       },
       "interview": "Tip çıkarımını, TypeScript'in değerden tipi kendisinin türetmesi olarak tanımlarım. Örneğin const ile tanımlanan bir sayının literal tipi, let ile tanımlananın number tipi olur. Bunun önemi, kodu gereksiz tip açıklamalarından arındırırken güvenliği korumasıdır. Yerel değişkenlerde çıkarıma güvenirim, fonksiyon parametreleri ve dışa açılan API'lerde ise tipi açıkça yazarım. Artısı kısa ve okunabilir kod; eksisi ise boş dizi gibi durumlarda çıkarımın yetersiz kalması ve bazen beklenmeyen dar tipler üretmesidir.",
+      "keyPoints": [
+        {
+          "label": "Değerden tip türetme",
+          "match": [
+            "değerden",
+            "türet",
+            "infer",
+            "çıkarım"
+          ]
+        },
+        {
+          "label": "Literal tip",
+          "match": [
+            "literal"
+          ]
+        },
+        {
+          "label": "const/let farkı",
+          "match": [
+            "const",
+            "let",
+            "number"
+          ]
+        },
+        {
+          "label": "Gereksiz açıklama",
+          "match": [
+            "gereksiz tip",
+            "açıklama",
+            "annotation"
+          ]
+        },
+        {
+          "label": "Açık tip yazımı",
+          "match": [
+            "açıkça",
+            "explicit",
+            "dışa açılan",
+            "api"
+          ]
+        },
+        {
+          "label": "Boş dizi",
+          "match": [
+            "boş dizi",
+            "empty array",
+            "dar tip"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "const ile let arasında tip çıkarımı açısından ne fark vardır?",
@@ -181,6 +283,59 @@
         "note": "Interface ile extends, type ile kesişim (&) kullanılarak nesne şekilleri nasıl birleştirildiğini gösterir."
       },
       "interview": "Interface ve type'ı, bir nesnenin şeklini tanımlamak için kullanılan iki yol olarak anlatırım. Interface, extends ile genişletilebilir ve aynı isimle tanımlandığında birleşir; bu yüzden kütüphane tiplerini genişletmek için kullanılır. Type ise birleşim, tuple ve takma ad gibi daha geniş yapıları ifade edebilir. Pratikte nesne şekilleri için interface, birleşim gibi durumlar için type tercih ederim ve projede tutarlı kalmaya dikkat ederim. Artısı interface'in genişletilebilirliği, eksisi ise declaration merging'in beklenmeyen tip değişikliklerine yol açabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Nesne şekli",
+          "match": [
+            "nesne",
+            "şekil",
+            "object shape",
+            "shape"
+          ]
+        },
+        {
+          "label": "extends",
+          "match": [
+            "extends",
+            "genişlet",
+            "extend"
+          ]
+        },
+        {
+          "label": "Declaration merging",
+          "match": [
+            "declaration merging",
+            "birleş",
+            "merging"
+          ]
+        },
+        {
+          "label": "Kütüphane tipi",
+          "match": [
+            "kütüphane",
+            "library",
+            "augment"
+          ]
+        },
+        {
+          "label": "Birleşim/tuple",
+          "match": [
+            "birleşim",
+            "union",
+            "tuple",
+            "takma ad",
+            "alias"
+          ]
+        },
+        {
+          "label": "Tutarlılık",
+          "match": [
+            "tutarlı",
+            "consistent",
+            "tutarlılık"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Interface ile type arasında hangisini ne zaman seçersiniz?",
@@ -259,6 +414,57 @@
         "note": "Discriminated union ile tip alanına göre daraltma yapılır; intersection ile iki tipin alanları birleştirilir."
       },
       "interview": "Union'ı bir değerin birkaç olası tipten biri olabileceğini, intersection'ı ise birden fazla tipin alanlarını birlikte taşıyan bir yapıyı belirten araçlar olarak anlatırım. Union'da değerin hangi kol olduğunu kontrol etmeden özelliklerine erişemeyiz; bu yüzden ortak bir etiket alanıyla switch yaparak daraltırım. Bu yaklaşım, yeni bir durum eklendiğinde işlenmeyen durumları derleme sırasında yakalamamızı sağlar. Artısı sınırlı ve güvenli değer kümeleri, eksisi ise karmaşık tiplerin okunmasını zorlaştırabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Union",
+          "match": [
+            "union",
+            "birleşim",
+            "olası tipten"
+          ]
+        },
+        {
+          "label": "Intersection",
+          "match": [
+            "intersection",
+            "kesişim",
+            "birlikte taşı"
+          ]
+        },
+        {
+          "label": "Kolu kontrol",
+          "match": [
+            "kontrol etmeden",
+            "hangi kol",
+            "narrow",
+            "daralt"
+          ]
+        },
+        {
+          "label": "Etiket alanı",
+          "match": [
+            "etiket alan",
+            "tag",
+            "discriminant",
+            "discriminated"
+          ]
+        },
+        {
+          "label": "switch",
+          "match": [
+            "switch"
+          ]
+        },
+        {
+          "label": "Kapsamlılık",
+          "match": [
+            "işlenmeyen",
+            "exhaustive",
+            "derleme sırasında",
+            "yeni bir durum"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Discriminated union nedir?",
@@ -337,6 +543,57 @@
         "note": "Aynı ilkEleman fonksiyonu farklı tiplerle çalışır ve her çağrının dönüş tipi doğru çıkarılır."
       },
       "interview": "Generic'leri, tipi sonradan belirlenecek bir parametre olarak tanımlarım. Bir fonksiyon ya da tip, kullanıldığı yerde hangi tiple çalışacağı verilerek yazılır. Böylece her tip için ayrı kod yazmadan hem yeniden kullanılabilirlik hem de tip güvenliği elde edilir. Örneğin bir API yanıt sarmalayıcısını ApiYanit<T> olarak tanımlayıp veriyi kullanıldığı yerde belirlerim. Artısı tekrarı azaltması, eksisi ise fazla kullanıldığında kodu okunamaz hâle getirebilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Tip parametresi",
+          "match": [
+            "parametre",
+            "type parameter",
+            "tip parametre"
+          ]
+        },
+        {
+          "label": "Yeniden kullanılabilirlik",
+          "match": [
+            "yeniden kullan",
+            "reusab",
+            "tekrar"
+          ]
+        },
+        {
+          "label": "Tip güvenliği",
+          "match": [
+            "tip güvenliği",
+            "type safety"
+          ]
+        },
+        {
+          "label": "ApiYanit<T>",
+          "match": [
+            "apiyanit",
+            "<t>",
+            "sarmalayıcı",
+            "wrapper"
+          ]
+        },
+        {
+          "label": "Kullanıldığı yerde belirleme",
+          "match": [
+            "kullanıldığı yerde",
+            "call site",
+            "belirlen"
+          ]
+        },
+        {
+          "label": "Aşırı kullanım",
+          "match": [
+            "okunamaz",
+            "aşırı",
+            "fazla kullan",
+            "overuse"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Generic kullanmanın faydası nedir?",
@@ -415,6 +672,57 @@
         "note": "Null olabilecek değer önce kontrol edilmeden kullanılamaz; tipi belirsiz parametreler de işaretlenir."
       },
       "interview": "Strict modu, tsconfig'de strict: true ile açılan ve birkaç temel kuralı birlikte etkinleştiren bir ayar grubu olarak anlatırım. En önemli kazanımı, null ve undefined gibi değerlerin unutulup çalışma zamanı hatasına yol açmasını derleme aşamasında yakalamasıdır. Yeni projelerde bunu baştan açmayı tercih ederim, çünkü sonradan açmak çok hata üretebilir. Artısı güvenli ve öngörülebilir kod, eksisi ise başlangıçta yazılan kodu biraz daha uzun ve açık hâle getirmesidir.",
+      "keyPoints": [
+        {
+          "label": "strict: true",
+          "match": [
+            "strict: true",
+            "strict true",
+            "strict"
+          ]
+        },
+        {
+          "label": "tsconfig",
+          "match": [
+            "tsconfig",
+            "config"
+          ]
+        },
+        {
+          "label": "Ayar grubu",
+          "match": [
+            "ayar grubu",
+            "flag",
+            "bayrak",
+            "kural"
+          ]
+        },
+        {
+          "label": "Null/undefined",
+          "match": [
+            "null",
+            "undefined",
+            "strictnullchecks"
+          ]
+        },
+        {
+          "label": "Derleme anı yakalama",
+          "match": [
+            "derleme aşama",
+            "derleme",
+            "compile time"
+          ]
+        },
+        {
+          "label": "Baştan açma",
+          "match": [
+            "baştan",
+            "sonradan",
+            "new project",
+            "yeni proje"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "strict: true tam olarak ne yapar?",
@@ -494,6 +802,54 @@
         "note": "Her if bloğu tipi bir adım daha daraltır; sonunda kalan tek tip number olarak kabul edilir."
       },
       "interview": "Tip daraltmayı, geniş bir birleşim tipinin kontrol yapılarıyla daha kesin bir tipe indirilmesi olarak anlatırım. typeof, instanceof, in ve eşitlik kontrolleri TypeScript'in bu kontrolleri anlayıp kod bloğu içindeki tipi otomatik güncellemesini sağlar. Bunun önemi, değerin yanlış tipte kullanılmasını derleme sırasında engellemesidir. Kendi daraltıcılarımızı type predicate ile yazabilirim. Artısı çalışma zamanı kontrolüyle tip güvenliğini birleştirmesi, eksisi ise her değer için kontrol yazmanın kodu uzatabilmesidir.",
+      "keyPoints": [
+        {
+          "label": "Birleşim tipi",
+          "match": [
+            "birleşim",
+            "union"
+          ]
+        },
+        {
+          "label": "typeof/instanceof/in",
+          "match": [
+            "typeof",
+            "instanceof",
+            "in"
+          ]
+        },
+        {
+          "label": "Otomatik güncelleme",
+          "match": [
+            "otomatik",
+            "control flow",
+            "kod bloğu"
+          ]
+        },
+        {
+          "label": "Type predicate",
+          "match": [
+            "type predicate",
+            "predicate",
+            "is tip"
+          ]
+        },
+        {
+          "label": "Çalışma zamanı kontrolü",
+          "match": [
+            "çalışma zamanı",
+            "runtime"
+          ]
+        },
+        {
+          "label": "Eşitlik kontrolü",
+          "match": [
+            "eşitlik",
+            "equality",
+            "kontrol yapı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Tip daraltma ile as arasındaki fark nedir?",
@@ -573,6 +929,56 @@
         "note": "unknown önce daraltılmadan kullanılamaz, any ise hiç kontrol etmez; never normal dönmeyen fonksiyonları işaretler."
       },
       "interview": "Üç tipi birbirine karıştırmamak için şöyle anlatırım: any tip kontrolünü tamamen kapatır, unknown her değeri kabul eder ama kullanmadan önce daraltma ister, never ise hiçbir değerin bulunmadığı tiptir. Dış veriyi, örneğin bir API yanıtını, unknown olarak karşılar ve kullanmadan önce kontrol ederim; böylece beklenmedik bir veri hata olarak kontrollü biçimde yakalanır. any'yi yalnızca geçici bir köprü olarak, bir kütüphane tipi eksikken kullanırım, çünkü yayıldığında tüm güvenliği sessizce kaldırır. never'ı ise switch içinde tüm durumların ele alındığını kanıtlamak için kullanırım; yeni bir durum eklendiğinde derleyici o satırı hata olarak gösterir. Artısı, doğru kullanıldığında dış veriyle tip güvenliğini bozmadan çalışabilmemizdir. Eksisi ise unknown'ın her kullanımda daraltma yazdırarak kodu biraz uzatmasıdır.",
+      "keyPoints": [
+        {
+          "label": "any kapatır",
+          "match": [
+            "any",
+            "tip kontrolünü",
+            "kapatır"
+          ]
+        },
+        {
+          "label": "unknown daraltma",
+          "match": [
+            "unknown",
+            "daraltma",
+            "narrow"
+          ]
+        },
+        {
+          "label": "never",
+          "match": [
+            "never",
+            "hiçbir değer"
+          ]
+        },
+        {
+          "label": "Dış veri",
+          "match": [
+            "dış veri",
+            "api yanıt",
+            "external"
+          ]
+        },
+        {
+          "label": "Geçici köprü",
+          "match": [
+            "köprü",
+            "geçici",
+            "bridge",
+            "temporary"
+          ]
+        },
+        {
+          "label": "Kapsamlı switch",
+          "match": [
+            "switch",
+            "tüm durum",
+            "exhaustive"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "any ile unknown arasındaki fark nedir?",
@@ -651,6 +1057,57 @@
         "note": "Sayısal enum üyeleri 0'dan sayılır ve ters eşleme yapılabilir; string enum ise açık metin değerleri taşır."
       },
       "interview": "Enum'u, bir değerin alabileceği adlandırılmış seçenekleri tek bir yerde toplamak için kullanırım; böylece \"ONAYLANDI\" gibi metinleri her yerde elle yazmam gerekmez. Sayısal ve string enum arasında seçim yaparım: sayısal enum otomatik numaralandırır ve ters eşleme sunar, string enum ise değerleri log'larda ve API'de okunabilir tutar. Genellikle string enum tercih ederim, çünkü veri dışarı çıktığında anlamı kaybolmaz. Dikkat ettiğim nokta, sayısal enum'un ortasına üye eklemenin sonraki değerleri kaydırmasıdır; bu yüzden değerleri açıkça yazarım. Artısı, seçeneklerin tek yerde ve adlandırılmış olmasıdır; eksisi ise çalışma zamanı nesnesi üretmesi ve bazı araçlarda const enum ile sorun yaşanabilmesidir. Salt tip amaçlı küçük kümelerde bu yüzden literal union'ı da değerlendiririm.",
+      "keyPoints": [
+        {
+          "label": "Adlandırılmış seçenekler",
+          "match": [
+            "adlandırılmış",
+            "named",
+            "seçenek"
+          ]
+        },
+        {
+          "label": "Sayısal enum",
+          "match": [
+            "sayısal",
+            "numeric",
+            "ters eşleme",
+            "reverse mapping"
+          ]
+        },
+        {
+          "label": "String enum",
+          "match": [
+            "string enum",
+            "string"
+          ]
+        },
+        {
+          "label": "Üye kayması",
+          "match": [
+            "kaydır",
+            "shift",
+            "ortasına",
+            "değerleri açıkça"
+          ]
+        },
+        {
+          "label": "Çalışma zamanı nesnesi",
+          "match": [
+            "çalışma zamanı nesne",
+            "runtime object",
+            "runtime"
+          ]
+        },
+        {
+          "label": "Literal union alternatifi",
+          "match": [
+            "literal union",
+            "union",
+            "literal"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Sayısal enum ile string enum arasındaki fark nedir?",
@@ -731,6 +1188,56 @@
         "note": "Fonksiyon iki değeri sıralı bir tuple olarak döndürür; yıkıştırma her elemanı kendi tipiyle alır."
       },
       "interview": "Tuple'ı, uzunluğu ve her konumdaki tipi sabit olan dizi olarak anlatırım. Normal dizi string[] ile her elemanın aynı tipte olduğunu söylerken, tuple [string, number] ile her konumun ayrı tipini belirtir. En çok, bir fonksiyonun birden fazla değer döndürdüğü durumlarda kullanırım; örneğin bölme işleminin bölümünü ve kalanını [number, number] olarak döndürürüm. Yıkıştırmayla aldığım değerler doğru tiplerle gelir ve sıra yanlışsa derleyici hatayı gösterir. Tuple'ın sabit uzunluğu yalnızca tip düzeyinde geçerlidir, çalışma zamanında korunmaz; bu yüzden dışarıdan gelen veriyi önce doğrularım. Artısı anlamlı sıralı değerleri hafif bir yapıyla döndürebilmemiz; eksisi ise elemanların anlamının konumdan okunmasının zorlaşmasıdır, bu yüzden çoğu zaman isimli elemanlar kullanırım.",
+      "keyPoints": [
+        {
+          "label": "Sabit uzunluk",
+          "match": [
+            "sabit uzunluk",
+            "fixed length",
+            "uzunluğu"
+          ]
+        },
+        {
+          "label": "Konum tipi",
+          "match": [
+            "konum",
+            "position",
+            "her konum"
+          ]
+        },
+        {
+          "label": "Çoklu dönüş",
+          "match": [
+            "birden fazla değer",
+            "multiple return",
+            "döndür"
+          ]
+        },
+        {
+          "label": "Destructuring",
+          "match": [
+            "yıkıştır",
+            "destructur",
+            "yıkış"
+          ]
+        },
+        {
+          "label": "Runtime korunmaz",
+          "match": [
+            "çalışma zamanında",
+            "runtime",
+            "doğrula"
+          ]
+        },
+        {
+          "label": "İsimli elemanlar",
+          "match": [
+            "isimli",
+            "named",
+            "named elements"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Tuple ile normal dizi arasındaki fark nedir?",
@@ -811,6 +1318,55 @@
         "note": "Pick hassas alanları dışarıda bırakır; Partial ve Omit birlikte güncelleme girdisini tanımlar."
       },
       "interview": "Utility type'ları, mevcut bir tipten yeni tip türetmek için kullanılan hazır araçlar olarak anlatırım. Partial ile alanları isteğe bağlı, Pick ile yalnızca seçilen alanları, Omit ile belirli alanları çıkararak yeni tipler üretirim. Bunun önemi, aynı alanları birden fazla yerde elle tekrarlamamak ve asıl tip değiştiğinde türevlerin de otomatik güncellenmesidir. Örneğin API'ye giden güncelleme girdisini Partial<Omit<Kullanici, \"id\">> ile tanımlarım, böylece kullanıcı modeli değiştiğinde ayrıca bakım gerekmez. Artısı tekrarı azaltması ve tutarlılık sağlamasıdır; eksisi ise iç içe yapılar kurulduğunda tip hatalarının okunmasının zorlaşmasıdır. Bu yüzden karmaşık türetmeleri ara tip adlarıyla sadeleştiririm.",
+      "keyPoints": [
+        {
+          "label": "Partial",
+          "match": [
+            "partial",
+            "isteğe bağlı",
+            "optional"
+          ]
+        },
+        {
+          "label": "Pick",
+          "match": [
+            "pick",
+            "seçilen"
+          ]
+        },
+        {
+          "label": "Omit",
+          "match": [
+            "omit",
+            "çıkar"
+          ]
+        },
+        {
+          "label": "Tip türetme",
+          "match": [
+            "türet",
+            "derive",
+            "hazır"
+          ]
+        },
+        {
+          "label": "Tekrarı önleme",
+          "match": [
+            "tekrar",
+            "dry",
+            "otomatik güncelle"
+          ]
+        },
+        {
+          "label": "Ara tip adı",
+          "match": [
+            "ara tip",
+            "sadeleş",
+            "alias",
+            "tip adları"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Pick ile Omit arasındaki fark nedir?",
@@ -891,6 +1447,57 @@
         "note": "SaltOkunur ve Getter, Kullanici tipinin her alanına aynı dönüşümü uygulayan iki mapped type örneğidir."
       },
       "interview": "Mapped type'ı, bir tipin her anahtarı için aynı dönüşümü uygulayan tip olarak anlatırım. Sözdizimi [K in keyof T] biçimindedir; keyof ile anahtarlar alınır ve her biri için yeni bir değer tipi üretilir. Bunun önemini, tekrarlı alan tanımlarını ortadan kaldırmasıyla açıklarım: salt okunur, isteğe bağlı ya da getter biçiminde bir model istediğimde her alanı elle yazmam. Partial, Readonly ve Record gibi standart araçlar da bu yapıya dayanır, bu yüzden nasıl çalıştığını bilmek onları daha iyi kullanmamı sağlar. Artısı, tip değiştiğinde dönüşümün otomatik uygulanması; eksisi ise tip hatalarının okunmasının zorlaşması ve yalnızca tip düzeyinde çalışmasıdır. Bu nedenle karmaşık eşlemeleri küçük adımlara bölerim.",
+      "keyPoints": [
+        {
+          "label": "Anahtar dönüşümü",
+          "match": [
+            "her anahtar",
+            "each key",
+            "dönüşüm"
+          ]
+        },
+        {
+          "label": "[K in keyof T]",
+          "match": [
+            "[k in keyof t]",
+            "keyof",
+            "in keyof"
+          ]
+        },
+        {
+          "label": "Readonly/optional",
+          "match": [
+            "readonly",
+            "salt okunur",
+            "isteğe bağlı",
+            "optional"
+          ]
+        },
+        {
+          "label": "Standart araçlar",
+          "match": [
+            "partial",
+            "record",
+            "standart araç"
+          ]
+        },
+        {
+          "label": "Tekrarı önleme",
+          "match": [
+            "tekrar",
+            "manuel",
+            "elle"
+          ]
+        },
+        {
+          "label": "Tip düzeyi",
+          "match": [
+            "tip düzey",
+            "type level",
+            "küçük adım"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Mapped type ile Partial arasındaki ilişki nedir?",
@@ -971,6 +1578,56 @@
         "note": "Koşul verilen tipe göre farklı sonuç üretir; birleşim tiplerde ise her üye ayrı değerlendirilir."
       },
       "interview": "Koşullu tipi, T extends U ? X : Y biçiminde bir tipin başka bir tipe uyup uymadığına göre sonuç seçen yapı olarak anlatırım. Generic'lerle birlikte kullanıldığında fonksiyonun dönüş tipini girdiye göre belirlemeyi sağlar. Örneğin Promise içindeki değeri infer ile çıkaran bir tip yazabilirim. Dikkat ettiğim nokta, çıplak generic parametreye birleşim verildiğinde koşulun her üyeye ayrı uygulanmasıdır; gerektiğinde [T] extends [U] ile bu davranışı kapatırım. Bunun önemi, kütüphane yazarken API'nin girdiye göre doğru tipi döndürmesini sağlamasıdır. Artısı esnek ve güçlü tip dönüşümleri kurabilmemiz; eksisi ise karmaşıklaştığında hata mesajlarının okunmasının ve bakımının zorlaşmasıdır. Bu yüzden derin koşulları küçük yardımcı tiplere bölerim.",
+      "keyPoints": [
+        {
+          "label": "extends ? :",
+          "match": [
+            "extends",
+            "t extends u",
+            "koşul"
+          ]
+        },
+        {
+          "label": "infer",
+          "match": [
+            "infer"
+          ]
+        },
+        {
+          "label": "Generic ile dönüş tipi",
+          "match": [
+            "generic",
+            "dönüş tipi",
+            "return type"
+          ]
+        },
+        {
+          "label": "Dağılımlı koşul",
+          "match": [
+            "her üyeye",
+            "distributive",
+            "dağıl",
+            "birleşim"
+          ]
+        },
+        {
+          "label": "[T] extends [U]",
+          "match": [
+            "[t] extends [u]",
+            "çıplak",
+            "naked",
+            "kapat"
+          ]
+        },
+        {
+          "label": "Yardımcı tipler",
+          "match": [
+            "yardımcı tip",
+            "helper",
+            "küçük"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Koşullu tipte infer ne işe yarar?",
@@ -1051,6 +1708,58 @@
         "note": "Type guard çalışma zamanındaki kontrolü dönüş tipiyle TypeScript'e bildirir; böylece bloğun içinde girdi Kullanici olarak kullanılır."
       },
       "interview": "Type guard'ı, bir değerin şeklini kontrol edip sonucu x is Tip dönüş tipiyle derleyiciye bildiren fonksiyon olarak anlatırım. typeof ve instanceof yetmediğinde, örneğin dış veriden gelen bir nesnenin alanlarını kontrol etmem gerektiğinde bunu kullanırım. Bunun önemi, kontrol başarılı olduktan sonra kodun geri kalanında tipi güvenle kullanabilmemizdir. Dikkat ettiğim nokta, derleyicinin fonksiyonun içini doğrulamadığıdır; yanlış bir kontrol yanlış bir tipe güvenilmesine yol açar, bu yüzden kontrolü gerçek verilerle test ederim. Artısı tip güvenliğini çalışma zamanı kontrolüyle birleştirmesi; eksisi ise her tip için kontrol yazmanın kodu uzatması ve kontrolün elle bakım gerektirmesidir. Büyük şemalarda Zod gibi bir doğrulayıcının bu işi üstlenmesini tercih ederim.",
+      "keyPoints": [
+        {
+          "label": "x is Tip",
+          "match": [
+            "x is",
+            "type predicate",
+            "is tip",
+            "dönüş tipi"
+          ]
+        },
+        {
+          "label": "typeof/instanceof",
+          "match": [
+            "typeof",
+            "instanceof"
+          ]
+        },
+        {
+          "label": "Dış veri şekli",
+          "match": [
+            "dış veri",
+            "şekil",
+            "shape",
+            "alanlar"
+          ]
+        },
+        {
+          "label": "Derleyici doğrulamaz",
+          "match": [
+            "doğrulamaz",
+            "içini",
+            "trust",
+            "güven"
+          ]
+        },
+        {
+          "label": "Gerçek veri testi",
+          "match": [
+            "test",
+            "gerçek veri"
+          ]
+        },
+        {
+          "label": "Zod",
+          "match": [
+            "zod",
+            "şema",
+            "schema",
+            "doğrulayıcı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Type guard ile as arasındaki fark nedir?",
@@ -1130,6 +1839,54 @@
         "note": "İlk örnek bir modülün tiplerini, ikincisi global bir değişkenin tipini bildirir; ikisi de çalışan kod üretmez."
       },
       "interview": "Declaration dosyasını, kodun çalışan kısmını değil yalnızca tip bilgisini taşıyan `.d.ts` dosyası olarak anlatırım. Bir JavaScript kütüphanesini TypeScript'te kullanırken derleyiciye fonksiyonların imzalarını bildirmek için bu dosyalar gerekir. Genellikle paket kendi tiplerini getirir ya da `@types` paketini kurarım; yoksa kendi küçük tanımımı yazarım. Bunun önemi, derleyicinin dış kodu da tip denetimine dahil edebilmesidir. Artısı tip güvenliğini çalışan koda dokunmadan eklemesi, eksisi ise tanım dosyasının gerçek davranışla uyuşmazsa hataların gizlenebilmesidir. Bu yüzden tanımları kütüphanenin belgesine bakarak yazarım.",
+      "keyPoints": [
+        {
+          "label": ".d.ts",
+          "match": [
+            "d.ts",
+            "declaration",
+            "tanım dosya"
+          ]
+        },
+        {
+          "label": "Yalnızca tip",
+          "match": [
+            "yalnızca tip",
+            "tip bilgisi",
+            "types only"
+          ]
+        },
+        {
+          "label": "JS kütüphanesi",
+          "match": [
+            "javascript kütüphane",
+            "js library",
+            "kütüphane"
+          ]
+        },
+        {
+          "label": "@types",
+          "match": [
+            "@types",
+            "types paket"
+          ]
+        },
+        {
+          "label": "Fonksiyon imzası",
+          "match": [
+            "imza",
+            "signature"
+          ]
+        },
+        {
+          "label": "Tanım uyuşmazlığı",
+          "match": [
+            "uyuşmaz",
+            "mismatch",
+            "gerçek davranış"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": ".d.ts dosyası çalışma zamanında yüklenir mi?",
@@ -1210,6 +1967,57 @@
         "note": "Derleyici ayarları compilerOptions içinde, hangi dosyaların derleneceği include ve exclude ile tanımlanır."
       },
       "interview": "tsconfig.json'ı, TypeScript derleyicisinin tüm davranışını tek yerden yönettiğimiz yapılandırma dosyası olarak anlatırım. Hedef JavaScript sürümü, modül sistemi, strict bayrağı ve hangi dosyaların dahil edileceği orada tanımlanır. Yeni bir projede strict: true ile başlamayı tercih ederim, çünkü sonradan açmak çok sayıda hata çıkarabilir. Bunun önemi, aynı kuralların ekipteki herkes ve CI için tutarlı çalışmasıdır. Monorepo'larda ortak ayarları bir temel dosyada tutup extends ile diğer paketlere miras bırakırım. Artısı ayarların merkezi ve tekrarsız olması; eksisi ise yanlış bir ayarın, örneğin yanlış module değerinin, hataların anlaşılmasını zorlaştırmasıdır.",
+      "keyPoints": [
+        {
+          "label": "Merkezi yapılandırma",
+          "match": [
+            "yapılandırma",
+            "configuration",
+            "merkezi",
+            "tek yer"
+          ]
+        },
+        {
+          "label": "target/module",
+          "match": [
+            "hedef",
+            "target",
+            "module",
+            "modül sistem"
+          ]
+        },
+        {
+          "label": "strict bayrağı",
+          "match": [
+            "strict"
+          ]
+        },
+        {
+          "label": "include",
+          "match": [
+            "dahil",
+            "include",
+            "hangi dosya"
+          ]
+        },
+        {
+          "label": "CI tutarlılığı",
+          "match": [
+            "ci",
+            "tutarlı",
+            "ekip"
+          ]
+        },
+        {
+          "label": "extends/monorepo",
+          "match": [
+            "extends",
+            "monorepo",
+            "temel dosya",
+            "base"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "strict: true ayarı neden önerilir?",
@@ -1290,6 +2098,55 @@
         "note": "Yon tipi yalnızca dört değeri kabul eder; as const ile tanımlanan dizi bu değerleri literal olarak tutar."
       },
       "interview": "Literal tipi, bir değişkenin yalnızca belirli sabit değerleri alabilmesini sağlayan tip olarak anlatırım. Örneğin bir sipariş durumunu \"bekliyor\" | \"onaylandi\" | \"iptal\" olarak tanımladığımızda, her yerde string yazmak yerine yalnızca bu değerler derleyici tarafından kabul edilir. Bunun önemi, yazım hatalarını kod çalışmadan yakalamamız ve otomatik tamamlamadan faydalanmamızdır. Bir dizi sabitinden as const ile tip türettiğimde liste ile tip iki ayrı yerde tutulmaz. Artısı sınırlı ve güvenli değer kümeleri, eksisi ise dış verinin bu kümeye uyup uymadığının ayrıca doğrulanması gerekmesidir. Bu nedenle API'den gelen değerleri kabul etmeden önce kontrol ederim.",
+      "keyPoints": [
+        {
+          "label": "Sabit değerler",
+          "match": [
+            "sabit değer",
+            "literal",
+            "belirli"
+          ]
+        },
+        {
+          "label": "Union ile durum",
+          "match": [
+            "union",
+            "durum"
+          ]
+        },
+        {
+          "label": "Yazım hatası",
+          "match": [
+            "yazım hata",
+            "typo",
+            "hata"
+          ]
+        },
+        {
+          "label": "Otomatik tamamlama",
+          "match": [
+            "otomatik tamamla",
+            "autocomplete",
+            "intellisense"
+          ]
+        },
+        {
+          "label": "as const",
+          "match": [
+            "as const",
+            "const"
+          ]
+        },
+        {
+          "label": "Dış veri doğrulama",
+          "match": [
+            "dış veri",
+            "doğrula",
+            "api",
+            "kontrol"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "const ile let arasında literal tipler açısından fark nedir?",
@@ -1369,6 +2226,55 @@
         "note": "tip alanına bakan switch her kolda doğru alanlara erişir; default kolundaki never kontrolü eksik bir kolu derleme aşamasında gösterir."
       },
       "interview": "Discriminated union'ı, her kolunda ortak ve literal bir etiket alanı olan birleşim tipi olarak anlatırım. Örneğin ödeme tipini kart, havale ya da nakit olarak modelleyip her birinde tip alanını farklı bir literal ile tanımlarım. switch ile bu alana baktığımızda TypeScript tipi o kola göre daraltır ve yanlış alana erişmemi engeller. En çok sevdiğim yanı, default kolunda never kontrolüyle yeni bir durum eklendiğinde derlemenin hatayı göstermesidir. Bunun önemi, iş kuralı değiştiğinde işlenmemiş durumların sessizce kaybolmasını önlemesidir. Artısı güvenli ve okunur bir durum modeli, eksisi ise ayırt edici alanın çalışma zamanında doğru gelmesine güvenilmesi gerektiğidir. Bu yüzden dış veriyi kolu seçmeden önce doğrularım.",
+      "keyPoints": [
+        {
+          "label": "Etiket alanı",
+          "match": [
+            "etiket",
+            "tag",
+            "discriminant",
+            "ayırt edici"
+          ]
+        },
+        {
+          "label": "Literal tip",
+          "match": [
+            "literal"
+          ]
+        },
+        {
+          "label": "switch daraltma",
+          "match": [
+            "switch",
+            "daralt",
+            "narrow"
+          ]
+        },
+        {
+          "label": "never kontrolü",
+          "match": [
+            "never",
+            "default"
+          ]
+        },
+        {
+          "label": "Kapsamlılık",
+          "match": [
+            "yeni bir durum",
+            "exhaustive",
+            "işlenmemiş"
+          ]
+        },
+        {
+          "label": "Dış veri",
+          "match": [
+            "dış veri",
+            "doğrula",
+            "runtime",
+            "çalışma zamanı"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Ayırt edici alan neden literal olmalıdır?",
@@ -1449,6 +2355,54 @@
         "note": "Anahtar tipi nesnenin kendisinden türetilir; yeni bir ayar eklendiğinde AyarAnahtari otomatik güncellenir."
       },
       "interview": "keyof ve typeof'u, tekrar yazmadan tip türetmek için kullandığım iki operatör olarak anlatırım. keyof bir tipin anahtarlarını birleşim olarak verir; typeof ise bir değişkenin tipini tip düzeyinde okur. Bunları birleştirip keyof typeof nesne yazarak bir sabit nesnenin anahtarlarından tip üretirim. Bunun önemi, nesneye yeni bir ayar eklendiğinde ilgili tiplerin de otomatik güncellenmesidir. Ayrıca T[keyof T] ile değerlerin tiplerini çıkarırım. Artısı, tek kaynaktan türeyen ve bakımı kolay tipler; eksisi ise çalışma zamanında bir anahtar listesi üretmemesi ve typeof'un iki farklı anlamı olduğu için karışıklık yaratabilmesidir. Bu yüzden tip düzeyi ile çalışma zamanı farkını ekip içinde net tutarım.",
+      "keyPoints": [
+        {
+          "label": "keyof",
+          "match": [
+            "keyof",
+            "anahtar",
+            "key"
+          ]
+        },
+        {
+          "label": "typeof tip düzeyi",
+          "match": [
+            "typeof",
+            "tip düzeyinde",
+            "type level"
+          ]
+        },
+        {
+          "label": "keyof typeof",
+          "match": [
+            "keyof typeof"
+          ]
+        },
+        {
+          "label": "T[keyof T]",
+          "match": [
+            "t[keyof t]",
+            "indexed access",
+            "değerlerin tip"
+          ]
+        },
+        {
+          "label": "Tek kaynak",
+          "match": [
+            "tek kaynak",
+            "single source",
+            "otomatik güncelle"
+          ]
+        },
+        {
+          "label": "Runtime farkı",
+          "match": [
+            "çalışma zamanı",
+            "runtime",
+            "iki farklı anlam"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "keyof ile Object.keys arasındaki fark nedir?",
@@ -1529,6 +2483,55 @@
         "note": "İlk fonksiyon T'nin en az id içermesini, ikincisi K'nın gerçek bir anahtar olmasını zorlar."
       },
       "interview": "Generic kısıtlamayı, tip parametresinin hangi şekle sahip olabileceğini extends ile sınırlamak olarak anlatırım. Kısıt olmadan generic'in içinde belirli bir alana erişemeyiz, çünkü derleyici T'nin o alana sahip olduğunu bilemez. <T extends { id: number }> gibi bir kısıtla bu erişimi güvenli hâle getiririm. Bunun önemi, genel bir fonksiyonun hem esnek kalması hem de kullandığı alanların varlığını garanti etmesidir. <K extends keyof T> deseniyle de anahtar parametresinin yalnızca gerçek alan adlarını kabul etmesini sağlarım. Artısı, yeniden kullanılabilir ve güvenli fonksiyonlar yazmak; eksisi ise kısıtlar çoğaldığında tip imzalarının okunmasının zorlaşmasıdır. Bu nedenle kısıtı fonksiyonun ihtiyacı kadar dar tutarım.",
+      "keyPoints": [
+        {
+          "label": "extends kısıt",
+          "match": [
+            "extends",
+            "kısıt",
+            "constraint"
+          ]
+        },
+        {
+          "label": "Alan erişimi",
+          "match": [
+            "alan",
+            "property",
+            "erişim"
+          ]
+        },
+        {
+          "label": "{ id: number }",
+          "match": [
+            "id: number",
+            "şekil",
+            "shape"
+          ]
+        },
+        {
+          "label": "K extends keyof T",
+          "match": [
+            "keyof",
+            "k extends"
+          ]
+        },
+        {
+          "label": "Esneklik ve garanti",
+          "match": [
+            "esnek",
+            "flexib",
+            "garanti"
+          ]
+        },
+        {
+          "label": "Dar tutma",
+          "match": [
+            "dar",
+            "narrow",
+            "ihtiyaç"
+          ]
+        }
+      ],
       "questions": [
         {
           "q": "Generic kısıtlaması neden gereklidir?",
