@@ -798,3 +798,57 @@ main[data-view="home"] { padding-top: 0; }
   .focus-head { gap: 10px 12px; margin-bottom: var(--s4); }
   .deck-band { flex: 1 1 100%; }
 }
+
+/* ================= Mobil (Raf · Mobil): < 768px ================= */
+.tabbar, .practice-sheet { display: none; }
+@media (max-width: 767px) {
+  .topnav, .nav-search { display: none; }
+  .masthead-in { padding-bottom: 8px; }
+  .masthead-in .mast-tools { margin-left: auto; }
+  .brand { flex: 1; min-height: var(--tap); }
+  .brand-name { display: inline; }
+  main { padding-bottom: calc(var(--s8) + 20px + env(safe-area-inset-bottom, 0px)); }
+  .colophon { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+
+  .tabbar {
+    display: flex; gap: 2px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 6px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .tabbar a, .tabbar button {
+    flex: 1; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 0; border-radius: var(--r-lg); background: none; color: var(--ink-2);
+    font: inherit; font-size: 0.8rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .tabbar svg { padding: 0; box-sizing: content-box; }
+  .tabbar [aria-current="page"] { color: var(--band); font-weight: 800; }
+  .tabbar [aria-current="page"] svg { background: var(--c-soft, #d8f1ea); background: color-mix(in srgb, var(--mint) 35%, var(--surface)); border-radius: var(--r-pill); padding: 3px 16px; margin: -3px 0; }
+  .tabbar a:focus-visible, .tabbar button:focus-visible { outline: 3px solid var(--coral); outline-offset: -3px; }
+  body[data-view="cards"] .tabbar, body[data-view="cards"] .practice-sheet { display: none; }
+
+  .practice-sheet:not([hidden]) {
+    display: flex; flex-direction: column; gap: 4px; position: fixed; z-index: 31;
+    right: 8px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); min-width: 180px; padding: 6px;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+    box-shadow: 0 8px 24px rgba(16, 32, 31, 0.18);
+  }
+  .practice-sheet a { display: flex; align-items: center; min-height: var(--tap); padding: 0 14px; border-radius: var(--r-md); font-weight: 800; text-decoration: none; color: var(--ink); }
+  .practice-sheet a[aria-current="page"] { background: var(--surface-2); }
+
+  /* 44 px dokunma hedefleri */
+  .btn, .chip, button, .mast-btn, select, input[type="search"], input[type="text"] { min-height: var(--tap); }
+  .heat-cell { min-height: 0; }
+
+  /* 7 sütunlu seri takvimi */
+  .heat-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .heat-cell { border-radius: var(--r-md); }
+  .heat-foot .hint { flex-basis: 100%; }
+
+  /* Kod blokları yatay kayar */
+  .code, pre { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Kart çalışılırken cevap butonları başparmak bölgesinde sabit */
+  body[data-view="cards"] main { padding-bottom: var(--s4); }
+  body[data-view="cards"] .colophon { display: none; }
+  .grade { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+}

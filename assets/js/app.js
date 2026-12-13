@@ -148,6 +148,9 @@ function route() {
     const on = (r.name === 'home' && a.dataset.nav === 'home') || ((r.name === 'topics' || r.name === 'cat' || r.name === 'term') && a.dataset.nav === 'konular') || (r.name === 'cards' && a.dataset.nav === 'kartlar') || (r.name === 'quiz' && a.dataset.nav === 'test') || (r.name === 'interview' && a.dataset.nav === 'mulakat') || ((r.name === 'paths' || r.name === 'path') && a.dataset.nav === 'rotalar') || (r.name === 'search' && a.dataset.nav === 'arama');
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  setPractice(false);
+  const pb = document.getElementById('practiceBtn');
+  if (pb) { if (r.name === 'quiz' || r.name === 'interview') pb.setAttribute('aria-current', 'page'); else pb.removeAttribute('aria-current'); }
 
   if (r.name === 'term') cleanup = mountTerm(main, r.id);
   else if (r.name === 'cards') cleanup = mountCards(main, r.id);
@@ -189,3 +192,19 @@ loadAtlas()
     main.innerHTML = `<section class="empty-state"><h1 id="pageTitle">Atlas yüklenemedi</h1>
       <p>İçerik dosyaları okunamadı. Sayfayı bir statik sunucu üzerinden açtığından emin ol (README'de nasıl yapılacağı yazıyor); dosyayı doğrudan çift tıklayarak açmak tarayıcıda içerik okumayı engeller.</p></section>`;
   });
+
+// Mobil alt gezinme: Pratik (Test / Mülakat) seçici
+function setPractice(open) {
+  const sheet = document.getElementById('practiceSheet');
+  const btn = document.getElementById('practiceBtn');
+  if (!sheet || !btn) return;
+  sheet.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+}
+document.getElementById('practiceBtn')?.addEventListener('click', () => {
+  setPractice(document.getElementById('practiceSheet').hidden);
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setPractice(false); });
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#practiceSheet, #practiceBtn')) setPractice(false);
+});
