@@ -24,6 +24,7 @@ export async function loadAtlas() {
     desc: c.desc,
     index: i + 1,
     color: `var(--c${(i % 16) + 1})`,
+    on: `var(--c${(i % 16) + 1}-on)`,
     termIds: c.terms.map((t) => t.id),
     available: false,
   }));
@@ -73,7 +74,7 @@ function normalizePaths(raw) {
       .filter((s) => s && atlas.terms.has(s.id))
       .map((s) => ({ id: s.id, note: typeof s.note === 'string' ? s.note : '' }));
     return { id: String(p.id), title: String(p.title || p.id), desc: String(p.desc || ''), index: i + 1,
-      color: cat ? cat.color : 'var(--c1)', steps };
+      color: cat ? cat.color : 'var(--c1)', on: cat ? cat.on : 'var(--c1-on)', steps };
   }).filter((p) => p.id && p.steps.length);
 }
 
@@ -114,6 +115,8 @@ function normalize(t) {
   };
 }
 
+/** Konu rengi değişkenleri (satır içi style için): --c dolgu, --c-on üstündeki yazı. */
+export const tint = (x) => `--c:${x.color};--c-on:${x.on}`;
 export const getCategory = (id) => atlas.categories.find((c) => c.id === id);
 export const getTerm = (id) => atlas.terms.get(id);
 export const getPath = (id) => atlas.paths.find((p) => p.id === id);

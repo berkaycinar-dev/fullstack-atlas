@@ -8,7 +8,7 @@ const DAY = 86400000;
 export const BOX_DAYS = [0, 1, 3, 7, 16, 35];
 export const MAX_BOX = BOX_DAYS.length - 1;
 
-let memory = { learned: {}, srs: {}, interview: [] };
+let memory = { learned: {}, srs: {}, interview: [], days: {} };
 
 function readRaw(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -22,6 +22,24 @@ function isSession(x) {
     && x.items.every((i) => i && typeof i.id === 'string' && [1, 2, 3].includes(i.s) && (i.c === undefined || (Number.isFinite(i.c) && i.c >= 0 && i.c <= 100)));
 }
 
+// Günlük etkinlik kaydı: { 'YYYY-MM-DD': { c, ck, q, qk } }
+// c: tekrar edilen kart, ck: bunlardan "zorlandım" ya da "biliyordum" denenler,
+// q: cevaplanan test sorusu, qk: doğru cevaplanan. Mülakat ve "öğrendim" işaretleri
+// kendi kayıtlarından okunur, burada tekrar tutulmaz.
+const MAX_DAYS = 400;
+const DAY_FIELDS = ['c', 'ck', 'q', 'qk'];
+function cleanDays(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [k, v] of Object.entries(raw)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
+    const day = {};
+    for (const f of DAY_FIELDS) if (Number.isFinite(v[f]) && v[f] > 0) day[f] = Math.floor(v[f]);
+    out[k] = day;
+  }
+  return out;
+}
+
 function load() {
   const raw = readRaw(KEY);
   if (!raw) return;
@@ -31,6 +49,7 @@ function load() {
       learned: data && typeof data.learned === 'object' && data.learned ? data.learned : {},
       srs: data && typeof data.srs === 'object' && data.srs ? data.srs : {},
       interview: data && Array.isArray(data.interview) ? data.interview.filter(isSession) : [],
+      days: cleanDays(data && data.days),
     };
   } catch { /* bozuk kayıt: sıfırdan başla */ }
 }
@@ -84,12 +103,79 @@ export function recordInterview(deck, items, at = Date.now()) {
   memory.interview.push({ at, deck, items: items.map((i) => (Number.isFinite(i.c) ? { id: i.id, s: i.s, c: Math.round(i.c) } : { id: i.id, s: i.s })) });
   if (memory.interview.length > MAX_SESSIONS) memory.interview.splice(0, memory.interview.length - MAX_SESSIONS);
   save();
+  emit();
 }
 /** Her terim için en son mülakat puanı: { id: 1|2|3 } */
 export function lastInterviewScores() {
   const out = {};
   for (const s of memory.interview) for (const i of s.items) out[i.id] = i.s;
   return out;
+}
+
+// ---------- Günlük etkinlik, seri ve takvim ----------
+const p2 = (n) => String(n).padStart(2, '0');
+/** Yerel saate göre gün anahtarı: YYYY-MM-DD */
+export function dayKey(t = Date.now()) {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+}
+/** Bugünden `n` gün önceki günün anahtarı (yaz saati kaymalarına dayanıklı). */
+export function dayKeyAgo(n, now = Date.now()) {
+  const d = new Date(now);
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - n);
+  return dayKey(d.getTime());
+}
+
+/** kind: 'card' (ok: zorlandım/biliyordum) ya da 'quiz' (ok: doğru). */
+export function logActivity(kind, ok, at = Date.now()) {
+  const k = dayKey(at);
+  const day = memory.days[k] || (memory.days[k] = {});
+  const [n, nk] = kind === 'quiz' ? ['q', 'qk'] : ['c', 'ck'];
+  day[n] = (day[n] || 0) + 1;
+  if (ok) day[nk] = (day[nk] || 0) + 1;
+  const keys = Object.keys(memory.days);
+  if (keys.length > MAX_DAYS) keys.sort().slice(0, keys.length - MAX_DAYS).forEach((x) => delete memory.days[x]);
+  save();
+  emit();
+}
+
+/**
+ * Gün gün birleşik etkinlik: { key: { cards, cardsOk, quiz, quizOk, interview, learned, total } }
+ * Kaynaklar: etkinlik kaydı + mülakat oturumları + "öğrendim" zaman damgaları.
+ */
+export function activity() {
+  const out = {};
+  const get = (k) => out[k] || (out[k] = { cards: 0, cardsOk: 0, quiz: 0, quizOk: 0, interview: 0, learned: 0, total: 0 });
+  for (const [k, d] of Object.entries(memory.days)) {
+    const a = get(k);
+    a.cards += d.c || 0; a.cardsOk += d.ck || 0; a.quiz += d.q || 0; a.quizOk += d.qk || 0;
+  }
+  for (const s of memory.interview) get(dayKey(s.at)).interview += s.items.length;
+  for (const t of Object.values(memory.learned)) if (Number.isFinite(t)) get(dayKey(t)).learned++;
+  for (const a of Object.values(out)) a.total = a.cards + a.quiz + a.interview + a.learned;
+  return out;
+}
+
+/**
+ * Seri: bugün (bugün henüz boşsa dünden) geriye doğru kesintisiz etkin gün sayısı.
+ * longest: kayıttaki en uzun seri ve bittiği gün.
+ */
+export function streakInfo(now = Date.now()) {
+  const act = activity();
+  const on = (k) => Boolean(act[k] && act[k].total > 0);
+  const today = on(dayKeyAgo(0, now));
+  let current = 0;
+  for (let i = today ? 0 : 1; on(dayKeyAgo(i, now)); i++) current++;
+  const keys = Object.keys(act).filter(on).sort();
+  let longest = 0; let longestEnd = null; let run = 0; let prev = null;
+  for (const k of keys) {
+    const d = new Date(`${k}T12:00:00`);
+    run = prev && Math.round((d - prev) / DAY) === 1 ? run + 1 : 1;
+    if (run >= longest) { longest = run; longestEnd = k; }
+    prev = d;
+  }
+  return { current, today, longest, longestEnd, activeDays: keys.length };
 }
 
 export function boxCounts(ids) {
@@ -108,7 +194,7 @@ export function setTheme(t) {
 }
 
 export function resetAll() {
-  memory = { learned: {}, srs: {}, interview: [] };
+  memory = { learned: {}, srs: {}, interview: [], days: {} };
   save();
   emit();
 }

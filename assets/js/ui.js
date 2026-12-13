@@ -1,12 +1,12 @@
 // Ortak görünüm yardımcıları.
 import { esc } from './md.js';
-import { getCategory } from './data.js';
+import { getCategory, tint } from './data.js';
 
 export const LEVEL_LABEL = { temel: 'Temel', orta: 'Orta', ileri: 'İleri' };
 
 export function levelBadge(level) {
   if (!level) return '';
-  return `<span class="level level-${esc(level)}" title="Zorluk: ${esc(LEVEL_LABEL[level])}"><span class="level-pips" aria-hidden="true"><i></i><i></i><i></i></span>${esc(LEVEL_LABEL[level])}</span>`;
+  return `<span class="level level-${esc(level)}" title="Zorluk: ${esc(LEVEL_LABEL[level])}">${esc(LEVEL_LABEL[level])}<span class="level-pips" aria-hidden="true"><i></i><i></i><i></i></span></span>`;
 }
 
 export const pad2 = (n) => String(n).padStart(2, '0');
@@ -18,7 +18,31 @@ export function coord(term) {
 }
 
 export function tab(cat, extra = '') {
-  return `<span class="tab ${extra}" style="--c:${cat.color}" aria-hidden="true">${pad2(cat.index)}</span>`;
+  return `<span class="tab ${extra}" style="${tint(cat)}" aria-hidden="true">${esc(abbr(cat))}</span>`;
+}
+
+/** Konu kısaltması: bilinen başlıklar tablodan, diğerleri ilk ve son kelimenin baş harfi ("Web temelleri" -> "WT"). */
+const ABBR = {
+  javascript: 'JS', typescript: 'TS', 'veritabanları': 'VT', performans: 'PF', test: 'TE',
+  'react ve frontend': 'RE', 'devops ve deploy': 'DO', 'kimlik doğrulama ve güvenlik': 'GV',
+  'gerçek zamanlı iletişim': 'GZ', 'html ve css': 'HC', 'api tasarımı': 'API',
+};
+export function abbr(cat) {
+  const known = ABBR[String(cat.title).toLocaleLowerCase('tr')];
+  if (known) return known;
+  const words = String(cat.title).split(/\s+/).filter((w) => w && !['ve', 've/'].includes(w.toLocaleLowerCase('tr')));
+  if (words[0] && /^[A-ZÇĞİÖŞÜ]{2,4}$/.test(words[0])) return words[0];
+  const up = (w) => w.slice(0, 1).toLocaleUpperCase('tr');
+  if (words.length === 1) {
+    const w = words[0];
+    return up(w) + w.slice(1, 2).toLocaleUpperCase('tr');
+  }
+  return up(words[0]) + up(words[words.length - 1]);
+}
+
+/** Konu rozeti (renkli kutu içinde kısaltma) */
+export function catBadge(cat, extra = '') {
+  return `<span class="cat-badge ${extra}" style="${tint(cat)}" aria-hidden="true">${esc(abbr(cat))}</span>`;
 }
 
 export function learnedTick(on) {
@@ -67,4 +91,12 @@ export function deckOptions(categories, selected) {
     .concat(categories.map((c) =>
       `<option value="${esc(c.id)}"${selected === c.id ? ' selected' : ''}${c.available ? '' : ' disabled'}>${pad2(c.index)} ${esc(c.title)}${c.available ? ` (${c.readyCount})` : ' (yakında)'}</option>`))
     .join('');
+}
+
+/** Kod örneğinin editör penceresindeki dosya adı */
+const EXT = { js: 'js', javascript: 'js', ts: 'ts', typescript: 'ts', jsx: 'jsx', tsx: 'tsx', json: 'json', yaml: 'yml', yml: 'yml', bash: 'sh', sh: 'sh', shell: 'sh', html: 'html', css: 'css', sql: 'sql', graphql: 'graphql', proto: 'proto', nginx: 'conf', hcl: 'tf', gherkin: 'feature', http: 'http', python: 'py', py: 'py', go: 'go' };
+export function fileName(lang) {
+  const l = String(lang || '').toLowerCase();
+  if (l === 'dockerfile') return 'Dockerfile';
+  return `ornek.${EXT[l] || l || 'txt'}`;
 }

@@ -71,12 +71,26 @@
   .tick, .learn-box svg { animation: m-tick var(--d-base) var(--ease-out) both; }
 
   /* Mikro etkileşimler: yalnızca transform geçişi */
-  .btn, .plate-link, .option, .related a, .topnav a, .theme-toggle { transition: transform var(--d-fast) var(--ease-out); }
-  .btn:hover:not([disabled]), .plate-link:hover, .plate-link:focus-visible, .related a:hover { transform: translate(-2px, -2px); }
-  .btn:active:not([disabled]) { transform: translate(3px, 3px); transition-duration: 60ms; }
-  .btn-quiet:hover { transform: none; }
-  .option:hover:not([disabled]) { transform: translate(-2px, -2px); }
+  .btn, .rate, .plate-link, .option, .related a, .topnav a, .theme-toggle, .resume-row, .result, .pager a { transition: transform var(--d-fast) var(--ease-out); }
+  .btn-primary:hover:not([disabled]), .rate:hover, .plate-link:hover, .plate-link:focus-visible, .related a:hover, .pager a:hover { transform: translateY(-2px); }
+  .btn-primary:active:not([disabled]), .rate:active { transform: translateY(3px); transition-duration: 60ms; }
+  .option:hover:not([disabled]) { transform: translateX(3px); }
+  .result:hover { transform: translateX(3px); }
   .theme-toggle:active { transform: scale(0.88); }
+
+  /* Bugün: istatistik kartları ve konu satırları sırayla, raf yığınları alttan büyür, takvim kareleri belirir */
+  .stat, .resume-row { animation: m-rise var(--d-base) var(--ease-out) both; animation-delay: 200ms; }
+  .stat:nth-child(1), .resume-row:nth-child(1) { animation-delay: 60ms; }
+  .stat:nth-child(2), .resume-row:nth-child(2) { animation-delay: 100ms; }
+  .stat:nth-child(3), .resume-row:nth-child(3) { animation-delay: 140ms; }
+  .stat:nth-child(4), .resume-row:nth-child(4) { animation-delay: 180ms; }
+  @keyframes m-grow { from { transform: scaleY(0); } to { transform: none; } }
+  .shelf-stack { transform-origin: bottom center; animation: m-grow var(--d-slow) var(--ease-out) 160ms both; }
+  .shelf-col:nth-child(2) .shelf-stack { animation-delay: 200ms; }
+  .shelf-col:nth-child(3) .shelf-stack { animation-delay: 240ms; }
+  .shelf-col:nth-child(4) .shelf-stack { animation-delay: 280ms; }
+  .shelf-col:nth-child(5) .shelf-stack { animation-delay: 320ms; }
+  .heat-grid .heat-cell { animation: m-fade var(--d-base) var(--ease-out) 200ms both; }
   .entry a { transition: transform var(--d-fast) var(--ease-out); }
   .entry a:hover { transform: translateX(4px); }
 
@@ -85,12 +99,11 @@
   .flash[data-fb="1"] { animation-name: m-card-miss; }
   .flash[data-fb="3"] { animation-name: m-card-in; }
   .grade:not([hidden]) { animation: m-rise var(--d-base) var(--ease-out) both; }
-  .grade-1:active { transform: translate(3px, 3px) rotate(-1deg); }
-  .stage-empty { animation: m-rise var(--d-base) var(--ease-out) both; }
-  .boxes .box-n { animation: m-pop var(--d-base) var(--ease-out) both; }
+  .rate.grade-1:active { transform: translateY(3px) rotate(-1deg); }
+  .stage-empty, .empty-state { animation: m-rise var(--d-base) var(--ease-out) both; }
 
   /* Test: soru girişi, doğru/yanlış geri bildirimi */
-  .question { animation: m-rise var(--d-base) var(--ease-out) both; }
+  .question, .quiz-card { animation: m-rise var(--d-base) var(--ease-out) both; }
   .options > li { animation: m-rise var(--d-base) var(--ease-out) both; }
   .options > li:nth-child(1) { animation-delay: 40ms; }
   .options > li:nth-child(2) { animation-delay: 80ms; }

@@ -1,8 +1,8 @@
 // Giriş noktası: hash yönlendirme, tema, sekme dizini.
-// Rotalar: #  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama
-import { atlas, loadAtlas, getCategory, getTerm, getPath } from './data.js';
-import { getTheme, setTheme, onChange } from './store.js';
-import { homeView, categoryView, termView, mountTerm, notFoundView } from './views.js';
+// Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama
+import { atlas, loadAtlas, getCategory, getTerm, getPath, tint } from './data.js';
+import { getTheme, setTheme, onChange, streakInfo } from './store.js';
+import { homeView, topicsView, categoryView, termView, mountTerm, notFoundView } from './views.js';
 import { cardsView, mountCards } from './cards.js';
 import { quizView, mountQuiz } from './quiz.js';
 import { searchView, mountSearch } from './search.js';
@@ -18,8 +18,8 @@ let currentCat = null;
 let ready = false;
 
 // ---------- Tema ----------
-function systemDark() { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
-function effectiveTheme() { return getTheme() || (systemDark() ? 'dark' : 'light'); }
+// Raf tasarımı açık zeminlidir: kayıtlı seçim yoksa açık tema. Koyu tema düğmeyle seçilir ve saklanır.
+function effectiveTheme() { return getTheme() || 'light'; }
 function applyTheme() {
   const t = getTheme();
   if (t) document.documentElement.dataset.theme = t;
@@ -30,18 +30,15 @@ function applyTheme() {
   btn.title = `${next[0].toLocaleUpperCase('tr') + next.slice(1)} tema`;
 }
 document.getElementById('themeToggle').addEventListener('click', () => {
-  const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-  // Seçim sistemle aynıysa kaydı sil: sistem değişirse takip etsin.
-  setTheme(next === (systemDark() ? 'dark' : 'light') ? null : next);
+  setTheme(effectiveTheme() === 'dark' ? null : 'dark');
   applyTheme();
 });
-if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 applyTheme();
 
 // ---------- Sekme dizini ----------
 function renderThumb() {
   thumb.innerHTML = atlas.categories.map((c) =>
-    `<a href="#k-${esc(c.id)}" style="--c:${c.color}" data-cat="${esc(c.id)}" title="${esc(c.title)}"><span class="ti-n">${pad2(c.index)}</span><span class="ti-t">${esc(c.title)}</span></a>`
+    `<a href="#k-${esc(c.id)}" style="${tint(c)}" data-cat="${esc(c.id)}" title="${esc(c.title)}"><span class="ti-n">${pad2(c.index)}</span><span class="ti-t">${esc(c.title)}</span></a>`
   ).join('');
 }
 function markThumb(catId) {
@@ -51,12 +48,26 @@ function markThumb(catId) {
   });
 }
 
+// ---------- Seri rozeti (üst bant) ----------
+const FLAME = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffc53d"/><path d="M15 6c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.3 3.3C13 12 13.5 9 15 6z" fill="#ff6a4d"/></svg>';
+function renderStreak() {
+  const pill = document.getElementById('streakPill');
+  if (!pill) return;
+  const s = streakInfo();
+  pill.classList.toggle('is-cold', !s.current);
+  pill.innerHTML = `${FLAME}<span>${s.current ? `${s.current} gün seri` : 'Seri yok'}</span>`;
+  pill.title = s.current
+    ? (s.today ? 'Bugün de çalıştın; seri sürüyor.' : 'Bugün bir kart çalışırsan seri devam eder.')
+    : 'Bir kart, test sorusu ya da mülakat sorusu seriyi başlatır.';
+}
+
 // ---------- Yönlendirme ----------
 function parse(hash) {
   const h = decodeURIComponent((hash || '').replace(/^#/, ''));
   if (!h) return { name: 'home' };
   if (h.startsWith('t-')) return { name: 'term', id: h.slice(2) };
   if (h.startsWith('k-')) return { name: 'cat', id: h.slice(2) };
+  if (h === 'konular') return { name: 'topics' };
   if (h === 'kartlar') return { name: 'cards', id: 'hepsi' };
   if (h.startsWith('kartlar-')) return { name: 'cards', id: h.slice(8) };
   if (h === 'test') return { name: 'quiz', id: 'hepsi' };
@@ -80,7 +91,8 @@ function route() {
   let title = 'Fullstack Atlas';
   currentCat = null;
   switch (r.name) {
-    case 'home': html = homeView(); break;
+    case 'home': html = homeView(); title = 'Bugün | Fullstack Atlas'; break;
+    case 'topics': html = topicsView(); title = 'Konular | Fullstack Atlas'; break;
     case 'cat': {
       const c = getCategory(r.id);
       html = categoryView(r.id);
@@ -128,10 +140,12 @@ function route() {
   main.innerHTML = html;
   document.getElementById('toast').classList.remove('show');
   main.dataset.view = r.name;
+  document.body.dataset.view = r.name;
+  renderStreak();
   document.title = title;
   markThumb(currentCat);
   document.querySelectorAll('[data-nav]').forEach((a) => {
-    const on = (r.name === 'cards' && a.dataset.nav === 'kartlar') || (r.name === 'quiz' && a.dataset.nav === 'test') || (r.name === 'interview' && a.dataset.nav === 'mulakat') || ((r.name === 'paths' || r.name === 'path') && a.dataset.nav === 'rotalar') || (r.name === 'search' && a.dataset.nav === 'arama');
+    const on = (r.name === 'home' && a.dataset.nav === 'home') || ((r.name === 'topics' || r.name === 'cat' || r.name === 'term') && a.dataset.nav === 'konular') || (r.name === 'cards' && a.dataset.nav === 'kartlar') || (r.name === 'quiz' && a.dataset.nav === 'test') || (r.name === 'interview' && a.dataset.nav === 'mulakat') || ((r.name === 'paths' || r.name === 'path') && a.dataset.nav === 'rotalar') || (r.name === 'search' && a.dataset.nav === 'arama');
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 
@@ -162,7 +176,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Öğrenilen sayısı değişince ana sayfa yeniden çizilir (başka sekmede değil, bu sekmede).
-onChange(() => { if (main.dataset.view === 'home') route(); });
+onChange(() => { if (main.dataset.view === 'home') route(); else renderStreak(); });
 
 loadAtlas()
   .then(() => {
@@ -172,6 +186,6 @@ loadAtlas()
   })
   .catch((err) => {
     console.error(err);
-    main.innerHTML = `<section class="empty"><h1 id="pageTitle">Atlas yüklenemedi</h1>
+    main.innerHTML = `<section class="empty-state"><h1 id="pageTitle">Atlas yüklenemedi</h1>
       <p>İçerik dosyaları okunamadı. Sayfayı bir statik sunucu üzerinden açtığından emin ol (README'de nasıl yapılacağı yazıyor); dosyayı doğrudan çift tıklayarak açmak tarayıcıda içerik okumayı engeller.</p></section>`;
   });

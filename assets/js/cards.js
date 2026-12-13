@@ -1,24 +1,27 @@
 // Flash kartlar: Leitner kutularıyla basit aralıklı tekrar.
-import { esc, inline } from './md.js';
-import { atlas, getCategory, readyTerms } from './data.js';
-import { cardState, gradeCard, isDue, boxCounts, MAX_BOX } from './store.js';
-import { deckOptions, isTyping, shuffle, coord, pad2 } from './ui.js';
+import { esc, inline, codeBlock } from './md.js';
+import { atlas, getCategory, readyTerms, tint } from './data.js';
+import { cardState, gradeCard, isDue, logActivity, streakInfo, BOX_DAYS, MAX_BOX } from './store.js';
+import { deckOptions, isTyping, shuffle, coord, levelBadge, fileName } from './ui.js';
+import { shelf, whenLabel } from './today.js';
 
 export const NEW_PER_SESSION = 15;
 
 export function cardsView(deck) {
   const cat = deck === 'hepsi' ? null : getCategory(deck);
   return `
-  <section class="drill" ${cat ? `style="--c:${cat.color}"` : ''}>
-    <header class="drill-head">
-      <h1 id="pageTitle" tabindex="-1">Kartlar</h1>
-      <label class="deck">
+  <section class="drill focus" ${cat ? `style="${tint(cat)}"` : ''}>
+    <header class="focus-head">
+      <a class="btn btn-ghost focus-exit" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Bitir</a>
+      <div class="focus-progress" id="cardProgress"></div>
+      <label class="deck deck-band">
         <span>Deste</span>
         <select id="deck">${deckOptions(atlas.categories, deck)}</select>
       </label>
     </header>
+    <h1 id="pageTitle" tabindex="-1" class="sr-only">Kartlar${cat ? `: ${esc(cat.title)}` : ''}</h1>
     <div id="stage" class="stage"></div>
-    <p class="keys" aria-hidden="true"><kbd>Boşluk</kbd> çevir <kbd>1</kbd> bilmiyorum <kbd>2</kbd> zor <kbd>3</kbd> kolay <kbd>←</kbd> önceki <kbd>→</kbd> atla</p>
+    <p class="keys" aria-hidden="true"><kbd>Boşluk</kbd> çevir <kbd>1</kbd> bilmiyordum <kbd>2</kbd> zorlandım <kbd>3</kbd> biliyordum <kbd>←</kbd> önceki <kbd>→</kbd> atla</p>
   </section>`;
 }
 
@@ -39,60 +42,98 @@ export function mountCards(root, deck) {
   let flipped = false;
   let lastGrade = 0; // giriş animasyonunu son cevaba göre seçer
   const tally = { 1: 0, 2: 0, 3: 0 };
+  const results = []; // bu turdaki cevaplar (ilerleme noktaları için)
+  const progress = root.querySelector('#cardProgress');
+  const DOT = { 1: 'var(--box-1)', 2: 'var(--box-2)', 3: 'var(--box-3)' };
+
+  function renderProgress() {
+    const done = results.length;
+    const total = done + queue.length;
+    const streak = streakInfo().current;
+    const parts = [`${tally[3]} biliyordum`, `${tally[2]} zorlandım`, `${tally[1]} bilmiyordum`].filter((x) => !x.startsWith('0 '));
+    const left = `${queue.length ? `${done + 1} / ${total}` : `${done} kart`}${parts.length ? ` · ${parts.join(', ')}` : ''}`;
+    const dots = total && total <= 40
+      ? `<span class="focus-dots" aria-hidden="true">${results.map((g) => `<span style="--d:${DOT[g]}"></span>`).join('')}${queue.map((_, i) => `<span class="${i === 0 ? 'is-now' : ''}"></span>`).join('')}</span>`
+      : `<span class="focus-bar" aria-hidden="true"><span style="width:${total ? Math.round((done / total) * 100) : 0}%"></span></span>`;
+    progress.innerHTML = `<div class="focus-line"><span>${left}</span><span>${streak ? `${streak} gün seri` : 'Seri yok'}</span></div>${dots}`;
+  }
+
+  /** Cevap düğmesinin alt satırı: kart hangi kutuya gider, ne zaman döner */
+  function outcome(id, g) {
+    const prev = cardState(id) || { box: 0 };
+    if (g === 1) return `Kutu 1 · ${whenLabel(0)}`;
+    if (g === 2) return `Kutu ${Math.max(1, prev.box)} · ${whenLabel(1)}`;
+    const box = Math.min(MAX_BOX, Math.max(1, prev.box) + 1);
+    return `Kutu ${box} · ${whenLabel(BOX_DAYS[box])}`;
+  }
 
   select.addEventListener('change', () => {
     location.hash = select.value === 'hepsi' ? '#kartlar' : `#kartlar-${select.value}`;
   });
 
   function render(focusCard = false) {
+    renderProgress();
     if (!terms.length) {
-      stage.innerHTML = `<div class="stage-empty"><p>Bu destede henüz okunabilir terim yok.</p><p><a class="btn" href="#">Atlasa dön</a></p></div>`;
+      stage.innerHTML = `<div class="stage-empty card"><h2>Bu destede henüz okunabilir terim yok</h2><p>İçerik eklenince kartlar burada görünür.</p><div class="empty-actions"><a class="btn btn-primary" href="#">Bugüne dön</a></div></div>`;
       return;
     }
     if (!queue.length) {
-      const counts = boxCounts(terms.map((t) => t.id));
       const reviewed = tally[1] + tally[2] + tally[3];
-      stage.innerHTML = `<div class="stage-empty">
-        <h2>${reviewed ? 'Bu tur bitti' : 'Bugün tekrar edilecek kart yok'}</h2>
-        ${reviewed ? `<p>${tally[3]} kolay, ${tally[2]} zor, ${tally[1]} bilmiyorum.</p>` : '<p>Vadesi gelen kart kalmadı. Yine de çalışmak istersen bütün desteyi karıştırabilirim.</p>'}
-        <ol class="boxes" aria-label="Kutulara göre kart sayısı">${counts.map((n, b) =>
-          `<li><span class="box-n">${n}</span><span class="box-l">${b === 0 ? 'Yeni' : `Kutu ${b}`}</span></li>`).join('')}</ol>
-        <p class="hint">Kutu ${MAX_BOX}'e ulaşan kart 35 günde bir sorulur.</p>
-        <p><button type="button" class="btn btn-primary" data-act="again">Desteyi karıştırıp çalış</button></p>
+      stage.innerHTML = `<div class="stage-empty card">
+        <h2 tabindex="-1" id="cardsDone">${reviewed ? 'Bu tur bitti' : 'Bugün tekrar edilecek kart yok'}</h2>
+        ${reviewed ? `<p>${tally[3]} biliyordum, ${tally[2]} zorlandım, ${tally[1]} bilmiyordum.</p>` : '<p>Vadesi gelen kart kalmadı. Yine de çalışmak istersen bütün desteyi karıştırabilirim.</p>'}
+        ${shelf(terms.map((t) => t.id), { headingId: 'deckShelf', title: 'Bu destenin rafı', compact: true })}
+        <div class="empty-actions">
+          <button type="button" class="btn btn-primary" data-act="again">Desteyi karıştırıp çalış</button>
+          <a class="btn" href="#">Bugüne dön</a>
+        </div>
       </div>`;
+      if (focusCard) stage.querySelector('#cardsDone').focus({ preventScroll: true });
       return;
     }
     const t = queue[0];
     const c = getCategory(t.category);
     const st = cardState(t.id);
+    const chips = `<span class="chip chip-cat">${esc(c.title)}</span><span class="chip chip-on">${levelBadge(t.level)}</span><span class="chip chip-on">${st ? `Kutu ${st.box}` : 'Yeni kart'}</span>`;
+    const ex = t.example && t.example.code.split('\n').length <= 10 ? t.example : null;
     stage.innerHTML = `
-      <div class="stage-meta">
-        <span><strong>${queue.length}</strong> kart kaldı</span>
-        <span>${st ? `Kutu ${st.box}` : 'Yeni kart'}</span>
-      </div>
-      <button type="button" class="flash${flipped ? ' is-flipped' : ''}" data-fb="${lastGrade}" data-act="flip" style="--c:${c.color}" aria-label="${flipped ? 'Kartın ön yüzüne dön' : 'Kartı çevir'}">
+      <button type="button" class="flash${flipped ? ' is-flipped' : ''}" data-fb="${lastGrade}" data-act="flip" style="${tint(c)}" aria-label="${flipped ? 'Kartın ön yüzüne dön' : 'Kartı çevir'}">
         <span class="flash-inner">
           <span class="flash-face flash-front" ${flipped ? 'aria-hidden="true"' : ''}>
-            <span class="flash-tab">${pad2(c.index)} ${esc(c.title)}</span>
-            <span class="flash-term">${esc(t.term)}</span>
-            ${t.aka.length ? `<span class="flash-aka">${t.aka.map(esc).join(', ')}</span>` : ''}
-            <span class="flash-hint">Çevirmek için dokun</span>
+            <span class="flash-head">
+              <span class="flash-chips">${chips}</span>
+              <span class="flash-term">${esc(t.term)}</span>
+              ${t.aka.length ? `<span class="flash-aka">Diğer adı: ${t.aka.map(esc).join(', ')}</span>` : ''}
+            </span>
+            <span class="flash-body flash-prompt">
+              <span class="flash-q">Bu terimi kendi cümlelerinle anlatabilir misin?</span>
+              <span class="flash-hint">Cevabı görmek için kartı çevir: dokun ya da <kbd>Boşluk</kbd></span>
+            </span>
           </span>
           <span class="flash-face flash-back" ${flipped ? '' : 'aria-hidden="true"'}>
-            <span class="flash-tab">${coord(t)} ${esc(t.term)}</span>
-            <span class="flash-card">${inline(t.card)}</span>
-            ${t.analogy ? `<span class="flash-analogy">${inline(t.analogy)}</span>` : ''}
+            <span class="flash-head flash-head-sm">
+              <span class="flash-chips">${chips}<span class="flash-coord">${coord(t)}</span></span>
+              <span class="flash-term">${esc(t.term)}</span>
+            </span>
+            <span class="flash-body">
+              <span class="flash-card">${inline(t.card)}</span>
+              ${t.analogy ? `<span class="flash-analogy"><b>Benzetme:</b> ${inline(t.analogy)}</span>` : ''}
+              ${ex ? `<span class="example example-mini"><span class="example-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="example-lang">${esc(fileName(ex.lang))}</span></span>${codeBlock(ex.code, ex.lang).replace(/^<pre/, '<span').replace(/<\/pre>$/, '</span>')}</span>` : ''}
+            </span>
           </span>
         </span>
       </button>
-      <div class="grade" ${flipped ? '' : 'hidden'}>
-        <button type="button" class="btn grade-1" data-grade="1"><kbd>1</kbd> Bilmiyorum</button>
-        <button type="button" class="btn grade-2" data-grade="2"><kbd>2</kbd> Zor</button>
-        <button type="button" class="btn grade-3" data-grade="3"><kbd>3</kbd> Kolay</button>
-      </div>
+      <section class="grade" aria-labelledby="gradeTitle" ${flipped ? '' : 'hidden'}>
+        <h2 id="gradeTitle" class="grade-title">Ne kadar hatırladın?</h2>
+        <div class="grade-row">
+          <button type="button" class="rate grade-1" data-grade="1"><span class="rate-l"><kbd>1</kbd> Bilmiyordum</span><span class="rate-s">${outcome(t.id, 1)}</span></button>
+          <button type="button" class="rate grade-2" data-grade="2"><span class="rate-l"><kbd>2</kbd> Zorlandım</span><span class="rate-s">${outcome(t.id, 2)}</span></button>
+          <button type="button" class="rate grade-3" data-grade="3"><span class="rate-l"><kbd>3</kbd> Biliyordum</span><span class="rate-s">${outcome(t.id, 3)}</span></button>
+        </div>
+      </section>
       <div class="stage-foot">
         <button type="button" class="btn btn-quiet" data-act="prev" ${history.length ? '' : 'disabled'}>Önceki</button>
-        <a class="btn btn-quiet" href="#t-${esc(t.id)}">Detaylı oku</a>
+        <a class="btn btn-quiet" href="#t-${esc(t.id)}">Terimin tam sayfası</a>
         <button type="button" class="btn btn-quiet" data-act="skip" ${queue.length > 1 ? '' : 'disabled'}>Atla</button>
       </div>`;
     if (focusCard) stage.querySelector('.flash').focus({ preventScroll: true });
@@ -115,7 +156,9 @@ export function mountCards(root, deck) {
     if (!flipped) { flip(); return; }
     const t = queue.shift();
     gradeCard(t.id, g);
+    logActivity('card', g >= 2);
     tally[g]++;
+    results.push(g);
     lastGrade = g;
     if (g === 1) queue.splice(Math.min(queue.length, 3), 0, t); // birkaç kart sonra tekrar
     history.push(t);
@@ -151,7 +194,7 @@ export function mountCards(root, deck) {
     if (act === 'flip') flip();
     else if (act === 'skip') skip();
     else if (act === 'prev') prev();
-    else if (act === 'again') { queue = shuffle(terms); history = []; flipped = false; render(true); }
+    else if (act === 'again') { queue = shuffle(terms); history = []; results.length = 0; tally[1] = 0; tally[2] = 0; tally[3] = 0; flipped = false; render(true); }
   };
 
   const onKey = (e) => {

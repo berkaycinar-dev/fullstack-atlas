@@ -1,6 +1,6 @@
 // Anlık arama: terim adı, diğer adlar ve kısa tanım içinde.
 import { esc } from './md.js';
-import { atlas, getCategory } from './data.js';
+import { atlas, getCategory, tint } from './data.js';
 import { fold, levelBadge, coord, tab } from './ui.js';
 
 let lastQuery = '';
@@ -93,7 +93,7 @@ export function mountSearch(root) {
     count.textContent = hits.length ? `${hits.length} sonuç` : `"${q}" için sonuç yok. Daha kısa ya da İngilizce adını dene.`;
     list.innerHTML = hits.map((t) => {
       const c = getCategory(t.category);
-      return `<li><a class="result" href="#t-${esc(t.id)}" style="--c:${c.color}">
+      return `<li><a class="result" href="#t-${esc(t.id)}" style="${tint(c)}">
         ${tab(c)}
         <span class="result-main">
           <span class="result-term">${mark(t.term, q)}${t.aka && t.aka.length ? ` <span class="result-aka">${mark(t.aka.join(', '), q)}</span>` : ''}</span>

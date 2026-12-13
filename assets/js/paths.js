@@ -1,6 +1,6 @@
 // Öğrenme rotaları: sıralı terim listeleri (content/paths.json). İlerleme "öğrenildi" verisinden gelir.
 import { esc } from './md.js';
-import { atlas, getCategory, getTerm, getPath, pathsOfTerm } from './data.js';
+import { atlas, getCategory, getTerm, getPath, pathsOfTerm, tint } from './data.js';
 import { isLearned, learnedCount } from './store.js';
 import { levelBadge, coord, learnedTick, pad2 } from './ui.js';
 import { notFoundView } from './views.js';
@@ -19,19 +19,19 @@ function strip(path, withNext = true) {
     const t = getTerm(s.id);
     const c = getCategory(t.category);
     const cls = isLearned(s.id) ? 'on' : withNext && i === nextAt ? 'next' : 'open';
-    return `<span class="cell ${cls}" style="--c:${c.color}"></span>`;
+    return `<span class="cell ${cls}" style="${tint(c)}"></span>`;
   }).join('')}</span>`;
 }
 
 // ---------------- Rota listesi ----------------
 export function pathsView() {
   if (!atlas.paths.length) {
-    return `<section class="empty"><h1 id="pageTitle" tabindex="-1">Rotalar</h1>
-      <p>Öğrenme rotaları şu an yüklenemedi.</p><p><a class="btn" href="#">Atlasa dön</a></p></section>`;
+    return `<section class="empty-state"><h1 id="pageTitle" tabindex="-1">Rotalar</h1>
+      <p>Öğrenme rotaları şu an yüklenemedi. Terimlere konular üzerinden ulaşabilirsin.</p><div class="empty-actions"><a class="btn btn-primary" href="#konular">Konulara git</a><a class="btn" href="#">Bugüne dön</a></div></section>`;
   }
   const rows = atlas.paths.map((p) => {
     const st = stats(p);
-    return `<li class="route" style="--c:${p.color}">
+    return `<li class="route" style="${tint(p)}">
       <a class="route-link" href="#rota-${esc(p.id)}">
         <span class="route-tab" aria-hidden="true">R${p.index}</span>
         <span class="route-main">
@@ -66,7 +66,7 @@ export function pathView(id) {
     const c = getCategory(t.category);
     const on = isLearned(s.id);
     const isNext = i === st.nextAt;
-    return `<li class="wp${on ? ' is-learned' : ''}${isNext ? ' is-next' : ''}${t.ready ? '' : ' is-soon'}" style="--c:${c.color}">
+    return `<li class="wp${on ? ' is-learned' : ''}${isNext ? ' is-next' : ''}${t.ready ? '' : ' is-soon'}" style="${tint(c)}">
       <span class="wp-n" aria-hidden="true">${pad2(i + 1)}</span>
       <div class="wp-body">
         <a class="wp-link" href="#t-${esc(s.id)}"${isNext ? ' aria-current="step"' : ''}>
@@ -80,14 +80,12 @@ export function pathView(id) {
   }).join('');
 
   return `
-  <article class="route-page" style="--c:${p.color}">
+  <article class="route-page" style="${tint(p)}">
+    <p class="crumb"><a href="#rotalar">Rotalar</a> / R${p.index}</p>
     <header class="cat-head">
-      <span class="cat-tab" aria-hidden="true">R${p.index}</span>
-      <div>
-        <p class="crumb"><a href="#">Atlas</a> / <a href="#rotalar">Rotalar</a></p>
-        <h1 id="pageTitle" tabindex="-1">${esc(p.title)}</h1>
-        <p class="cat-desc">${esc(p.desc)}</p>
-      </div>
+      <div class="cat-head-top"><span class="cat-badge cat-badge-lg route-tab-lg" aria-hidden="true">R${p.index}</span><span class="chip chip-on">${st.total} adım</span></div>
+      <h1 id="pageTitle" tabindex="-1">${esc(p.title)}</h1>
+      <p class="cat-desc">${esc(p.desc)}</p>
     </header>
     <div class="route-progress">
       <p class="route-count"><strong>${st.done}</strong> / ${st.total} terim öğrenildi</p>
@@ -111,7 +109,7 @@ export function routeNavFor(termId) {
   const blocks = hits.map(({ path, i }) => {
     const prev = i > 0 ? getTerm(path.steps[i - 1].id) : null;
     const next = i < path.steps.length - 1 ? getTerm(path.steps[i + 1].id) : null;
-    return `<div class="route-nav-item" style="--c:${path.color}">
+    return `<div class="route-nav-item" style="${tint(path)}">
       <p class="route-nav-title"><span class="route-nav-tab" aria-hidden="true">R${path.index}</span><a href="#rota-${esc(path.id)}">${esc(path.title)}</a> <span class="route-nav-pos">adım ${i + 1} / ${path.steps.length}</span></p>
       <div class="route-nav-links">
         ${prev ? `<a class="route-nav-prev" href="#t-${esc(prev.id)}" aria-label="Bu rotada önceki: ${esc(prev.term)}"><span class="pager-dir">Rotada önceki</span><span class="pager-name">${esc(prev.term)}</span></a>` : '<span></span>'}

@@ -1,18 +1,19 @@
 // Test modu: terimlere özel quiz soruları (yoksa card tabanlı yedek), 10 soruluk tur.
 import { esc, inline } from './md.js';
-import { atlas, getCategory, readyTerms } from './data.js';
-import { deckOptions, isTyping, shuffle, pad2 } from './ui.js';
+import { atlas, getCategory, readyTerms, tint } from './data.js';
+import { logActivity } from './store.js';
+import { deckOptions, isTyping, shuffle, LEVEL_LABEL } from './ui.js';
 
 const ROUND = 10;
 
 export function quizView(deck) {
   const cat = deck === 'hepsi' ? null : getCategory(deck);
   return `
-  <section class="drill" ${cat ? `style="--c:${cat.color}"` : ''}>
+  <section class="drill drill-wide" ${cat ? `style="${tint(cat)}"` : ''}>
     <header class="drill-head">
       <h1 id="pageTitle" tabindex="-1">Test</h1>
       <label class="deck">
-        <span>Bölge</span>
+        <span>Konu</span>
         <select id="deck">${deckOptions(atlas.categories, deck)}</select>
       </label>
     </header>
@@ -61,6 +62,7 @@ export function mountQuiz(root, deck) {
   let score = 0;
   let answered = false;
   const misses = [];
+  const marks = []; // her soru için true/false
 
   select.addEventListener('change', () => {
     location.hash = select.value === 'hepsi' ? '#test' : `#test-${select.value}`;
@@ -68,33 +70,71 @@ export function mountQuiz(root, deck) {
 
   function start() {
     questions = makeRound(pool);
-    at = 0; score = 0; answered = false; misses.length = 0;
+    at = 0; score = 0; answered = false; misses.length = 0; marks.length = 0;
     render();
+  }
+
+  const LETTERS = 'ABCD';
+  const runOf = () => { let n = 0; for (let i = marks.length - 1; i >= 0 && marks[i]; i--) n++; return n; };
+  const dotsHtml = () => questions.map((_, i) => `<span class="${i < marks.length ? (marks[i] ? 'is-ok' : 'is-miss') : i === at ? 'is-now' : ''}"></span>`).join('');
+
+  function side() {
+    const mix = new Map();
+    for (const q of questions) mix.set(q.term.category, (mix.get(q.term.category) || 0) + 1);
+    const rows = [...mix.entries()].sort((a, b) => b[1] - a[1]).map(([id, n]) => {
+      const c = getCategory(id);
+      return `<li style="${tint(c)}"><span class="dot"></span><span class="side-t">${esc(c.title)}</span><b>${n} soru</b></li>`;
+    }).join('');
+    return `<div class="score-card">
+        <p class="score-k">Şu ana kadar</p>
+        <p class="score-v">${score} / ${marks.length}</p>
+        <span class="score-dots" aria-hidden="true">${dotsHtml()}</span>
+      </div>
+      <div class="side-card card">
+        <h2>Bu testteki konular</h2>
+        <ul class="side-mix">${rows}</ul>
+      </div>
+      <p class="keys" aria-hidden="true">Kısayol: <kbd>1</kbd>–<kbd>4</kbd> şık seçer, <kbd>→</kbd> sonraki soru</p>`;
   }
 
   function render(focus = false) {
     if (!questions.length) {
-      box.innerHTML = `<div class="stage-empty"><p>Test için yeterli okunabilir terim yok.</p><p><a class="btn" href="#">Atlasa dön</a></p></div>`;
+      box.innerHTML = `<div class="stage-empty card"><h2>Test için yeterli okunabilir terim yok</h2><p>Bu seçimde soru üretilecek kadar okunabilir terim yok. Başka bir konu seç ya da tüm konulardan dene.</p><div class="empty-actions"><a class="btn btn-primary" href="#test">Tüm konulardan test</a><a class="btn" href="#">Bugüne dön</a></div></div>`;
       return;
     }
     if (at >= questions.length) {
-      box.innerHTML = `<div class="stage-empty">
+      const pct = Math.round((score / questions.length) * 100);
+      box.innerHTML = `<div class="stage-empty card result-card">
+        <p class="result-k">Test bitti</p>
         <h2 tabindex="-1" id="quizDone">${score} / ${questions.length} doğru</h2>
-        ${misses.length ? `<p>Tekrar okumaya değer:</p><ul class="misses">${misses.map((t) => `<li><a href="#t-${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>` : '<p>Hepsi doğru.</p>'}
-        <p><button type="button" class="btn btn-primary" data-act="restart">Yeni tur</button></p>
+        <span class="score-dots score-dots-lg" aria-hidden="true">${dotsHtml()}</span>
+        <p>${pct >= 80 ? 'Çok iyi. Bu konuları kartlarda seyrek görmen yeterli.' : pct >= 50 ? 'Fena değil. Yanlışları bir kez okuyup kartlarda tekrar et.' : 'Bu konular biraz daha tekrar istiyor; aşağıdaki terimlerden başla.'}</p>
+        ${misses.length ? `<h3>Tekrar okumaya değer</h3><ul class="misses">${misses.map((t) => `<li style="${tint(getCategory(t.category))}"><span class="dot"></span><a href="#t-${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>` : '<p><strong>Hepsi doğru.</strong></p>'}
+        <div class="empty-actions"><button type="button" class="btn btn-primary" data-act="restart">Yeni tur</button><a class="btn" href="#kartlar">Kartlara geç</a></div>
       </div>`;
       box.querySelector('#quizDone').focus();
       return;
     }
     const q = questions[at];
     const c = getCategory(q.term.category);
+    const run = runOf();
     box.innerHTML = `
-      <div class="stage-meta"><span>Soru <strong>${at + 1}</strong> / ${questions.length}</span><span>${score} doğru</span></div>
-      <fieldset class="question" style="--c:${c.color}">
-        <legend><span class="flash-tab">${pad2(c.index)} ${esc(c.title)}</span><span class="question-term">${esc(q.term.term)}</span><span class="question-ask">${inline(q.ask)}</span></legend>
-        <ol class="options">${q.options.map((o, k) => `<li><button type="button" class="option" data-opt="${k}"><kbd>${k + 1}</kbd><span>${inline(o.text)}</span></button></li>`).join('')}</ol>
-      </fieldset>
-      <div class="quiz-foot" hidden><div class="verdict-wrap"><p class="verdict" role="status"></p><p class="why"></p></div><button type="button" class="btn btn-primary" data-act="next">Sonraki soru</button></div>`;
+      <div class="quiz-layout">
+        <section class="quiz-card card" style="${tint(c)}" aria-label="Soru ${at + 1} / ${questions.length}">
+          <div class="quiz-chips">
+            <span class="chip chip-fill">${esc(c.title)}</span>
+            <span class="chip">${esc(q.term.term)} · ${esc((LEVEL_LABEL[q.term.level] || '').toLocaleLowerCase('tr'))}</span>
+            <span class="quiz-count">Soru <strong>${at + 1}</strong> / ${questions.length}</span>
+            ${run >= 2 ? `<span class="chip chip-amber quiz-run">${run} doğru üst üste</span>` : ''}
+          </div>
+          <fieldset class="question">
+            <legend><span class="question-ask">${inline(q.ask)}</span></legend>
+            <ol class="options">${q.options.map((o, k) => `<li><button type="button" class="option" data-opt="${k}"><span class="opt-k" aria-hidden="true">${LETTERS[k]}</span><span class="opt-t"><span class="sr-only">${LETTERS[k]}) </span>${inline(o.text)}</span><span class="opt-v"></span></button></li>`).join('')}</ol>
+          </fieldset>
+          <div class="quiz-foot" hidden><div class="verdict-wrap"><p class="verdict" role="status"></p><p class="why"></p></div><div class="quiz-next"><button type="button" class="btn btn-primary btn-lg" data-act="next">${at + 1 < questions.length ? 'Sonraki soru' : 'Sonucu gör'}</button></div></div>
+        </section>
+        <aside class="quiz-side" aria-label="Test özeti">${side()}</aside>
+      </div>`;
     if (focus) box.querySelector('.option').focus({ preventScroll: true });
   }
 
@@ -106,18 +146,22 @@ export function mountQuiz(root, deck) {
     answered = true;
     const right = pick.right;
     if (right) score++; else misses.push(q.term);
+    marks.push(right);
+    logActivity('quiz', right);
     box.querySelectorAll('.option').forEach((b, i) => {
       b.disabled = true;
-      if (q.options[i].right) b.classList.add('is-right');
-      else if (i === k) b.classList.add('is-wrong');
+      if (q.options[i].right) { b.classList.add('is-right'); b.querySelector('.opt-v').textContent = 'Doğru'; }
+      else if (i === k) { b.classList.add('is-wrong'); b.querySelector('.opt-v').textContent = 'Senin seçimin'; }
     });
+    const sideEl = box.querySelector('.quiz-side');
+    if (sideEl) sideEl.innerHTML = side();
     const foot = box.querySelector('.quiz-foot');
     foot.hidden = false;
-    const link = `<a href="#t-${esc(q.term.id)}">${esc(q.term.term)} sayfasına git</a>`;
+    const link = `<a href="#t-${esc(q.term.id)}">Kartı aç: ${esc(q.term.term)}</a>`;
     foot.querySelector('.verdict').innerHTML = right
       ? 'Doğru.'
       : `Yanlış.${pick.of ? ` Seçtiğin tanım <strong>${esc(pick.of)}</strong> terimine ait.` : ''}`;
-    foot.querySelector('.why').innerHTML = `${q.why ? `${inline(q.why)} ` : ''}${link}`;
+    foot.querySelector('.why').innerHTML = `${q.why ? `<b>Neden:</b> ${inline(q.why)} ` : ''}${link}`;
     foot.querySelector('[data-act="next"]').focus({ preventScroll: true });
   }
 

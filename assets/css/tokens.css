@@ -1,113 +1,198 @@
-/* Fullstack Atlas: tasarım belirteçleri
-   Fikir: teknik saha rehberi / atlas. Lacivert mürekkep, soğuk gri kâğıt,
-   kalın cetvel çizgileri, kategori başına bir sekme rengi (thumb index). */
+/* Fullstack Atlas: tasarım belirteçleri (H1 · Raf)
+   Bütün renk, yazı, boşluk, köşe ve gölge değerleri burada. Diğer CSS dosyaları
+   yalnızca bu değişkenleri kullanır.
+   Fikir: açık sıcak zemin, koyu çam yeşili bant, mercan vurgu, konu başına bir renk;
+   Leitner kutuları raf üstünde kart yığını gibi. Yazı tipi Figtree (yerel dosya). */
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
-  /* Yazı aileleri: yalnızca sistem fontları */
-  --font-display: "Bahnschrift Condensed", "Bahnschrift", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, system-ui, sans-serif;
-  --font-body: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style", Cambria, "Noto Serif", Georgia, serif;
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, "Roboto Mono", monospace;
+  /* ---------- Yazı ---------- */
+  --font: "Figtree", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "Fira Code", "Cascadia Code", "Cascadia Mono", ui-monospace, Consolas, Menlo, monospace;
 
-  /* Tip ölçeği (1.25 oranı, 17px gövde) */
-  --fs-body: 1.0625rem;   /* 17px */
-  --fs-small: 0.875rem;
-  --fs-xs: 0.8125rem;
+  --fs-xs: 0.8125rem;   /* 13px */
+  --fs-sm: 0.875rem;    /* 14px */
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-lg: 1.25rem;     /* 20px */
   --fs-h3: 1.25rem;
-  --fs-h2: 1.5625rem;
-  --fs-h1: clamp(2.6rem, 9vw, 4.6rem);
-  --fs-hero: clamp(3.4rem, 15vw, 8.5rem);
-  --lh-body: 1.62;
+  --fs-h2: 1.5rem;      /* 24px */
+  --fs-h1: clamp(2.25rem, 7vw, 3.5rem);
+  --fs-hero: clamp(2.4rem, 7.4vw, 3.4rem);
+  --fs-stat: clamp(1.75rem, 4vw, 2.125rem);
+  --lh-body: 1.55;
+  --lh-tight: 1.04;
   --measure: 68ch;
+  --w-page: 1180px;
+  --w-focus: 920px;
 
-  /* Boşluk */
+  /* ---------- Boşluk ---------- */
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem;
 
-  /* Çizgiler ve gölge */
-  --rule-thick: 4px;
-  --rule: 2px;
-  --hair: 1px;
-  --shadow-offset: 5px;
+  /* ---------- Köşe, dokunma, çizgi ---------- */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 26px;
+  --r-pill: 999px;
   --tap: 44px;
+  --tap-lg: 56px;
+  --line-w: 2px;
 
-  /* Açık tema */
-  --paper: #f1f3f2;
-  --surface: #ffffff;
-  --sunken: #e3e7e8;
-  --ink: #172033;
-  --ink-2: #485266;
-  --ink-3: #6b7486;
-  --line: #c3c9d1;
-  --mark: #ffe24d;
-  --mark-ink: #172033;
-  --ok: #1f7a4a;
-  --warn: #a6430f;
-  --focus: #1d4ed8;
-  --code-bg: #172033;
-  --code-ink: #e6e9ef;
-  --code-comment: #8d97ab;
+  /* ---------- Sabit marka renkleri (iki temada aynı) ---------- */
+  --coral: #ff6a4d;
+  --coral-hover: #ff8a72;
+  --coral-shade: #b8462f;
+  --sun: #ffc53d;
+  --sun-shade: #b88a12;
+  --mint: #7fd4c1;
+  --mint-shade: #3e9c88;
+  --sky: #5aa9e6;
+  --pine: #0f4c4a;
+  --on-accent: #10201f;     /* mercan, güneş, nane üstündeki yazı */
+
+  /* ---------- Açık tema ---------- */
+  --page: #fbf7f0;          /* sayfa zemini */
+  --surface: #ffffff;       /* kart */
+  --surface-2: #f6f1e7;     /* kart içi panel */
+  --sunken: #efe8dc;        /* boş çubuk, hücre */
+  --ink: #10201f;
+  --ink-2: #4a5958;
+  --ink-3: #6f7c7a;
+  --line: #e6dfd2;
+  --line-strong: #cfc6b6;
+  --link: #0f5c59;
+  --link-hover: #08403e;
+  --focus: #ff6a4d;
+  --mark: #fff1d6;
+  --mark-ink: #10201f;
+  --ok: #1f8a7f;
+  --ok-ink: #146a61;
+  --ok-soft: #d8f1ea;
+  --warn: #c2412b;
+  --warn-soft: #ffe1da;
+  --amber-soft: #fff1d6;
+  --blue-soft: #e3ecfb;
+
+  /* Koyu bant (üst menü, ana sayfa kahramanı, kart çalışma ekranı) */
+  --band: #0f4c4a;
+  --band-2: #1d6663;        /* bant üstü pill, hover */
+  --band-shade: #0a3836;
+  --band-ink: #ffffff;
+  --band-ink-2: #cfe6e3;
+  --band-ink-3: #bfe0dc;
+
+  /* Isı takvimi seviyeleri (0 = boş, 4 = günlük hedef) */
+  --heat-0: #e6dfd2;
+  --heat-1: #bfe3da;
+  --heat-2: #7fd4c1;
+  --heat-3: #1f8a7f;
+  --heat-4: #0f4c4a;
+
+  /* Leitner kutuları */
+  --box-1: #ff6a4d;
+  --box-2: #ffc53d;
+  --box-3: #7fd4c1;
+  --box-4: #5aa9e6;
+  --box-5: #0f4c4a;
+  --shelf: #10201f;
+
+  /* Kod editörü */
+  --code-bg: #10201f;
+  --code-bar: #1b3331;
+  --code-bar-ink: #9fc5c0;
+  --code-ink: #e8f3f1;
+  --code-comment: #8aa7a3;
   --code-string: #b9e28c;
-  --code-keyword: #ffb86b;
-  --code-number: #8fc8ff;
-  --shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+  --code-keyword: #7fd4c1;
+  --code-number: #ffc53d;
 
-  /* 16 kategori rengi. Hepsi açık-orta ton: koyu mürekkeple metin taşır,
-     iki temada da dolgu olarak kullanılır. Metin rengi olarak kullanılmaz. */
-  --tab-ink: #141922;
-  --c1: #7fb2ff;  /* web temelleri */
-  --c2: #ff8a65;  /* html css */
-  --c3: #ffd54a;  /* javascript */
-  --c4: #8fb8ff;  /* typescript (ayrım için koyu kenar) */
-  --c5: #6fd6e8;  /* react */
-  --c6: #c9a27a;  /* build */
-  --c7: #8bd17c;  /* backend */
-  --c8: #c59bff;  /* api */
-  --c9: #f6ae2d;  /* veritabanı */
-  --c10: #ff7b7b; /* güvenlik */
-  --c11: #ff9ec7; /* gerçek zamanlı */
-  --c12: #b8d85a; /* test */
-  --c13: #4fd1b5; /* devops */
-  --c14: #a0a8ff; /* mimari */
-  --c15: #ffb38a; /* performans */
-  --c16: #b7c3d0; /* prensipler */
+  /* Gölge: "basılabilir" düğmelerin alt kenarı */
+  --lift: 0 5px 0;
+  --shadow-card: 0 1px 0 rgba(16, 32, 31, 0.06), 0 8px 24px -14px rgba(16, 32, 31, 0.25);
+
+  /* ---------- 16 konu rengi: dolgu + üstündeki yazı rengi ---------- */
+  --c1: #2b72bf;  --c1-on: #ffffff;  /* Web temelleri */
+  --c2: #c4511f;  --c2-on: #ffffff;  /* HTML ve CSS */
+  --c3: #e0a800;  --c3-on: #10201f;  /* JavaScript */
+  --c4: #3b5bdb;  --c4-on: #ffffff;  /* TypeScript */
+  --c5: #1f97a8;  --c5-on: #10201f;  /* React ve frontend */
+  --c6: #8d6e4c;  --c6-on: #ffffff;  /* Build ve araçlar */
+  --c7: #357d39;  --c7-on: #ffffff;  /* Backend temelleri */
+  --c8: #ef7d32;  --c8-on: #10201f;  /* API tasarımı */
+  --c9: #7a5cc7;  --c9-on: #ffffff;  /* Veritabanları */
+  --c10: #cc3d3d; --c10-on: #ffffff; /* Kimlik doğrulama ve güvenlik */
+  --c11: #a8459f; --c11-on: #ffffff; /* Gerçek zamanlı */
+  --c12: #8aa12b; --c12-on: #10201f; /* Test */
+  --c13: #117a6e; --c13-on: #ffffff; /* DevOps ve deploy */
+  --c14: #52708f; --c14-on: #ffffff; /* Mimari ve ölçekleme */
+  --c15: #e0567f; --c15-on: #10201f; /* Performans */
+  --c16: #7d7468; --c16-on: #ffffff; /* Yazılım prensipleri */
 
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --paper: #12161f;
-  --surface: #1a202b;
-  --sunken: #0d1017;
-  --ink: #e7e9ee;
-  --ink-2: #b2b9c6;
-  --ink-3: #8b93a3;
-  --line: #333c4c;
-  --mark: #ffe24d;
-  --mark-ink: #141922;
-  --ok: #6fd69a;
-  --warn: #ffab7a;
-  --focus: #8fb4ff;
-  --code-bg: #0b0e14;
-  --shadow: var(--shadow-offset) var(--shadow-offset) 0 #000;
-  color-scheme: dark;
+/* Konu rengi türevleri: --c ve --c-on öğeye satır içi verilir, gerisi buradan. */
+[style*="--c:"] {
+  --c-soft: color-mix(in srgb, var(--c) 14%, var(--surface));
+  --c-mid: color-mix(in srgb, var(--c) 72%, #000);
+  --c-chip: color-mix(in srgb, var(--c) 78%, #000);
+  --c-text: color-mix(in srgb, var(--c) 62%, var(--ink));
+  --c-deep: color-mix(in srgb, var(--c) 55%, #000);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #12161f;
-    --surface: #1a202b;
-    --sunken: #0d1017;
-    --ink: #e7e9ee;
-    --ink-2: #b2b9c6;
-    --ink-3: #8b93a3;
-    --line: #333c4c;
-    --mark: #ffe24d;
-    --mark-ink: #141922;
-    --ok: #6fd69a;
-    --warn: #ffab7a;
-    --focus: #8fb4ff;
-    --code-bg: #0b0e14;
-    --shadow: var(--shadow-offset) var(--shadow-offset) 0 #000;
-    color-scheme: dark;
-  }
+/* ---------- Koyu tema (aynı dil, gece rafı) ----------
+   Raf açık zeminli bir tasarım: varsayılan her zaman açık tema. Koyu tema yalnızca
+   üst banttaki düğmeyle seçilir ve tarayıcıda hatırlanır. */
+:root[data-theme="dark"] {
+  --page: #0c1b1a;
+  --surface: #152b29;
+  --surface-2: #1b3533;
+  --sunken: #22403d;
+  --ink: #f1ece2;
+  --ink-2: #bccbc8;
+  --ink-3: #93a6a3;
+  --line: #2a4744;
+  --line-strong: #3d5d5a;
+  --link: #7fd4c1;
+  --link-hover: #b4ecdf;
+  --mark: #4a3d18;
+  --mark-ink: #fff1d6;
+  --ok: #4cc2ad;
+  --ok-ink: #7fd4c1;
+  --ok-soft: #173f38;
+  --warn: #ff8a72;
+  --warn-soft: #43231c;
+  --amber-soft: #3b3117;
+  --blue-soft: #1c2f45;
+  --band: #0a3331;
+  --band-2: #18504d;
+  --band-shade: #041d1c;
+  --heat-0: #22403d;
+  --heat-1: #1f5a53;
+  --heat-2: #2c8a7c;
+  --heat-3: #4cc2ad;
+  --heat-4: #9fe6d5;
+  --box-5: #2fa596;
+  --shelf: #f1ece2;
+  --code-bg: #071211;
+  --code-bar: #12302d;
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 24px -14px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }

@@ -2,7 +2,7 @@
 // Puanı score.js verir (anahtar kavram kapsaması); kullanıcı itiraz edip değiştirebilir.
 // Zayıf puanlı terimler Leitner kartlarına "Bilmiyorum" olarak beslenir (gradeCard).
 import { esc, md, inline } from './md.js';
-import { atlas, getCategory, getTerm, readyTerms } from './data.js';
+import { atlas, getCategory, getTerm, readyTerms, tint } from './data.js';
 import { gradeCard, recordInterview, interviewHistory, lastInterviewScores } from './store.js';
 import { scoreAnswer, GRADE_LABELS, GRADE_WEAK, GRADE_GOOD } from './score.js';
 import { deckOptions, isTyping, shuffle, pad2 } from './ui.js';
@@ -13,7 +13,7 @@ const TIMES = [[0, 'Kapalı'], [60, '60 saniye'], [90, '90 saniye'], [120, '2 da
 export function interviewView(deck) {
   const cat = deck === 'hepsi' ? null : getCategory(deck);
   return `
-  <section class="drill interview" ${cat ? `style="--c:${cat.color}"` : ''}>
+  <section class="drill interview" ${cat ? `style="${tint(cat)}"` : ''}>
     <header class="drill-head">
       <h1 id="pageTitle" tabindex="-1">Mülakat</h1>
       <p class="drill-sub">Terimi sesli ya da yazıyla anlat, sonra kendi cevabınla karşılaştır.</p>
@@ -107,7 +107,7 @@ export function mountInterview(root, initialDeck) {
     box.innerHTML = `
       <div class="stage-meta"><span>Soru <strong>${at + 1}</strong> / ${queue.length}</span>${seconds ? `<span class="iv-timer" role="timer" aria-label="Kalan süre"><span id="ivClock">${clock(seconds)}</span></span>` : '<span></span>'}</div>
       ${seconds ? '<span class="iv-bar" aria-hidden="true"><span id="ivFill"></span></span>' : ''}
-      <div class="iv-q" style="--c:${c.color}">
+      <div class="iv-q" style="${tint(c)}">
         <span class="flash-tab">${pad2(c.index)} ${esc(c.title)}</span>
         <h2 class="iv-term" id="ivTerm" tabindex="-1">${esc(t.term)}</h2>
         ${t.aka.length ? `<p class="flash-aka">${t.aka.map(esc).join(', ')}</p>` : ''}
@@ -164,7 +164,7 @@ export function mountInterview(root, initialDeck) {
     const kpList = [...res.met.map((i) => kpItem(i, true)), ...res.missed.map((i) => kpItem(i, false))].join('');
     box.innerHTML = `
       <div class="stage-meta"><span>Soru <strong>${at + 1}</strong> / ${queue.length}</span><a href="#t-${esc(t.id)}" target="_blank" rel="noopener">Terim sayfası (yeni sekme)</a></div>
-      <div class="iv-q iv-q-small" style="--c:${c.color}">
+      <div class="iv-q iv-q-small" style="${tint(c)}">
         <span class="flash-tab">${pad2(c.index)} ${esc(c.title)}</span>
         <h2 class="iv-term" id="ivTerm" tabindex="-1">${esc(t.term)}</h2>
       </div>
