@@ -1,0 +1,129 @@
+﻿// store.js testleri (bağımlılıksız). Çalıştırma: node scripts/test-store.mjs
+import assert from 'node:assert/strict';
+
+// Tarayıcı yokken localStorage taklidi
+const mem = new Map();
+globalThis.localStorage = {
+  getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+  setItem: (k, v) => { mem.set(k, String(v)); },
+  removeItem: (k) => { mem.delete(k); },
+};
+const DAY = 86400000;
+const legacy = {
+  learned: { a: 1000 },
+  srs: { a: { box: 2, due: 5000, seen: 3 }, bad: { box: 99, due: 1, seen: 1 } },
+  interview: [{ at: 10, deck: 'd', items: [{ id: 'a', s: 3 }] }, { at: 'x' }],
+  days: { '2026-01-02': { c: 4, ck: 2 }, nope: { c: 1 } },
+};
+mem.set('atlas.v1', JSON.stringify(legacy)); // sürüm alanı olmayan eski kayıt
+
+const store = await import('../assets/js/store.js');
+let passed = 0;
+const test = (name, fn) => { try { fn(); passed++; console.log('  ok  ' + name); } catch (e) { console.error('  HATA ' + name + '\n' + e.message); process.exitCode = 1; } };
+
+test('eski kayıt yüklenir, geçersiz girdiler atılır ve sürümle yeniden yazılır', () => {
+  assert.equal(store.isLearned('a'), true);
+  assert.equal(store.cardState('a').box, 2);
+  assert.equal(store.cardState('bad'), null);
+  assert.equal(store.interviewHistory().length, 1);
+  assert.equal(store.exportData().data.days.nope, undefined);
+  assert.equal(JSON.parse(mem.get('atlas.v1')).version, store.SCHEMA_VERSION);
+});
+
+test('migrate: sürümsüz eski veri geçer, gelecek sürüm ve bozuk veri reddedilir', () => {
+  assert.equal(store.migrate({ learned: {} }).ok, true);
+  assert.equal(store.migrate({ learned: {} }).from, 1);
+  assert.equal(store.migrate({ version: store.SCHEMA_VERSION + 1 }).ok, false);
+  assert.equal(store.migrate({ version: 'x' }).ok, false);
+  assert.equal(store.migrate([]).ok, false);
+  assert.equal(store.migrate({ srs: [] }).ok, false);
+  assert.equal(store.migrate(null).ok, false);
+});
+
+test('migrate: prototip kirletme anahtarları atılır', () => {
+  const raw = JSON.parse('{"learned":{"__proto__":1,"ok":2},"srs":{"constructor":{"box":1,"due":1,"seen":1}}}');
+  const r = store.migrate(raw);
+  assert.deepEqual(Object.keys(r.data.learned), ['ok']);
+  assert.deepEqual(Object.keys(r.data.srs), []);
+  assert.equal({}.polluted, undefined);
+});
+
+test('exportJSON -> parseBackup gidiş dönüş', () => {
+  const json = store.exportJSON(Date.UTC(2026, 0, 1));
+  const parsed = JSON.parse(json);
+  assert.equal(parsed.app, 'fullstack-atlas');
+  assert.equal(parsed.version, store.SCHEMA_VERSION);
+  assert.equal(parsed.exportedAt, '2026-01-01T00:00:00.000Z');
+  const r = store.parseBackup(json);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.data, parsed.data);
+  assert.equal(r.counts.cards, 1);
+});
+
+test('parseBackup: bozuk, yabancı ve gelecek sürüm dosyaları reddedilir', () => {
+  assert.equal(store.parseBackup('{bozuk').ok, false);
+  assert.equal(store.parseBackup('[]').ok, false);
+  assert.equal(store.parseBackup('{"foo":1}').ok, false);
+  assert.equal(store.parseBackup('{"app":"baska","data":{}}').ok, false);
+  assert.equal(store.parseBackup('{"app":"fullstack-atlas","data":null}').ok, false);
+  assert.equal(store.parseBackup({ app: 'fullstack-atlas', version: 99, data: {} }).ok, false);
+  assert.equal(store.parseBackup(legacy).ok, true); // çıplak eski kayıt kabul
+});
+
+test('importData merge: ilerleme kaybolmaz, daha ileri kayıt kazanır', () => {
+  store.resetAll();
+  store.setLearned('x', true);
+  store.gradeCard('c1', 3, 1000); // kutu 2, seen 1
+  const incoming = { app: 'fullstack-atlas', version: 2, data: {
+    learned: { y: 5 },
+    srs: { c1: { box: 1, due: 7, seen: 4 }, c2: { box: 3, due: 9, seen: 1 } },
+    interview: [{ at: 1, deck: 'd', items: [{ id: 'c1', s: 2 }] }],
+    days: { '2026-02-01': { c: 3 } },
+  } };
+  const r = store.importData(incoming, 'merge');
+  assert.equal(r.ok, true);
+  assert.equal(store.isLearned('x') && store.isLearned('y'), true);
+  assert.equal(store.cardState('c1').seen, 4); // daha çok görülen kazanır
+  assert.equal(store.cardState('c2').box, 3);
+  assert.equal(store.interviewHistory().length, 1);
+  assert.equal(store.exportData().data.days['2026-02-01'].c, 3);
+  store.importData(incoming, 'merge'); // iki kez içe aktarmak çoğaltmaz
+  assert.equal(store.interviewHistory().length, 1);
+});
+
+test('importData replace: mevcut veri silinip yedekle değişir', () => {
+  store.setLearned('only-local', true);
+  const r = store.importData({ app: 'fullstack-atlas', version: 2, data: { learned: { z: 1 } } }, 'replace');
+  assert.equal(r.ok, true);
+  assert.equal(store.isLearned('only-local'), false);
+  assert.equal(store.isLearned('z'), true);
+  assert.equal(JSON.parse(mem.get('atlas.v1')).learned.z, 1);
+});
+
+test('importData: hatalı girdi mevcut veriyi bozmaz, geçersiz mod reddedilir', () => {
+  const before = store.exportJSON(0);
+  assert.equal(store.importData('{bozuk', 'replace').ok, false);
+  assert.equal(store.importData({ app: 'fullstack-atlas', version: 9, data: {} }, 'replace').ok, false);
+  assert.equal(store.importData({ app: 'fullstack-atlas', version: 2, data: {} }, 'yanlis').ok, false);
+  assert.equal(store.exportJSON(0), before);
+});
+
+test('importData: değişiklik dinleyicilerine haber verir', () => {
+  let n = 0;
+  const off = store.onChange(() => n++);
+  store.importData({ app: 'fullstack-atlas', version: 2, data: {} }, 'merge');
+  off();
+  assert.equal(n, 1);
+});
+
+test('mevcut davranış: Leitner geçişi ve sıfırlama', () => {
+  store.resetAll();
+  const s = store.gradeCard('k', 3, 0);
+  assert.equal(s.box, 2);
+  assert.equal(s.due, store.BOX_DAYS[2] * DAY);
+  assert.equal(store.gradeCard('k', 1, 0).box, 1);
+  store.resetAll();
+  assert.equal(store.cardState('k'), null);
+});
+
+console.log(`\n${passed} test geçti.`);

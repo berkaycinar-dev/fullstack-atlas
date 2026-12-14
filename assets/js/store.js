@@ -7,8 +7,12 @@ const DAY = 86400000;
 // Leitner kutuları: kutu n'deki kart bu kadar gün sonra tekrar gelir.
 export const BOX_DAYS = [0, 1, 3, 7, 16, 35];
 export const MAX_BOX = BOX_DAYS.length - 1;
+// Veri şeması sürümü. 1: sürüm alanı yok (eski kayıtlar), 2: `version` alanı var.
+export const SCHEMA_VERSION = 2;
+const EXPORT_APP = 'fullstack-atlas';
 
 let memory = { learned: {}, srs: {}, interview: [], days: {} };
+
 
 function readRaw(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -40,22 +44,73 @@ function cleanDays(raw) {
   return out;
 }
 
+const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const isObj = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
+const emptyMemory = () => ({ learned: {}, srs: {}, interview: [], days: {} });
+
+function cleanLearned(raw) {
+  const out = {};
+  if (!isObj(raw)) return out;
+  for (const [id, t] of Object.entries(raw)) if (!BAD_KEYS.has(id) && Number.isFinite(t)) out[id] = t;
+  return out;
+}
+function cleanSrs(raw) {
+  const out = {};
+  if (!isObj(raw)) return out;
+  for (const [id, s] of Object.entries(raw)) {
+    if (BAD_KEYS.has(id) || !isObj(s)) continue;
+    if (!Number.isInteger(s.box) || s.box < 0 || s.box > MAX_BOX || !Number.isFinite(s.due) || !Number.isFinite(s.seen) || s.seen < 0) continue;
+    out[id] = { box: s.box, due: s.due, seen: Math.floor(s.seen) };
+  }
+  return out;
+}
+
+/** Sürümler arası göç: kayıtlı eski biçimi geçerli biçime çevirir. Her adım bir sürüm yükseltir. */
+const MIGRATIONS = {
+  // 1 -> 2: yalnızca `version` alanı eklenir; veri alanları aynı kalır.
+  1: (d) => d,
+};
+
+/**
+ * Ham veriyi (JSON.parse çıktısı) doğrulayıp geçerli bellek biçimine çevirir.
+ * { ok: true, data, from } ya da { ok: false, error }. Geçersiz tek tek girdiler atılır.
+ */
+export function migrate(raw) {
+  if (!isObj(raw)) return { ok: false, error: 'Veri bir nesne değil.' };
+  let version = raw.version === undefined ? 1 : raw.version;
+  if (!Number.isInteger(version) || version < 1) return { ok: false, error: 'Geçersiz sürüm alanı.' };
+  if (version > SCHEMA_VERSION) return { ok: false, error: `Bu veri daha yeni bir sürümden (v${version}); bu uygulama v${SCHEMA_VERSION} sürümüne kadar okur.` };
+  const from = version;
+  let d = raw;
+  while (version < SCHEMA_VERSION) { d = MIGRATIONS[version](d); version++; }
+  for (const k of ['learned', 'srs', 'days']) if (d[k] !== undefined && !isObj(d[k])) return { ok: false, error: `"${k}" alanı geçersiz.` };
+  if (d.interview !== undefined && !Array.isArray(d.interview)) return { ok: false, error: '"interview" alanı geçersiz.' };
+  return {
+    ok: true,
+    from,
+    data: {
+      learned: cleanLearned(d.learned),
+      srs: cleanSrs(d.srs),
+      interview: (d.interview || []).filter(isSession),
+      days: cleanDays(d.days),
+    },
+  };
+}
+
 function load() {
   const raw = readRaw(KEY);
   if (!raw) return;
   try {
-    const data = JSON.parse(raw);
-    memory = {
-      learned: data && typeof data.learned === 'object' && data.learned ? data.learned : {},
-      srs: data && typeof data.srs === 'object' && data.srs ? data.srs : {},
-      interview: data && Array.isArray(data.interview) ? data.interview.filter(isSession) : [],
-      days: cleanDays(data && data.days),
-    };
+    const res = migrate(JSON.parse(raw));
+    if (res.ok) {
+      memory = res.data;
+      if (res.from < SCHEMA_VERSION) save(); // göçmüş veriyi yeni sürümle kalıcı yaz
+    }
   } catch { /* bozuk kayıt: sıfırdan başla */ }
 }
 load();
 
-function save() { writeRaw(KEY, JSON.stringify(memory)); }
+function save() { writeRaw(KEY, JSON.stringify({ version: SCHEMA_VERSION, ...memory })); }
 
 const listeners = new Set();
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -194,7 +249,72 @@ export function setTheme(t) {
 }
 
 export function resetAll() {
-  memory = { learned: {}, srs: {}, interview: [], days: {} };
+  memory = emptyMemory();
   save();
   emit();
+}
+
+// ---------- Dışa / içe aktarma ----------
+/** Yedek nesnesi: { app, version, exportedAt, data }. Tema dahil değildir. */
+export function exportData(now = Date.now()) {
+  return { app: EXPORT_APP, version: SCHEMA_VERSION, exportedAt: new Date(now).toISOString(), data: JSON.parse(JSON.stringify(memory)) };
+}
+export function exportJSON(now = Date.now()) { return JSON.stringify(exportData(now), null, 2); }
+
+const sessionKey = (s) => `${s.at}|${s.deck}`;
+/** İki veriyi birleştirir; çakışmada her alanda "daha ilerideki" kayıt kazanır. */
+export function mergeData(a, b) {
+  const out = emptyMemory();
+  for (const src of [a, b]) for (const [id, t] of Object.entries(src.learned)) out.learned[id] = Math.max(out.learned[id] || 0, t);
+  for (const src of [a, b]) {
+    for (const [id, s] of Object.entries(src.srs)) {
+      const cur = out.srs[id];
+      if (!cur || s.seen > cur.seen || (s.seen === cur.seen && s.box > cur.box)) out.srs[id] = { ...s };
+    }
+  }
+  const seen = new Map();
+  for (const s of [...a.interview, ...b.interview]) if (!seen.has(sessionKey(s))) seen.set(sessionKey(s), s);
+  out.interview = [...seen.values()].sort((x, y) => x.at - y.at).slice(-MAX_SESSIONS);
+  for (const src of [a, b]) {
+    for (const [k, d] of Object.entries(src.days)) {
+      const cur = out.days[k] || (out.days[k] = {});
+      for (const f of DAY_FIELDS) if (d[f]) cur[f] = Math.max(cur[f] || 0, d[f]);
+    }
+  }
+  const dk = Object.keys(out.days).sort();
+  if (dk.length > MAX_DAYS) dk.slice(0, dk.length - MAX_DAYS).forEach((x) => delete out.days[x]);
+  return out;
+}
+
+/** Yedek metnini ya da nesnesini doğrular (uygulamaya yazmaz). { ok, data, counts } | { ok:false, error } */
+export function parseBackup(input) {
+  let obj = input;
+  if (typeof input === 'string') {
+    try { obj = JSON.parse(input); } catch { return { ok: false, error: 'Dosya geçerli JSON değil.' }; }
+  }
+  if (!isObj(obj)) return { ok: false, error: 'Dosya bir yedek gibi görünmüyor.' };
+  // Zarflı yedek (exportData çıktısı) ya da çıplak eski kayıt kabul edilir.
+  let payload = obj;
+  if (obj.app !== undefined || obj.data !== undefined) {
+    if (obj.app !== EXPORT_APP) return { ok: false, error: 'Bu dosya Fullstack Atlas yedeği değil.' };
+    if (!isObj(obj.data)) return { ok: false, error: 'Yedekte "data" alanı yok.' };
+    payload = { ...obj.data, version: obj.version };
+  } else if (!('learned' in obj || 'srs' in obj || 'interview' in obj || 'days' in obj)) {
+    return { ok: false, error: 'Bu dosya Fullstack Atlas yedeği değil.' };
+  }
+  const res = migrate(payload);
+  if (!res.ok) return res;
+  const d = res.data;
+  return { ok: true, data: d, counts: { learned: Object.keys(d.learned).length, cards: Object.keys(d.srs).length, interview: d.interview.length, days: Object.keys(d.days).length } };
+}
+
+/** mode: 'merge' (mevcutla birleştir) ya da 'replace' (üzerine yaz). */
+export function importData(input, mode = 'merge') {
+  if (mode !== 'merge' && mode !== 'replace') return { ok: false, error: 'Geçersiz içe aktarma modu.' };
+  const res = parseBackup(input);
+  if (!res.ok) return res;
+  memory = mode === 'replace' ? res.data : mergeData(memory, res.data);
+  save();
+  emit();
+  return { ok: true, mode, counts: res.counts };
 }
