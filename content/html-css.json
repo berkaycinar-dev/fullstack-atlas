@@ -1589,7 +1589,7 @@
       "technical": [
         "Birinci kural: yerleşik HTML öğesi varsa onu kullan. Bir div'e role=\"button\" yazmak, klavye ve olay davranışını da elle eklemeni gerektirir.",
         "role öğenin türünü belirtir (örneğin role=\"dialog\", role=\"alert\"). Rol, davranışı kendiliğinden eklemez.",
-        "aria-label görünmeyen ya da yalnızca simge olan öğeye ad verir: <button aria-label=\"Kapat\">×</button>.",
+        "aria-label görünmeyen ya da yalnızca simge olan öğeye ad verir: `<button aria-label=\"Kapat\">×</button>`.",
         "aria-labelledby başka bir öğenin metnini ad olarak kullanır; aria-describedby ise ek açıklama sağlar.",
         "Durum özellikleri (aria-expanded, aria-checked, aria-disabled) JavaScript ile güncellenmelidir; sabit yazılırsa yanlış bilgi verir.",
         "aria-hidden=\"true\" öğeyi ekran okuyucudan gizler, ama görsel olarak görünmeye devam eder. Odaklanabilir bir öğeye uygulanması ciddi bir sorundur.",

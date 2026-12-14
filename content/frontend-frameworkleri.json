@@ -273,7 +273,7 @@
         "Bir JSX ifadesi tek bir kök elemana sahip olmalıdır. Kardeş elemanlar için bir sarmalayıcı div ya da Fragment (<>...</>) kullanılır.",
         "Süslü parantez {} içine herhangi bir JavaScript ifadesi yazılabilir ({ad}, {sayi * 2}, {liste.map(...)}). if ve for gibi deyimler (statement) doğrudan yazılamaz; üçlü operatör ya da map kullanılır.",
         "HTML'den farklı olarak class yerine className, for yerine htmlFor yazılır. React DOM özelliklerini camelCase adlandırır ve class, for gibi adlar JavaScript'in ayrılmış kelimeleriyle çakıştığı için bu adlar kullanılır.",
-        "Etiketler kapatılmalıdır: <img />, <input /> gibi. Kapatılmayan etiket derleme hatasına yol açar.",
+        "Etiketler kapatılmalıdır: `<img />`, `<input />` gibi. Kapatılmayan etiket derleme hatasına yol açar.",
         "style özelliği CSS metni değil, bir JavaScript nesnesi alır: style={{ color: 'red' }}. Dıştaki süslü parantez JavaScript'e geçişi, içteki nesne literalini gösterir.",
         "JSX, süslü parantez içindeki değerleri varsayılan olarak kaçışlar (escape). Bu XSS saldırılarına karşı koruma sağlar. dangerouslySetInnerHTML ile ham HTML basmak bu korumayı kaldırır, dikkatli kullanılmalıdır.",
         "JSX içinde yorum {/* yorum */} biçiminde yazılır; düz // ifadesi arayüzde metin olarak görünür."

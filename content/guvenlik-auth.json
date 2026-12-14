@@ -1442,7 +1442,7 @@
       "technical": [
         "Örnek başlık: Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.ornek.com. Başlık, sayfanın kaynak kurallarını tarayıcıya bildirir.",
         "default-src, belirli bir yönerge tanımlanmamış kaynak türleri için varsayılan listedir. script-src, style-src ve img-src gibi yönergeler belirli türleri kısıtlar.",
-        "Satır içi script (satır içi <script> blokları ve onclick gibi olay özellikleri) varsayılan olarak engellenir. 'unsafe-inline' eklemek bu korumayı büyük ölçüde zayıflatır.",
+        "Satır içi script (satır içi `<script>` blokları ve onclick gibi olay özellikleri) varsayılan olarak engellenir. 'unsafe-inline' eklemek bu korumayı büyük ölçüde zayıflatır.",
         "Satır içi script gerekiyorsa her istekte değişen bir nonce ya da script içeriğinin hash'i kullanılmalıdır.",
         "eval() ve benzeri metinden koda dönüşümler, script-src 'unsafe-eval' olmadan engellenir.",
         "Content-Security-Policy-Report-Only başlığıyla politika engellemeden uygulanır ve ihlaller raporlanır. Kuralı sıkılaştırmadan önce test etmek için kullanılır.",

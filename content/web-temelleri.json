@@ -1473,7 +1473,7 @@
         "Layout: her öğenin koordinatı ve boyutu hesaplanır. Bir değişiklik geometriyi etkiliyorsa layout (reflow) yeniden yapılır ve pahalıdır.",
         "Paint: öğeler piksellere dönüştürülür. Sadece renk gibi görsel değişiklikler yalnızca repaint gerektirir; layout'tan daha ucuzdur.",
         "Composite: katmanlar GPU'da birleştirilir. transform ve opacity değişiklikleri çoğu zaman layout ve paint'i atlayıp yalnızca composite gerektirir.",
-        "Varsayılan olarak <script> etiketi HTML ayrıştırmasını durdurur. defer, scriptin HTML bittikten sonra sırayla çalışmasını; async ise indirilir indirilmez çalışmasını sağlar.",
+        "Varsayılan olarak `<script>` etiketi HTML ayrıştırmasını durdurur. defer, scriptin HTML bittikten sonra sırayla çalışmasını; async ise indirilir indirilmez çalışmasını sağlar.",
         "CSS, render engelleyicidir: CSSOM hazır olmadan tarayıcı çizim yapmaz. Bu yüzden kritik CSS erken yüklenmelidir.",
         "Ön tarayıcı (preload scanner) HTML'de ileride gerekecek kaynakları önceden indirmeye başlar.",
         "Sık hata: layout'u tetikleyen okuma-yazma döngüleri (layout thrashing) yazmak; her yazmadan sonra boyut okunduğunda tarayıcı layout'u tekrar tekrar hesaplar."
