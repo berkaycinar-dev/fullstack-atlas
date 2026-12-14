@@ -205,7 +205,7 @@ loadAtlas()
     if (showIntro) history.replaceState(null, '', '#tanitim');
     route();
     initTour();
-    if (!showIntro && location.hash) maybeAutoTour();
+    if (!showIntro && location.hash && parse(location.hash)?.name !== 'intro') maybeAutoTour();
   })
   .catch((err) => {
     console.error(err);
