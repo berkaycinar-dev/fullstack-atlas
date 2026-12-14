@@ -997,3 +997,8 @@ body[data-view="intro"] .colophon,
 body[data-view="intro"] .tabbar,
 body[data-view="intro"] .practice-sheet { display: none; }
 body[data-view="intro"] main { padding-bottom: var(--s6); }
+/* Tanıtımda üst bant yalnız logo/ad ve tema düğmesi kalır: uygulama gezintisi, seri rozeti, Ara ve Ayarlar gizlenir. */
+body[data-view="intro"] .topnav,
+body[data-view="intro"] #streakPill,
+body[data-view="intro"] .nav-search,
+body[data-view="intro"] .settings-link { display: none; }
