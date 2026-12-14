@@ -9,12 +9,13 @@ import { quizView, mountQuiz } from './quiz.js';
 import { searchView, mountSearch } from './search.js';
 import { interviewView, mountInterview } from './interview.js';
 import { pathsView, pathView } from './paths.js';
-import { settingsView, mountSettings, THEME_EVENT } from './settings.js';
+import { settingsView, mountSettings, initInstall, THEME_EVENT } from './settings.js';
 import { pad2, isTyping } from './ui.js';
 import { initTour, maybeAutoTour } from './tour.js';
 import { esc } from './md.js';
 
 installErrorCapture();
+initInstall();
 
 const main = document.getElementById('main');
 const thumb = document.getElementById('thumbIndex');

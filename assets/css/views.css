@@ -864,6 +864,13 @@ main[data-view="home"] { padding-top: 0; }
 .set-msg { min-height: 1.5em; margin: 0; font-weight: 700; color: var(--ok-ink); }
 .set-msg.is-bad { color: var(--warn); }
 
+/* Uygulamayı yükle */
+.install-status, .install-steps { margin: 0; padding: var(--s4); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-lg); max-width: 60ch; }
+.install-status { border-color: var(--ok-ink); color: var(--ok-ink); }
+#installBtn { background: var(--pine); color: #ffffff; border: var(--line-w) solid var(--pine); }
+#installBtn:hover { background: var(--pine); filter: brightness(1.15); }
+:root[data-theme="dark"] #installBtn { background: var(--link); border-color: var(--link); color: var(--on-accent); }
+
 /* Seçmeli düğme grubu: seçili olan dolu, diğeri çerçeveli */
 .seg { display: inline-flex; border: var(--line-w) solid var(--pine); border-radius: var(--r-pill); overflow: hidden; background: var(--surface); }
 .seg-btn { min-height: var(--tap); padding: 0 24px; border: 0; background: var(--surface); color: var(--pine); font-weight: 800; }

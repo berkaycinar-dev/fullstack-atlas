@@ -9,6 +9,43 @@ export { THEME_EVENT };
 
 const themeNow = () => getTheme() || 'light';
 
+// ---------- Uygulamayı yükle (PWA) ----------
+// beforeinstallprompt sayfa yüklenirken tetiklenir; Ayarlar daha geç açılır, bu yüzden olay app.js'ten erken yakalanıp burada saklanır.
+const INSTALL_EVENT = 'atlas:install';
+let deferredPrompt = null;
+let installed = false;
+const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+export function initInstall() {
+  installed = isStandalone();
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    window.dispatchEvent(new Event(INSTALL_EVENT));
+  });
+  window.addEventListener('appinstalled', () => {
+    installed = true;
+    deferredPrompt = null;
+    window.dispatchEvent(new Event(INSTALL_EVENT));
+  });
+}
+
+function installState() {
+  if (installed || isStandalone()) return 'installed';
+  if (deferredPrompt) return 'prompt';
+  if (isIOS()) return 'ios';
+  return 'manual';
+}
+
+function installBody() {
+  const st = installState();
+  if (st === 'installed') return '<p class="install-status" role="status"><strong>Uygulama yüklü.</strong> Ana ekrandan ya da uygulama listesinden açabilirsin.</p>';
+  if (st === 'prompt') return '<div class="set-row"><button type="button" class="btn btn-primary" id="installBtn">Uygulamayı yükle</button></div>';
+  if (st === 'ios') return '<p class="install-steps"><strong>iPhone / iPad:</strong> Safari\'de <strong>Paylaş</strong> düğmesine dokun, sonra <strong>Ana Ekrana Ekle</strong>\'yi seç.</p>';
+  return '<p class="install-steps">Tarayıcı menüsünden <strong>"Uygulamayı yükle"</strong> ya da <strong>"Ana ekrana ekle"</strong> seçeneğini kullan.</p>';
+}
+
 function themeButtons() {
   return [['light', 'Açık'], ['dark', 'Koyu']].map(([v, label]) =>
     `<button type="button" class="seg-btn" data-theme-set="${v}" aria-pressed="${themeNow() === v}">${label}</button>`).join('');
@@ -47,6 +84,12 @@ export function settingsView() {
       <h2>Tema</h2>
       <p class="hint">Seçimin bu tarayıcıda kalır. Varsayılan açık temadır.</p>
       <div class="seg" role="group" aria-label="Tema" id="themeSeg">${themeButtons()}</div>
+    </div>
+
+    <div class="set-card card">
+      <h2>Uygulamayı yükle</h2>
+      <p class="hint">Çevrimdışı çalışır ve ana ekrandan tek dokunuşla açılır.</p>
+      <div id="installBox" aria-live="polite">${installBody()}</div>
     </div>
 
     <div class="set-card card">
@@ -151,6 +194,9 @@ export function mountSettings(root) {
   const onTheme = () => syncTheme();
   window.addEventListener(THEME_EVENT, onTheme);
 
+  const syncInstall = () => { const b = $('installBox'); if (b) b.innerHTML = installBody(); };
+  window.addEventListener(INSTALL_EVENT, syncInstall);
+
   const msg = (t, bad = false) => { const m = $('importMsg'); m.textContent = t; m.classList.toggle('is-bad', bad); };
 
   const onClick = (e) => {
@@ -159,6 +205,15 @@ export function mountSettings(root) {
     if (t.dataset.themeSet) {
       setTheme(t.dataset.themeSet === 'dark' ? 'dark' : null);
       window.dispatchEvent(new Event(THEME_EVENT));
+    } else if (t.id === 'installBtn' && deferredPrompt) {
+      const ev = deferredPrompt;
+      deferredPrompt = null;
+      ev.prompt();
+      Promise.resolve(ev.userChoice).then((c) => {
+        if (c && c.outcome === 'accepted') { installed = true; toast('Uygulama yükleniyor'); }
+        else toast('Yükleme iptal edildi. İstersen daha sonra tekrar dene.');
+        syncInstall();
+      }).catch(syncInstall);
     } else if (t.id === 'exportBtn') {
       const d = new Date();
       const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -224,6 +279,7 @@ export function mountSettings(root) {
   return () => {
     window.removeEventListener(THEME_EVENT, onTheme);
     window.removeEventListener('atlas:errors', onErrors);
+    window.removeEventListener(INSTALL_EVENT, syncInstall);
     root.removeEventListener('click', onClick);
     root.removeEventListener('change', onChange);
   };
