@@ -1,5 +1,5 @@
 // Giriş noktası: hash yönlendirme, tema, sekme dizini.
-// Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama  #ayarlar
+// Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama  #ayarlar  #tanitim
 import { installErrorCapture, recordError } from './errors.js';
 import { atlas, loadAtlas, getCategory, getTerm, getPath, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
@@ -12,6 +12,7 @@ import { pathsView, pathView } from './paths.js';
 import { settingsView, mountSettings, initInstall, THEME_EVENT } from './settings.js';
 import { pad2, isTyping } from './ui.js';
 import { initTour, maybeAutoTour } from './tour.js';
+import { introView, mountIntro, shouldShowIntro } from './intro.js';
 import { esc } from './md.js';
 
 installErrorCapture();
@@ -84,6 +85,7 @@ function parse(hash) {
   if (h === 'mulakat') return { name: 'interview', id: 'hepsi' };
   if (h.startsWith('mulakat-')) return { name: 'interview', id: h.slice(8) };
   if (h === 'ayarlar') return { name: 'settings' };
+  if (h === 'tanitim') return { name: 'intro' };
   if (h === 'rotalar') return { name: 'paths' };
   if (h.startsWith('rota-')) return { name: 'path', id: h.slice(5) };
   if (h === 'main') return null; // "İçeriğe geç" bağlantısı
@@ -142,6 +144,7 @@ function route() {
       if (p) title = `${p.title} | Fullstack Atlas`;
       break;
     }
+    case 'intro': html = introView(); title = 'Tanıtım | Fullstack Atlas'; break;
     case 'settings': html = settingsView(); title = 'Ayarlar | Fullstack Atlas'; break;
     case 'search': html = searchView(); title = 'Ara | Fullstack Atlas'; break;
     default: html = notFoundView(); title = 'Bulunamadı | Fullstack Atlas';
@@ -168,6 +171,7 @@ function route() {
   else if (r.name === 'interview') cleanup = mountInterview(main, r.id);
   else if (r.name === 'search') cleanup = mountSearch(main);
   else if (r.name === 'settings') cleanup = mountSettings(main);
+  else if (r.name === 'intro') cleanup = mountIntro(main);
 
   window.scrollTo(0, 0);
   if (r.name !== 'search') {
@@ -196,9 +200,12 @@ loadAtlas()
   .then(() => {
     renderThumb();
     ready = true;
+    // İlk ziyaretçi kök adreste önce tanıtımı görür; tur oradaki Başla ile açılır. Derin bağlantıda eski davranış: tur kendiliğinden açılır.
+    const showIntro = shouldShowIntro();
+    if (showIntro) history.replaceState(null, '', '#tanitim');
     route();
     initTour();
-    maybeAutoTour();
+    if (!showIntro && location.hash) maybeAutoTour();
   })
   .catch((err) => {
     console.error(err);

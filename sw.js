@@ -1,6 +1,6 @@
 // Fullstack Atlas service worker: kabuk önbellekte, içerik stale-while-revalidate.
 // Kabuktaki herhangi bir dosya değişince VERSION'ı artır (tek yer); eski önbellekler activate'te silinir.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
 const CONTENT_CACHE = `atlas-content-${VERSION}`;
 
@@ -17,6 +17,7 @@ const SHELL = [
   'assets/js/data.js',
   'assets/js/errors.js',
   'assets/js/interview.js',
+  'assets/js/intro.js',
   'assets/js/md.js',
   'assets/js/paths.js',
   'assets/js/quiz.js',

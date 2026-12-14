@@ -963,3 +963,30 @@ body.has-dialog { overflow: hidden; }
   .tour-nav .btn { flex: 1 1 auto; }
   .tour-grades b { display: block; }
 }
+
+/* ================= Tanıtım (#tanitim) ================= */
+.intro { max-width: var(--w-page); }
+.intro-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--s7); align-items: center; padding: var(--s6) 0 var(--s7); }
+.intro-kicker { margin: 0 0 var(--s3); font-weight: 800; font-size: var(--fs-sm); color: var(--ink-2); }
+.intro-hero h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.1; margin: 0 0 var(--s4); max-width: 18ch; text-wrap: balance; }
+.intro-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); margin-top: var(--s5); }
+.intro-more { font-weight: 800; color: var(--link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; padding: var(--s3) 0; }
+.intro-more:hover { color: var(--link-hover); text-decoration-thickness: 4px; }
+.intro-art { background: var(--surface-2); border: var(--line-w) solid var(--line); border-radius: var(--r-2xl); padding: var(--s4) var(--s4) 0; overflow: hidden; }
+.intro-scene { display: block; width: 100%; height: auto; }
+.intro h2 { font-size: var(--fs-h2); margin: 0 0 var(--s4); }
+.intro-who, .intro-how, .intro-end { padding: var(--s6) 0; border-top: 1px solid var(--line); }
+.intro-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s7); }
+.intro-cols p { margin: 0; max-width: 56ch; }
+.intro-list { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s7); }
+.intro-list > div { border-left: 8px solid var(--c); padding: var(--s1) 0 var(--s1) var(--s4); }
+.intro-list dt { font-weight: 800; font-size: var(--fs-lg); margin-bottom: var(--s1); }
+.intro-list dd { margin: 0; color: var(--ink-2); max-width: 52ch; }
+.intro-end p { margin: 0; color: var(--ink-2); }
+.intro-end { padding-bottom: var(--s7); }
+
+@media (max-width: 860px) {
+  .intro-hero { grid-template-columns: 1fr; gap: var(--s5); padding-top: var(--s4); }
+  .intro-hero h1 { max-width: none; }
+  .intro-cols, .intro-list { grid-template-columns: 1fr; }
+}

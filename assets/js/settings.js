@@ -155,6 +155,7 @@ export function settingsView() {
       <p class="hint">Leitner kartları, rotalar ve mülakat puanlaması için 3 adımlık kısa turu yeniden açar.</p>
       <div class="set-row">
         <button type="button" class="btn" id="tourBtn">Turu yeniden göster</button>
+        <a class="btn" href="#tanitim">Tanıtım sayfası</a>
       </div>
     </div>
 

@@ -135,3 +135,16 @@
   .tour { animation: m-tour-fade var(--d-base) var(--ease-out) both; }
   .tour-dialog { animation: m-tour-rise var(--d-slow) var(--ease-out) both; }
 }
+
+/* Tanıtım: raf sahnesi kitap sırtları sırayla yerine oturur. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-scene g { animation: intro-in 0.5s ease-out both; }
+  .intro-scene g:nth-of-type(2) { animation-delay: 0.05s; }
+  .intro-scene g:nth-of-type(3) { animation-delay: 0.1s; }
+  .intro-scene g:nth-of-type(4) { animation-delay: 0.15s; }
+  .intro-scene g:nth-of-type(5) { animation-delay: 0.2s; }
+  .intro-scene g:nth-of-type(6) { animation-delay: 0.25s; }
+  .intro-scene g:nth-of-type(7) { animation-delay: 0.3s; }
+  .intro-scene g:nth-of-type(8) { animation-delay: 0.35s; }
+  @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+}
