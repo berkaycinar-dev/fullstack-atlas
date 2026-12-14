@@ -76,4 +76,10 @@ Learning paths are defined in `content/paths.json`: a `paths` array, each with `
 node scripts/validate-paths.mjs
 ```
 
+Browser smoke test (headless Chrome, all routes; set `CHROME_PATH` if needed):
+
+```sh
+node scripts/smoke.mjs
+```
+
 For development, sample terms can be placed in `content/_sample.json` (git-ignored). Opening `index.html?dev` fills in only the terms that have no content yet.

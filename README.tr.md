@@ -75,3 +75,9 @@ Rotalar `content/paths.json` içinde tanımlanır: `paths` dizisi; her rotada `i
 ```sh
 node scripts/validate-paths.mjs
 ```
+
+Tarayıcı duman testi (headless Chrome, tüm rotalar; gerekirse `CHROME_PATH` ayarla):
+
+```sh
+node scripts/smoke.mjs
+```
