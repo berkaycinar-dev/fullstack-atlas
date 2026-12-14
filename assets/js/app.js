@@ -203,7 +203,7 @@ loadAtlas()
   .catch((err) => {
     console.error(err);
     main.innerHTML = `<section class="empty-state"><h1 id="pageTitle">Atlas yüklenemedi</h1>
-      <p>${navigator.onLine === false ? 'Çevrimdışısın ve içerik bu cihazda henüz önbelleğe alınmadı. İnternete bağlanıp sayfayı bir kez aç; sonrasında çevrimdışı da çalışır.' : 'İçerik dosyaları okunamadı. Sayfayı bir statik sunucu üzerinden açtığından emin ol (README'de nasıl yapılacağı yazıyor); dosyayı doğrudan çift tıklayarak açmak tarayıcıda içerik okumayı engeller.'}</p></section>`;
+      <p>${navigator.onLine === false ? 'Çevrimdışısın ve içerik bu cihazda henüz önbelleğe alınmadı. İnternete bağlanıp sayfayı bir kez aç; sonrasında çevrimdışı da çalışır.' : 'İçerik dosyaları okunamadı. Sayfayı bir statik sunucu üzerinden açtığından emin ol (README’de nasıl yapılacağı yazıyor); dosyayı doğrudan çift tıklayarak açmak tarayıcıda içerik okumayı engeller.'}</p></section>`;
   });
 
 // Mobil alt gezinme: Pratik (Test / Mülakat) seçici
