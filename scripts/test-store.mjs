@@ -126,4 +126,32 @@ test('mevcut davranış: Leitner geçişi ve sıfırlama', () => {
   assert.equal(store.cardState('k'), null);
 });
 
+const errs = await import('../assets/js/errors.js');
+
+test('hata kaydı: kaydeder, kişisel olmayan kaynak yolu tutar, son 20 ile sınırlar', () => {
+  errs.clearErrors();
+  assert.deepEqual(errs.getErrors(), []);
+  errs.recordError({ message: 'x  is not\n a function', source: 'https://site.app/assets/js/a.js?v=1#h', line: 3, col: 9 }, 1000);
+  const [e] = errs.getErrors();
+  assert.equal(e.message, 'x is not a function');
+  assert.equal(e.source, '/assets/js/a.js:3:9');
+  assert.equal(e.at, 1000);
+  for (let i = 0; i < 30; i++) errs.recordError({ message: 'hata ' + i }, 2000 + i);
+  const list = errs.getErrors();
+  assert.equal(list.length, errs.MAX_ERRORS);
+  assert.equal(list[list.length - 1].message, 'hata 29');
+});
+
+test('hata kaydı: art arda aynı hata tekrarlanmaz, bozuk kayıt boş sayılır, temizlenir', () => {
+  errs.clearErrors();
+  errs.recordError({ message: 'aynı' }, 1); errs.recordError({ message: 'aynı' }, 2);
+  assert.equal(errs.getErrors().length, 1);
+  assert.match(errs.errorsText(), /\| aynı$/);
+  mem.set('atlas.errors', '{bozuk');
+  assert.deepEqual(errs.getErrors(), []);
+  errs.clearErrors();
+  assert.equal(mem.has('atlas.errors'), false);
+  assert.equal(JSON.parse(mem.get('atlas.v1')).errors, undefined);
+});
+
 console.log(`\n${passed} test geçti.`);

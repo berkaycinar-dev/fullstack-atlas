@@ -1,7 +1,8 @@
-// Ayarlar (#ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı.
+// Ayarlar (#ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı, hata kaydı, gizlilik.
 import { getTheme, setTheme, exportJSON, parseBackup, importData, resetAll, learnedCount, SCHEMA_VERSION } from './store.js';
 import { esc } from './md.js';
 import { toast } from './ui.js';
+import { getErrors, clearErrors, errorsText } from './errors.js';
 
 const THEME_EVENT = 'atlas:theme';
 export { THEME_EVENT };
@@ -20,7 +21,18 @@ const KEYS = [
   ['Mülakat', [['Ctrl + Enter', 'Cevabı göster'], ['N', 'Sonraki soru']]],
   ['Arama', [['↑ ↓', 'Sonuçlar arasında gez'], ['Enter', 'İlk sonucu aç']]],
 ];
+export const keymapHTML = () => KEYS.map(([group, rows]) => `<section aria-label="${esc(group)}"><h3>${esc(group)}</h3><dl>${rows.map(([k, d]) => `<div><dt>${kbdList(k)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>`).join('');
 const kbdList = (keys) => keys.split(' + ').map((k) => `<kbd>${esc(k)}</kbd>`).join(' + ');
+
+function fmtTime(t) {
+  const d = new Date(t);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function errorListHTML(list) {
+  if (!list.length) return '<p class="err-empty">Kayıtlı hata yok. Bir şey ters giderse son 20 hata burada görünür.</p>';
+  return `<ol class="err-list">${list.slice().reverse().map((e) => `<li><time datetime="${new Date(e.at).toISOString()}">${esc(fmtTime(e.at))}</time> <span class="err-route">${esc(e.route || '#')}</span><span class="err-msg">${esc(e.message)}</span>${e.source ? `<span class="err-src">${esc(e.source)}</span>` : ''}</li>`).join('')}</ol>`;
+}
 
 export function settingsView() {
   const learned = learnedCount();
@@ -81,8 +93,23 @@ export function settingsView() {
       <h2>Klavye kısayolları</h2>
       <p class="hint">Masaüstünde çalışır; yazı alanındayken devre dışıdır.</p>
       <div class="keymap">
-        ${KEYS.map(([group, rows]) => `<section aria-label="${esc(group)}"><h3>${esc(group)}</h3><dl>${rows.map(([k, d]) => `<div><dt>${kbdList(k)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>`).join('')}
+        ${keymapHTML()}
       </div>
+    </div>
+
+    <div class="set-card card">
+      <h2>Hata kaydı</h2>
+      <p class="hint">Sayfada bir hata olursa son 20 tanesi yalnızca bu tarayıcıda tutulur; hiçbir yere gönderilmez. Bir sorunu bildirirken "Kopyala" ile metni ekleyebilirsin.</p>
+      <div id="errBox" aria-live="polite">${errorListHTML(getErrors())}</div>
+      <div class="set-row">
+        <button type="button" class="btn" id="errCopy">Kopyala</button>
+        <button type="button" class="btn btn-danger" id="errClear">Temizle</button>
+      </div>
+    </div>
+
+    <div class="set-card card">
+      <h2>Gizlilik</h2>
+      <p class="hint">Yayındaki sitede Vercel Web Analytics ile yalnızca sayfa görüntüleme sayısı gibi toplu, anonim ölçümler alınır. Çerez kullanılmaz, seni siteler arasında izlemez, kişisel veri toplamaz. İlerlemen ve hata kaydın bu tarayıcıdan çıkmaz.</p>
     </div>
   </section>`;
 }
@@ -93,6 +120,17 @@ function download(name, text) {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* yedek yol */ }
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { /* yok say */ }
+  ta.remove();
+  return ok;
 }
 
 const MAX_FILE = 5 * 1024 * 1024;
@@ -126,6 +164,11 @@ export function mountSettings(root) {
       msg(`${mode === 'merge' ? 'Birleştirildi' : 'Üzerine yazıldı'}: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün etkinliği.`);
       toast('Yedek yüklendi');
       text = null; $('importFile').value = ''; $('importBtn').disabled = true;
+    } else if (t.id === 'errCopy') {
+      copyText(errorsText()).then((ok) => toast(ok ? 'Hata kaydı kopyalandı' : 'Kopyalanamadı'));
+    } else if (t.id === 'errClear') {
+      clearErrors();
+      toast('Hata kaydı temizlendi');
     } else if (t.id === 'resetBtn') {
       $('resetConfirm').hidden = false;
       t.setAttribute('aria-expanded', 'true');
@@ -160,10 +203,17 @@ export function mountSettings(root) {
     msg(`Dosya geçerli: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün. Modu seçip "İçe aktar"a bas.`);
   };
 
+  const onErrors = () => {
+    const box = $('errBox');
+    if (box) box.innerHTML = errorListHTML(getErrors());
+  };
+  window.addEventListener('atlas:errors', onErrors);
+
   root.addEventListener('click', onClick);
   root.addEventListener('change', onChange);
   return () => {
     window.removeEventListener(THEME_EVENT, onTheme);
+    window.removeEventListener('atlas:errors', onErrors);
     root.removeEventListener('click', onClick);
     root.removeEventListener('change', onChange);
   };

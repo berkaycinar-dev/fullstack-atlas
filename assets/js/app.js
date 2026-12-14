@@ -1,5 +1,6 @@
 // Giriş noktası: hash yönlendirme, tema, sekme dizini.
 // Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama  #ayarlar
+import { installErrorCapture } from './errors.js';
 import { atlas, loadAtlas, getCategory, getTerm, getPath, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
 import { homeView, topicsView, categoryView, termView, mountTerm, notFoundView } from './views.js';
@@ -11,6 +12,8 @@ import { pathsView, pathView } from './paths.js';
 import { settingsView, mountSettings, THEME_EVENT } from './settings.js';
 import { pad2, isTyping } from './ui.js';
 import { esc } from './md.js';
+
+installErrorCapture();
 
 const main = document.getElementById('main');
 const thumb = document.getElementById('thumbIndex');

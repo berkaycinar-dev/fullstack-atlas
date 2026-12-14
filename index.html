@@ -27,6 +27,16 @@
     // Tema, ilk boyamadan önce uygulanır (yanıp sönmeyi önler).
     try { var t = localStorage.getItem('atlas.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <script>
+    // Vercel Web Analytics (çerezsiz): yalnız asıl yayın alan adında yüklenir; yerelde ve önizlemede yüklenmez.
+    (function () {
+      if (location.hostname !== 'fullstack-atlas.vercel.app') return;
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      var s = document.createElement('script');
+      s.defer = true; s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    })();
+  </script>
   <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">

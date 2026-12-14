@@ -907,3 +907,12 @@ main[data-view="home"] { padding-top: 0; }
 .keymap dt { white-space: nowrap; }
 .keymap dd { margin: 0; text-align: right; color: var(--ink-2); font-size: var(--fs-sm); }
 .settings-link svg { flex: none; }
+
+/* ---------- Ayarlar: hata kaydı ---------- */
+.err-empty { margin: 0 0 var(--s4); padding: var(--s4); background: var(--surface-2); border-radius: var(--r-lg); color: var(--ink-2); }
+.err-list { list-style: none; margin: 0 0 var(--s4); padding: 0; max-height: 18rem; overflow: auto; border: 1px solid var(--line-strong); border-radius: var(--r-lg); }
+.err-list li { display: flex; flex-wrap: wrap; gap: 2px var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.err-list li:last-child { border-bottom: 0; }
+.err-list time, .err-route, .err-src { font-family: var(--font-mono); color: var(--ink-3); font-size: var(--fs-xs); }
+.err-msg { flex-basis: 100%; font-weight: 700; color: var(--warn); overflow-wrap: anywhere; }
+.err-src { overflow-wrap: anywhere; }
