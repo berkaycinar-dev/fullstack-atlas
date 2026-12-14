@@ -1,0 +1,170 @@
+// Ayarlar (#ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı.
+import { getTheme, setTheme, exportJSON, parseBackup, importData, resetAll, learnedCount, SCHEMA_VERSION } from './store.js';
+import { esc } from './md.js';
+import { toast } from './ui.js';
+
+const THEME_EVENT = 'atlas:theme';
+export { THEME_EVENT };
+
+const themeNow = () => getTheme() || 'light';
+
+function themeButtons() {
+  return [['light', 'Açık'], ['dark', 'Koyu']].map(([v, label]) =>
+    `<button type="button" class="seg-btn" data-theme-set="${v}" aria-pressed="${themeNow() === v}">${label}</button>`).join('');
+}
+
+const KEYS = [
+  ['Her yerde', [['/', 'Aramaya git'], ['Esc', 'Açık menüyü ya da arama kutusunu kapat']]],
+  ['Kartlar', [['Boşluk', 'Kartı çevir'], ['1', 'Bilmiyordum'], ['2', 'Zorlandım'], ['3', 'Biliyordum'], ['←', 'Önceki kart'], ['→', 'Kartı atla']]],
+  ['Test', [['1 - 4', 'Şık seç'], ['→', 'Sonraki soru']]],
+  ['Mülakat', [['Ctrl + Enter', 'Cevabı göster'], ['N', 'Sonraki soru']]],
+  ['Arama', [['↑ ↓', 'Sonuçlar arasında gez'], ['Enter', 'İlk sonucu aç']]],
+];
+const kbdList = (keys) => keys.split(' + ').map((k) => `<kbd>${esc(k)}</kbd>`).join(' + ');
+
+export function settingsView() {
+  const learned = learnedCount();
+  return `<section class="settings" aria-labelledby="pageTitle">
+    <header class="page-head">
+      <p class="crumb"><a href="#">← Bugün</a></p>
+      <h1 id="pageTitle" tabindex="-1">Ayarlar</h1>
+      <p class="lede">Tema, yedek ve sıfırlama. Her şey yalnızca bu tarayıcıda saklanır.</p>
+    </header>
+
+    <div class="set-card card">
+      <h2>Tema</h2>
+      <p class="hint">Seçimin bu tarayıcıda kalır. Varsayılan açık temadır.</p>
+      <div class="seg" role="group" aria-label="Tema" id="themeSeg">${themeButtons()}</div>
+    </div>
+
+    <div class="set-card card">
+      <h2>Veri yedeği</h2>
+      <p class="hint">İlerleme (öğrendiklerin, kart kutuları, mülakat geçmişi, günlük etkinlik) tarayıcı verisiyle birlikte silinebilir. Yedeği indirip saklarsan başka cihaza da taşıyabilirsin. Dosya biçimi: sürüm ${SCHEMA_VERSION}.</p>
+      <div class="set-row">
+        <button type="button" class="btn btn-primary" id="exportBtn">Yedeği indir (JSON)</button>
+      </div>
+      <hr class="set-sep">
+      <h3>Yedekten yükle</h3>
+      <div class="set-row">
+        <label class="file-pick" for="importFile">
+          <span class="file-label">Yedek dosyası</span>
+          <input type="file" id="importFile" accept="application/json,.json">
+        </label>
+      </div>
+      <fieldset class="mode">
+        <legend>Mevcut verinle nasıl birleşsin?</legend>
+        <label class="radio"><input type="radio" name="importMode" value="merge" checked><span><strong>Birleştir</strong> (önerilen): ikisinde de olan kartta daha ilerideki kayıt kalır, hiçbir şey silinmez.</span></label>
+        <label class="radio"><input type="radio" name="importMode" value="replace"><span><strong>Üzerine yaz</strong>: şimdiki ilerlemen silinir, yalnızca dosyadaki kalır.</span></label>
+      </fieldset>
+      <div class="set-row">
+        <button type="button" class="btn" id="importBtn" disabled>İçe aktar</button>
+      </div>
+      <p class="set-msg" id="importMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="set-card card set-danger">
+      <h2>İlerlemeyi sıfırla</h2>
+      <p class="hint">Şu an ${learned} terim öğrenildi olarak işaretli. Sıfırlama bütün işaretleri, kart kutularını, mülakat geçmişini ve seriyi siler; geri alınamaz. Tema ayarı korunur.</p>
+      <div class="set-row">
+        <button type="button" class="btn btn-danger" id="resetBtn" aria-expanded="false" aria-controls="resetConfirm">İlerlemeyi sıfırla…</button>
+      </div>
+      <div class="confirm" id="resetConfirm" role="alertdialog" aria-labelledby="resetAsk" hidden>
+        <p id="resetAsk"><strong>Emin misin?</strong> Bütün ilerleme kalıcı olarak silinecek. İstersen önce yedeği indir.</p>
+        <div class="set-row">
+          <button type="button" class="btn btn-danger btn-solid" id="resetYes">Evet, hepsini sil</button>
+          <button type="button" class="btn" id="resetNo">Vazgeç</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="set-card card">
+      <h2>Klavye kısayolları</h2>
+      <p class="hint">Masaüstünde çalışır; yazı alanındayken devre dışıdır.</p>
+      <div class="keymap">
+        ${KEYS.map(([group, rows]) => `<section aria-label="${esc(group)}"><h3>${esc(group)}</h3><dl>${rows.map(([k, d]) => `<div><dt>${kbdList(k)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const MAX_FILE = 5 * 1024 * 1024;
+
+export function mountSettings(root) {
+  const $ = (id) => root.querySelector(`#${id}`);
+  let text = null;
+
+  const syncTheme = () => root.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', String(themeNow() === b.dataset.themeSet)));
+  const onTheme = () => syncTheme();
+  window.addEventListener(THEME_EVENT, onTheme);
+
+  const msg = (t, bad = false) => { const m = $('importMsg'); m.textContent = t; m.classList.toggle('is-bad', bad); };
+
+  const onClick = (e) => {
+    const t = e.target.closest('button');
+    if (!t || !root.contains(t)) return;
+    if (t.dataset.themeSet) {
+      setTheme(t.dataset.themeSet === 'dark' ? 'dark' : null);
+      window.dispatchEvent(new Event(THEME_EVENT));
+    } else if (t.id === 'exportBtn') {
+      const d = new Date();
+      const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      download(`fullstack-atlas-yedek-${stamp}.json`, exportJSON());
+      toast('Yedek indirildi');
+    } else if (t.id === 'importBtn' && text !== null) {
+      const mode = root.querySelector('input[name="importMode"]:checked').value;
+      const res = importData(text, mode);
+      if (!res.ok) { msg(res.error, true); return; }
+      const c = res.counts;
+      msg(`${mode === 'merge' ? 'Birleştirildi' : 'Üzerine yazıldı'}: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün etkinliği.`);
+      toast('Yedek yüklendi');
+      text = null; $('importFile').value = ''; $('importBtn').disabled = true;
+    } else if (t.id === 'resetBtn') {
+      $('resetConfirm').hidden = false;
+      t.setAttribute('aria-expanded', 'true');
+      $('resetNo').focus();
+    } else if (t.id === 'resetNo') {
+      $('resetConfirm').hidden = true;
+      $('resetBtn').setAttribute('aria-expanded', 'false');
+      $('resetBtn').focus();
+    } else if (t.id === 'resetYes') {
+      resetAll();
+      $('resetConfirm').hidden = true;
+      $('resetBtn').setAttribute('aria-expanded', 'false');
+      toast('İlerleme sıfırlandı');
+      const h1 = root.querySelector('#pageTitle');
+      root.querySelector('.set-danger .hint').textContent = 'İlerleme sıfırlandı. Şu an hiçbir terim öğrenildi olarak işaretli değil.';
+      if (h1) h1.focus({ preventScroll: true });
+    }
+  };
+
+  const onChange = async (e) => {
+    if (e.target.id !== 'importFile') return;
+    text = null; $('importBtn').disabled = true;
+    const f = e.target.files && e.target.files[0];
+    if (!f) { msg(''); return; }
+    if (f.size > MAX_FILE) { msg('Dosya çok büyük (en fazla 5 MB).', true); return; }
+    const raw = await f.text();
+    const res = parseBackup(raw);
+    if (!res.ok) { msg(res.error, true); return; }
+    text = raw;
+    $('importBtn').disabled = false;
+    const c = res.counts;
+    msg(`Dosya geçerli: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün. Modu seçip "İçe aktar"a bas.`);
+  };
+
+  root.addEventListener('click', onClick);
+  root.addEventListener('change', onChange);
+  return () => {
+    window.removeEventListener(THEME_EVENT, onTheme);
+    root.removeEventListener('click', onClick);
+    root.removeEventListener('change', onChange);
+  };
+}
