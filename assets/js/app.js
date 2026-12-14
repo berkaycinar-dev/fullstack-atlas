@@ -1,6 +1,6 @@
 // Giriş noktası: hash yönlendirme, tema, sekme dizini.
 // Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama  #ayarlar
-import { installErrorCapture } from './errors.js';
+import { installErrorCapture, recordError } from './errors.js';
 import { atlas, loadAtlas, getCategory, getTerm, getPath, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
 import { homeView, topicsView, categoryView, termView, mountTerm, notFoundView } from './views.js';
@@ -202,7 +202,7 @@ loadAtlas()
   .catch((err) => {
     console.error(err);
     main.innerHTML = `<section class="empty-state"><h1 id="pageTitle">Atlas yüklenemedi</h1>
-      <p>İçerik dosyaları okunamadı. Sayfayı bir statik sunucu üzerinden açtığından emin ol (README'de nasıl yapılacağı yazıyor); dosyayı doğrudan çift tıklayarak açmak tarayıcıda içerik okumayı engeller.</p></section>`;
+      <p>${navigator.onLine === false ? 'Çevrimdışısın ve içerik bu cihazda henüz önbelleğe alınmadı. İnternete bağlanıp sayfayı bir kez aç; sonrasında çevrimdışı da çalışır.' : 'İçerik dosyaları okunamadı. Sayfayı bir statik sunucu üzerinden açtığından emin ol (README'de nasıl yapılacağı yazıyor); dosyayı doğrudan çift tıklayarak açmak tarayıcıda içerik okumayı engeller.'}</p></section>`;
   });
 
 // Mobil alt gezinme: Pratik (Test / Mülakat) seçici
@@ -220,3 +220,40 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setPractic
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#practiceSheet, #practiceBtn')) setPractice(false);
 });
+
+// ---------- PWA: service worker ve "yeni sürüm" bildirimi ----------
+function showUpdateBar(reg) {
+  if (document.getElementById('updateBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'updateBar';
+  bar.className = 'update-bar';
+  bar.setAttribute('role', 'status');
+  bar.innerHTML = '<span>Yeni sürüm hazır.</span><button type="button" class="update-btn">Yenile</button><button type="button" class="update-x" aria-label="Kapat">\u00d7</button>';
+  bar.querySelector('.update-btn').addEventListener('click', () => {
+    if (reg.waiting) reg.waiting.postMessage('SKIP_WAITING'); else location.reload();
+  });
+  bar.querySelector('.update-x').addEventListener('click', () => bar.remove());
+  document.body.appendChild(bar);
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return; // ilk kurulumda yenileme yok
+      reloading = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg);
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBar(reg);
+        });
+      });
+    }).catch((err) => recordError({ message: `Service worker kaydı: ${err && err.message ? err.message : err}`, source: 'sw.js' }));
+  });
+}

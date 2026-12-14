@@ -23,3 +23,5 @@ jobs:
         run: node scripts/test-score.mjs
       - name: Test store
         run: node scripts/test-store.mjs
+      - name: Validate service worker
+        run: node scripts/validate-sw.mjs
