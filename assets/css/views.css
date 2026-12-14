@@ -990,3 +990,10 @@ body.has-dialog { overflow: hidden; }
   .intro-hero h1 { max-width: none; }
   .intro-cols, .intro-list { grid-template-columns: 1fr; }
 }
+
+/* Tanıtım bağımsız bir sayfa: raf kenar çubuğu, alt bilgi ve mobil alt gezinme gizlenir (display:none, erişilebilirlik ağacından da çıkar). */
+body[data-view="intro"] .thumb-index,
+body[data-view="intro"] .colophon,
+body[data-view="intro"] .tabbar,
+body[data-view="intro"] .practice-sheet { display: none; }
+body[data-view="intro"] main { padding-bottom: var(--s6); }
