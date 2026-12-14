@@ -30,6 +30,16 @@ test('eski kayıt yüklenir, geçersiz girdiler atılır ve sürümle yeniden ya
   assert.equal(JSON.parse(mem.get('atlas.v1')).version, store.SCHEMA_VERSION);
 });
 
+test('onboarding bayrağı: ilerlemesi olana tur gösterilmez, bayrak ayrı anahtarda ve yedeğe girmez', () => {
+  assert.equal(store.tourSeen(), false);
+  assert.equal(store.hasProgress(), true); // eski kayıttan yüklenen veri
+  assert.equal(store.shouldAutoTour(), false);
+  assert.equal(mem.get('atlas.tour'), '1');
+  assert.equal(JSON.parse(mem.get('atlas.v1')).tour, undefined);
+  assert.equal(JSON.parse(store.exportJSON()).data.tour, undefined);
+  assert.equal(store.tourSeen(), true);
+});
+
 test('migrate: sürümsüz eski veri geçer, gelecek sürüm ve bozuk veri reddedilir', () => {
   assert.equal(store.migrate({ learned: {} }).ok, true);
   assert.equal(store.migrate({ learned: {} }).from, 1);

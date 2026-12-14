@@ -248,6 +248,23 @@ export function setTheme(t) {
   else { try { localStorage.removeItem(THEME_KEY); } catch { /* yok say */ } }
 }
 
+// ---------- Tanıtım turu bayrağı ----------
+// Ayrı anahtar (tema gibi): atlas.v1 şemasına ve yedeğe girmez, sıfırlamadan etkilenmez.
+// Kayıtlı ilerlemesi olan (turdan önceki sürümlerin) kullanıcıya tur gösterilmez.
+const TOUR_KEY = 'atlas.tour';
+let tourMem = false;
+export function tourSeen() { return tourMem || readRaw(TOUR_KEY) === '1'; }
+export function markTourSeen() { tourMem = true; writeRaw(TOUR_KEY, '1'); }
+export function hasProgress() {
+  return Object.keys(memory.learned).length > 0 || Object.keys(memory.srs).length > 0 || memory.interview.length > 0 || Object.keys(memory.days).length > 0;
+}
+/** İlk ziyaret mi: bayrak yok ve ilerleme yok. İlerlemesi olana bayrağı sessizce koyar. */
+export function shouldAutoTour() {
+  if (tourSeen()) return false;
+  if (hasProgress()) { markTourSeen(); return false; }
+  return true;
+}
+
 export function resetAll() {
   memory = emptyMemory();
   save();

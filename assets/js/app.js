@@ -11,6 +11,7 @@ import { interviewView, mountInterview } from './interview.js';
 import { pathsView, pathView } from './paths.js';
 import { settingsView, mountSettings, THEME_EVENT } from './settings.js';
 import { pad2, isTyping } from './ui.js';
+import { initTour, maybeAutoTour } from './tour.js';
 import { esc } from './md.js';
 
 installErrorCapture();
@@ -180,7 +181,7 @@ window.addEventListener('hashchange', route);
 
 // "/" ile aramaya git
 document.addEventListener('keydown', (e) => {
-  if (e.key === '/' && !isTyping(e) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+  if (e.key === '/' && !document.body.classList.contains('has-dialog') && !isTyping(e) && !e.ctrlKey && !e.metaKey && !e.altKey) {
     e.preventDefault();
     if (location.hash === '#arama') document.getElementById('q')?.focus();
     else location.hash = '#arama';
@@ -195,6 +196,8 @@ loadAtlas()
     renderThumb();
     ready = true;
     route();
+    initTour();
+    maybeAutoTour();
   })
   .catch((err) => {
     console.error(err);

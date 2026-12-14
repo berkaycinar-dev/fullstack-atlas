@@ -15,7 +15,7 @@ function themeButtons() {
 }
 
 const KEYS = [
-  ['Her yerde', [['/', 'Aramaya git'], ['Esc', 'Açık menüyü ya da arama kutusunu kapat']]],
+  ['Her yerde', [['/', 'Aramaya git'], ['?', 'Kısayol yardımını aç'], ['Esc', 'Açık menüyü ya da arama kutusunu kapat']]],
   ['Kartlar', [['Boşluk', 'Kartı çevir'], ['1', 'Bilmiyordum'], ['2', 'Zorlandım'], ['3', 'Biliyordum'], ['←', 'Önceki kart'], ['→', 'Kartı atla']]],
   ['Test', [['1 - 4', 'Şık seç'], ['→', 'Sonraki soru']]],
   ['Mülakat', [['Ctrl + Enter', 'Cevabı göster'], ['N', 'Sonraki soru']]],
@@ -108,6 +108,14 @@ export function settingsView() {
     </div>
 
     <div class="set-card card">
+      <h2>Tanıtım turu</h2>
+      <p class="hint">Leitner kartları, rotalar ve mülakat puanlaması için 3 adımlık kısa turu yeniden açar.</p>
+      <div class="set-row">
+        <button type="button" class="btn" id="tourBtn">Turu yeniden göster</button>
+      </div>
+    </div>
+
+    <div class="set-card card">
       <h2>Gizlilik</h2>
       <p class="hint">Yayındaki sitede Vercel Web Analytics ile yalnızca sayfa görüntüleme sayısı gibi toplu, anonim ölçümler alınır. Çerez kullanılmaz, seni siteler arasında izlemez, kişisel veri toplamaz. İlerlemen ve hata kaydın bu tarayıcıdan çıkmaz.</p>
     </div>
@@ -169,6 +177,8 @@ export function mountSettings(root) {
     } else if (t.id === 'errClear') {
       clearErrors();
       toast('Hata kaydı temizlendi');
+    } else if (t.id === 'tourBtn') {
+      window.dispatchEvent(new CustomEvent('atlas:tour', { detail: { trigger: t } }));
     } else if (t.id === 'resetBtn') {
       $('resetConfirm').hidden = false;
       t.setAttribute('aria-expanded', 'true');

@@ -916,3 +916,43 @@ main[data-view="home"] { padding-top: 0; }
 .err-list time, .err-route, .err-src { font-family: var(--font-mono); color: var(--ink-3); font-size: var(--fs-xs); }
 .err-msg { flex-basis: 100%; font-weight: 700; color: var(--warn); overflow-wrap: anywhere; }
 .err-src { overflow-wrap: anywhere; }
+
+/* ---------- Tanıtım turu ve kısayol yardımı (diyalog) ---------- */
+body.has-dialog { overflow: hidden; }
+.tour {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  padding: var(--s4); background: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+.tour-dialog {
+  width: 100%; max-width: 34rem; max-height: calc(100dvh - 2 * var(--s4)); overflow: auto;
+  background: var(--surface); color: var(--ink); border: var(--line-w) solid var(--pine);
+  border-radius: var(--r-2xl); box-shadow: var(--shadow-card); padding: var(--s5);
+}
+:root[data-theme="dark"] .tour-dialog { border-color: var(--link); }
+.tour-dialog:focus, .tour-dialog h2:focus { outline: none; }
+.tour-dialog h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--r-sm); }
+.tour-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); margin-bottom: var(--s2); }
+.tour-step { margin: 0; font-size: var(--fs-sm); font-weight: 800; color: var(--ink-2); }
+.tour-dots { display: flex; gap: 6px; margin-bottom: var(--s4); }
+.tour-dots i { width: 28px; height: 6px; border-radius: var(--r-pill); background: var(--sunken); border: 1px solid var(--line-strong); }
+.tour-dots i.on { background: var(--coral); border-color: var(--coral-shade); }
+.tour-dialog h2 { font-size: var(--fs-h2); margin: 0 0 var(--s3); }
+.tour-body p { margin: 0 0 var(--s3); }
+.tour-boxes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; list-style: none; margin: 0 0 var(--s3); padding: 0; }
+.tour-boxes li {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--s2) 2px;
+  background: var(--b); color: var(--on-accent); border-radius: var(--r-md); font-size: var(--fs-xs); text-align: center;
+}
+.tour-boxes li b { font-weight: 800; }
+:root:not([data-theme="dark"]) .tour-boxes li:last-child { color: #ffffff; }
+.tour-grades { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: 6px; }
+.tour-grades li { padding: var(--s2) var(--s3); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.tour-grades b { display: inline-block; min-width: 6.5rem; }
+.tour-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s3); margin-top: var(--s4); }
+.tour-keys { margin-top: var(--s3); }
+@media (max-width: 560px) {
+  .tour { align-items: flex-end; padding: var(--s2); }
+  .tour-dialog { padding: var(--s4); max-height: calc(100dvh - var(--s4)); }
+  .tour-nav .btn { flex: 1 1 auto; }
+  .tour-grades b { display: block; }
+}
