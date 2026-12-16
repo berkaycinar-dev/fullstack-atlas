@@ -93,7 +93,7 @@ test('importData merge: ilerleme kaybolmaz, daha ileri kayıt kazanır', () => {
   const r = store.importData(incoming, 'merge');
   assert.equal(r.ok, true);
   assert.equal(store.isLearned('x') && store.isLearned('y'), true);
-  assert.equal(store.cardState('c1').seen, 4); // daha çok görülen kazanır
+  assert.equal(store.cardState('c1').seen, 1); // kart başına en yeni puanlama kazanır (yedekteki eski kartta ts yok)
   assert.equal(store.cardState('c2').box, 3);
   assert.equal(store.interviewHistory().length, 1);
   assert.equal(store.exportData().data.days['2026-02-01'].c, 3);
@@ -178,10 +178,11 @@ test('proje aşamaları: işaretlenir, yedeğe girer, birleşir, sıfırlanır',
   const backup = JSON.stringify({ app: 'fullstack-atlas', version: store.SCHEMA_VERSION, data: { projects: { p1: { s2: 300 }, p2: { a: 5 }, bos: {}, bozuk: { x: 'y' } } } });
   const preview = store.previewImport(backup, 'merge');
   assert.equal(preview.counts.stages, 2);
-  assert.equal(preview.after.stages, 3);
+  assert.equal(preview.after.stages, 2);
   assert.equal(preview.skipped.entries, 1);
   assert.equal(store.importData(backup, 'merge').ok, true);
-  assert.deepEqual(store.exportData().data.projects, { p1: { s1: 100, s2: 300 }, p2: { a: 5 } });
+  // s2 bu cihazda yedekten sonra kaldırıldı: kaldırma kazanır, eski yedek onu geri getirmez.
+  assert.deepEqual(store.exportData().data.projects, { p1: { s1: 100 }, p2: { a: 5 } });
   // Proje alanı olmayan eski yedek "üzerine yaz" ile aşamaları boşaltır.
   assert.equal(store.importData({ learned: { a: 1 } }, 'replace').ok, true);
   assert.deepEqual(store.exportData().data.projects, {});

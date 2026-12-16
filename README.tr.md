@@ -29,6 +29,15 @@ Puanlama yereldir ve kelime bazlıdır: her terimin 4-6 anahtar kavramı (`keyPo
 
 **Mini projeler** (`/projeler`): her biri bir rotaya bağlı dört küçük uygulama (HTTP sunucusu, aranabilir liste, görev API'si, güvenli giriş). Proje sayfasında hedef, işaretlenebilen aşamalar, kabul testleri ve çalışan bir örnek çözüm var. Kilit yoktur: rotadaki ilerleme yalnızca öneri etiketini değiştirir. Aşama işaretleri diğer ilerlemeyle birlikte saklanır ve JSON yedeğe girer. Kaynaklar `content/projects/<id>/` altında.
 
+## Hesap ve senkron (isteğe bağlı)
+
+Giriş hiçbir zaman zorunlu değildir. Hesapsız kullanımda ilerleme eskisi gibi tarayıcının `localStorage`'ında kalır. Hesapla (GitHub ya da Google OAuth, parola yok) ilerleme cihazlar arasında eşitlenir:
+
+- **Arka uç:** `api/` altında Vercel Functions, katmanlı yapı (`routes` → `services` → `db`, Zod şemaları) ve Neon Postgres.
+- **Güvenlik:** tarayıcıya bağlı, tek kullanımlık OAuth `state`; PKCE (S256); `__Host-` oturum çerezi (HttpOnly, Secure, SameSite=Lax), sunucuda yalnız SHA-256 özeti; durum değiştiren her istekte CSRF denetimi (Origin + belirteç); 1 MB gövde sınırı ve şema doğrulaması. Hesaplar e-postayla asla birleştirilmez; ikinci sağlayıcı yalnız giriş yapmışken açık istekle bağlanır. Kullanıcı hesabını ve sunucudaki bütün verisini Ayarlar'dan silebilir.
+- **Senkron:** tarayıcı ve sunucunun ortak kullandığı `atlas.v1` alan bazlı birleştirmesi (`assets/js/progress-core.js`): kart başına en yeni tekrar kazanır, işaret kaldırma ve ilerleme sıfırlama zaman damgasıyla saklanır (başka cihaz onları geri diriltmez), çevrimdışı değişiklikler bağlantı gelince gider, ilk girişte yerel veri silinmez, birleştirilir.
+- **Varsayılan kapalı:** ortam değişkenleri tanımlanana kadar `/api/me` `enabled: false` döner, giriş arayüzü gizlenir ve site tamamen statik bir site gibi çalışır. Kurulum (ortam değişkenleri, dönüş adresleri, migration, Neon ve OAuth uygulamaları): [docs/hesap-kurulum.md](docs/hesap-kurulum.md).
+
 ## Çalıştırma
 
 İçerik `fetch` ile okunduğu ve sayfalar temiz adres kullandığı için `index.html` dosyasını çift tıklayarak açma. Projedeki geliştirme sunucusunu kullan (bağımlılık yok, `vercel.json` ile aynı kuralları uygular):
@@ -36,6 +45,8 @@ Puanlama yereldir ve kelime bazlıdır: her terimin 4-6 anahtar kavramı (`keyPo
 ```sh
 node scripts/serve.mjs        # sonra http://localhost:8000 (port vermek için: node scripts/serve.mjs 3000)
 ```
+
+Statik site kurulum istemez. Hesap API'si ve testleri için `npm ci` gerekir (Node 22+); `node scripts/serve.mjs 8000 --api` ayrıca `/api/*` yollarını [docs/hesap-kurulum.md](docs/hesap-kurulum.md)'deki ortam değişkenleriyle çalıştırır.
 
 Sayfalar History API ile temiz yollarda açılır: `/konular`, `/konu/<kategori-id>`, `/terim/<terim-id>`, `/kartlar`, `/kartlar/<kategori-id>`, `/test`, `/test/<kategori-id>`, `/mulakat`, `/mulakat/<kategori-id>`, `/rotalar`, `/rota/<rota-id>`, `/projeler`, `/proje/<proje-id>`, `/arama`, `/ayarlar`, `/gizlilik`, `/tanitim`. Eski hash bağlantıları (`/#t-<terim-id>`, `/#konular` …) açılışta yeni yola yönlenir. Derin bağlantı ve yenileme için SPA yedeği gerekir: Vercel'de `vercel.json` içindeki `rewrites` bu yollara `index.html` verir, gerçek dosyalar olduğu gibi sunulur, diğer her yol 404 durumuyla `404.html` alır. Varlık ve içerik adresleri köke göre mutlak olduğundan site alan adının kökünden sunulmalıdır (`python -m http.server` gibi düz bir sunucuda derin bağlantı ve yenileme çalışmaz).
 
@@ -48,8 +59,11 @@ index.html
 assets/css/   tokens.css (renkler, yazı, 16 kategori rengi) · base.css · views.css
 assets/js/    app.js (sayfa çizimi, tema) · router.js (temiz yollar, eski hash yönlendirmesi) · data.js (içerik yükleme) · md.js (Markdown + vurgu)
               views.js (ana sayfa, bölge, terim) · cards.js · quiz.js · interview.js · paths.js · projects.js · search.js · store.js · ui.js
+              progress-core.js (ilerleme şeması, göç, senkron birleştirmesi; sunucuyla ortak) · account.js (isteğe bağlı giriş ve senkron)
+api/          me.js · sync.js · account.js · auth/ (Vercel Functions giriş noktaları)
+api/_lib/     app.js · routes/ · services/ · db/ (repo.js, migrations/) · schemas.js (Zod) · providers.js (GitHub, Google)
 content/      catalog.json (bölgeler ve terim id'leri) · <kategori-id>.json · paths.json (öğrenme rotaları) · projects.json ve projects/ (mini projeler) · SCHEMA.md
-scripts/      validate-content.mjs · validate-paths.mjs · validate-projects.mjs · test-projects.mjs
+scripts/      validate-content.mjs · validate-paths.mjs · validate-projects.mjs · test-projects.mjs · test-*.mjs · smoke.mjs · e2e-accounts.mjs · db-migrate.mjs
 ```
 
 Bir kategori dosyası yoksa ya da bozuksa uygulama çalışmaya devam eder, o bölgeyi "yakında" olarak gösterir.
@@ -87,4 +101,13 @@ Tarayıcı duman testi (headless Chrome: tüm yollar, eski hash yönlendirmeleri
 
 ```sh
 node scripts/smoke.mjs
+```
+
+Hesap ve senkron testleri bellek içi Postgres (PGlite) ve sahte OAuth sağlayıcısı kullanır; gerçek hesap ya da veritabanı gerekmez:
+
+```sh
+npm ci
+node scripts/test-sync.mjs       # birleştirme kuralları
+node scripts/test-api.mjs        # API: state, PKCE, çerez, CSRF, doğrulama, bağlama, senkron, çıkış, hesap silme
+node scripts/e2e-accounts.mjs    # headless Chrome: iki cihaz, çevrimdışı, service worker, çıkış, hesap silme
 ```

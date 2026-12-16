@@ -1,6 +1,7 @@
 // Fullstack Atlas service worker: kabuk önbellekte, içerik stale-while-revalidate.
 // Kabuktaki herhangi bir dosya değişince VERSION'ı artır (tek yer); eski önbellekler activate'te silinir.
-const VERSION = 'v19';
+// /api istekleri (hesap, senkron, giriş yönlendirmeleri) hiçbir zaman önbelleğe alınmaz ve service worker'dan geçmez.
+const VERSION = 'v20';
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
 const CONTENT_CACHE = `atlas-content-${VERSION}`;
 
@@ -12,6 +13,7 @@ const SHELL = [
   'assets/css/base.css',
   'assets/css/views.css',
   'assets/css/motion.css',
+  'assets/js/account.js',
   'assets/js/app.js',
   'assets/js/cards.js',
   'assets/js/data.js',
@@ -21,6 +23,7 @@ const SHELL = [
   'assets/js/md.js',
   'assets/js/paths.js',
   'assets/js/privacy.js',
+  'assets/js/progress-core.js',
   'assets/js/projects.js',
   'assets/js/quiz.js',
   'assets/js/router.js',
@@ -43,7 +46,7 @@ const SHELL = [
 const abs = (p) => new URL(p, self.registration.scope).href;
 
 function isAppPath(pathname) {
-  if (/^\/(assets|content|docs|_vercel)\//.test(pathname)) return false;
+  if (/^\/(assets|content|docs|api|_vercel)(\/|$)/.test(pathname)) return false;
   return !/\.[a-z0-9]+$/i.test(pathname) || pathname === '/index.html';
 }
 
@@ -91,6 +94,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/_vercel/')) return;
+  // Hesap/senkron API'si ve OAuth yönlendirmeleri doğrudan ağa gider (kabuk ya da önbellek yanıtı verilmez).
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return;
 
   // Sayfa adresleri (/, /konular, /terim/x …) uygulama kabuğunu alır; gerçek dosyalar (uzantılı yollar, varlık klasörleri) ağa gider.
   // Kural router.js'teki isAppPath ile aynıdır; tanınmayan yol için uygulama kendi 'bulunamadı' sayfasını gösterir.

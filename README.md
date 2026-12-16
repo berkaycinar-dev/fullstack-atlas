@@ -31,6 +31,15 @@ Grading is local and word-based: each term has 4-6 key concepts (`keyPoints`, ea
 
 **Mini projects** (`/projeler`): four small hands-on projects, each attached to a route (HTTP server, searchable list, task API, secure login). A project page has a goal, stages you can tick off, acceptance tests and a working example solution. Nothing is locked: progress on the route only changes the suggestion label. Stage ticks are stored with the rest of the progress and are part of the JSON backup. The sources live in `content/projects/<id>/`.
 
+## Accounts and sync (optional)
+
+Signing in is never required. Without an account, progress stays in the browser's `localStorage` as before. With an account (GitHub or Google OAuth, no passwords) progress is synced between devices:
+
+- **Backend:** Vercel Functions in `api/` with a layered structure (`routes` → `services` → `db`, Zod schemas) and Neon Postgres.
+- **Security:** OAuth `state` bound to the browser and single-use, PKCE (S256), `__Host-` session cookie (HttpOnly, Secure, SameSite=Lax) with only its SHA-256 hash stored on the server, CSRF check (Origin + token) on every state-changing request, 1 MB body limit and schema validation. Accounts are never merged by email; a second provider is linked only on explicit request while signed in. Users can delete their account and all server-side data from the settings page.
+- **Sync:** field-level merge of the `atlas.v1` data shared by browser and server (`assets/js/progress-core.js`): newest review wins per card, unmarking and progress resets are kept as timestamps so they are not resurrected by another device, offline changes are sent when the connection returns, and local data is merged (not replaced) on first sign-in.
+- **Off by default:** until the environment variables are set, `/api/me` reports `enabled: false`, the sign-in UI is hidden and the site behaves exactly as a static site. Setup steps (env variables, callback URLs, migration, Neon and OAuth apps) are in [docs/hesap-kurulum.md](docs/hesap-kurulum.md) (Turkish).
+
 ## Running locally
 
 Content is loaded with `fetch` and pages use clean URLs, so do not open `index.html` directly from the file system. Use the bundled dev server (no dependencies), which applies the same rules as `vercel.json`:
@@ -38,6 +47,8 @@ Content is loaded with `fetch` and pages use clean URLs, so do not open `index.h
 ```sh
 node scripts/serve.mjs        # then open http://localhost:8000 (optional port: node scripts/serve.mjs 3000)
 ```
+
+The static site needs no install. The account API and its tests need `npm ci` (Node 22+); `node scripts/serve.mjs 8000 --api` also serves `/api/*` using the environment variables described in [docs/hesap-kurulum.md](docs/hesap-kurulum.md).
 
 Routes are clean paths handled with the History API: `/konular`, `/konu/<category-id>`, `/terim/<term-id>`, `/kartlar`, `/kartlar/<category-id>`, `/test`, `/test/<category-id>`, `/mulakat`, `/mulakat/<category-id>`, `/rotalar`, `/rota/<route-id>`, `/projeler`, `/proje/<project-id>`, `/arama`, `/ayarlar`, `/gizlilik`, `/tanitim`. Old hash links (`/#t-<term-id>`, `/#konular`, …) are redirected to the new path on load. Deep links and reloads need an SPA fallback: on Vercel the `rewrites` in `vercel.json` serve `index.html` for these paths, real files are served as-is and any other path gets `404.html` with status 404. Asset and content URLs are root-absolute, so the site must be served from the domain root (a plain static server such as `python -m http.server` breaks on deep links and reloads).
 
@@ -50,8 +61,11 @@ index.html
 assets/css/   tokens.css (colors, type, 16 category colors) · base.css · views.css
 assets/js/    app.js (rendering, theme) · router.js (clean-URL routes, old hash redirects) · data.js (content loading) · md.js (Markdown + highlighting)
               views.js (home, category, term) · cards.js · quiz.js · interview.js · paths.js · projects.js · search.js · store.js · ui.js
+              progress-core.js (progress schema, migration, sync merge; shared with the server) · account.js (optional sign-in and sync)
+api/          me.js · sync.js · account.js · auth/ (Vercel Functions entry points)
+api/_lib/     app.js · routes/ · services/ · db/ (repo.js, migrations/) · schemas.js (Zod) · providers.js (GitHub, Google)
 content/      catalog.json (categories and term ids) · <category-id>.json · paths.json (learning paths) · projects.json and projects/ (mini projects) · SCHEMA.md
-scripts/      validate-content.mjs · validate-paths.mjs · validate-projects.mjs · test-projects.mjs
+scripts/      validate-content.mjs · validate-paths.mjs · validate-projects.mjs · test-projects.mjs · test-*.mjs · smoke.mjs · e2e-accounts.mjs · db-migrate.mjs
 ```
 
 If a category file is missing or malformed, the app keeps working and shows that category as "coming soon".
@@ -87,6 +101,15 @@ Browser smoke test (headless Chrome: every route, old hash redirects, server sta
 
 ```sh
 node scripts/smoke.mjs
+```
+
+Account and sync tests use an in-memory Postgres (PGlite) and a fake OAuth provider, so no real accounts or database are needed:
+
+```sh
+npm ci
+node scripts/test-sync.mjs       # merge rules
+node scripts/test-api.mjs        # API: state, PKCE, cookies, CSRF, validation, linking, sync, logout, account deletion
+node scripts/e2e-accounts.mjs    # headless Chrome: two devices, offline, service worker, logout, account deletion
 ```
 
 For development, sample terms can be placed in `content/_sample.json` (git-ignored). Opening `/?dev` fills in only the terms that have no content yet.

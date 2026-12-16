@@ -2,9 +2,12 @@
 // Sıra: gerçek dosya > vercel.json "rewrites" (uygulama yolları index.html'e) > 404.html (durum 404).
 // "trailingSlash": false ise /konular/ -> /konular yönlendirilir.
 // Kullanım: node scripts/serve.mjs [port]   (varsayılan 8000; sonra http://localhost:8000)
+// Hesap API'siyle: node scripts/serve.mjs 8000 --api  (önce npm install; ortam değişkenleri docs/hesap-kurulum.md'de).
+// --api yoksa /api/* Vercel'deki gibi fonksiyon olarak çalışmaz, 404 döner; arayüz hesap bölümünü gizler.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,12 +47,37 @@ function fileFor(root, pathname) {
   try { return fs.statSync(file).isFile() ? file : null; } catch { return null; }
 }
 
-export function startServer({ root = ROOT, port = 0, host = '127.0.0.1' } = {}) {
+/** Node isteğini Web Request'e çevirip API işleyicisine verir, yanıtı geri yazar (Set-Cookie satırları ayrı kalır). */
+async function serveApi(api, req, res) {
+  try {
+    const host = req.headers.host || 'localhost';
+    const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+    const request = new Request(`http://${host}${req.url}`, {
+      method: req.method,
+      headers: Object.entries(req.headers).filter(([, v]) => typeof v === 'string'),
+      ...(hasBody ? { body: Readable.toWeb(req), duplex: 'half' } : {}),
+    });
+    const response = await api(request);
+    const headers = {};
+    response.headers.forEach((v, k) => { if (k !== 'set-cookie') headers[k] = v; });
+    const cookies = response.headers.getSetCookie();
+    if (cookies.length) headers['set-cookie'] = cookies;
+    res.writeHead(response.status, headers);
+    res.end(Buffer.from(await response.arrayBuffer()));
+  } catch (e) {
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(`api error: ${e.message}`);
+  }
+}
+
+/** api: (Request) => Response; verilirse /api/* ona gider (Vercel Functions gibi). */
+export function startServer({ root = ROOT, port = 0, host = '127.0.0.1', api = null } = {}) {
   const cfg = loadConfig(root);
   const server = http.createServer((req, res) => {
     let url;
     let pathname;
     try { url = new URL(req.url, 'http://x'); pathname = decodeURIComponent(url.pathname); } catch { res.writeHead(400); res.end('bad request'); return; }
+    if (api && pathname.startsWith('/api/')) { serveApi(api, req, res); return; }
     if (cfg.trailingSlash === false && pathname.length > 1 && pathname.endsWith('/')) {
       res.writeHead(308, { Location: url.pathname.replace(/\/+$/, '') + url.search });
       res.end();
@@ -79,7 +107,9 @@ export function startServer({ root = ROOT, port = 0, host = '127.0.0.1' } = {}) 
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const port = Number(process.argv[2]) || 8000;
-  startServer({ port, host: 'localhost' }).then(() => {
-    console.log(`Fullstack Atlas: http://localhost:${port}  (durdurmak için Ctrl+C)`);
+  const withApi = process.argv.includes('--api');
+  const api = withApi ? (await import('../api/_lib/vercel.js')).handle : null;
+  startServer({ port, host: 'localhost', api }).then(() => {
+    console.log(`Fullstack Atlas: http://localhost:${port}${withApi ? '  (+ /api)' : ''}  (durdurmak için Ctrl+C)`);
   }, (e) => { console.error('HATA:', e.message); process.exit(1); });
 }

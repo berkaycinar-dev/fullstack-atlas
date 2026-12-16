@@ -64,5 +64,5 @@ Genel tespit: Site tek kullanıcılı, tarayıcıya kilitli bir çalışma arac�
 8. **PWA/çevrimdışı** (12) + ikonlar, apple-touch-icon. M.
 9. **Erişilebilirlik taraması ve düzeltmeleri** (14). M.
 10. **README ekran görüntüleri ve yapı listesi yenile** (19, 20); eksik testler (2'nin ikinci kısmı). S-M.
-11. **İsteğe bağlı hesap: Supabase Auth + senkron** (6, 7), giriş zorunlu değil, localStorage varsayılan kalır. L.
+11. **İsteğe bağlı hesap: Supabase Auth + senkron** (6, 7), giriş zorunlu değil, localStorage varsayılan kalır. L. (Uygulandı, karar değişti: GitHub/Google OAuth + Vercel Functions + Neon Postgres; kurulum `docs/hesap-kurulum.md`.)
 12. **Sonrası:** bildirimler (11), içerik tarih/kaynak ve hata bildirimi (17), puanlama iyileştirmesi (18), terim başına indekslenebilir sayfalar (13 ikinci kısım).

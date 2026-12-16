@@ -31,8 +31,27 @@ jobs:
         run: node scripts/test-store.mjs
       - name: Test backup import
         run: node scripts/test-import.mjs
+      - name: Test sync merge
+        run: node scripts/test-sync.mjs
       - name: Validate service worker
         run: node scripts/validate-sw.mjs
+
+  accounts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Test account API (in-memory Postgres, fake OAuth)
+        run: node scripts/test-api.mjs
+      - name: Accounts end-to-end (headless Chrome)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/e2e-accounts.mjs
 
   smoke:
     runs-on: ubuntu-latest
