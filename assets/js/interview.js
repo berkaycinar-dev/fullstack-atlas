@@ -2,7 +2,7 @@
 // Puanı score.js verir (anahtar kavram kapsaması); kullanıcı itiraz edip değiştirebilir.
 // Zayıf puanlı terimler Leitner kartlarına "Bilmiyorum" olarak beslenir (gradeCard).
 import { esc, md, inline } from './md.js';
-import { atlas, getCategory, getTerm, readyTerms, tint } from './data.js';
+import { atlas, getCategory, getTerm, loadCategory, readyTerms, tint } from './data.js';
 import { gradeCard, recordInterview, interviewHistory, lastInterviewScores } from './store.js';
 import { scoreAnswer, GRADE_LABELS, GRADE_WEAK, GRADE_GOOD } from './score.js';
 import { deckOptions, isTyping, shuffle, pad2 } from './ui.js';
@@ -24,7 +24,8 @@ export function interviewView(deck) {
 }
 
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-const hasAnswer = (t) => typeof t.interview === 'string' && t.interview.trim().length > 0 && t.keyPoints.length > 0;
+// Dosyası henüz gelmemiş terim cevabı var sayılır (doğrulayıcı her terimde zorunlu tutar); soru sorulurken beklenir.
+const hasAnswer = (t) => t.pending || (typeof t.interview === 'string' && t.interview.trim().length > 0 && t.keyPoints.length > 0);
 const deckName = (deck) => (deck === 'hepsi' ? 'Tüm kategoriler' : getCategory(deck)?.title || deck);
 
 export function mountInterview(root, initialDeck) {
@@ -33,7 +34,7 @@ export function mountInterview(root, initialDeck) {
   let deck = initialDeck;
   let count = 10;
   let seconds = 0;
-  let phase = 'setup'; // setup | ask | reveal | done
+  let phase = 'setup'; // setup | load | ask | reveal | done
   let queue = [];
   let at = 0;
   let answer = '';
@@ -41,6 +42,7 @@ export function mountInterview(root, initialDeck) {
   let cur = null; // gösterilen sorunun sonucu: { res, grade }
   let fed = 0; // Leitner'a beslenen terim sayısı
   let tick = null;
+  let alive = true;
 
   const stopTimer = () => { if (tick) { clearInterval(tick); tick = null; } };
 
@@ -103,8 +105,19 @@ export function mountInterview(root, initialDeck) {
   // ---------- Soru ----------
   function renderAsk() {
     stopTimer();
-    phase = 'ask';
     const t = queue[at];
+    if (t.pending) {
+      phase = 'load';
+      box.innerHTML = '<div class="stage-empty card stage-loading"><p class="boot">Soru yükleniyor…</p></div>';
+      loadCategory(t.category).then(() => { if (alive && phase === 'load' && queue[at] === t) renderAsk(); });
+      return;
+    }
+    if (!hasAnswer(t)) { // dosyası okunamadı: soru atlanır
+      queue.splice(at, 1);
+      if (at < queue.length) renderAsk(); else if (items.length) renderDone(); else renderSetup();
+      return;
+    }
+    phase = 'ask';
     const c = getCategory(t.category);
     box.innerHTML = `
       <div class="stage-meta"><span>Soru <strong>${at + 1}</strong> / ${queue.length}</span>${seconds ? `<span class="iv-timer" role="timer" aria-label="Kalan süre"><span id="ivClock">${clock(seconds)}</span></span>` : '<span></span>'}</div>
@@ -297,6 +310,7 @@ export function mountInterview(root, initialDeck) {
   document.addEventListener('keydown', onKey);
   renderSetup();
   return () => {
+    alive = false;
     stopTimer();
     box.removeEventListener('click', onClick);
     box.removeEventListener('submit', onSubmit);

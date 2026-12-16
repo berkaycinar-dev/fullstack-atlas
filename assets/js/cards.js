@@ -1,6 +1,6 @@
 // Flash kartlar: Leitner kutularıyla basit aralıklı tekrar.
 import { esc, inline, codeBlock } from './md.js';
-import { atlas, getCategory, readyTerms, tint } from './data.js';
+import { atlas, getCategory, loadCategory, readyTerms, tint } from './data.js';
 import { cardState, gradeCard, isDue, logActivity, streakInfo, BOX_DAYS, MAX_BOX } from './store.js';
 import { deckOptions, isTyping, keepFocus, shuffle, coord, levelBadge, fileName } from './ui.js';
 import { navigate, to } from './router.js';
@@ -48,6 +48,9 @@ export function mountCards(root, deck) {
   const progress = root.querySelector('#cardProgress');
   const live = root.querySelector('#cardLive');
   const DOT = { 1: 'var(--box-1)', 2: 'var(--box-2)', 3: 'var(--box-3)' };
+  let alive = true;
+  /** Sıradaki kartın konu dosyası henüz gelmediyse cevaplama ve gezinme bekler. */
+  const idle = () => !queue.length || queue[0].pending;
 
   function renderProgress() {
     const done = results.length;
@@ -78,7 +81,7 @@ export function mountCards(root, deck) {
   function render(focusCard = false) {
     live.textContent = '';
     renderProgress();
-    if (!terms.length) {
+    if (!terms.some((t) => t.ready)) {
       stage.innerHTML = `<div class="stage-empty card"><h2>Bu destede henüz okunabilir terim yok</h2><p>İçerik eklenince kartlar burada görünür.</p><div class="empty-actions"><a class="btn btn-primary" href="/">Bugüne dön</a></div></div>`;
       return;
     }
@@ -97,6 +100,15 @@ export function mountCards(root, deck) {
       return;
     }
     const t = queue[0];
+    if (t.pending) {
+      stage.innerHTML = '<div class="stage-empty card stage-loading"><p class="boot">Kart yükleniyor…</p></div>';
+      loadCategory(t.category).then(() => {
+        if (!alive || queue[0] !== t) return;
+        queue = queue.filter((x) => x.ready);
+        render(focusCard);
+      });
+      return;
+    }
     const c = getCategory(t.category);
     const st = cardState(t.id);
     const chips = `<span class="chip chip-cat">${esc(c.title)}</span><span class="chip chip-on">${levelBadge(t.level)}</span><span class="chip chip-on">${st ? `Kutu ${st.box}` : 'Yeni kart'}</span>`;
@@ -146,7 +158,7 @@ export function mountCards(root, deck) {
   }
 
   function flip() {
-    if (!queue.length) return;
+    if (idle()) return;
     flipped = !flipped;
     const card = stage.querySelector('.flash');
     card.classList.toggle('is-flipped', flipped);
@@ -163,7 +175,7 @@ export function mountCards(root, deck) {
   }
 
   function grade(g) {
-    if (!queue.length) return;
+    if (idle()) return;
     if (!flipped) { flip(); return; }
     const t = queue.shift();
     gradeCard(t.id, g);
@@ -178,7 +190,7 @@ export function mountCards(root, deck) {
   }
 
   function skip() {
-    if (queue.length < 2) return;
+    if (idle() || queue.length < 2) return;
     queue.push(queue.shift());
     lastGrade = 0;
     flipped = false;
@@ -225,6 +237,7 @@ export function mountCards(root, deck) {
   document.addEventListener('keydown', onKey);
   render();
   return () => {
+    alive = false;
     stage.removeEventListener('click', onClick);
     document.removeEventListener('keydown', onKey);
   };

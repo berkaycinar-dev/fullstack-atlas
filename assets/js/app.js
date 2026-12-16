@@ -1,6 +1,6 @@
 // Giriş noktası: yönlendirme (temiz yollar, bkz. router.js), tema, sekme dizini.
 import { installErrorCapture, recordError } from './errors.js';
-import { atlas, loadCatalog, loadCategory, loadAtlas, atlasLoaded, getCategory, getTerm, getPath, getProject, tint } from './data.js';
+import { atlas, loadCatalog, loadCategory, loadAtlas, pendingLoads, atlasLoaded, getCategory, getTerm, getPath, getProject, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
 import { homeView, topicsView, categoryView, termView, mountTerm, notFoundView } from './views.js';
 import { cardsView, mountCards } from './cards.js';
@@ -110,9 +110,12 @@ function setCanonical() {
 function contentFor(r) {
   if (atlasLoaded()) return null;
   if (['home', 'topics', 'intro', 'privacy', 'projects', 'project', 'missing'].includes(r.name)) return null;
-  const cat = r.name === 'cat' ? getCategory(r.id) : r.name === 'term' ? getCategory(getTerm(r.id)?.category) : null;
+  // Kart, test ve mülakat: konu destesinde yalnız o dosya beklenir; karışık destede sayfa katalogla çizilir,
+  // ekrandaki kartın/sorunun dosyasını görünüm kendisi ister.
+  const deck = ['cards', 'quiz', 'interview'].includes(r.name);
+  const cat = r.name === 'cat' || deck ? getCategory(r.id) : r.name === 'term' ? getCategory(getTerm(r.id)?.category) : null;
   if (cat) return loadedCats.has(cat.id) ? null : loadCategory(cat.id).then(() => { loadedCats.add(cat.id); });
-  return r.name === 'cat' || r.name === 'term' ? null : loadAtlas();
+  return r.name === 'cat' || r.name === 'term' || deck ? null : loadAtlas();
 }
 const loadedCats = new Set();
 let routeSeq = 0;
@@ -273,7 +276,7 @@ const contentSettled = loadCatalog()
       if (main.dataset.view) maybeAutoTour(); else afterNextRoute(() => maybeAutoTour());
     }
     // Kalan konular ilk çizimden sonra istenir: o sayfanın dosyasıyla bant genişliği için yarışmasın.
-    return (contentFor(parsePath(location.pathname)) || Promise.resolve()).then(loadAtlas);
+    return pendingLoads().then(loadAtlas);
   })
   .catch((err) => {
     console.error(err);

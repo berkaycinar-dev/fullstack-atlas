@@ -1113,3 +1113,6 @@ body[data-view="intro"] .settings-link { display: none; }
 .pfile-dl a { display: inline-block; padding: var(--s2) 0; font-weight: 700; }
 .pfile-notes { margin: 0; padding: var(--s2) 14px var(--s3); }
 @media (max-width: 560px) { .proj-card { padding: 14px 14px 16px; } }
+
+/* Konu dosyası beklenirken: içerik gelince altbilgi itilmesin (CLS). */
+.stage-loading { min-height: 100vh; }
