@@ -23,6 +23,8 @@ jobs:
         run: node scripts/test-score.mjs
       - name: Test store
         run: node scripts/test-store.mjs
+      - name: Test backup import
+        run: node scripts/test-import.mjs
       - name: Validate service worker
         run: node scripts/validate-sw.mjs
 

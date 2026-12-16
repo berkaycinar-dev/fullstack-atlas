@@ -1,5 +1,5 @@
 // Ayarlar (#ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı, hata kaydı, gizlilik.
-import { getTheme, setTheme, exportJSON, parseBackup, importData, resetAll, learnedCount, SCHEMA_VERSION } from './store.js';
+import { getTheme, setTheme, exportJSON, parseBackup, previewImport, importData, resetAll, learnedCount, SCHEMA_VERSION, MAX_BACKUP_BYTES } from './store.js';
 import { esc } from './md.js';
 import { toast, charKeysOff, KEYS_OFF } from './ui.js';
 import { getErrors, clearErrors, errorsText } from './errors.js';
@@ -112,7 +112,15 @@ export function settingsView() {
         <label class="radio"><input type="radio" name="importMode" value="replace"><span><strong>Üzerine yaz</strong>: şimdiki ilerlemen silinir, yalnızca dosyadaki kalır.</span></label>
       </fieldset>
       <div class="set-row">
-        <button type="button" class="btn" id="importBtn" disabled>İçe aktar</button>
+        <button type="button" class="btn" id="importBtn" disabled aria-expanded="false" aria-controls="importConfirm">İçe aktar</button>
+      </div>
+      <div class="confirm import-confirm" id="importConfirm" role="alertdialog" aria-labelledby="importAsk" aria-describedby="importSummary" hidden>
+        <p id="importAsk"><strong>İçe aktarılsın mı?</strong></p>
+        <div id="importSummary"></div>
+        <div class="set-row">
+          <button type="button" class="btn btn-primary" id="importYes">Evet, uygula</button>
+          <button type="button" class="btn" id="importNo">Vazgeç</button>
+        </div>
       </div>
       <p class="set-msg" id="importMsg" role="status" aria-live="polite"></p>
     </div>
@@ -186,11 +194,26 @@ async function copyText(text) {
   return ok;
 }
 
-const MAX_FILE = 5 * 1024 * 1024;
+const UNCHANGED = 'Mevcut verin değiştirilmedi.';
+const COUNT_LABELS = [['learned', 'Öğrenilen terim'], ['cards', 'Kart'], ['interview', 'Mülakat oturumu'], ['days', 'Etkinlik günü']];
+const skippedText = ({ entries, fields }) => [
+  entries ? `${entries} geçersiz ya da fazla kayıt alınmayacak.` : '',
+  fields ? `${fields} tanınmayan alan yok sayılacak.` : '',
+].filter(Boolean).join(' ');
+
+function summaryHTML(p) {
+  const rows = COUNT_LABELS.map(([k, label]) => `<li>${label}: dosyada ${p.counts[k]}, şimdi ${p.current[k]}, sonra ${p.after[k]}</li>`).join('');
+  const note = p.mode === 'replace'
+    ? '<p><strong>Üzerine yaz:</strong> şimdiki ilerlemen silinir, geri alınamaz. İstersen önce yedeği indir.</p>'
+    : '<p><strong>Birleştir:</strong> mevcut ilerlemen korunur.</p>';
+  const skipped = skippedText(p.skipped);
+  return `${p.exportedAt === null ? '' : `<p>Yedek tarihi: ${esc(fmtTime(p.exportedAt))}</p>`}<ul>${rows}</ul>${skipped ? `<p>${esc(skipped)}</p>` : ''}${note}`;
+}
 
 export function mountSettings(root) {
   const $ = (id) => root.querySelector(`#${id}`);
   let text = null;
+  let pick = 0; // art arda dosya seçilirse yalnızca sonuncusu geçerli
 
   const syncTheme = () => root.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', String(themeNow() === b.dataset.themeSet)));
   const onTheme = () => syncTheme();
@@ -200,6 +223,10 @@ export function mountSettings(root) {
   window.addEventListener(INSTALL_EVENT, syncInstall);
 
   const msg = (t, bad = false) => { const m = $('importMsg'); m.textContent = t; m.classList.toggle('is-bad', bad); };
+
+  const closeImport = () => { $('importConfirm').hidden = true; $('importBtn').setAttribute('aria-expanded', 'false'); };
+  const clearImport = () => { closeImport(); text = null; $('importBtn').disabled = true; };
+  const importMode = () => root.querySelector('input[name="importMode"]:checked').value;
 
   const onClick = (e) => {
     const t = e.target.closest('button');
@@ -222,13 +249,26 @@ export function mountSettings(root) {
       download(`fullstack-atlas-yedek-${stamp}.json`, exportJSON());
       toast('Yedek indirildi');
     } else if (t.id === 'importBtn' && text !== null) {
-      const mode = root.querySelector('input[name="importMode"]:checked').value;
+      const p = previewImport(text, importMode());
+      if (!p.ok) { msg(`${p.error} ${UNCHANGED}`, true); return; }
+      $('importSummary').innerHTML = summaryHTML(p);
+      $('importConfirm').hidden = false;
+      t.setAttribute('aria-expanded', 'true');
+      $('importNo').focus();
+    } else if (t.id === 'importNo') {
+      closeImport();
+      msg(`İçe aktarma iptal edildi. ${UNCHANGED}`);
+      $('importBtn').focus();
+    } else if (t.id === 'importYes' && text !== null) {
+      const mode = importMode();
       const res = importData(text, mode);
-      if (!res.ok) { msg(res.error, true); return; }
+      if (!res.ok) { closeImport(); msg(`${res.error} ${UNCHANGED}`, true); $('importBtn').focus(); return; }
       const c = res.counts;
       msg(`${mode === 'merge' ? 'Birleştirildi' : 'Üzerine yazıldı'}: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün etkinliği.`);
       toast('Yedek yüklendi');
-      text = null; $('importFile').value = ''; $('importBtn').disabled = true;
+      clearImport(); $('importFile').value = '';
+      $('importFile').focus();
+      root.querySelector('.set-danger .hint').textContent = `Şu an ${learnedCount()} terim öğrenildi olarak işaretli. Sıfırlama bütün işaretleri, kart kutularını, mülakat geçmişini ve seriyi siler; geri alınamaz. Tema ayarı korunur.`;
     } else if (t.id === 'errCopy') {
       copyText(errorsText()).then((ok) => toast(ok ? 'Hata kaydı kopyalandı' : 'Kopyalanamadı'));
     } else if (t.id === 'errClear') {
@@ -237,6 +277,7 @@ export function mountSettings(root) {
     } else if (t.id === 'tourBtn') {
       window.dispatchEvent(new CustomEvent('atlas:tour', { detail: { trigger: t } }));
     } else if (t.id === 'resetBtn') {
+      closeImport();
       $('resetConfirm').hidden = false;
       t.setAttribute('aria-expanded', 'true');
       $('resetNo').focus();
@@ -260,18 +301,23 @@ export function mountSettings(root) {
       try { if (e.target.checked) localStorage.removeItem(KEYS_OFF); else localStorage.setItem(KEYS_OFF, 'off'); } catch { /* özel mod */ }
       return;
     }
+    if (e.target.name === 'importMode') { closeImport(); return; }
     if (e.target.id !== 'importFile') return;
-    text = null; $('importBtn').disabled = true;
+    const mine = ++pick;
+    clearImport();
     const f = e.target.files && e.target.files[0];
     if (!f) { msg(''); return; }
-    if (f.size > MAX_FILE) { msg('Dosya çok büyük (en fazla 5 MB).', true); return; }
-    const raw = await f.text();
+    if (f.size > MAX_BACKUP_BYTES) { msg(`Dosya çok büyük (en fazla 5 MB). ${UNCHANGED}`, true); return; }
+    let raw;
+    try { raw = await f.text(); } catch { if (mine === pick) msg(`Dosya okunamadı. ${UNCHANGED}`, true); return; }
+    if (mine !== pick) return;
     const res = parseBackup(raw);
-    if (!res.ok) { msg(res.error, true); return; }
+    if (!res.ok) { msg(`${res.error} ${UNCHANGED}`, true); return; }
     text = raw;
     $('importBtn').disabled = false;
     const c = res.counts;
-    msg(`Dosya geçerli: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün. Modu seçip "İçe aktar"a bas.`);
+    const skipped = skippedText(res.skipped);
+    msg(`Dosya geçerli: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün. ${skipped ? `${skipped} ` : ''}Modu seçip "İçe aktar"a bas.`);
   };
 
   const onErrors = () => {
