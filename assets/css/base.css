@@ -151,6 +151,8 @@ main {
   padding: var(--s5) var(--s4) var(--s8);
 }
 @media (min-width: 720px) { main { padding: var(--s6) var(--s5) var(--s8); } }
+/* İçerik çizilene kadar alt bilgi ekranın dışında kalır: içerik gelince gözle görülür biçimde sıçramaz (CLS). */
+main:not([data-view]) { min-height: 100vh; }
 .boot { font-size: 1.3rem; font-weight: 700; color: var(--ink-2); }
 .colophon { padding: var(--s5) var(--s4); font-size: var(--fs-xs); color: var(--ink-2); border-top: 1px solid var(--line); }
 .colophon p { max-width: var(--w-page); margin: 0 auto; }
