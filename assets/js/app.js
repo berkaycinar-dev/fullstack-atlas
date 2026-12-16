@@ -1,5 +1,5 @@
 // Giriş noktası: hash yönlendirme, tema, sekme dizini.
-// Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama  #ayarlar  #tanitim
+// Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama  #ayarlar  #gizlilik  #tanitim
 import { installErrorCapture, recordError } from './errors.js';
 import { atlas, loadAtlas, getCategory, getTerm, getPath, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
@@ -14,6 +14,7 @@ import { pad2, isTyping, toast } from './ui.js';
 import { initTour, maybeAutoTour } from './tour.js';
 import { introView, mountIntro, shouldShowIntro } from './intro.js';
 import { esc } from './md.js';
+import { privacyView } from './privacy.js';
 
 installErrorCapture();
 initInstall();
@@ -85,6 +86,7 @@ function parse(hash) {
   if (h === 'mulakat') return { name: 'interview', id: 'hepsi' };
   if (h.startsWith('mulakat-')) return { name: 'interview', id: h.slice(8) };
   if (h === 'ayarlar') return { name: 'settings' };
+  if (h === 'gizlilik') return { name: 'privacy' };
   if (h === 'tanitim') return { name: 'intro' };
   if (h === 'rotalar') return { name: 'paths' };
   if (h.startsWith('rota-')) return { name: 'path', id: h.slice(5) };
@@ -146,6 +148,7 @@ function route() {
     }
     case 'intro': html = introView(); title = 'Tanıtım | Fullstack Atlas'; break;
     case 'settings': html = settingsView(); title = 'Ayarlar | Fullstack Atlas'; break;
+    case 'privacy': html = privacyView(); title = 'Gizlilik | Fullstack Atlas'; break;
     case 'search': html = searchView(); title = 'Ara | Fullstack Atlas'; break;
     default: html = notFoundView(); title = 'Bulunamadı | Fullstack Atlas';
   }

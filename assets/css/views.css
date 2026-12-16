@@ -893,6 +893,13 @@ html:has(body[data-view="cards"]) { scroll-padding-bottom: 180px; }
 .set-msg { min-height: 1.5em; margin: 0; font-weight: 700; color: var(--ok-ink); }
 .set-msg.is-bad { color: var(--warn); }
 
+/* ================= Gizlilik (#gizlilik) ================= */
+.privacy code { overflow-wrap: anywhere; }
+.privacy-keys { margin: var(--s4) 0; }
+.privacy-keys > div { padding: var(--s2) 0; border-top: 1px solid var(--line); }
+.privacy-keys dt { font-weight: 700; }
+.privacy-keys dd { margin: 0; color: var(--ink-2); }
+
 /* Uygulamayı yükle */
 .install-status, .install-steps { margin: 0; padding: var(--s4); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-lg); max-width: 60ch; }
 .install-status { border-color: var(--ok-ink); color: var(--ok-ink); }

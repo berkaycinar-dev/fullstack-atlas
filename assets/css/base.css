@@ -154,6 +154,7 @@ main {
 .boot { font-size: 1.3rem; font-weight: 700; color: var(--ink-2); }
 .colophon { padding: var(--s5) var(--s4); font-size: var(--fs-xs); color: var(--ink-2); border-top: 1px solid var(--line); }
 .colophon p { max-width: var(--w-page); margin: 0 auto; }
+.colophon a { display: inline-block; padding: 0.3rem 0; font-weight: 700; }
 
 /* Odak ekranları (kart çalışma): bütün sayfa koyu bant renginde */
 body[data-view="cards"] { background: var(--band); color: var(--band-ink); }

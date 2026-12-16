@@ -184,7 +184,8 @@ export function settingsView() {
 
     <div class="set-card card">
       <h2>Gizlilik</h2>
-      <p class="hint">Yayındaki sitede Vercel Web Analytics ile yalnızca sayfa görüntüleme sayısı gibi toplu, anonim ölçümler alınır. Çerez kullanılmaz, seni siteler arasında izlemez, kişisel veri toplamaz. İlerlemen ve hata kaydın bu tarayıcıdan çıkmaz.</p>
+      <p class="hint">İlerlemen ve hata kaydın bu tarayıcıda durur; uygulama kodu onları göndermez. Yayındaki sitede Vercel Web Analytics sayfa görüntüleme verisi alır.</p>
+      <p class="hint"><a href="#gizlilik">Gizlilik sayfasının tamamı</a></p>
     </div>
   </section>`;
 }
