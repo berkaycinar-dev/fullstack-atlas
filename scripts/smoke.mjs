@@ -125,6 +125,7 @@ function buildRoutes() {
     { url: '/', view: ['home', 'intro'] },
     { url: '/#tanitim', view: 'intro', h1: /terim/i },
     { url: '/#ayarlar', view: 'settings', h1: /^Ayarlar$/ },
+    { url: '/#gizlilik', view: 'privacy', h1: /^Gizlilik$/ },
     { url: '/#konular', view: 'topics', h1: /^Konular$/ },
     { url: `/#k-${cat.id}`, view: 'cat', h1: new RegExp(escapeRe(cat.title)) },
     { url: `/#t-${term.id}`, view: 'term', h1: new RegExp(escapeRe(term.term)) },
