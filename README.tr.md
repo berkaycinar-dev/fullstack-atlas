@@ -27,6 +27,8 @@ Puanlama yereldir ve kelime bazlıdır: her terimin 4-6 anahtar kavramı (`keyPo
 
 **Öğrenme rotaları** (`/rotalar`): `content/paths.json` içinde, mevcut terim id'lerinden kurulmuş sıralı yollar (web temelleri, junior frontend, junior backend, veritabanı ve veri, DevOps ve yayın, güvenlik temelleri). Rota sayfasında "öğrendim" işaretlerinden hesaplanan ilerleme, sıradaki öğrenilmemiş terime giden düğme ve adımların neden bu sırada olduğunu anlatan kısa notlar var. Bir rotada yer alan terimin sayfasında "bu rotada önceki / sonraki" bağlantıları görünür.
 
+**Mini projeler** (`/projeler`): her biri bir rotaya bağlı dört küçük uygulama (HTTP sunucusu, aranabilir liste, görev API'si, güvenli giriş). Proje sayfasında hedef, işaretlenebilen aşamalar, kabul testleri ve çalışan bir örnek çözüm var. Kilit yoktur: rotadaki ilerleme yalnızca öneri etiketini değiştirir. Aşama işaretleri diğer ilerlemeyle birlikte saklanır ve JSON yedeğe girer. Kaynaklar `content/projects/<id>/` altında.
+
 ## Çalıştırma
 
 İçerik `fetch` ile okunduğu ve sayfalar temiz adres kullandığı için `index.html` dosyasını çift tıklayarak açma. Projedeki geliştirme sunucusunu kullan (bağımlılık yok, `vercel.json` ile aynı kuralları uygular):
@@ -35,7 +37,7 @@ Puanlama yereldir ve kelime bazlıdır: her terimin 4-6 anahtar kavramı (`keyPo
 node scripts/serve.mjs        # sonra http://localhost:8000 (port vermek için: node scripts/serve.mjs 3000)
 ```
 
-Sayfalar History API ile temiz yollarda açılır: `/konular`, `/konu/<kategori-id>`, `/terim/<terim-id>`, `/kartlar`, `/kartlar/<kategori-id>`, `/test`, `/test/<kategori-id>`, `/mulakat`, `/mulakat/<kategori-id>`, `/rotalar`, `/rota/<rota-id>`, `/arama`, `/ayarlar`, `/gizlilik`, `/tanitim`. Eski hash bağlantıları (`/#t-<terim-id>`, `/#konular` …) açılışta yeni yola yönlenir. Derin bağlantı ve yenileme için SPA yedeği gerekir: Vercel'de `vercel.json` içindeki `rewrites` bu yollara `index.html` verir, gerçek dosyalar olduğu gibi sunulur, diğer her yol 404 durumuyla `404.html` alır. Varlık ve içerik adresleri köke göre mutlak olduğundan site alan adının kökünden sunulmalıdır (`python -m http.server` gibi düz bir sunucuda derin bağlantı ve yenileme çalışmaz).
+Sayfalar History API ile temiz yollarda açılır: `/konular`, `/konu/<kategori-id>`, `/terim/<terim-id>`, `/kartlar`, `/kartlar/<kategori-id>`, `/test`, `/test/<kategori-id>`, `/mulakat`, `/mulakat/<kategori-id>`, `/rotalar`, `/rota/<rota-id>`, `/projeler`, `/proje/<proje-id>`, `/arama`, `/ayarlar`, `/gizlilik`, `/tanitim`. Eski hash bağlantıları (`/#t-<terim-id>`, `/#konular` …) açılışta yeni yola yönlenir. Derin bağlantı ve yenileme için SPA yedeği gerekir: Vercel'de `vercel.json` içindeki `rewrites` bu yollara `index.html` verir, gerçek dosyalar olduğu gibi sunulur, diğer her yol 404 durumuyla `404.html` alır. Varlık ve içerik adresleri köke göre mutlak olduğundan site alan adının kökünden sunulmalıdır (`python -m http.server` gibi düz bir sunucuda derin bağlantı ve yenileme çalışmaz).
 
 Kısayollar: `/` arama. Kartlarda `Boşluk` çevir, `1` `2` `3` bilmiyorum, zor, kolay, `←` önceki, `→` atla. Testte `1`-`4` seçer.
 
@@ -45,9 +47,9 @@ Kısayollar: `/` arama. Kartlarda `Boşluk` çevir, `1` `2` `3` bilmiyorum, zor,
 index.html
 assets/css/   tokens.css (renkler, yazı, 16 kategori rengi) · base.css · views.css
 assets/js/    app.js (sayfa çizimi, tema) · router.js (temiz yollar, eski hash yönlendirmesi) · data.js (içerik yükleme) · md.js (Markdown + vurgu)
-              views.js (ana sayfa, bölge, terim) · cards.js · quiz.js · interview.js · paths.js · search.js · store.js · ui.js
-content/      catalog.json (bölgeler ve terim id'leri) · <kategori-id>.json · paths.json (öğrenme rotaları) · SCHEMA.md
-scripts/      validate-content.mjs · validate-paths.mjs
+              views.js (ana sayfa, bölge, terim) · cards.js · quiz.js · interview.js · paths.js · projects.js · search.js · store.js · ui.js
+content/      catalog.json (bölgeler ve terim id'leri) · <kategori-id>.json · paths.json (öğrenme rotaları) · projects.json ve projects/ (mini projeler) · SCHEMA.md
+scripts/      validate-content.mjs · validate-paths.mjs · validate-projects.mjs · test-projects.mjs
 ```
 
 Bir kategori dosyası yoksa ya da bozuksa uygulama çalışmaya devam eder, o bölgeyi "yakında" olarak gösterir.
@@ -72,6 +74,13 @@ Rotalar `content/paths.json` içinde tanımlanır: `paths` dizisi; her rotada `i
 
 ```sh
 node scripts/validate-paths.mjs
+```
+
+Mini projeler `content/projects.json` içinde tanımlanır (bkz. `content/SCHEMA.md`). Tanımları denetlemek ve her örnek çözümü kendi kabul testiyle çalıştırmak için:
+
+```sh
+node scripts/validate-projects.mjs
+node scripts/test-projects.mjs
 ```
 
 Tarayıcı duman testi (headless Chrome: tüm yollar, eski hash yönlendirmeleri, sunucu durum kodları, uygulama içi gezinme ile geri/ileri, kaydırma ve odak, ardından service worker’dan çevrimdışı derin bağlantılar; gerekirse `CHROME_PATH` ayarla, Node 22+):

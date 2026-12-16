@@ -1,6 +1,6 @@
 // Giriş noktası: yönlendirme (temiz yollar, bkz. router.js), tema, sekme dizini.
 import { installErrorCapture, recordError } from './errors.js';
-import { atlas, loadCatalog, loadCategory, loadAtlas, atlasLoaded, getCategory, getTerm, getPath, tint } from './data.js';
+import { atlas, loadCatalog, loadCategory, loadAtlas, atlasLoaded, getCategory, getTerm, getPath, getProject, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
 import { homeView, topicsView, categoryView, termView, mountTerm, notFoundView } from './views.js';
 import { cardsView, mountCards } from './cards.js';
@@ -8,6 +8,7 @@ import { quizView, mountQuiz } from './quiz.js';
 import { searchView, mountSearch } from './search.js';
 import { interviewView, mountInterview } from './interview.js';
 import { pathsView, pathView } from './paths.js';
+import { projectsView, projectView, mountProject } from './projects.js';
 import { settingsView, mountSettings, initInstall, canInstall, promptInstall, INSTALL_EVENT, THEME_EVENT } from './settings.js';
 import { pad2, isTyping, toast } from './ui.js';
 import { initTour, maybeAutoTour } from './tour.js';
@@ -108,7 +109,7 @@ function setCanonical() {
 /** Sayfanın çizilebilmesi için beklenmesi gereken içerik; katalog yetiyorsa null. */
 function contentFor(r) {
   if (atlasLoaded()) return null;
-  if (['home', 'topics', 'intro', 'privacy', 'missing'].includes(r.name)) return null;
+  if (['home', 'topics', 'intro', 'privacy', 'projects', 'project', 'missing'].includes(r.name)) return null;
   const cat = r.name === 'cat' ? getCategory(r.id) : r.name === 'term' ? getCategory(getTerm(r.id)?.category) : null;
   if (cat) return loadedCats.has(cat.id) ? null : loadCategory(cat.id).then(() => { loadedCats.add(cat.id); });
   return r.name === 'cat' || r.name === 'term' ? null : loadAtlas();
@@ -176,6 +177,13 @@ function route({ pop = false } = {}) {
       if (p) title = `${p.title} | Fullstack Atlas`; else { r.name = 'missing'; title = NOT_FOUND; }
       break;
     }
+    case 'projects': html = projectsView(); title = 'Projeler | Fullstack Atlas'; break;
+    case 'project': {
+      const p = getProject(r.id);
+      html = projectView(r.id);
+      if (p) title = `${p.title} | Fullstack Atlas`; else { r.name = 'missing'; title = NOT_FOUND; }
+      break;
+    }
     case 'intro': html = introView(); title = 'Tanıtım | Fullstack Atlas'; break;
     case 'settings': html = settingsView(); title = 'Ayarlar | Fullstack Atlas'; break;
     case 'privacy': html = privacyView(); title = 'Gizlilik | Fullstack Atlas'; break;
@@ -191,7 +199,7 @@ function route({ pop = false } = {}) {
   document.title = title;
   markThumb(currentCat);
   document.querySelectorAll('[data-nav]').forEach((a) => {
-    const on = (r.name === 'home' && a.dataset.nav === 'home') || ((r.name === 'topics' || r.name === 'cat' || r.name === 'term') && a.dataset.nav === 'konular') || (r.name === 'cards' && a.dataset.nav === 'kartlar') || (r.name === 'quiz' && a.dataset.nav === 'test') || (r.name === 'interview' && a.dataset.nav === 'mulakat') || ((r.name === 'paths' || r.name === 'path') && a.dataset.nav === 'rotalar') || (r.name === 'search' && a.dataset.nav === 'arama') || (r.name === 'settings' && a.dataset.nav === 'ayarlar');
+    const on = (r.name === 'home' && a.dataset.nav === 'home') || ((r.name === 'topics' || r.name === 'cat' || r.name === 'term') && a.dataset.nav === 'konular') || (r.name === 'cards' && a.dataset.nav === 'kartlar') || (r.name === 'quiz' && a.dataset.nav === 'test') || (r.name === 'interview' && a.dataset.nav === 'mulakat') || (['paths', 'path', 'projects', 'project'].includes(r.name) && a.dataset.nav === 'rotalar') || (r.name === 'search' && a.dataset.nav === 'arama') || (r.name === 'settings' && a.dataset.nav === 'ayarlar');
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   setPractice(false);
@@ -202,6 +210,7 @@ function route({ pop = false } = {}) {
   else if (r.name === 'cards') cleanup = mountCards(main, r.id);
   else if (r.name === 'quiz') cleanup = mountQuiz(main, r.id);
   else if (r.name === 'interview') cleanup = mountInterview(main, r.id);
+  else if (r.name === 'project') cleanup = mountProject(main, r.id);
   else if (r.name === 'search') cleanup = mountSearch(main);
   else if (r.name === 'settings') cleanup = mountSettings(main);
   else if (r.name === 'intro') cleanup = mountIntro(main);

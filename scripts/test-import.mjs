@@ -85,7 +85,7 @@ test('aralık ve uzunluk dışı kayıtlar atılır ve sayılır', () => {
     days: { '2026-02-28': { c: 1, q: 1e12, ek: 3 }, '2026-02-30': { c: 1 }, '2026-99-99': { c: 1 }, dun: { c: 1 } },
   }));
   assert.equal(r.ok, true);
-  assert.deepEqual(r.counts, { learned: 1, cards: 1, interview: 1, days: 1 });
+  assert.deepEqual(r.counts, { learned: 1, cards: 1, interview: 1, days: 1, stages: 0 });
   assert.deepEqual(r.data.days['2026-02-28'], { c: 1 });
   assert.equal(r.skipped.entries, 5 + 5 + 3 + 3);
 });
@@ -105,7 +105,7 @@ test('eski geçerli yedekler çalışır: sürümsüz çıplak kayıt, v1 zarf, 
   for (const input of [JSON.stringify(bare), '\uFEFF' + JSON.stringify(bare), JSON.stringify({ app: 'fullstack-atlas', data: bare }), wrap(bare, { version: 1 })]) {
     const r = store.parseBackup(input);
     assert.equal(r.ok, true, r.error);
-    assert.deepEqual(r.counts, { learned: 1, cards: 1, interview: 1, days: 0 });
+    assert.deepEqual(r.counts, { learned: 1, cards: 1, interview: 1, days: 0, stages: 0 });
     assert.deepEqual(r.skipped, { entries: 0, fields: 0 });
     assert.deepEqual(r.data.interview, bare.interview);
   }

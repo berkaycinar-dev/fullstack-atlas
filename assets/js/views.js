@@ -229,9 +229,9 @@ export function categoryView(id) {
 
 // ---------------- Terim ----------------
 /** Kod editörü penceresi: üç nokta, dosya adı, kopyala düğmesi */
-export function editor(example, { copy = true } = {}) {
+export function editor(example, { copy = true, name = fileName(example.lang) } = {}) {
   return `<figure class="example">
-      <div class="example-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="example-lang">${esc(fileName(example.lang))}</span>${copy ? '<button type="button" class="copy" data-copy>Kopyala</button>' : ''}</div>
+      <div class="example-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="example-lang">${esc(name)}</span>${copy ? '<button type="button" class="copy" data-copy>Kopyala</button>' : ''}</div>
       ${codeBlock(example.code, example.lang)}
       ${example.note ? `<figcaption>${inline(example.note)}</figcaption>` : ''}
     </figure>`;
@@ -383,7 +383,7 @@ export function mountTerm(root, id) {
   return () => root.removeEventListener('click', onClick);
 }
 
-async function copyText(text) {
+export async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return true;

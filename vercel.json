@@ -1,8 +1,8 @@
 {
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/(konular|kartlar|test|mulakat|rotalar|arama|ayarlar|gizlilik|tanitim)", "destination": "/index.html" },
-    { "source": "/(konu|terim|kartlar|test|mulakat|rota)/:id", "destination": "/index.html" }
+    { "source": "/(konular|kartlar|test|mulakat|rotalar|projeler|arama|ayarlar|gizlilik|tanitim)", "destination": "/index.html" },
+    { "source": "/(konu|terim|kartlar|test|mulakat|rota|proje)/:id", "destination": "/index.html" }
   ],
   "headers": [
     { "source": "/sw.js", "headers": [

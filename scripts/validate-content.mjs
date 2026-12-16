@@ -27,7 +27,7 @@ for (const c of catalog.categories) {
 const files = fileArgs.length
   ? fileArgs.map((f) => resolve(f))
   : readdirSync(CONTENT)
-      .filter((f) => f.endsWith('.json') && f !== 'catalog.json' && f !== 'paths.json' && !f.startsWith('_'))
+      .filter((f) => f.endsWith('.json') && f !== 'catalog.json' && f !== 'paths.json' && f !== 'projects.json' && !f.startsWith('_'))
       .sort()
       .map((f) => join(CONTENT, f));
 

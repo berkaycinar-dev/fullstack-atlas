@@ -3,7 +3,7 @@
 const CONTENT = '/content/';
 
 /** @type {{categories: any[], terms: Map<string, any>, order: string[]}} */
-export const atlas = { categories: [], terms: new Map(), order: [], paths: [] };
+export const atlas = { categories: [], terms: new Map(), order: [], paths: [], projects: [] };
 
 async function getJSON(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -22,6 +22,7 @@ function isValidTerm(t) {
 export async function loadCatalog() {
   // Rotalar katalogla aynı anda istenir (ek gidiş-dönüş olmasın).
   const pathsRequest = getJSON(CONTENT + 'paths.json').catch(() => null);
+  const projectsRequest = getJSON(CONTENT + 'projects.json').catch(() => null);
   const catalog = await getJSON(CONTENT + 'catalog.json');
   atlas.categories = catalog.categories.map((c, i) => ({
     id: c.id,
@@ -46,6 +47,8 @@ export async function loadCatalog() {
 
   // Öğrenme rotaları isteğe bağlıdır: dosya yoksa ya da bozuksa site rotasız çalışır.
   try { atlas.paths = normalizePaths(await pathsRequest); } catch { atlas.paths = []; }
+  // Mini projeler de isteğe bağlıdır; rotası olmayan proje gösterilmez.
+  try { atlas.projects = normalizeProjects(await projectsRequest); } catch { atlas.projects = []; }
 
   return atlas;
 }
@@ -109,6 +112,19 @@ function normalizePaths(raw) {
   }).filter((p) => p.id && p.steps.length);
 }
 
+function normalizeProjects(raw) {
+  if (!raw || !Array.isArray(raw.projects)) return [];
+  const text = (x) => (typeof x === 'string' ? x : '');
+  return raw.projects.filter((p) => p && getPath(p.path) && Array.isArray(p.stages) && p.stages.length).map((p) => ({
+    id: String(p.id), title: text(p.title), path: p.path, level: p.level,
+    summary: text(p.summary), goal: text(p.goal), run: text(p.run), notes: text(p.notes),
+    prereq: (p.prereq || []).filter((id) => atlas.terms.has(id)),
+    stages: p.stages.filter((s) => s && s.id),
+    checks: (p.checks || []).filter((c) => typeof c === 'string'),
+    files: (p.files || []).filter((f) => f && /^[\w-]+\.[a-z]+$/.test(f.name)),
+  }));
+}
+
 function mergeTerms(list, onlyMissing = false) {
   let n = 0;
   for (const t of list) {
@@ -153,6 +169,8 @@ export const tint = (x) => `--c:${x.color};--c-on:${x.on}`;
 export const getCategory = (id) => atlas.categories.find((c) => c.id === id);
 export const getTerm = (id) => atlas.terms.get(id);
 export const getPath = (id) => atlas.paths.find((p) => p.id === id);
+export const getProject = (id) => atlas.projects.find((p) => p.id === id);
+export const projectsOfPath = (pathId) => atlas.projects.filter((p) => p.path === pathId);
 /** Terimin bulunduğu rotalar: [{ path, i }] (i: rotadaki sıra, 0'dan) */
 export function pathsOfTerm(id) {
   const out = [];

@@ -1,0 +1,126 @@
+{
+  "projects": [
+    {
+      "id": "mini-http-sunucu",
+      "title": "Küçük HTTP sunucusu",
+      "path": "web-temelleri",
+      "level": "temel",
+      "summary": "Çatı kullanmadan, yalnız Node ile birkaç yola cevap veren bir sunucu yaz: durum kodları, yönlendirme, ETag ve çerez.",
+      "goal": "Bitirdiğinde bir isteğin sunucuda nasıl karşılandığını ve tarayıcının gördüğü başlıkların nereden geldiğini kendi kodunda göstermiş olacaksın.",
+      "prereq": ["i-stemci-sunucu-modeli", "url-yapisi", "http", "http-metotlari", "http-durum-kodlari", "redirect-301-302-307-308", "http-header-lari", "cookie", "http-onbellek-dogrulama-etag"],
+      "run": "Boş bir klasörde `server.mjs` adlı dosya aç ve `createServer()` fonksiyonunu dışa aktar; bu fonksiyon dinlemeye başlamamış bir `http.Server` döndürsün. Test dosyasını yanına koy ve `node --test test.mjs` çalıştır. Node 22 ya da üstü yeterli, paket kurman gerekmez.",
+      "stages": [
+        { "id": "yollar", "title": "Sunucu ve yollar", "text": "`GET /` HTML, `GET /api/durum` ise `{\"durum\":\"iyi\"}` JSON'u döndürsün. Doğru `Content-Type` başlığını ver, sorgu dizesi yolu bozmasın, bilinmeyen yol 404 olsun." },
+        { "id": "metotlar", "title": "Metotlar", "text": "Bilinen bir yola GET ve HEAD dışında bir metotla gelinirse 405 ve `Allow` başlığı dön. HEAD aynı başlıkları gövdesiz versin." },
+        { "id": "yonlendirme", "title": "Kalıcı yönlendirme", "text": "`/eski` adresini 308 (ya da 301) ile `/` adresine yönlendir. İkisinin farkını açıklayabilmelisin: 308 metodu korur." },
+        { "id": "etag", "title": "ETag ile doğrulama", "text": "Ana sayfanın içeriğinden bir `ETag` üret. İstemci aynı etiketi `If-None-Match` ile gönderirse gövdesiz 304 dön." },
+        { "id": "cerez", "title": "Çerez", "text": "`/ziyaret` kaçıncı kez gelindiğini çerezle saysın. Çerezde `HttpOnly` ve `SameSite` olsun." }
+      ],
+      "checks": [
+        "`GET /` 200 ve `text/html`, `GET /api/durum` JSON döner.",
+        "Bilinmeyen yol 404; `DELETE /` 405 ve `Allow` başlığı döner.",
+        "`/eski` 308 ya da 301 ile `/` adresine gider.",
+        "Aynı `ETag` ile gelen ikinci istek boş gövdeli 304 alır.",
+        "`/ziyaret` ikinci istekte 2 der; çerez `HttpOnly` ve `SameSite` taşır."
+      ],
+      "files": [
+        { "name": "test.mjs", "role": "test", "lang": "js" },
+        { "name": "server.mjs", "role": "solution", "lang": "js" }
+      ],
+      "notes": "Yollar bir nesnede tutulur ve `Object.hasOwn` ile aranır; böylece `/constructor` gibi bir adres yanlışlıkla eşleşmez. ETag gövdenin özetinden üretildiği için içerik değişince kendiliğinden değişir. Ziyaret sayacı istemcide durur, yani kullanıcı değiştirebilir: güven gerektiren bir bilgiyi böyle saklama."
+    },
+    {
+      "id": "filtreli-liste",
+      "title": "Aranabilir kitaplık",
+      "path": "junior-frontend",
+      "level": "temel",
+      "summary": "Çatı kullanmadan bir JSON listesini getirip ekrana bas: arama, tür süzgeci, favoriler ve yükleme durumları.",
+      "goal": "Bitirdiğinde veri getirme, durum tutma, yeniden çizme ve klavyeyle kullanılabilir arayüz kurma adımlarını React gibi bir araca geçmeden önce elle yapmış olacaksın.",
+      "prereq": ["javascript", "dom", "fonksiyonlar-ve-arrow-function", "event-ler-ve-event-delegation", "async-await", "fetch-api", "json", "erisilebilirlik"],
+      "run": "`index.html`, `app.mjs`, `logic.mjs` dosyalarını yaz; verilen `data.json` ve test dosyasını aynı klasöre koy. Mantık testleri: `node --test test.mjs`. Sayfayı dosyaya çift tıklayarak değil bir statik sunucuyla aç (örneğin klasörde `npx serve`), yoksa modüller ve `fetch` çalışmaz.",
+      "stages": [
+        { "id": "getir", "title": "Veriyi getir ve listele", "text": "`data.json`'u `fetch` ile al. Cevap başarısızsa hata at; `fetch` 404'te kendiliğinden hata vermez." },
+        { "id": "durumlar", "title": "Üç durum", "text": "Yükleniyor, hata (\"Tekrar dene\" düğmesiyle) ve boş sonuç ayrı mesajlar olsun. Mesaj `role=\"status\"` ile duyurulsun." },
+        { "id": "suzgec", "title": "Arama ve tür süzgeci", "text": "Arama Türkçe büyük/küçük harfe duyarsız olsun (`toLocaleLowerCase('tr')`); tür seçimiyle birlikte çalışsın." },
+        { "id": "favori", "title": "Favoriler", "text": "Her satırda `aria-pressed` kullanan bir düğme olsun. Favoriler `localStorage`'da saklansın, bozuk kayıt sayfayı çökertmesin." },
+        { "id": "klavye", "title": "Klavye ve güvenli çizim", "text": "Veriyi `textContent` ile yaz. Listeye tek olay dinleyicisi bağla. Favori düğmesine basınca odak aynı düğmede kalsın." }
+      ],
+      "checks": [
+        "Otomatik: süzgeçler, favori mantığı ve hata durumları `test.mjs` ile geçer.",
+        "Elle: yalnız klavyeyle arama, tür seçme ve favori ekleme yapılabilir.",
+        "Elle: sayfayı yenileyince favoriler durur.",
+        "Elle: `data.json`'un adını değiştirince hata mesajı ve \"Tekrar dene\" görünür.",
+        "Elle: 375 px genişlikte yatay kaydırma çıkmaz."
+      ],
+      "files": [
+        { "name": "data.json", "role": "test", "lang": "json" },
+        { "name": "test.mjs", "role": "test", "lang": "js" },
+        { "name": "logic.mjs", "role": "solution", "lang": "js" },
+        { "name": "app.mjs", "role": "solution", "lang": "js" },
+        { "name": "index.html", "role": "solution", "lang": "html" }
+      ],
+      "notes": "Mantık (`logic.mjs`) ile ekran (`app.mjs`) ayrıdır; bu yüzden süzme kuralları tarayıcı olmadan test edilir. Her değişiklikte liste baştan çizilir: küçük listede sorun değildir, React'in çözdüğü sorunun ne olduğunu da gösterir. Testler fonksiyon adlarını kullanır; kendi çözümünde aynı adları dışa aktar."
+    },
+    {
+      "id": "gorev-api",
+      "title": "Görev API'si",
+      "path": "junior-backend",
+      "level": "orta",
+      "summary": "Görev ekleyen, listeleyen, güncelleyen ve silen bir REST API: doğrulama, tek yerde hata yönetimi, sayfalama ve katmanlar.",
+      "goal": "Bitirdiğinde mülakatlarda sık sorulan katmanlı yapıyı küçük ama eksiksiz bir örnek üzerinde anlatabileceksin.",
+      "prereq": ["node-js", "request-response-dongusu", "routing", "rest", "kaynak-ve-endpoint-tasarimi", "http-durum-kodu-secimi", "dogrulama", "hata-yonetimi-middleware-i", "sayfalama", "katmanli-mimari"],
+      "run": "`server.mjs` dosyasında `createServer()` fonksiyonunu dışa aktar (dinlemeye başlamamış bir `http.Server`). Test dosyasını yanına koyup `node --test test.mjs` çalıştır. Örnek çözüm paketsiz `node:http` kullanır; Express ile yazarsan `createServer()` yine sunucu döndürsün, örneğin `http.createServer(app)`.",
+      "stages": [
+        { "id": "katman", "title": "Katmanlar, ekleme ve okuma", "text": "Veri, iş kuralı ve HTTP'yi ayrı dosyalara koy. `POST /tasks` 201 ve `Location` döndürsün, `GET /tasks/:id` kaydı getirsin." },
+        { "id": "dogrulama", "title": "Doğrulama", "text": "`title` kırpılmış 1-100 karakter, `done` boolean olsun. Bilinmeyen alanı reddet. Hata cevabı hangi alanın neden yanlış olduğunu `details` içinde söylesin." },
+        { "id": "hata", "title": "Tek hata noktası", "text": "Bozuk JSON 400, yanlış `Content-Type` 415, 10 KB üstü gövde 413, olmayan kayıt 404, yanlış metot 405. Beklenmeyen hata ayrıntı sızdırmadan 500 olsun." },
+        { "id": "sayfalama", "title": "Sayfalama", "text": "`?page` ve `?limit` (en çok 50) ile dilimle; cevapta `items`, `page`, `limit`, `total` olsun. Geçersiz değer 400." },
+        { "id": "guncelle", "title": "Güncelleme ve silme", "text": "`PATCH` yalnız gönderilen alanları değiştirsin, boş gövdeyi reddetsin. `DELETE` 204, ikinci silme 404 dönsün." }
+      ],
+      "checks": [
+        "Ekleme 201 ve `Location` döner, başlık kırpılır.",
+        "Geçersiz gövdeler 400 ve alan ayrıntısı döner.",
+        "415, 413, 404 ve 405 durumları doğru ayrılır.",
+        "Sayfalama doğru dilimi ve toplamı verir.",
+        "PATCH kısmi günceller, DELETE 204 döner."
+      ],
+      "files": [
+        { "name": "test.mjs", "role": "test", "lang": "js" },
+        { "name": "repo.mjs", "role": "solution", "lang": "js" },
+        { "name": "service.mjs", "role": "solution", "lang": "js" },
+        { "name": "server.mjs", "role": "solution", "lang": "js" }
+      ],
+      "notes": "Servis HTTP isteğini görmez; hataları durum kodu taşıyan `AppError` ile bildirir ve sunucu bunları tek yerde cevaba çevirir. Veri bellekte tutulduğu için sunucu kapanınca silinir. Veritabanına geçmek istersen değişmesi gereken dosya `repo.mjs` olur (gerçek sürücüde fonksiyonlar `async` olacağı için çağıran satırlara `await` eklenir)."
+    },
+    {
+      "id": "guvenli-giris",
+      "title": "Güvenli giriş akışı",
+      "path": "guvenlik-temelleri",
+      "level": "orta",
+      "summary": "Kayıt, giriş, korumalı sayfa ve çıkış: parola özeti, oturum çerezi, deneme sınırı ve kaynak denetimi.",
+      "goal": "Bitirdiğinde oturum tabanlı girişin her savunmasının hangi saldırıya karşı olduğunu kendi kodundan gösterebileceksin.",
+      "prereq": ["parola-hash-leme", "salt-ve-pepper", "bcrypt-ve-argon2", "session-tabanli-auth", "cookie-guvenlik-bayraklari-httponly-secure", "csrf", "rate-limiting-ve-brute-force-korumasi"],
+      "run": "`server.mjs` dosyasında `createServer()` fonksiyonunu dışa aktar. Test dosyasını yanına koyup `node --test test.mjs` çalıştır. Bu bir öğrenme alıştırmasıdır: gerçek bir üründe HTTPS, kalıcı depo ve denenmiş bir kimlik kütüphanesi kullan.",
+      "stages": [
+        { "id": "ozet", "title": "Parolayı özetle", "text": "Her parola için rastgele tuz üret, `scrypt` ile özetle, karşılaştırmayı `timingSafeEqual` ile yap. `POST /kayit` 201, alınmış ad 409." },
+        { "id": "oturum", "title": "Oturum ve çerez", "text": "`POST /giris` rastgele bir oturum kimliği üretsin ve `HttpOnly; Secure; SameSite=Lax` çerezle versin. `GET /ben` girişsiz 401 dönsün." },
+        { "id": "sizdirma", "title": "Bilgi sızdırma", "text": "Yanlış parola ile olmayan kullanıcı aynı durum ve mesajı alsın; olmayan kullanıcıda da özet hesaplansın ki süre farkı oluşmasın." },
+        { "id": "sinir", "title": "Deneme sınırı", "text": "Aynı adres ve kullanıcı adı için 15 dakikada 5 hatalı denemeden sonra 429 ve `Retry-After` dön." },
+        { "id": "cikis", "title": "Çıkış ve kaynak denetimi", "text": "Çıkışta oturumu sunucuda sil. Girişte yeni kimlik ver. `Origin` başka bir siteyse 403 dön." }
+      ],
+      "checks": [
+        "Parola ya da özet hiçbir cevapta görünmez.",
+        "Çerez `HttpOnly`, `Secure` ve `SameSite` taşır.",
+        "Yanlış parola ve olmayan kullanıcı birebir aynı cevabı alır.",
+        "Altıncı deneme 429 alır.",
+        "Çıkış ve yeni giriş eski çerezi geçersiz kılar; yabancı `Origin` 403 alır."
+      ],
+      "files": [
+        { "name": "test.mjs", "role": "test", "lang": "js" },
+        { "name": "auth.mjs", "role": "solution", "lang": "js" },
+        { "name": "server.mjs", "role": "solution", "lang": "js" }
+      ],
+      "notes": "Depoda oturum kimliğinin kendisi değil SHA-256 özeti durur. Kimlik 32 rastgele bayt olduğu için burada yavaş özet gerekmez; parola ise tahmin edilebildiği için `scrypt` ister. Kayıt cevabındaki 409 bir adın alınmış olduğunu yine de söyler; bunu gizlemek istersen e-posta doğrulamalı bir akış gerekir. Sayaç ve kullanıcılar bellekte durur; birden çok sunucuda ortak bir depo (örneğin Redis) gerekir."
+    }
+  ]
+}

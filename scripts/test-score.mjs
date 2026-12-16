@@ -130,7 +130,7 @@ console.log(`Birim testler: ${pass} geçti, ${fail} kaldı.`);
 
 // ---------- Tüm terimlerde örnek cevap kontrolü ----------
 const files = readdirSync(CONTENT)
-  .filter((f) => f.endsWith('.json') && !['catalog.json', 'paths.json'].includes(f) && !f.startsWith('_'))
+  .filter((f) => f.endsWith('.json') && !['catalog.json', 'paths.json', 'projects.json'].includes(f) && !f.startsWith('_'))
   .filter((f) => !only.length || only.includes(f.replace(/\.json$/, '')))
   .sort();
 
