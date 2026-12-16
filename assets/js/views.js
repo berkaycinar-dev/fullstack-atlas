@@ -27,6 +27,28 @@ function bar(pct, label) {
   return `<span class="plate-bar"${label ? ` role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"` : ' aria-hidden="true"'}><span style="width:${pct}%"></span></span>`;
 }
 
+/** İki ayrı ölçüt yan yana: elle konan "Öğrendim" işareti ve Leitner kutularındaki kartlar. */
+function twoProgress(ready) {
+  const total = TOTAL();
+  const learned = learnedCount(atlas.order);
+  const onShelf = ready.filter((t) => cardState(t.id)).length;
+  const item = ({ cls, title, n, of, unit, text, href, link }) => `<div class="twin twin-${cls}">
+      <h3>${title}</h3>
+      <p class="twin-v"><strong>${n}</strong> / ${of} ${unit}</p>
+      ${bar(of ? Math.round((n / of) * 100) : 0, title)}
+      <p class="twin-d">${text}</p>
+      <a class="btn" href="${href}">${link}</a>
+    </div>`;
+  return `<section class="progress2" aria-labelledby="progressTitle">
+    <div class="sec-head"><h2 id="progressTitle">İki ayrı ilerleme</h2></div>
+    <p class="hint">Biri diğerini değiştirmez: kartta "Biliyordum" demek terimi öğrenildi yapmaz.</p>
+    <div class="twins">
+      ${item({ cls: 'learned', title: 'Öğrendim işareti', n: learned, of: total, unit: 'terim öğrenildi', text: 'Terim sayfasında sen koyarsın. Konu ve rota ilerlemesi buna göre dolar.', href: '#konular', link: 'Konulara git' })}
+      ${item({ cls: 'cards', title: 'Kart tekrarı', n: onShelf, of: ready.length, unit: 'kart rafta', text: 'Kart puanın yalnızca kartın Leitner kutusunu, yani ne zaman tekrar geleceğini belirler. Mülakatta zayıf kalan terimin kartı 1. kutuya döner.', href: '#kartlar', link: 'Kartlara git' })}
+    </div>
+  </section>`;
+}
+
 // ---------------- Bugün (ana sayfa) ----------------
 export function homeView() {
   const now = Date.now();
@@ -73,13 +95,12 @@ export function homeView() {
       ${catBadge(c)}
       <div class="resume-main">
         <a class="resume-title" href="#k-${esc(c.id)}">${esc(c.title)}</a>
-        <p class="resume-meta">${p.l} / ${p.n} biliniyor${p.next ? ` · sıradaki: ${esc(p.next.term)}` : ''}</p>
+        <p class="resume-meta">${p.l} / ${p.n} öğrenildi${p.next ? ` · sıradaki: ${esc(p.next.term)}` : ''}</p>
       </div>
       ${bar(p.pct, `${c.title} ilerlemesi`)}
       <a class="btn" href="#t-${esc(p.next.id)}" aria-label="${esc(`${c.title}: ${p.next.term} ile devam et`)}">${p.l ? 'Devam et' : 'Başla'}</a>
     </li>`).join('');
 
-  const learned = learnedCount(atlas.order);
   return `
   <section class="today bleed" aria-labelledby="pageTitle">
     <div class="today-main">
@@ -97,6 +118,7 @@ export function homeView() {
     <div class="today-shelf">${shelf(ready.map((t) => t.id))}</div>
   </section>
 
+  ${twoProgress(ready)}
   ${stats()}
   ${heatmap()}
 
@@ -105,7 +127,7 @@ export function homeView() {
       <h2 id="resumeTitle">${started.length ? 'Kaldığın konular' : 'Başlamak için konular'}</h2>
       <a href="#konular">${atlas.categories.length} konunun hepsi</a>
     </div>
-    <p class="hint">${learned} / ${TOTAL()} terim öğrenildi.${started.length ? '' : ' Bir terimi okuyup "Öğrendim" dediğinde konu burada ilerler.'}</p>
+    ${started.length ? '' : '<p class="hint">Bir terimi okuyup "Öğrendim" dediğinde konu burada ilerler.</p>'}
     ${resumeRows ? `<ol class="resume-list">${resumeRows}</ol>` : '<p class="notice">Okunabilir konu yok.</p>'}
   </section>`;
 }

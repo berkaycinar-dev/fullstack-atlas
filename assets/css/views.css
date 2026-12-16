@@ -147,6 +147,22 @@ main[data-view="home"] { padding-top: 0; }
   .shelf-labels b { font-size: 0.8rem; }
 }
 
+/* İki ayrı ilerleme: öğrendim işareti ve kart tekrarı */
+.progress2 { margin-bottom: var(--s6); }
+.progress2 .hint { margin: 0 0 var(--s3); }
+.twins { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.twin {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0;
+  padding: 18px 20px; background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-card);
+}
+.twin h3 { margin: 0; font-size: 1.12rem; }
+.twin p { margin: 0; }
+.twin-v { color: var(--ink-2); }
+.twin-v strong { font-size: var(--fs-stat); font-weight: 900; color: var(--ink); }
+.twin .plate-bar { align-self: stretch; }
+.twin-cards .plate-bar > span { background: var(--box-3); }
+.twin-d { flex: 1; font-size: var(--fs-sm); color: var(--ink-2); }
+
 /* Mini istatistikler */
 .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: var(--s6); }
 .stat { flex: 1 1 200px; min-width: 0; border-radius: 20px; padding: 18px 20px; color: var(--ink); }
