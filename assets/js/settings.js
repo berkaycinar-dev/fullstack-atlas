@@ -1,7 +1,7 @@
 // Ayarlar (#ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı, hata kaydı, gizlilik.
 import { getTheme, setTheme, exportJSON, parseBackup, importData, resetAll, learnedCount, SCHEMA_VERSION } from './store.js';
 import { esc } from './md.js';
-import { toast } from './ui.js';
+import { toast, charKeysOff, KEYS_OFF } from './ui.js';
 import { getErrors, clearErrors, errorsText } from './errors.js';
 
 const THEME_EVENT = 'atlas:theme';
@@ -135,6 +135,7 @@ export function settingsView() {
     <div class="set-card card">
       <h2>Klavye kısayolları</h2>
       <p class="hint">Masaüstünde çalışır; yazı alanındayken devre dışıdır.</p>
+      <label class="radio"><input type="checkbox" id="charKeys"${charKeysOff() ? '' : ' checked'}><span>Tek tuş kısayolları açık (/, ?, 1–4, N)</span></label>
       <div class="keymap">
         ${keymapHTML()}
       </div>
@@ -255,6 +256,10 @@ export function mountSettings(root) {
   };
 
   const onChange = async (e) => {
+    if (e.target.id === 'charKeys') {
+      try { if (e.target.checked) localStorage.removeItem(KEYS_OFF); else localStorage.setItem(KEYS_OFF, 'off'); } catch { /* özel mod */ }
+      return;
+    }
     if (e.target.id !== 'importFile') return;
     text = null; $('importBtn').disabled = true;
     const f = e.target.files && e.target.files[0];

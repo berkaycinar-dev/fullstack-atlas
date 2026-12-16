@@ -2,7 +2,7 @@
 import { esc, inline, codeBlock } from './md.js';
 import { atlas, getCategory, readyTerms, tint } from './data.js';
 import { cardState, gradeCard, isDue, logActivity, streakInfo, BOX_DAYS, MAX_BOX } from './store.js';
-import { deckOptions, isTyping, shuffle, coord, levelBadge, fileName } from './ui.js';
+import { deckOptions, isTyping, keepFocus, shuffle, coord, levelBadge, fileName } from './ui.js';
 import { shelf, whenLabel } from './today.js';
 
 export const NEW_PER_SESSION = 15;
@@ -21,6 +21,7 @@ export function cardsView(deck) {
     </header>
     <h1 id="pageTitle" tabindex="-1" class="sr-only">Kartlar${cat ? `: ${esc(cat.title)}` : ''}</h1>
     <div id="stage" class="stage"></div>
+    <p class="sr-only" role="status" id="cardLive"></p>
     <p class="keys" aria-hidden="true"><kbd>Boşluk</kbd> çevir <kbd>1</kbd> bilmiyordum <kbd>2</kbd> zorlandım <kbd>3</kbd> biliyordum <kbd>←</kbd> önceki <kbd>→</kbd> atla</p>
   </section>`;
 }
@@ -44,6 +45,7 @@ export function mountCards(root, deck) {
   const tally = { 1: 0, 2: 0, 3: 0 };
   const results = []; // bu turdaki cevaplar (ilerleme noktaları için)
   const progress = root.querySelector('#cardProgress');
+  const live = root.querySelector('#cardLive');
   const DOT = { 1: 'var(--box-1)', 2: 'var(--box-2)', 3: 'var(--box-3)' };
 
   function renderProgress() {
@@ -68,10 +70,12 @@ export function mountCards(root, deck) {
   }
 
   select.addEventListener('change', () => {
+    keepFocus('#deck');
     location.hash = select.value === 'hepsi' ? '#kartlar' : `#kartlar-${select.value}`;
   });
 
   function render(focusCard = false) {
+    live.textContent = '';
     renderProgress();
     if (!terms.length) {
       stage.innerHTML = `<div class="stage-empty card"><h2>Bu destede henüz okunabilir terim yok</h2><p>İçerik eklenince kartlar burada görünür.</p><div class="empty-actions"><a class="btn btn-primary" href="#">Bugüne dön</a></div></div>`;
@@ -97,12 +101,12 @@ export function mountCards(root, deck) {
     const chips = `<span class="chip chip-cat">${esc(c.title)}</span><span class="chip chip-on">${levelBadge(t.level)}</span><span class="chip chip-on">${st ? `Kutu ${st.box}` : 'Yeni kart'}</span>`;
     const ex = t.example && t.example.code.split('\n').length <= 10 ? t.example : null;
     stage.innerHTML = `
-      <button type="button" class="flash${flipped ? ' is-flipped' : ''}" data-fb="${lastGrade}" data-act="flip" style="${tint(c)}" aria-label="${flipped ? 'Kartın ön yüzüne dön' : 'Kartı çevir'}">
+      <div class="flash${flipped ? ' is-flipped' : ''}" data-fb="${lastGrade}" data-act="flip" style="${tint(c)}">
         <span class="flash-inner">
           <span class="flash-face flash-front" ${flipped ? 'aria-hidden="true"' : ''}>
             <span class="flash-head">
               <span class="flash-chips">${chips}</span>
-              <span class="flash-term">${esc(t.term)}</span>
+              <span class="flash-term" id="cardTerm">${esc(t.term)}</span>
               ${t.aka.length ? `<span class="flash-aka">Diğer adı: ${t.aka.map(esc).join(', ')}</span>` : ''}
             </span>
             <span class="flash-body flash-prompt">
@@ -122,7 +126,8 @@ export function mountCards(root, deck) {
             </span>
           </span>
         </span>
-      </button>
+      </div>
+      <div class="flip-row"><button type="button" class="btn btn-ghost" data-act="flip" id="flipBtn" aria-describedby="cardTerm">${flipped ? 'Ön yüze dön' : 'Kartı çevir'}</button></div>
       <section class="grade" aria-labelledby="gradeTitle" ${flipped ? '' : 'hidden'}>
         <h2 id="gradeTitle" class="grade-title">Ne kadar hatırladın?</h2>
         <div class="grade-row">
@@ -136,7 +141,7 @@ export function mountCards(root, deck) {
         <a class="btn btn-quiet" href="#t-${esc(t.id)}">Terimin tam sayfası</a>
         <button type="button" class="btn btn-quiet" data-act="skip" ${queue.length > 1 ? '' : 'disabled'}>Atla</button>
       </div>`;
-    if (focusCard) stage.querySelector('.flash').focus({ preventScroll: true });
+    if (focusCard) stage.querySelector('#flipBtn').focus({ preventScroll: true });
   }
 
   function flip() {
@@ -144,11 +149,16 @@ export function mountCards(root, deck) {
     flipped = !flipped;
     const card = stage.querySelector('.flash');
     card.classList.toggle('is-flipped', flipped);
-    card.setAttribute('aria-label', flipped ? 'Kartın ön yüzüne dön' : 'Kartı çevir');
+    stage.querySelector('#flipBtn').textContent = flipped ? 'Ön yüze dön' : 'Kartı çevir';
     const [shown, hiddenFace] = flipped ? ['.flash-back', '.flash-front'] : ['.flash-front', '.flash-back'];
     card.querySelector(shown).removeAttribute('aria-hidden');
     card.querySelector(hiddenFace).setAttribute('aria-hidden', 'true');
     stage.querySelector('.grade').hidden = !flipped;
+    const back = card.querySelector('.flash-back');
+    if (flipped && document.activeElement?.id === 'flipBtn') document.activeElement.scrollIntoView({ block: 'nearest' });
+    live.textContent = flipped
+      ? `Cevap: ${['.flash-card', '.flash-analogy'].map((s) => back.querySelector(s)?.textContent).filter(Boolean).join(' ')}`
+      : 'Kartın ön yüzü.';
   }
 
   function grade(g) {
@@ -201,11 +211,9 @@ export function mountCards(root, deck) {
     if (isTyping(e) || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === ' ' || e.key === 'Spacebar') {
       // Kart dışındaki bir butondayken boşluk o butonun işini yapsın.
-      if (e.target.closest && e.target.closest('button:not(.flash), a')) return;
+      if (e.target.closest && e.target.closest('button, a')) return;
       e.preventDefault();
       flip();
-    } else if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('flash')) {
-      // buton kendi click olayını üretir
     } else if (['1', '2', '3'].includes(e.key)) { e.preventDefault(); grade(Number(e.key)); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); skip(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }

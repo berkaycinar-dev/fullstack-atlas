@@ -19,6 +19,7 @@ export function interviewView(deck) {
       <p class="drill-sub">Terimi sesli ya da yazıyla anlat, sonra kendi cevabınla karşılaştır.</p>
     </header>
     <div id="iv" class="iv"></div>
+    <p class="sr-only" role="status" id="ivLive"></p>
   </section>`;
 }
 
@@ -28,6 +29,7 @@ const deckName = (deck) => (deck === 'hepsi' ? 'Tüm kategoriler' : getCategory(
 
 export function mountInterview(root, initialDeck) {
   const box = root.querySelector('#iv');
+  const live = root.querySelector('#ivLive');
   let deck = initialDeck;
   let count = 10;
   let seconds = 0;
@@ -120,8 +122,8 @@ export function mountInterview(root, initialDeck) {
           <button type="submit" class="btn btn-primary">Göster</button>
           <span class="hint iv-keyhint">Ctrl + Enter ile de gösterebilirsin. Cevabın anahtar kavramlara göre otomatik puanlanır.</span>
         </div>
-      </form>
-      <p class="sr-only" role="status" id="ivLive"></p>`;
+      </form>`;
+    live.textContent = '';
     const ta = box.querySelector('#ivText');
     ta.value = answer;
     ta.focus({ preventScroll: true });
@@ -144,8 +146,7 @@ export function mountInterview(root, initialDeck) {
       clockEl.textContent = 'Süre doldu';
       clockEl.closest('.iv-timer').classList.add('is-over');
       fill.style.width = '0%';
-      const live = box.querySelector('#ivLive');
-      if (live) live.textContent = 'Süre doldu. İstersen yazmaya devam edebilirsin.';
+      live.textContent = 'Süre doldu. İstersen yazmaya devam edebilirsin.';
     }, 1000);
   }
 
@@ -203,10 +204,8 @@ export function mountInterview(root, initialDeck) {
       <div class="iv-actions iv-next">
         <button type="button" class="btn btn-primary" id="ivNext" data-act="next">${at + 1 < queue.length ? 'Sonraki soru' : 'Özeti gör'}</button>
         <span class="hint iv-keyhint"><kbd>N</kbd> ile de geçebilirsin.</span>
-      </div>
-      <p class="sr-only" role="status" id="ivLive"></p>`;
-    const live = box.querySelector('#ivLive');
-    if (live) live.textContent = `Otomatik puan: ${GRADE_LABELS[res.grade]}, kapsama yüzde ${res.coverage}.`;
+      </div>`;
+    live.textContent = `Otomatik puan: ${GRADE_LABELS[res.grade]}, kapsama yüzde ${res.coverage}.`;
     box.querySelector('#ivTerm').focus({ preventScroll: false });
   }
 
@@ -219,7 +218,7 @@ export function mountInterview(root, initialDeck) {
     chip.className = `iv-grade g${g}`;
     box.querySelector('#ivMeter').className = `iv-meter g${g}`;
     box.querySelectorAll('[data-score]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.score) === g)));
-    box.querySelector('#ivLive').textContent = `Puan ${GRADE_LABELS[g]} olarak değiştirildi.`;
+    live.textContent = `Puan ${GRADE_LABELS[g]} olarak değiştirildi.`;
   }
 
   function next() {

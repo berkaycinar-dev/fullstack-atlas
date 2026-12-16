@@ -2,7 +2,7 @@
 import { esc, inline } from './md.js';
 import { atlas, getCategory, readyTerms, tint } from './data.js';
 import { logActivity } from './store.js';
-import { deckOptions, isTyping, shuffle, LEVEL_LABEL } from './ui.js';
+import { deckOptions, isTyping, keepFocus, shuffle, LEVEL_LABEL } from './ui.js';
 
 const ROUND = 10;
 
@@ -18,6 +18,7 @@ export function quizView(deck) {
       </label>
     </header>
     <div id="quiz" class="quiz"></div>
+    <p class="sr-only" role="status" id="quizLive"></p>
   </section>`;
 }
 
@@ -64,7 +65,10 @@ export function mountQuiz(root, deck) {
   const misses = [];
   const marks = []; // her soru için true/false
 
+  const live = root.querySelector('#quizLive');
+
   select.addEventListener('change', () => {
+    keepFocus('#deck');
     location.hash = select.value === 'hepsi' ? '#test' : `#test-${select.value}`;
   });
 
@@ -98,6 +102,7 @@ export function mountQuiz(root, deck) {
   }
 
   function render(focus = false) {
+    live.textContent = '';
     if (!questions.length) {
       box.innerHTML = `<div class="stage-empty card"><h2>Test için yeterli okunabilir terim yok</h2><p>Bu seçimde soru üretilecek kadar okunabilir terim yok. Başka bir konu seç ya da tüm konulardan dene.</p><div class="empty-actions"><a class="btn btn-primary" href="#test">Tüm konulardan test</a><a class="btn" href="#">Bugüne dön</a></div></div>`;
       return;
@@ -131,7 +136,7 @@ export function mountQuiz(root, deck) {
             <legend><span class="question-ask">${inline(q.ask)}</span></legend>
             <ol class="options">${q.options.map((o, k) => `<li><button type="button" class="option" data-opt="${k}"><span class="opt-k" aria-hidden="true">${LETTERS[k]}</span><span class="opt-t"><span class="sr-only">${LETTERS[k]}) </span>${inline(o.text)}</span><span class="opt-v"></span></button></li>`).join('')}</ol>
           </fieldset>
-          <div class="quiz-foot" hidden><div class="verdict-wrap"><p class="verdict" role="status"></p><p class="why"></p></div><div class="quiz-next"><button type="button" class="btn btn-primary btn-lg" data-act="next">${at + 1 < questions.length ? 'Sonraki soru' : 'Sonucu gör'}</button></div></div>
+          <div class="quiz-foot" hidden><div class="verdict-wrap"><p class="verdict"></p><p class="why"></p></div><div class="quiz-next"><button type="button" class="btn btn-primary btn-lg" data-act="next">${at + 1 < questions.length ? 'Sonraki soru' : 'Sonucu gör'}</button></div></div>
         </section>
         <aside class="quiz-side" aria-label="Test özeti">${side()}</aside>
       </div>`;
@@ -162,6 +167,7 @@ export function mountQuiz(root, deck) {
       ? 'Doğru.'
       : `Yanlış.${pick.of ? ` Seçtiğin tanım <strong>${esc(pick.of)}</strong> terimine ait.` : ''}`;
     foot.querySelector('.why').innerHTML = `${q.why ? `<b>Neden:</b> ${inline(q.why)} ` : ''}${link}`;
+    live.textContent = `${foot.querySelector('.verdict').textContent} Doğru şık: ${box.querySelector('.option.is-right .opt-t').textContent} ${q.why ? `Neden: ${q.why.replace(/[`*]/g, '')}` : ''}`;
     foot.querySelector('[data-act="next"]').focus({ preventScroll: true });
   }
 

@@ -74,18 +74,19 @@
   --sunken: #efe8dc;        /* boş çubuk, hücre */
   --ink: #10201f;
   --ink-2: #4a5958;
-  --ink-3: #6f7c7a;
+  --ink-3: #5d6a68;
   --line: #e6dfd2;
   --line-strong: #cfc6b6;
+  --line-control: #8a8272;  /* form alanı sınırı: zemine karşı >= 3:1 */
   --link: #0f5c59;
   --link-hover: #08403e;
-  --focus: #ff6a4d;
+  --focus: #d9482b;
   --mark: #fff1d6;
   --mark-ink: #10201f;
   --ok: #1f8a7f;
   --ok-ink: #146a61;
   --ok-soft: #d8f1ea;
-  --warn: #c2412b;
+  --warn: #b23a25;
   --warn-soft: #ffe1da;
   --amber-soft: #fff1d6;
   --blue-soft: #e3ecfb;
@@ -170,6 +171,8 @@
   --ink-3: #93a6a3;
   --line: #2a4744;
   --line-strong: #3d5d5a;
+  --line-control: #628d88;
+  --focus: #ff6a4d;
   --link: #7fd4c1;
   --link-hover: #b4ecdf;
   --mark: #4a3d18;
