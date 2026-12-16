@@ -1,6 +1,6 @@
 // Fullstack Atlas service worker: kabuk önbellekte, içerik stale-while-revalidate.
 // Kabuktaki herhangi bir dosya değişince VERSION'ı artır (tek yer); eski önbellekler activate'te silinir.
-const VERSION = 'v17';
+const VERSION = 'v18';
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
 const CONTENT_CACHE = `atlas-content-${VERSION}`;
 
@@ -21,6 +21,7 @@ const SHELL = [
   'assets/js/md.js',
   'assets/js/paths.js',
   'assets/js/privacy.js',
+  'assets/js/projects.js',
   'assets/js/quiz.js',
   'assets/js/router.js',
   'assets/js/score.js',
@@ -56,6 +57,10 @@ async function warmContent() {
     await cache.put(catalogUrl, res.clone());
     const catalog = await res.json();
     const urls = [abs('content/paths.json'), ...catalog.categories.map((c) => abs(`content/${c.id}.json`))];
+    // Mini projeler: tanım dosyası ve örnek dosyaları da çevrimdışı açılsın.
+    const projectsUrl = abs('content/projects.json');
+    const projects = await fetch(projectsUrl).then((r) => (r.ok ? r.clone().json().then((data) => cache.put(projectsUrl, r).then(() => data)) : null)).catch(() => null);
+    for (const p of (projects && projects.projects) || []) for (const f of p.files) urls.push(abs(`content/projects/${p.id}/${f.name}`));
     await Promise.all(urls.map((u) => fetch(u).then((r) => (r.ok ? cache.put(u, r) : null)).catch(() => null)));
   } catch { /* yok say */ }
 }
@@ -98,7 +103,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  if (url.pathname.includes('/content/') && url.pathname.endsWith('.json')) {
+  if (url.pathname.startsWith('/content/')) {
     e.respondWith(
       caches.open(CONTENT_CACHE).then(async (cache) => {
         const hit = await cache.match(req);

@@ -1,9 +1,10 @@
 // Öğrenme rotaları: sıralı terim listeleri (content/paths.json). İlerleme "öğrenildi" verisinden gelir.
 import { esc } from './md.js';
-import { atlas, getCategory, getTerm, getPath, pathsOfTerm, tint } from './data.js';
+import { atlas, getCategory, getTerm, getPath, pathsOfTerm, projectsOfPath, tint } from './data.js';
 import { isLearned, learnedCount } from './store.js';
 import { levelBadge, coord, learnedTick, pad2 } from './ui.js';
 import { notFoundView } from './views.js';
+import { projectSection } from './projects.js';
 
 function stats(path) {
   const ids = path.steps.map((s) => s.id);
@@ -50,6 +51,7 @@ export function pathsView() {
       <p class="paths-lede">Terimleri bölgelere göre değil, öğrenme sırasına göre gezmek için hazır yollar. Her rota, bir hedefe giden terimleri mantıklı bir sırayla dizer; ilerlemen "öğrendim" işaretlerinden hesaplanır.</p>
     </header>
     <ol class="routes">${rows}</ol>
+    ${projectSection(atlas.projects, { more: true })}
   </section>`;
 }
 
@@ -97,6 +99,7 @@ export function pathView(id) {
           : `<p class="notice route-done">Bu rotadaki bütün terimleri öğrendin. <a href="/rotalar">Başka bir rota seç</a> ya da <a href="/mulakat">mülakat provası yap</a>.</p>`}
       </div>
     </div>
+    ${projectSection(projectsOfPath(p.id), { title: 'Bu rotanın projesi', more: true })}
     <ol class="waypoints" aria-label="${esc(p.title)} adımları">${steps}</ol>
     ${finished ? '' : '<p class="hint route-hint">Bir terimi okuyunca "Öğrendim olarak işaretle" de; sıradaki adım buna göre ilerler.</p>'}
   </article>`;

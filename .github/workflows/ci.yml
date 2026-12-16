@@ -19,6 +19,10 @@ jobs:
         run: node scripts/validate-content.mjs
       - name: Validate paths
         run: node scripts/validate-paths.mjs
+      - name: Validate projects
+        run: node scripts/validate-projects.mjs
+      - name: Test project solutions
+        run: node scripts/test-projects.mjs
       - name: Test scoring
         run: node scripts/test-score.mjs
       - name: Test quiz selection

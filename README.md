@@ -29,6 +29,8 @@ Grading is local and word-based: each term has 4-6 key concepts (`keyPoints`, ea
 
 **Learning paths** (`/rotalar`): ordered routes built from existing term ids in `content/paths.json` (web basics, junior frontend, junior backend, databases, DevOps and deployment, security basics). A route page shows progress (from the "learned" marks), a button to the next unlearned term and an optional note on why each step comes where it does. A term that belongs to a route shows "previous / next in this route" links.
 
+**Mini projects** (`/projeler`): four small hands-on projects, each attached to a route (HTTP server, searchable list, task API, secure login). A project page has a goal, stages you can tick off, acceptance tests and a working example solution. Nothing is locked: progress on the route only changes the suggestion label. Stage ticks are stored with the rest of the progress and are part of the JSON backup. The sources live in `content/projects/<id>/`.
+
 ## Running locally
 
 Content is loaded with `fetch` and pages use clean URLs, so do not open `index.html` directly from the file system. Use the bundled dev server (no dependencies), which applies the same rules as `vercel.json`:
@@ -37,7 +39,7 @@ Content is loaded with `fetch` and pages use clean URLs, so do not open `index.h
 node scripts/serve.mjs        # then open http://localhost:8000 (optional port: node scripts/serve.mjs 3000)
 ```
 
-Routes are clean paths handled with the History API: `/konular`, `/konu/<category-id>`, `/terim/<term-id>`, `/kartlar`, `/kartlar/<category-id>`, `/test`, `/test/<category-id>`, `/mulakat`, `/mulakat/<category-id>`, `/rotalar`, `/rota/<route-id>`, `/arama`, `/ayarlar`, `/gizlilik`, `/tanitim`. Old hash links (`/#t-<term-id>`, `/#konular`, …) are redirected to the new path on load. Deep links and reloads need an SPA fallback: on Vercel the `rewrites` in `vercel.json` serve `index.html` for these paths, real files are served as-is and any other path gets `404.html` with status 404. Asset and content URLs are root-absolute, so the site must be served from the domain root (a plain static server such as `python -m http.server` breaks on deep links and reloads).
+Routes are clean paths handled with the History API: `/konular`, `/konu/<category-id>`, `/terim/<term-id>`, `/kartlar`, `/kartlar/<category-id>`, `/test`, `/test/<category-id>`, `/mulakat`, `/mulakat/<category-id>`, `/rotalar`, `/rota/<route-id>`, `/projeler`, `/proje/<project-id>`, `/arama`, `/ayarlar`, `/gizlilik`, `/tanitim`. Old hash links (`/#t-<term-id>`, `/#konular`, …) are redirected to the new path on load. Deep links and reloads need an SPA fallback: on Vercel the `rewrites` in `vercel.json` serve `index.html` for these paths, real files are served as-is and any other path gets `404.html` with status 404. Asset and content URLs are root-absolute, so the site must be served from the domain root (a plain static server such as `python -m http.server` breaks on deep links and reloads).
 
 Shortcuts: `/` opens search. On flashcards, `Space` flips, `1` `2` `3` rate a card (don't know, hard, easy), `Left` goes back, `Right` skips. In the quiz, `1`-`4` selects an answer.
 
@@ -47,9 +49,9 @@ Shortcuts: `/` opens search. On flashcards, `Space` flips, `1` `2` `3` rate a ca
 index.html
 assets/css/   tokens.css (colors, type, 16 category colors) · base.css · views.css
 assets/js/    app.js (rendering, theme) · router.js (clean-URL routes, old hash redirects) · data.js (content loading) · md.js (Markdown + highlighting)
-              views.js (home, category, term) · cards.js · quiz.js · interview.js · paths.js · search.js · store.js · ui.js
-content/      catalog.json (categories and term ids) · <category-id>.json · paths.json (learning paths) · SCHEMA.md
-scripts/      validate-content.mjs · validate-paths.mjs
+              views.js (home, category, term) · cards.js · quiz.js · interview.js · paths.js · projects.js · search.js · store.js · ui.js
+content/      catalog.json (categories and term ids) · <category-id>.json · paths.json (learning paths) · projects.json and projects/ (mini projects) · SCHEMA.md
+scripts/      validate-content.mjs · validate-paths.mjs · validate-projects.mjs · test-projects.mjs
 ```
 
 If a category file is missing or malformed, the app keeps working and shows that category as "coming soon".
@@ -72,6 +74,13 @@ Learning paths are defined in `content/paths.json`: a `paths` array, each with `
 
 ```sh
 node scripts/validate-paths.mjs
+```
+
+Mini projects are defined in `content/projects.json` (see `content/SCHEMA.md`). Check the definitions and run every example solution against its acceptance tests:
+
+```sh
+node scripts/validate-projects.mjs
+node scripts/test-projects.mjs
 ```
 
 Browser smoke test (headless Chrome: every route, old hash redirects, server status codes, in-app navigation with back/forward, scroll and focus, then offline deep links from the service worker; set `CHROME_PATH` if needed, Node 22+):

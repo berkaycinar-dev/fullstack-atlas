@@ -1,0 +1,8 @@
+[
+  { "id": 1, "title": "İnce Memed", "category": "roman" },
+  { "id": 2, "title": "Tutunamayanlar", "category": "roman" },
+  { "id": 3, "title": "Kürk Mantolu Madonna", "category": "roman" },
+  { "id": 4, "title": "Memleketimden İnsan Manzaraları", "category": "şiir" },
+  { "id": 5, "title": "Sevda Sözleri", "category": "şiir" },
+  { "id": 6, "title": "Semaver", "category": "öykü" }
+]

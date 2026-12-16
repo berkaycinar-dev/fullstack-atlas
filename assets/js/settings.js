@@ -108,7 +108,7 @@ export function settingsView() {
 
     <div class="set-card card">
       <h2>Veri yedeği</h2>
-      <p class="hint">İlerleme (öğrendiklerin, kart kutuları, mülakat geçmişi, günlük etkinlik) tarayıcı verisiyle birlikte silinebilir. Yedeği indirip saklarsan başka cihaza da taşıyabilirsin. Dosya biçimi: sürüm ${SCHEMA_VERSION}.</p>
+      <p class="hint">İlerleme (öğrendiklerin, kart kutuları, mülakat geçmişi, günlük etkinlik, proje aşamaları) tarayıcı verisiyle birlikte silinebilir. Yedeği indirip saklarsan başka cihaza da taşıyabilirsin. Dosya biçimi: sürüm ${SCHEMA_VERSION}.</p>
       <div class="set-row">
         <button type="button" class="btn btn-primary" id="exportBtn">Yedeği indir (JSON)</button>
       </div>
@@ -141,7 +141,7 @@ export function settingsView() {
 
     <div class="set-card card set-danger">
       <h2>İlerlemeyi sıfırla</h2>
-      <p class="hint">Şu an ${learned} terim öğrenildi olarak işaretli. Sıfırlama bütün işaretleri, kart kutularını, mülakat geçmişini ve seriyi siler; geri alınamaz. Tema ayarı korunur.</p>
+      <p class="hint">Şu an ${learned} terim öğrenildi olarak işaretli. Sıfırlama bütün işaretleri, kart kutularını, mülakat geçmişini, proje aşamalarını ve seriyi siler; geri alınamaz. Tema ayarı korunur.</p>
       <div class="set-row">
         <button type="button" class="btn btn-danger" id="resetBtn" aria-expanded="false" aria-controls="resetConfirm">İlerlemeyi sıfırla…</button>
       </div>
@@ -210,7 +210,7 @@ async function copyText(text) {
 }
 
 const UNCHANGED = 'Mevcut verin değiştirilmedi.';
-const COUNT_LABELS = [['learned', 'Öğrenilen terim'], ['cards', 'Kart'], ['interview', 'Mülakat oturumu'], ['days', 'Etkinlik günü']];
+const COUNT_LABELS = [['learned', 'Öğrenilen terim'], ['cards', 'Kart'], ['interview', 'Mülakat oturumu'], ['days', 'Etkinlik günü'], ['stages', 'Proje aşaması']];
 const skippedText = ({ entries, fields }) => [
   entries ? `${entries} geçersiz ya da fazla kayıt alınmayacak.` : '',
   fields ? `${fields} tanınmayan alan yok sayılacak.` : '',
@@ -272,11 +272,11 @@ export function mountSettings(root) {
       const res = importData(text, mode);
       if (!res.ok) { closeImport(); msg(`${res.error} ${UNCHANGED}`, true); $('importBtn').focus(); return; }
       const c = res.counts;
-      msg(`${mode === 'merge' ? 'Birleştirildi' : 'Üzerine yazıldı'}: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün etkinliği.`);
+      msg(`${mode === 'merge' ? 'Birleştirildi' : 'Üzerine yazıldı'}: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün etkinliği, ${c.stages} proje aşaması.`);
       toast('Yedek yüklendi');
       clearImport(); $('importFile').value = '';
       $('importFile').focus();
-      root.querySelector('.set-danger .hint').textContent = `Şu an ${learnedCount()} terim öğrenildi olarak işaretli. Sıfırlama bütün işaretleri, kart kutularını, mülakat geçmişini ve seriyi siler; geri alınamaz. Tema ayarı korunur.`;
+      root.querySelector('.set-danger .hint').textContent = `Şu an ${learnedCount()} terim öğrenildi olarak işaretli. Sıfırlama bütün işaretleri, kart kutularını, mülakat geçmişini, proje aşamalarını ve seriyi siler; geri alınamaz. Tema ayarı korunur.`;
     } else if (t.id === 'errCopy') {
       copyText(errorsText()).then((ok) => toast(ok ? 'Hata kaydı kopyalandı' : 'Kopyalanamadı'));
     } else if (t.id === 'errClear') {
@@ -325,7 +325,7 @@ export function mountSettings(root) {
     $('importBtn').disabled = false;
     const c = res.counts;
     const skipped = skippedText(res.skipped);
-    msg(`Dosya geçerli: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün. ${skipped ? `${skipped} ` : ''}Modu seçip "İçe aktar"a bas.`);
+    msg(`Dosya geçerli: ${c.learned} öğrenilen terim, ${c.cards} kart, ${c.interview} mülakat oturumu, ${c.days} gün, ${c.stages} proje aşaması. ${skipped ? `${skipped} ` : ''}Modu seçip "İçe aktar"a bas.`);
   };
 
   const onErrors = () => {

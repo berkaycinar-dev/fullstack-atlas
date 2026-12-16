@@ -1,12 +1,12 @@
 // Yönlendirme: temiz yollar (History API). Eski hash adresleri (#t-x, #konular…) açılışta yeni yola çevrilir.
 // Yollar:  /  /konular  /konu/<kategori>  /terim/<terim>  /kartlar[/<kategori>]  /test[/<kategori>]
-//          /mulakat[/<kategori>]  /rotalar  /rota/<rota>  /arama  /ayarlar  /gizlilik  /tanitim
+//          /mulakat[/<kategori>]  /rotalar  /rota/<rota>  /projeler  /proje/<proje>  /arama  /ayarlar  /gizlilik  /tanitim
 // Sunucu tarafı karşılığı vercel.json "rewrites" içindedir (yerelde scripts/serve.mjs aynı kuralları okur).
 
 export const ROUTE_EVENT = 'atlas:route';
 
-const SINGLE = { konular: 'topics', kartlar: 'cards', test: 'quiz', mulakat: 'interview', rotalar: 'paths', arama: 'search', ayarlar: 'settings', gizlilik: 'privacy', tanitim: 'intro' };
-const NESTED = { konu: 'cat', terim: 'term', kartlar: 'cards', test: 'quiz', mulakat: 'interview', rota: 'path' };
+const SINGLE = { konular: 'topics', kartlar: 'cards', test: 'quiz', mulakat: 'interview', rotalar: 'paths', projeler: 'projects', arama: 'search', ayarlar: 'settings', gizlilik: 'privacy', tanitim: 'intro' };
+const NESTED = { konu: 'cat', terim: 'term', kartlar: 'cards', test: 'quiz', mulakat: 'interview', rota: 'path', proje: 'project' };
 const DECKS = new Set(['cards', 'quiz', 'interview']);
 
 const seg = (s) => encodeURIComponent(s);

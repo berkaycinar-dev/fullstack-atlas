@@ -42,3 +42,22 @@ Her kategori tek dosya: `content/<kategori-id>.json`. Dosya bir JSON nesnesi:
 - Metinlerde Markdown kullanılabilir: `**kalın**`, `` `kod` ``, satır başında `- ` ile liste, paragraflar arasında boş satır (`\n\n`). Başlık (#) kullanma.
 - JSON geçerli olmalı: string içindeki çift tırnak `\"`, satır sonu `\n`.
 - Emoji yok. "Harika!", "Hadi başlayalım" gibi dolgu cümleleri yok.
+
+## Mini projeler (`content/projects.json`)
+
+`projects` dizisi; her projede:
+
+| Alan | Ne |
+|---|---|
+| `id` | kebab-case; örnek dosyalar `content/projects/<id>/` altında |
+| `title`, `summary`, `goal` | ad, kart/başlık metni, hedef |
+| `path` | bağlı rota id'si (`paths.json`) |
+| `level` | "temel" \| "orta" \| "ileri" |
+| `prereq` | önerilen terim id'leri; hepsi o rotanın adımlarından. Kilit değildir |
+| `run` | öğrencinin çalışma talimatı |
+| `stages` | `{ id, title, text }`; `id` kullanıcının işaretiyle saklandığı için yayımlandıktan sonra değiştirilmez |
+| `checks` | kabul ölçütleri (düz cümleler; elle denetlenenler belirtilir) |
+| `files` | `{ name, role: "test" \| "solution", lang }`; klasördeki her dosya listede olur, `test.mjs` zorunlu |
+| `notes` | örnek çözümün gerekçesi |
+
+Örnek çözümler yalnız Node yerleşikleriyle yazılır ve `node scripts/test-projects.mjs` ile çalıştırılır.

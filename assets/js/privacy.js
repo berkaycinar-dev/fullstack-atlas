@@ -9,7 +9,7 @@ const DOC_QUICKSTART = 'https://vercel.com/docs/analytics/quickstart';
 const NOTICE = 'https://vercel.com/legal/privacy-notice';
 
 const KEYS = [
-  ['atlas.v1', 'İlerleme: “öğrendim” işaretleri, kart kutuları, mülakat geçmişi (terim, puan, zaman; yazdığın cevap metni değil) ve günlük etkinlik sayıları'],
+  ['atlas.v1', 'İlerleme: “öğrendim” işaretleri, kart kutuları, mülakat geçmişi (terim, puan, zaman; yazdığın cevap metni değil), günlük etkinlik sayıları ve işaretlediğin proje aşamaları'],
   ['atlas.theme', 'Tema seçimi'],
   ['atlas.errors', 'Hata kaydı (aşağıda)'],
   ['atlas.intro', 'Tanıtım sayfasının görüldüğü bilgisi'],

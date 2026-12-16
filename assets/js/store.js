@@ -1,4 +1,4 @@
-// Kalıcı durum: öğrenilenler, aralıklı tekrar kutuları, tema.
+// Kalıcı durum: öğrenilenler, aralıklı tekrar kutuları, proje aşamaları, tema.
 // localStorage yoksa (gizli mod, artifact kısıtı) bellekte çalışır.
 
 const KEY = 'atlas.v1';
@@ -11,7 +11,7 @@ export const MAX_BOX = BOX_DAYS.length - 1;
 export const SCHEMA_VERSION = 2;
 const EXPORT_APP = 'fullstack-atlas';
 
-let memory = { learned: {}, srs: {}, interview: [], days: {} };
+let memory = { learned: {}, srs: {}, interview: [], days: {}, projects: {} };
 
 
 function readRaw(key) {
@@ -27,7 +27,7 @@ const MAX_TIME = Date.UTC(2100, 0, 1);
 const MAX_COUNT = 1000000;
 // Yalnızca içe aktarmada: bunları aşan dosya bütünüyle reddedilir.
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
-const IMPORT_LIMITS = { learned: 10000, srs: 10000, interview: 1000, days: 4000, items: 500 };
+const IMPORT_LIMITS = { learned: 10000, srs: 10000, interview: 1000, days: 4000, items: 500, projects: 100, stages: 100 };
 
 const isObj = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
 // Object.prototype adları (__proto__, constructor, toString…) kimlik olamaz: düz nesne aramalarını bozar.
@@ -69,7 +69,7 @@ function cleanDays(raw) {
   return out;
 }
 
-const emptyMemory = () => ({ learned: {}, srs: {}, interview: [], days: {} });
+const emptyMemory = () => ({ learned: {}, srs: {}, interview: [], days: {}, projects: {} });
 
 function cleanLearned(raw) {
   const out = {};
@@ -87,6 +87,19 @@ function cleanSrs(raw) {
   }
   return out;
 }
+
+// Mini proje aşama işaretleri: { projeId: { aşamaId: zaman } }. Boş proje kaydı tutulmaz.
+function cleanProjects(raw) {
+  const out = {};
+  if (!isObj(raw)) return out;
+  for (const [id, stages] of Object.entries(raw)) {
+    if (!isId(id)) continue;
+    const clean = cleanLearned(stages);
+    if (Object.keys(clean).length) out[id] = clean;
+  }
+  return out;
+}
+const stageTotal = (projects) => (isObj(projects) ? Object.values(projects).reduce((n, x) => n + (isObj(x) ? Object.keys(x).length : 1), 0) : 0);
 
 /** Sürümler arası göç: kayıtlı eski biçimi geçerli biçime çevirir. Her adım bir sürüm yükseltir. */
 const MIGRATIONS = {
@@ -106,7 +119,7 @@ export function migrate(raw) {
   const from = version;
   let d = raw;
   while (version < SCHEMA_VERSION) { d = MIGRATIONS[version](d); version++; }
-  for (const k of ['learned', 'srs', 'days']) if (d[k] !== undefined && !isObj(d[k])) return { ok: false, error: `"${k}" alanı geçersiz.` };
+  for (const k of ['learned', 'srs', 'days', 'projects']) if (d[k] !== undefined && !isObj(d[k])) return { ok: false, error: `"${k}" alanı geçersiz.` };
   if (d.interview !== undefined && !Array.isArray(d.interview)) return { ok: false, error: '"interview" alanı geçersiz.' };
   return {
     ok: true,
@@ -116,6 +129,7 @@ export function migrate(raw) {
       srs: cleanSrs(d.srs),
       interview: (d.interview || []).filter(isSession).map(cleanSession),
       days: cleanDays(d.days),
+      projects: cleanProjects(d.projects),
     },
   };
 }
@@ -149,6 +163,20 @@ export function learnedCount(ids) {
 export function setLearned(id, value) {
   if (value) memory.learned[id] = Date.now();
   else delete memory.learned[id];
+  save();
+  emit();
+}
+
+// ---------- Mini proje aşamaları ----------
+export function isStageDone(project, stage) { return Boolean(memory.projects[project]?.[stage]); }
+export function stageCount(project, stages) { return stages.filter((s) => isStageDone(project, s)).length; }
+export function setStage(project, stage, value, at = Date.now()) {
+  if (!isId(project) || !isId(stage)) return;
+  const row = memory.projects[project] || {};
+  if (value) row[stage] = at;
+  else delete row[stage];
+  if (Object.keys(row).length) memory.projects[project] = row;
+  else delete memory.projects[project];
   save();
   emit();
 }
@@ -279,7 +307,7 @@ let tourMem = false;
 export function tourSeen() { return tourMem || readRaw(TOUR_KEY) === '1'; }
 export function markTourSeen() { tourMem = true; writeRaw(TOUR_KEY, '1'); }
 export function hasProgress() {
-  return Object.keys(memory.learned).length > 0 || Object.keys(memory.srs).length > 0 || memory.interview.length > 0 || Object.keys(memory.days).length > 0;
+  return Object.keys(memory.learned).length > 0 || Object.keys(memory.srs).length > 0 || memory.interview.length > 0 || Object.keys(memory.days).length > 0 || Object.keys(memory.projects).length > 0;
 }
 /** İlk ziyaret mi: bayrak yok ve ilerleme yok. İlerlemesi olana bayrağı sessizce koyar. */
 export function shouldAutoTour() {
@@ -323,21 +351,28 @@ export function mergeData(a, b) {
   }
   const dk = Object.keys(out.days).sort();
   if (dk.length > MAX_DAYS) dk.slice(0, dk.length - MAX_DAYS).forEach((x) => delete out.days[x]);
+  for (const src of [a, b]) {
+    for (const [id, stages] of Object.entries(src.projects)) {
+      const cur = out.projects[id] || (out.projects[id] = {});
+      for (const [s, t] of Object.entries(stages)) cur[s] = Math.max(cur[s] || 0, t);
+    }
+  }
   return out;
 }
 
-const countsOf = (d) => ({ learned: Object.keys(d.learned).length, cards: Object.keys(d.srs).length, interview: d.interview.length, days: Object.keys(d.days).length });
+const countsOf = (d) => ({ learned: Object.keys(d.learned).length, cards: Object.keys(d.srs).length, interview: d.interview.length, days: Object.keys(d.days).length, stages: stageTotal(d.projects) });
 const ENVELOPE_KEYS = ['app', 'version', 'exportedAt', 'data'];
-const PAYLOAD_KEYS = ['version', 'learned', 'srs', 'interview', 'days'];
+const PAYLOAD_KEYS = ['version', 'learned', 'srs', 'interview', 'days', 'projects'];
 const unknownKeys = (obj, known) => Object.keys(obj).filter((k) => !known.includes(k)).length;
 const sizeOf = (x) => (Array.isArray(x) ? x.length : isObj(x) ? Object.keys(x).length : 0);
 const fail = (error) => ({ ok: false, error });
 
 function tooMany(p) {
-  const names = { learned: 'öğrenilen terim', srs: 'kart', interview: 'mülakat oturumu', days: 'gün' };
+  const names = { learned: 'öğrenilen terim', srs: 'kart', interview: 'mülakat oturumu', days: 'gün', projects: 'proje' };
   for (const [k, label] of Object.entries(names)) {
     if (sizeOf(p[k]) > IMPORT_LIMITS[k]) return `Yedekte çok fazla ${label} var (en fazla ${IMPORT_LIMITS[k]}).`;
   }
+  if (isObj(p.projects) && Object.values(p.projects).some((x) => sizeOf(x) > IMPORT_LIMITS.stages)) return `Bir projede çok fazla aşama var (en fazla ${IMPORT_LIMITS.stages}).`;
   if (Array.isArray(p.interview) && p.interview.some((s) => sizeOf(s && s.items) > IMPORT_LIMITS.items)) return `Bir mülakat oturumunda çok fazla soru var (en fazla ${IMPORT_LIMITS.items}).`;
   return null;
 }
@@ -364,7 +399,7 @@ export function parseBackup(input) {
     if (!isObj(obj.data)) return fail('Yedekte "data" alanı yok.');
     fields += unknownKeys(obj, ENVELOPE_KEYS);
     payload = { ...obj.data, version: obj.version };
-  } else if (!('learned' in obj || 'srs' in obj || 'interview' in obj || 'days' in obj)) {
+  } else if (!('learned' in obj || 'srs' in obj || 'interview' in obj || 'days' in obj || 'projects' in obj)) {
     return fail('Bu dosya Fullstack Atlas yedeği değil.');
   }
   const limit = tooMany(payload);
@@ -378,7 +413,8 @@ export function parseBackup(input) {
   if (dk.length > MAX_DAYS) dk.slice(0, dk.length - MAX_DAYS).forEach((x) => delete d.days[x]);
   const counts = countsOf(d);
   const entries = sizeOf(payload.learned) - counts.learned + sizeOf(payload.srs) - counts.cards
-    + sizeOf(payload.interview) - counts.interview + sizeOf(payload.days) - counts.days;
+    + sizeOf(payload.interview) - counts.interview + sizeOf(payload.days) - counts.days
+    + stageTotal(payload.projects) - counts.stages;
   if ((entries || fields) && !Object.values(counts).some(Boolean)) return fail('Dosyada geçerli hiçbir kayıt yok.');
   const at = typeof obj.exportedAt === 'string' ? Date.parse(obj.exportedAt) : NaN;
   return { ok: true, data: d, counts, skipped: { entries, fields }, exportedAt: isTime(at) ? at : null };

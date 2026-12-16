@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitaplık</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 0 auto; padding: 1rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
+    label { display: grid; gap: 0.25rem; }
+    label.check { display: flex; align-items: center; min-height: 44px; }
+    input[type="search"], select, button { font: inherit; min-height: 44px; }
+    button { min-width: 44px; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kitaplık</h1>
+    <div class="controls">
+      <label>Ara <input type="search" id="search"></label>
+      <label>Tür <select id="category"><option value="hepsi">Hepsi</option></select></label>
+      <label class="check"><input type="checkbox" id="onlyFavorites"> Yalnız favoriler</label>
+    </div>
+    <p id="status" role="status">Yükleniyor…</p>
+    <button type="button" id="retry" hidden>Tekrar dene</button>
+    <ul id="list"></ul>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

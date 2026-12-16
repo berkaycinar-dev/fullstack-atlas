@@ -7,7 +7,7 @@ import { makeRound, byLevel, COUNTS, LEVELS } from '../assets/js/quiz.js';
 
 const CONTENT = join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'content');
 const terms = readdirSync(CONTENT)
-  .filter((f) => f.endsWith('.json') && !['catalog.json', 'paths.json'].includes(f) && !f.startsWith('_'))
+  .filter((f) => f.endsWith('.json') && !['catalog.json', 'paths.json', 'projects.json'].includes(f) && !f.startsWith('_'))
   .flatMap((f) => { const d = JSON.parse(readFileSync(join(CONTENT, f), 'utf8')); return d.terms.map((t) => ({ ...t, category: d.category })); });
 
 let pass = 0;

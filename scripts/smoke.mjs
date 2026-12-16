@@ -89,11 +89,12 @@ function fixtures() {
   const catalog = readJson('content/catalog.json');
   const paths = readJson('content/paths.json').paths;
   const [cat, cat2] = catalog.categories;
-  return { cat, cat2, term: cat.terms[0], term2: cat2.terms[cat2.terms.length - 1], first: paths[0], last: paths[paths.length - 1], catalog };
+  const { projects } = readJson('content/projects.json');
+  return { cat, cat2, term: cat.terms[0], term2: cat2.terms[cat2.terms.length - 1], first: paths[0], last: paths[paths.length - 1], catalog, projects };
 }
 
 function buildRoutes() {
-  const { cat, term, first } = fixtures();
+  const { cat, term, first, projects } = fixtures();
   const T = (s) => new RegExp(escapeRe(s));
   return [
     { url: '/', view: ['home', 'intro'] },
@@ -112,6 +113,9 @@ function buildRoutes() {
     { url: '/arama', view: 'search', h1: /^Ara$/, canon: '/arama' },
     { url: '/rotalar', view: 'paths', h1: /^Rotalar$/, canon: '/rotalar' },
     { url: `/rota/${first.id}`, view: 'path', h1: T(first.title), canon: `/rota/${first.id}` },
+    { url: '/projeler', view: 'projects', h1: /^Projeler$/, canon: '/projeler' },
+    ...projects.map((p) => ({ url: `/proje/${p.id}`, view: 'project', h1: T(p.title), canon: `/proje/${p.id}` })),
+    { url: '/proje/yok-boyle-bir-proje', view: 'missing', h1: /rafta yok/i },
     { url: '/terim/yok-boyle-bir-terim', view: 'missing', h1: /rafta yok/i },
     { url: '/konular#main', view: 'topics', h1: /^Konular$/, canon: '/konular' },
     // Eski hash adresleri yeni yola çevrilir.
@@ -178,6 +182,9 @@ async function checkHttp(base) {
     { url: `/terim/${term.id}`, status: 200, body: /<main id="main"/ },
     { url: '/konular', status: 200, body: /<main id="main"/ },
     { url: '/test', status: 200, body: /<main id="main"/ },
+    { url: '/projeler', status: 200, body: /<main id="main"/ },
+    { url: '/proje/gorev-api', status: 200, body: /<main id="main"/ },
+    { url: '/content/projects/gorev-api/server.mjs', status: 200, type: /javascript/ },
     { url: '/yok-boyle-bir-sayfa', status: 404, body: /rafta yok/ },
     { url: '/konu/a/b', status: 404, body: /rafta yok/ },
     { url: '/assets/js/yok.js', status: 404 },
@@ -290,7 +297,9 @@ async function openPage(cdp) {
 
 /** Uygulama içi gezinme, geçmiş, kaydırma, odak, çapa, tur; ardından çevrimdışı derin bağlantılar. */
 async function interactive(chrome, base, server) {
-  const { cat, cat2, term2, last, catalog } = fixtures();
+  const { cat, cat2, term2, last, catalog, projects } = fixtures();
+  const proj = projects[0];
+  const fileCount = projects.reduce((n, x) => n + x.files.length, 0);
   const version = (fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/const VERSION = '([^']+)'/) || [])[1];
   const results = [];
   const cdp = await launchDebugChrome(chrome);
@@ -385,8 +394,21 @@ async function interactive(chrome, base, server) {
       expect(await p.ev("document.getElementById('ivLive').textContent.includes('Kaçırılan kavramlar:')"), 'duyuruda kaçırılanlar yok');
     });
 
+    await check('proje aşaması işaretlenir, yenilemede kalır, yedeğe girer; örnek dosya açılır', async () => {
+      await p.goto(base + `/proje/${proj.id}`);
+      const stage = `input[data-stage="${proj.stages[0].id}"]`;
+      await click(stage);
+      expect(await p.ev(`document.getElementById('stageCount').textContent.startsWith('1 / ${proj.stages.length}')`), 'aşama sayacı güncellenmedi');
+      expect(await p.ev("document.getElementById('projState').textContent.includes('Devam ediyor')"), 'durum etiketi güncellenmedi');
+      await p.goto(base + `/proje/${proj.id}`);
+      expect(await p.ev(`document.querySelector(${JSON.stringify(stage)}).checked`), 'işaret yenilemede kayboldu');
+      expect(await p.ev(`import('/assets/js/store.js').then((m) => !!m.exportData().data.projects[${JSON.stringify(proj.id)}]?.[${JSON.stringify(proj.stages[0].id)}])`), 'yedekte aşama yok');
+      await click('details[data-file="server.mjs"] > summary');
+      await p.waitFor("(document.querySelector('details[data-file=\"server.mjs\"] pre') || {}).textContent?.includes('createServer')", 'örnek çözüm');
+    });
+
     await check(`service worker (${version}) kabuğu ve içeriği önbelleğe aldı`, async () => {
-      const need = catalog.categories.length + 2;
+      const need = catalog.categories.length + 3 + fileCount;
       await p.waitFor(`navigator.serviceWorker.ready.then(() => !!navigator.serviceWorker.controller)`, 'service worker denetimi', 30000);
       await p.waitFor(`caches.open('atlas-content-${version}').then((c) => c.keys()).then((k) => k.length >= ${need})`, 'içerik önbelleği', 30000);
     });
@@ -401,6 +423,7 @@ async function interactive(chrome, base, server) {
       [`/konu/${cat2.id}`, 'cat', cat2.title, `/konu/${cat2.id}`],
       [`/rota/${last.id}`, 'path', last.title, `/rota/${last.id}`],
       [`/test/${cat2.id}`, 'quiz', 'Test', `/test/${cat2.id}`],
+      [`/proje/${proj.id}`, 'project', proj.title, `/proje/${proj.id}`],
       [`/#k-${cat2.id}`, 'cat', cat2.title, `/konu/${cat2.id}`],
       ['/yok/boyle/bir/yol', 'missing', 'rafta yok', '/yok/boyle/bir/yol'],
     ];
@@ -412,6 +435,12 @@ async function interactive(chrome, base, server) {
         expect(s.view === view && s.path === finalPath && s.h1.includes(h1), JSON.stringify(s));
       });
     }
+
+    await check('çevrimdışı örnek çözüm dosyası açılır', async () => {
+      await p.goto(base + `/proje/${proj.id}`);
+      await click('details[data-file="test.mjs"] > summary');
+      await p.waitFor("!!document.querySelector('details[data-file=\"test.mjs\"] pre')", 'test dosyası');
+    });
 
     await check('tarayıcı konsolunda hata yok', async () => {
       expect(!p.errors.length, p.errors.slice(0, 3).join(' | '));

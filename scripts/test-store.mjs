@@ -164,4 +164,31 @@ test('hata kaydı: art arda aynı hata tekrarlanmaz, bozuk kayıt boş sayılır
   assert.equal(JSON.parse(mem.get('atlas.v1')).errors, undefined);
 });
 
+
+test('proje aşamaları: işaretlenir, yedeğe girer, birleşir, sıfırlanır', () => {
+  store.resetAll();
+  store.setStage('p1', 's1', true, 100);
+  store.setStage('p1', 's2', true, 200);
+  store.setStage('p1', 's2', false);
+  store.setStage('__proto__', 's1', true);
+  assert.equal(store.isStageDone('p1', 's1'), true);
+  assert.equal(store.stageCount('p1', ['s1', 's2']), 1);
+  assert.equal(store.hasProgress(), true);
+  assert.deepEqual(store.exportData().data.projects, { p1: { s1: 100 } });
+  const backup = JSON.stringify({ app: 'fullstack-atlas', version: store.SCHEMA_VERSION, data: { projects: { p1: { s2: 300 }, p2: { a: 5 }, bos: {}, bozuk: { x: 'y' } } } });
+  const preview = store.previewImport(backup, 'merge');
+  assert.equal(preview.counts.stages, 2);
+  assert.equal(preview.after.stages, 3);
+  assert.equal(preview.skipped.entries, 1);
+  assert.equal(store.importData(backup, 'merge').ok, true);
+  assert.deepEqual(store.exportData().data.projects, { p1: { s1: 100, s2: 300 }, p2: { a: 5 } });
+  // Proje alanı olmayan eski yedek "üzerine yaz" ile aşamaları boşaltır.
+  assert.equal(store.importData({ learned: { a: 1 } }, 'replace').ok, true);
+  assert.deepEqual(store.exportData().data.projects, {});
+  assert.equal(store.importData({ projects: [] }, 'merge').ok, false);
+  store.setStage('p1', 's1', true);
+  store.resetAll();
+  assert.equal(store.isStageDone('p1', 's1'), false);
+});
+
 console.log(`\n${passed} test geçti.`);
