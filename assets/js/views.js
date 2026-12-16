@@ -98,7 +98,7 @@ export function homeView() {
         <p class="resume-meta">${p.l} / ${p.n} öğrenildi${p.next ? ` · sıradaki: ${esc(p.next.term)}` : ''}</p>
       </div>
       ${bar(p.pct, `${c.title} ilerlemesi`)}
-      <a class="btn" href="#t-${esc(p.next.id)}" aria-label="${esc(`${c.title}: ${p.next.term} ile devam et`)}">${p.l ? 'Devam et' : 'Başla'}</a>
+      <a class="btn" href="#t-${esc(p.next.id)}" aria-label="${esc(`${p.l ? 'Devam et' : 'Başla'}: ${c.title}, ${p.next.term}`)}">${p.l ? 'Devam et' : 'Başla'}</a>
     </li>`).join('');
 
   return `
@@ -136,7 +136,6 @@ export function homeView() {
 export function topicsView() {
   const total = TOTAL();
   const learned = learnedCount(atlas.order);
-  const readyCats = atlas.categories.filter((c) => c.available).length;
 
   const survey = atlas.categories.map((c) => {
     const cells = c.termIds.map((id) => {
@@ -177,7 +176,7 @@ export function topicsView() {
       <h2 id="surveyTitle">Keşif haritası</h2>
       <p class="survey-count"><strong>${learned}</strong> / ${total} terim öğrenildi</p>
     </div>
-    <div class="survey-grid" role="img" aria-label="${learned} / ${total} terim öğrenildi; ${readyCats} konu yayında">${survey}</div>
+    <div class="survey-grid" aria-hidden="true">${survey}</div>
     <p class="survey-legend"><span class="cell on" aria-hidden="true"></span> öğrenildi <span class="cell open" aria-hidden="true"></span> okunabilir <span class="cell soon" aria-hidden="true"></span> yakında</p>
   </section>
 

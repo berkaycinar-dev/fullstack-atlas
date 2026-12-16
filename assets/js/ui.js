@@ -80,9 +80,18 @@ export function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-/** Klavye kısayolunu yazı alanlarında devre dışı bırakmak için */
+export const KEYS_OFF = 'atlas.keys';
+export function charKeysOff() { try { return localStorage.getItem(KEYS_OFF) === 'off'; } catch { return false; } }
+
+/** Seçim kutusu rotayı değiştirince odak başlığa sıçramasın (WCAG 3.2.2): yeni sayfadaki aynı kutuda kalır. */
+export function keepFocus(selector) {
+  window.addEventListener('hashchange', () => document.querySelector(`#main ${selector}`)?.focus(), { once: true });
+}
+
+/** Klavye kısayolu yok sayılsın mı: yazı alanı ya da kapatılmış tek tuş kısayolu (WCAG 2.1.4) */
 export function isTyping(e) {
   const t = e.target;
+  if (e.key && e.key.length === 1 && e.key !== ' ' && charKeysOff()) return true;
   return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 }
 

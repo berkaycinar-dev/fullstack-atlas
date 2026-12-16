@@ -10,7 +10,7 @@ import { searchView, mountSearch } from './search.js';
 import { interviewView, mountInterview } from './interview.js';
 import { pathsView, pathView } from './paths.js';
 import { settingsView, mountSettings, initInstall, THEME_EVENT } from './settings.js';
-import { pad2, isTyping } from './ui.js';
+import { pad2, isTyping, toast } from './ui.js';
 import { initTour, maybeAutoTour } from './tour.js';
 import { introView, mountIntro, shouldShowIntro } from './intro.js';
 import { esc } from './md.js';
@@ -218,11 +218,14 @@ function setPractice(open) {
   const sheet = document.getElementById('practiceSheet');
   const btn = document.getElementById('practiceBtn');
   if (!sheet || !btn) return;
+  if (!open && sheet.contains(document.activeElement)) btn.focus();
   sheet.hidden = !open;
   btn.setAttribute('aria-expanded', String(open));
 }
 document.getElementById('practiceBtn')?.addEventListener('click', () => {
-  setPractice(document.getElementById('practiceSheet').hidden);
+  const sheet = document.getElementById('practiceSheet');
+  setPractice(sheet.hidden);
+  if (!sheet.hidden) sheet.querySelector('a').focus();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setPractice(false); });
 document.addEventListener('click', (e) => {
@@ -242,6 +245,7 @@ function showUpdateBar(reg) {
   });
   bar.querySelector('.update-x').addEventListener('click', () => bar.remove());
   document.body.appendChild(bar);
+  toast('Yeni sürüm hazır.'); // sonradan eklenen status kutusu okunmayabilir; kalıcı canlı bölge duyurur
 }
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

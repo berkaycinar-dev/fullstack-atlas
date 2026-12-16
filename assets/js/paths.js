@@ -112,8 +112,8 @@ export function routeNavFor(termId) {
     return `<div class="route-nav-item" style="${tint(path)}">
       <p class="route-nav-title"><span class="route-nav-tab" aria-hidden="true">R${path.index}</span><a href="#rota-${esc(path.id)}">${esc(path.title)}</a> <span class="route-nav-pos">adım ${i + 1} / ${path.steps.length}</span></p>
       <div class="route-nav-links">
-        ${prev ? `<a class="route-nav-prev" href="#t-${esc(prev.id)}" aria-label="Bu rotada önceki: ${esc(prev.term)}"><span class="pager-dir">Rotada önceki</span><span class="pager-name">${esc(prev.term)}</span></a>` : '<span></span>'}
-        ${next ? `<a class="route-nav-next" href="#t-${esc(next.id)}" aria-label="Bu rotada sonraki: ${esc(next.term)}"><span class="pager-dir">Rotada sonraki</span><span class="pager-name">${esc(next.term)}</span></a>` : `<a class="route-nav-next" href="#rota-${esc(path.id)}"><span class="pager-dir">Rota sonu</span><span class="pager-name">${esc(path.title)}</span></a>`}
+        ${prev ? `<a class="route-nav-prev" href="#t-${esc(prev.id)}"><span class="pager-dir">Rotada önceki</span><span class="pager-name">${esc(prev.term)}</span></a>` : '<span></span>'}
+        ${next ? `<a class="route-nav-next" href="#t-${esc(next.id)}"><span class="pager-dir">Rotada sonraki</span><span class="pager-name">${esc(next.term)}</span></a>` : `<a class="route-nav-next" href="#rota-${esc(path.id)}"><span class="pager-dir">Rota sonu</span><span class="pager-name">${esc(path.title)}</span></a>`}
       </div>
     </div>`;
   }).join('');
