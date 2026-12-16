@@ -1,5 +1,4 @@
-// Giriş noktası: hash yönlendirme, tema, sekme dizini.
-// Rotalar: #  #konular  #k-<kategori>  #t-<terim>  #kartlar[-<kategori>]  #test[-<kategori>]  #mulakat[-<kategori>]  #rotalar  #rota-<rota>  #arama  #ayarlar  #gizlilik  #tanitim
+// Giriş noktası: yönlendirme (temiz yollar, bkz. router.js), tema, sekme dizini.
 import { installErrorCapture, recordError } from './errors.js';
 import { atlas, loadAtlas, getCategory, getTerm, getPath, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
@@ -15,6 +14,7 @@ import { initTour, maybeAutoTour } from './tour.js';
 import { introView, mountIntro, shouldShowIntro } from './intro.js';
 import { esc } from './md.js';
 import { privacyView } from './privacy.js';
+import { parsePath, legacyPath, isAppPath, navigate, setRouteHandler, ROUTE_EVENT, to } from './router.js';
 
 installErrorCapture();
 initInstall();
@@ -48,7 +48,7 @@ applyTheme();
 // ---------- Sekme dizini ----------
 function renderThumb() {
   thumb.innerHTML = atlas.categories.map((c) =>
-    `<a href="#k-${esc(c.id)}" style="${tint(c)}" data-cat="${esc(c.id)}" title="${esc(c.title)}"><span class="ti-n">${pad2(c.index)}</span><span class="ti-t">${esc(c.title)}</span></a>`
+    `<a href="/konu/${esc(c.id)}" style="${tint(c)}" data-cat="${esc(c.id)}" title="${esc(c.title)}"><span class="ti-n">${pad2(c.index)}</span><span class="ti-t">${esc(c.title)}</span></a>`
   ).join('');
 }
 function markThumb(catId) {
@@ -72,32 +72,42 @@ function renderStreak() {
 }
 
 // ---------- Yönlendirme ----------
-function parse(hash) {
-  const h = decodeURIComponent((hash || '').replace(/^#/, ''));
-  if (!h) return { name: 'home' };
-  if (h.startsWith('t-')) return { name: 'term', id: h.slice(2) };
-  if (h.startsWith('k-')) return { name: 'cat', id: h.slice(2) };
-  if (h === 'konular') return { name: 'topics' };
-  if (h === 'kartlar') return { name: 'cards', id: 'hepsi' };
-  if (h.startsWith('kartlar-')) return { name: 'cards', id: h.slice(8) };
-  if (h === 'test') return { name: 'quiz', id: 'hepsi' };
-  if (h.startsWith('test-')) return { name: 'quiz', id: h.slice(5) };
-  if (h === 'arama') return { name: 'search' };
-  if (h === 'mulakat') return { name: 'interview', id: 'hepsi' };
-  if (h.startsWith('mulakat-')) return { name: 'interview', id: h.slice(8) };
-  if (h === 'ayarlar') return { name: 'settings' };
-  if (h === 'gizlilik') return { name: 'privacy' };
-  if (h === 'tanitim') return { name: 'intro' };
-  if (h === 'rotalar') return { name: 'paths' };
-  if (h.startsWith('rota-')) return { name: 'path', id: h.slice(5) };
-  if (h === 'main') return null; // "İçeriğe geç" bağlantısı
-  return { name: 'missing' };
+const SITE = 'https://fullstack-atlas.vercel.app';
+const NOT_FOUND = 'Bulunamadı | Fullstack Atlas';
+let renderedPath = null; // son çizilen yol: yalnız # değişince sayfa yeniden çizilmez
+
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/** Eski hash adresi (yer imi, paylaşılan bağlantı) kök adreste açılırsa yeni yola çevrilir; geçmişe yeni kayıt eklenmez. */
+function upgradeLegacy() {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return false;
+  const p = legacyPath(location.hash);
+  if (p) { history.replaceState(history.state, '', p + location.search); return true; }
+  if (location.pathname === '/index.html') history.replaceState(history.state, '', '/' + location.search + location.hash);
+  return false;
 }
 
-function route() {
+/** Adresteki # bir sayfa içi çapaysa (ör. İçeriğe geç) hedefe odaklanır. */
+function focusAnchor() {
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return false; }
+  const el = id && document.getElementById(id);
+  if (!el) return false;
+  if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+  el.scrollIntoView();
+  return true;
+}
+
+function setCanonical() {
+  const href = SITE + location.pathname;
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', href);
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', href);
+}
+
+function route({ pop = false } = {}) {
   if (!ready) return;
-  const r = parse(location.hash);
-  if (!r) { main.focus(); return; }
+  const r = parsePath(location.pathname);
   if (cleanup) { cleanup(); cleanup = null; }
 
   let html;
@@ -109,13 +119,13 @@ function route() {
     case 'cat': {
       const c = getCategory(r.id);
       html = categoryView(r.id);
-      if (c) { currentCat = c.id; title = `${c.title} | Fullstack Atlas`; }
+      if (c) { currentCat = c.id; title = `${c.title} | Fullstack Atlas`; } else { r.name = 'missing'; title = NOT_FOUND; }
       break;
     }
     case 'term': {
       const t = getTerm(r.id);
       html = termView(r.id);
-      if (t) { currentCat = t.category; title = `${t.term} | Fullstack Atlas`; }
+      if (t) { currentCat = t.category; title = `${t.term} | Fullstack Atlas`; } else { r.name = 'missing'; title = NOT_FOUND; }
       break;
     }
     case 'cards': {
@@ -143,14 +153,14 @@ function route() {
     case 'path': {
       const p = getPath(r.id);
       html = pathView(r.id);
-      if (p) title = `${p.title} | Fullstack Atlas`;
+      if (p) title = `${p.title} | Fullstack Atlas`; else { r.name = 'missing'; title = NOT_FOUND; }
       break;
     }
     case 'intro': html = introView(); title = 'Tanıtım | Fullstack Atlas'; break;
     case 'settings': html = settingsView(); title = 'Ayarlar | Fullstack Atlas'; break;
     case 'privacy': html = privacyView(); title = 'Gizlilik | Fullstack Atlas'; break;
     case 'search': html = searchView(); title = 'Ara | Fullstack Atlas'; break;
-    default: html = notFoundView(); title = 'Bulunamadı | Fullstack Atlas';
+    default: html = notFoundView(); title = NOT_FOUND;
   }
 
   main.innerHTML = html;
@@ -176,23 +186,43 @@ function route() {
   else if (r.name === 'settings') cleanup = mountSettings(main);
   else if (r.name === 'intro') cleanup = mountIntro(main);
 
-  window.scrollTo(0, 0);
-  if (r.name !== 'search') {
+  renderedPath = location.pathname;
+  setCanonical();
+  // Geri/ileri: sayfanın bırakıldığı kaydırma konumu; yeni gezinme: başa. Adreste çapa varsa ona gidilir.
+  window.scrollTo(0, pop && history.state && Number.isFinite(history.state.y) ? history.state.y : 0);
+  if (!(location.hash && focusAnchor()) && r.name !== 'search') {
     const h1 = main.querySelector('#pageTitle');
     if (h1 && routedOnce) h1.focus({ preventScroll: true });
   }
   routedOnce = true;
+  window.dispatchEvent(new Event(ROUTE_EVENT));
 }
 let routedOnce = false;
+setRouteHandler(route);
 
-window.addEventListener('hashchange', route);
+window.addEventListener('popstate', () => {
+  if (upgradeLegacy() || location.pathname !== renderedPath) route({ pop: true });
+  else focusAnchor(); // yalnız # değişti (ör. "İçeriğe geç"): sayfa aynı kalır
+});
+
+// Uygulama içi bağlantılar sayfayı yeniden yüklemeden açılır. Yeni sekme, indirme, dış bağlantı ve sayfa içi çapa tarayıcıya kalır.
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]');
+  if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || !isAppPath(url.pathname)) return;
+  if (url.hash && url.pathname === location.pathname && url.search === location.search) return;
+  e.preventDefault();
+  navigate(url.pathname + url.search + url.hash);
+});
 
 // "/" ile aramaya git
 document.addEventListener('keydown', (e) => {
   if (e.key === '/' && !document.body.classList.contains('has-dialog') && !isTyping(e) && !e.ctrlKey && !e.metaKey && !e.altKey) {
     e.preventDefault();
-    if (location.hash === '#arama') document.getElementById('q')?.focus();
-    else location.hash = '#arama';
+    if (parsePath(location.pathname).name === 'search') document.getElementById('q')?.focus();
+    else navigate(to.search());
   }
 });
 
@@ -203,12 +233,13 @@ loadAtlas()
   .then(() => {
     renderThumb();
     ready = true;
+    upgradeLegacy();
     // İlk ziyaretçi kök adreste önce tanıtımı görür; tur oradaki Başla ile açılır. Derin bağlantıda eski davranış: tur kendiliğinden açılır.
     const showIntro = shouldShowIntro();
-    if (showIntro) history.replaceState(null, '', '#tanitim');
+    if (showIntro) history.replaceState(null, '', '/tanitim');
     route();
     initTour();
-    if (!showIntro && location.hash && parse(location.hash)?.name !== 'intro') maybeAutoTour();
+    if (!showIntro && location.pathname !== '/' && parsePath(location.pathname).name !== 'intro') maybeAutoTour();
   })
   .catch((err) => {
     console.error(err);
@@ -283,7 +314,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       reloading = true;
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js').then((reg) => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).then((reg) => {
       if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg);
       const watch = (nw) => {
         if (!nw) return;

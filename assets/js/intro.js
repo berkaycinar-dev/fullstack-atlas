@@ -1,7 +1,8 @@
-// Tanıtım sayfası (#tanitim): site ne, kimin için, nasıl çalışır. İlk ziyaretçi kök adrese gelince önce bunu görür.
+// Tanıtım sayfası (/tanitim): site ne, kimin için, nasıl çalışır. İlk ziyaretçi kök adrese gelince önce bunu görür.
 import { atlas } from './data.js';
 import { startTour } from './tour.js';
 import { shouldAutoTour } from './store.js';
+import { navigate, afterNextRoute, legacyPath, to } from './router.js';
 
 const SEEN_KEY = 'atlas.intro';
 const H = [150, 190, 128, 176, 205, 140, 168, 120, 198, 154, 182, 134, 172, 208, 146, 186];
@@ -12,7 +13,7 @@ function markIntroSeen() { try { localStorage.setItem(SEEN_KEY, '1'); } catch { 
 
 /** İlk ziyaretçi, kök adreste, tanıtımı daha önce görmediyse true. */
 export function shouldShowIntro() {
-  return !location.hash && shouldAutoTour() && !introSeen();
+  return location.pathname === '/' && !legacyPath(location.hash) && shouldAutoTour() && !introSeen();
 }
 
 function shelf(cats, y, from) {
@@ -51,7 +52,7 @@ export function introView() {
         <p class="lede">Her terim bir benzetme, sade bir anlatım, teknik detay, kod örneği ve mülakat cevabıyla gelir. Okur, kartla tekrar eder, test edersin; hesap açmana gerek yok.</p>
         <div class="intro-cta">
           <button type="button" class="btn btn-primary btn-lg" data-intro="start">Başla</button>
-          <a class="intro-more" href="#konular" data-intro="browse">Konulara göz at</a>
+          <a class="intro-more" href="/konular" data-intro="browse">Konulara göz at</a>
         </div>
       </div>
       <div class="intro-art">${sceneSVG()}</div>
@@ -82,7 +83,7 @@ export function introView() {
       <p>Başla&#8217;ya basınca üç adımlık kısa tur açılır, arkasında Bugün sayfası seni bekler.</p>
       <div class="intro-cta">
         <button type="button" class="btn btn-primary btn-lg" data-intro="start">Başla</button>
-        <a class="intro-more" href="#konular" data-intro="browse">Konulara göz at</a>
+        <a class="intro-more" href="/konular" data-intro="browse">Konulara göz at</a>
       </div>
     </section>
   </article>`;
@@ -94,8 +95,8 @@ export function mountIntro(root) {
     const b = e.target.closest('[data-intro="start"]');
     if (!b) return;
     // Rota değişince app.js sayfayı yeniden çizip başlığa odaklar; tur ondan sonra açılsın.
-    window.addEventListener('hashchange', () => startTour(null), { once: true });
-    location.hash = '';
+    afterNextRoute(() => startTour(null));
+    navigate(to.home());
   };
   root.addEventListener('click', onClick);
   return () => root.removeEventListener('click', onClick);

@@ -43,8 +43,8 @@ function twoProgress(ready) {
     <div class="sec-head"><h2 id="progressTitle">İki ayrı ilerleme</h2></div>
     <p class="hint">Biri diğerini değiştirmez: kartta "Biliyordum" demek terimi öğrenildi yapmaz.</p>
     <div class="twins">
-      ${item({ cls: 'learned', title: 'Öğrendim işareti', n: learned, of: total, unit: 'terim öğrenildi', text: 'Terim sayfasında sen koyarsın. Konu ve rota ilerlemesi buna göre dolar.', href: '#konular', link: 'Konulara git' })}
-      ${item({ cls: 'cards', title: 'Kart tekrarı', n: onShelf, of: ready.length, unit: 'kart rafta', text: 'Kart puanın yalnızca kartın Leitner kutusunu, yani ne zaman tekrar geleceğini belirler. Mülakatta zayıf kalan terimin kartı 1. kutuya döner.', href: '#kartlar', link: 'Kartlara git' })}
+      ${item({ cls: 'learned', title: 'Öğrendim işareti', n: learned, of: total, unit: 'terim öğrenildi', text: 'Terim sayfasında sen koyarsın. Konu ve rota ilerlemesi buna göre dolar.', href: '/konular', link: 'Konulara git' })}
+      ${item({ cls: 'cards', title: 'Kart tekrarı', n: onShelf, of: ready.length, unit: 'kart rafta', text: 'Kart puanın yalnızca kartın Leitner kutusunu, yani ne zaman tekrar geleceğini belirler. Mülakatta zayıf kalan terimin kartı 1. kutuya döner.', href: '/kartlar', link: 'Kartlara git' })}
     </div>
   </section>`;
 }
@@ -73,18 +73,18 @@ export function homeView() {
   if (!ready.length) {
     title = 'İçerik bekleniyor';
     sub = 'Henüz okunabilir terim yok. İçerik dosyaları eklenince kartlar burada görünür.';
-    cta = '<a class="btn btn-primary btn-lg" href="#konular">Konulara bak</a>';
+    cta = '<a class="btn btn-primary btn-lg" href="/konular">Konulara bak</a>';
   } else if (!due) {
     const nextDue = ready.map((t) => cardState(t.id)).filter(Boolean).reduce((m, s) => Math.min(m, s.due), Infinity);
     title = 'Bugünlük tekrar bitti';
     sub = Number.isFinite(nextDue)
       ? `Vadesi gelen kart kalmadı. Sıradaki tekrar ${shortFmt.format(nextDue)}. İstersen bütün desteyi karıştırıp çalışabilirsin.`
       : 'Vadesi gelen kart kalmadı.';
-    cta = '<a class="btn btn-primary btn-lg" href="#kartlar">Yine de çalış</a>';
+    cta = '<a class="btn btn-primary btn-lg" href="/kartlar">Yine de çalış</a>';
   } else {
     title = `Bugün ${due} kart seni bekliyor`;
     sub = `Yaklaşık ${minutes} dakika. ${reviews.length} tekrar, ${fresh} yeni terim.`;
-    cta = `<a class="btn btn-primary btn-lg" href="#kartlar">Tekrara başla<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
+    cta = `<a class="btn btn-primary btn-lg" href="/kartlar">Tekrara başla<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
   }
 
   // Kaldığın konular: başlanmış ama bitmemiş konular önce; hiç yoksa ilk okunabilir konular
@@ -94,11 +94,11 @@ export function homeView() {
   const resumeRows = resume.map(({ c, p }) => `<li class="resume-row" style="${tint(c)}">
       ${catBadge(c)}
       <div class="resume-main">
-        <a class="resume-title" href="#k-${esc(c.id)}">${esc(c.title)}</a>
+        <a class="resume-title" href="/konu/${esc(c.id)}">${esc(c.title)}</a>
         <p class="resume-meta">${p.l} / ${p.n} öğrenildi${p.next ? ` · sıradaki: ${esc(p.next.term)}` : ''}</p>
       </div>
       ${bar(p.pct, `${c.title} ilerlemesi`)}
-      <a class="btn" href="#t-${esc(p.next.id)}" aria-label="${esc(`${p.l ? 'Devam et' : 'Başla'}: ${c.title}, ${p.next.term}`)}">${p.l ? 'Devam et' : 'Başla'}</a>
+      <a class="btn" href="/terim/${esc(p.next.id)}" aria-label="${esc(`${p.l ? 'Devam et' : 'Başla'}: ${c.title}, ${p.next.term}`)}">${p.l ? 'Devam et' : 'Başla'}</a>
     </li>`).join('');
 
   return `
@@ -110,9 +110,9 @@ export function homeView() {
       <p class="today-sub">${esc(sub)}</p>
       <div class="today-actions">
         ${cta}
-        <a class="btn btn-ghost btn-lg" href="#test">Hızlı test</a>
-        <a class="btn btn-ghost btn-lg" href="#mulakat">Mülakat provası</a>
-        <a class="today-link" href="#rotalar">Öğrenme rotaları</a>
+        <a class="btn btn-ghost btn-lg" href="/test">Hızlı test</a>
+        <a class="btn btn-ghost btn-lg" href="/mulakat">Mülakat provası</a>
+        <a class="today-link" href="/rotalar">Öğrenme rotaları</a>
       </div>
     </div>
     <div class="today-shelf">${shelf(ready.map((t) => t.id))}</div>
@@ -125,7 +125,7 @@ export function homeView() {
   <section class="resume" aria-labelledby="resumeTitle">
     <div class="sec-head">
       <h2 id="resumeTitle">${started.length ? 'Kaldığın konular' : 'Başlamak için konular'}</h2>
-      <a href="#konular">${atlas.categories.length} konunun hepsi</a>
+      <a href="/konular">${atlas.categories.length} konunun hepsi</a>
     </div>
     ${started.length ? '' : '<p class="hint">Bir terimi okuyup "Öğrendim" dediğinde konu burada ilerler.</p>'}
     ${resumeRows ? `<ol class="resume-list">${resumeRows}</ol>` : '<p class="notice">Okunabilir konu yok.</p>'}
@@ -143,7 +143,7 @@ export function topicsView() {
       const state = isLearned(id) ? 'on' : t.ready ? 'open' : 'soon';
       const label = `${t.term}${state === 'on' ? ', öğrenildi' : state === 'soon' ? ', yakında' : ''}`;
       return t.ready
-        ? `<a class="cell ${state}" href="#t-${esc(id)}" title="${esc(label)}" tabindex="-1" aria-hidden="true"></a>`
+        ? `<a class="cell ${state}" href="/terim/${esc(id)}" title="${esc(label)}" tabindex="-1" aria-hidden="true"></a>`
         : `<span class="cell ${state}" title="${esc(label)}" aria-hidden="true"></span>`;
     }).join('');
     return `<span class="survey-group" style="${tint(c)}">${cells}</span>`;
@@ -152,7 +152,7 @@ export function topicsView() {
   const plates = atlas.categories.map((c) => {
     const p = catProgress(c);
     return `<li class="plate${c.available ? '' : ' is-soon'}" style="${tint(c)}">
-      <a href="#k-${esc(c.id)}" class="plate-link">
+      <a href="/konu/${esc(c.id)}" class="plate-link">
         <span class="plate-top">${catBadge(c)}<span class="plate-n">${pad2(c.index)}</span></span>
         <span class="plate-title">${esc(c.title)}</span>
         <span class="plate-desc">${esc(c.desc)}</span>
@@ -197,7 +197,7 @@ export function categoryView(id) {
     const t = getTerm(tid);
     const on = isLearned(tid);
     return `<li class="entry${t.ready ? '' : ' is-soon'}${on ? ' is-learned' : ''}">
-      <a href="#t-${esc(tid)}">
+      <a href="/terim/${esc(tid)}">
         <span class="entry-coord">${coord(t)}</span>
         <span class="entry-term">${esc(t.term)}${t.aka && t.aka.length ? `<span class="entry-aka">${esc(t.aka[0])}</span>` : ''}</span>
         <span class="entry-meta">${t.ready ? levelBadge(t.level) : '<span class="soon-label">Yakında</span>'}${learnedTick(on)}</span>
@@ -207,7 +207,7 @@ export function categoryView(id) {
 
   return `
   <article class="cat" style="${tint(c)}">
-    <p class="crumb"><a href="#konular">Konular</a> / ${pad2(c.index)}</p>
+    <p class="crumb"><a href="/konular">Konular</a> / ${pad2(c.index)}</p>
     <header class="cat-head">
       <div class="cat-head-top">${catBadge(c, 'cat-badge-lg')}<span class="chip chip-on">${c.termIds.length} terim</span>${due ? `<span class="chip chip-on">${due} tekrar bekliyor</span>` : ''}</div>
       <h1 id="pageTitle" tabindex="-1">${esc(c.title)}</h1>
@@ -218,10 +218,10 @@ export function categoryView(id) {
       </div>
     </header>
     ${c.available ? `<div class="cat-actions">
-      ${p.next ? `<a class="btn btn-primary" href="#t-${esc(p.next.id)}">${p.l ? 'Kaldığın yerden devam et' : 'İlk terimle başla'} <span class="btn-count">${esc(p.next.term)}</span></a>` : ''}
-      <a class="btn" href="#kartlar-${esc(c.id)}">Bu konunun kartları</a>
-      <a class="btn" href="#test-${esc(c.id)}">Bu konudan test</a>
-      <a class="btn" href="#mulakat-${esc(c.id)}">Mülakat provası</a>
+      ${p.next ? `<a class="btn btn-primary" href="/terim/${esc(p.next.id)}">${p.l ? 'Kaldığın yerden devam et' : 'İlk terimle başla'} <span class="btn-count">${esc(p.next.term)}</span></a>` : ''}
+      <a class="btn" href="/kartlar/${esc(c.id)}">Bu konunun kartları</a>
+      <a class="btn" href="/test/${esc(c.id)}">Bu konudan test</a>
+      <a class="btn" href="/mulakat/${esc(c.id)}">Mülakat provası</a>
     </div>` : '<p class="notice">Bu konunun içeriği yazılıyor. Terim listesi şimdiden burada; yazılar eklenince sayfalar kendiliğinden açılır.</p>'}
     <ol class="entries">${rows}</ol>
   </article>`;
@@ -259,7 +259,7 @@ export function termView(id) {
   const head = `
     <header class="term-head">
       <div class="term-chips">
-        <a class="chip chip-cat" href="#k-${esc(c.id)}">${esc(c.title)}</a>
+        <a class="chip chip-cat" href="/konu/${esc(c.id)}">${esc(c.title)}</a>
         ${t.ready ? `<span class="chip chip-on">${levelBadge(t.level)}</span><span class="chip chip-on">${esc(rv.chip)}</span>` : ''}
         <span class="term-coord">${coord(t)}</span>
       </div>
@@ -270,11 +270,11 @@ export function termView(id) {
 
   const pager = `
     <nav class="pager" aria-label="Konu içinde gezinme">
-      ${prev ? `<a class="pager-prev" href="#t-${esc(prev.id)}" rel="prev"><span class="pager-dir">Önceki</span><span class="pager-name">${esc(prev.term)}</span></a>` : '<span></span>'}
-      ${next ? `<a class="pager-next" href="#t-${esc(next.id)}" rel="next"><span class="pager-dir">Sonraki</span><span class="pager-name">${esc(next.term)}</span></a>` : `<a class="pager-next" href="#k-${esc(c.id)}"><span class="pager-dir">Konu sonu</span><span class="pager-name">${esc(c.title)}</span></a>`}
+      ${prev ? `<a class="pager-prev" href="/terim/${esc(prev.id)}" rel="prev"><span class="pager-dir">Önceki</span><span class="pager-name">${esc(prev.term)}</span></a>` : '<span></span>'}
+      ${next ? `<a class="pager-next" href="/terim/${esc(next.id)}" rel="next"><span class="pager-dir">Sonraki</span><span class="pager-name">${esc(next.term)}</span></a>` : `<a class="pager-next" href="/konu/${esc(c.id)}"><span class="pager-dir">Konu sonu</span><span class="pager-name">${esc(c.title)}</span></a>`}
     </nav>`;
 
-  const crumb = `<p class="crumb"><a href="#konular">Konular</a> / <a href="#k-${esc(c.id)}">${esc(c.title)}</a></p>`;
+  const crumb = `<p class="crumb"><a href="/konular">Konular</a> / <a href="/konu/${esc(c.id)}">${esc(c.title)}</a></p>`;
 
   if (!t.ready) {
     return `<article class="term" style="${tint(c)}">${crumb}
@@ -321,7 +321,7 @@ export function termView(id) {
     <h2 id="h-rel">İlgili terimler</h2>
     <ul class="related">${rel.map((r) => {
       const rc = getCategory(r.category);
-      return `<li><a href="#t-${esc(r.id)}" style="${tint(rc)}"><span class="dot"></span>${esc(r.term)}<span class="related-coord">${coord(r)}</span></a></li>`;
+      return `<li><a href="/terim/${esc(r.id)}" style="${tint(rc)}"><span class="dot"></span>${esc(r.term)}<span class="related-coord">${coord(r)}</span></a></li>`;
     }).join('')}</ul>
   </section>`);
 
@@ -329,7 +329,7 @@ export function termView(id) {
     <div class="term-sheet">
       ${head}
       <div class="term-body">${sections.join('')}</div>
-      <div class="term-foot">${learnButton(learned)}<a class="btn" href="#kartlar-${esc(c.id)}">Bu konunun kartları</a></div>
+      <div class="term-foot">${learnButton(learned)}<a class="btn" href="/kartlar/${esc(c.id)}">Bu konunun kartları</a></div>
     </div>
     ${routeNavFor(id)}
     ${pager}
@@ -409,6 +409,6 @@ export function notFoundView() {
     <svg class="empty-art" width="120" height="84" viewBox="0 0 120 84" aria-hidden="true"><rect x="6" y="74" width="108" height="6" rx="3" fill="currentColor"/><rect x="14" y="40" width="22" height="34" rx="4" style="fill:var(--box-1)"/><rect x="42" y="24" width="22" height="50" rx="4" style="fill:var(--box-2)"/><rect x="70" y="52" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/></svg>
     <h1 id="pageTitle" tabindex="-1">Bu sayfa rafta yok</h1>
     <p>Bağlantı eski ya da yanlış yazılmış olabilir.</p>
-    <div class="empty-actions"><a class="btn btn-primary" href="#">Bugüne dön</a> <a class="btn" href="#arama">Terim ara</a></div>
+    <div class="empty-actions"><a class="btn btn-primary" href="/">Bugüne dön</a> <a class="btn" href="/arama">Terim ara</a></div>
   </section>`;
 }

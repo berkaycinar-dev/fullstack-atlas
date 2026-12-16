@@ -1,6 +1,7 @@
 // Ortak görünüm yardımcıları.
 import { esc } from './md.js';
 import { getCategory, tint } from './data.js';
+import { afterNextRoute } from './router.js';
 
 export const LEVEL_LABEL = { temel: 'Temel', orta: 'Orta', ileri: 'İleri' };
 
@@ -85,7 +86,7 @@ export function charKeysOff() { try { return localStorage.getItem(KEYS_OFF) === 
 
 /** Seçim kutusu rotayı değiştirince odak başlığa sıçramasın (WCAG 3.2.2): yeni sayfadaki aynı kutuda kalır. */
 export function keepFocus(selector) {
-  window.addEventListener('hashchange', () => document.querySelector(`#main ${selector}`)?.focus(), { once: true });
+  afterNextRoute(() => document.querySelector(`#main ${selector}`)?.focus());
 }
 
 /** Klavye kısayolu yok sayılsın mı: yazı alanı ya da kapatılmış tek tuş kısayolu (WCAG 2.1.4) */

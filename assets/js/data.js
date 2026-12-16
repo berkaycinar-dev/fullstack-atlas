@@ -1,7 +1,6 @@
-// İçerik yükleme. Tüm yollar sayfaya göreli: statik sunucuda da,
-// çok dosyalı artifact içinde de aynı şekilde çalışır.
+// İçerik yükleme. Yol köke göre mutlaktır: /terim/x gibi iç içe adreslerde de aynı dosyalar okunur.
 
-const CONTENT = 'content/';
+const CONTENT = '/content/';
 
 /** @type {{categories: any[], terms: Map<string, any>, order: string[]}} */
 export const atlas = { categories: [], terms: new Map(), order: [], paths: [] };

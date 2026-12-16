@@ -1,6 +1,6 @@
 // Fullstack Atlas service worker: kabuk önbellekte, içerik stale-while-revalidate.
 // Kabuktaki herhangi bir dosya değişince VERSION'ı artır (tek yer); eski önbellekler activate'te silinir.
-const VERSION = 'v14';
+const VERSION = 'v15';
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
 const CONTENT_CACHE = `atlas-content-${VERSION}`;
 
@@ -22,6 +22,7 @@ const SHELL = [
   'assets/js/paths.js',
   'assets/js/privacy.js',
   'assets/js/quiz.js',
+  'assets/js/router.js',
   'assets/js/score.js',
   'assets/js/search.js',
   'assets/js/settings.js',
@@ -39,6 +40,11 @@ const SHELL = [
 ];
 
 const abs = (p) => new URL(p, self.registration.scope).href;
+
+function isAppPath(pathname) {
+  if (/^\/(assets|content|docs|_vercel)\//.test(pathname)) return false;
+  return !/\.[a-z0-9]+$/i.test(pathname) || pathname === '/index.html';
+}
 
 // İçeriği de ilk kurulumda best-effort ısıt: çevrimdışı ilk dönüş çalışsın; hata kurulumu bozmaz.
 async function warmContent() {
@@ -81,7 +87,9 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/_vercel/')) return;
 
-  if (req.mode === 'navigate') {
+  // Sayfa adresleri (/, /konular, /terim/x …) uygulama kabuğunu alır; gerçek dosyalar (uzantılı yollar, varlık klasörleri) ağa gider.
+  // Kural router.js'teki isAppPath ile aynıdır; tanınmayan yol için uygulama kendi 'bulunamadı' sayfasını gösterir.
+  if (req.mode === 'navigate' && isAppPath(url.pathname)) {
     e.respondWith(
       caches.match(abs('index.html'), { cacheName: SHELL_CACHE })
         .then((hit) => hit || fetch(req))

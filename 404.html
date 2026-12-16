@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulunamadı | Fullstack Atlas</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0f4c4a">
+  <script>
+    // Tanınmayan adres (sunucu 404). Tema seçimi uygulamadaki gibi ilk boyamadan önce uygulanır.
+    try { var t = localStorage.getItem('atlas.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/views.css">
+  <link rel="stylesheet" href="/assets/css/motion.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%230f4c4a'/%3E%3Crect x='4' y='13' width='5.5' height='11' rx='1.5' fill='%23ff6a4d'/%3E%3Crect x='11.25' y='9' width='5.5' height='15' rx='1.5' fill='%23ffc53d'/%3E%3Crect x='18.5' y='5' width='5.5' height='19' rx='1.5' fill='%237fd4c1'/%3E%3C/svg%3E">
+</head>
+<body data-view="missing">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="masthead">
+    <div class="masthead-in">
+      <a class="brand" href="/" aria-label="Fullstack Atlas, Bugün sayfası">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="12" width="7" height="14" rx="2" fill="#ff6a4d"/><rect x="10.5" y="7" width="7" height="19" rx="2" fill="#ffc53d"/><rect x="19" y="2" width="7" height="24" rx="2" fill="#7fd4c1"/></svg>
+        <span class="brand-name">Fullstack Atlas</span>
+      </a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" data-view="missing">
+    <section class="empty-state" aria-labelledby="pageTitle">
+      <svg class="empty-art" width="120" height="84" viewBox="0 0 120 84" aria-hidden="true"><rect x="6" y="74" width="108" height="6" rx="3" fill="currentColor"/><rect x="14" y="40" width="22" height="34" rx="4" style="fill:var(--box-1)"/><rect x="42" y="24" width="22" height="50" rx="4" style="fill:var(--box-2)"/><rect x="70" y="52" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/></svg>
+      <h1 id="pageTitle" tabindex="-1">Bu sayfa rafta yok</h1>
+      <p>Bağlantı eski ya da yanlış yazılmış olabilir.</p>
+      <div class="empty-actions"><a class="btn btn-primary" href="/">Bugüne dön</a> <a class="btn" href="/konular">Konulara git</a> <a class="btn" href="/arama">Terim ara</a></div>
+    </section>
+  </main>
+  <footer class="colophon">
+    <p>Fullstack Atlas. <a href="/gizlilik">Gizlilik</a></p>
+  </footer>
+</body>
+</html>

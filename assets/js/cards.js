@@ -3,6 +3,7 @@ import { esc, inline, codeBlock } from './md.js';
 import { atlas, getCategory, readyTerms, tint } from './data.js';
 import { cardState, gradeCard, isDue, logActivity, streakInfo, BOX_DAYS, MAX_BOX } from './store.js';
 import { deckOptions, isTyping, keepFocus, shuffle, coord, levelBadge, fileName } from './ui.js';
+import { navigate, to } from './router.js';
 import { shelf, whenLabel } from './today.js';
 
 export const NEW_PER_SESSION = 15;
@@ -12,7 +13,7 @@ export function cardsView(deck) {
   return `
   <section class="drill focus" ${cat ? `style="${tint(cat)}"` : ''}>
     <header class="focus-head">
-      <a class="btn btn-ghost focus-exit" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Bitir</a>
+      <a class="btn btn-ghost focus-exit" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Bitir</a>
       <div class="focus-progress" id="cardProgress"></div>
       <label class="deck deck-band">
         <span>Deste</span>
@@ -71,14 +72,14 @@ export function mountCards(root, deck) {
 
   select.addEventListener('change', () => {
     keepFocus('#deck');
-    location.hash = select.value === 'hepsi' ? '#kartlar' : `#kartlar-${select.value}`;
+    navigate(to.cards(select.value));
   });
 
   function render(focusCard = false) {
     live.textContent = '';
     renderProgress();
     if (!terms.length) {
-      stage.innerHTML = `<div class="stage-empty card"><h2>Bu destede henüz okunabilir terim yok</h2><p>İçerik eklenince kartlar burada görünür.</p><div class="empty-actions"><a class="btn btn-primary" href="#">Bugüne dön</a></div></div>`;
+      stage.innerHTML = `<div class="stage-empty card"><h2>Bu destede henüz okunabilir terim yok</h2><p>İçerik eklenince kartlar burada görünür.</p><div class="empty-actions"><a class="btn btn-primary" href="/">Bugüne dön</a></div></div>`;
       return;
     }
     if (!queue.length) {
@@ -89,7 +90,7 @@ export function mountCards(root, deck) {
         ${shelf(terms.map((t) => t.id), { headingId: 'deckShelf', title: 'Bu destenin rafı', compact: true })}
         <div class="empty-actions">
           <button type="button" class="btn btn-primary" data-act="again">Desteyi karıştırıp çalış</button>
-          <a class="btn" href="#">Bugüne dön</a>
+          <a class="btn" href="/">Bugüne dön</a>
         </div>
       </div>`;
       if (focusCard) stage.querySelector('#cardsDone').focus({ preventScroll: true });
@@ -138,7 +139,7 @@ export function mountCards(root, deck) {
       </section>
       <div class="stage-foot">
         <button type="button" class="btn btn-quiet" data-act="prev" ${history.length ? '' : 'disabled'}>Önceki</button>
-        <a class="btn btn-quiet" href="#t-${esc(t.id)}">Terimin tam sayfası</a>
+        <a class="btn btn-quiet" href="/terim/${esc(t.id)}">Terimin tam sayfası</a>
         <button type="button" class="btn btn-quiet" data-act="skip" ${queue.length > 1 ? '' : 'disabled'}>Atla</button>
       </div>`;
     if (focusCard) stage.querySelector('#flipBtn').focus({ preventScroll: true });
