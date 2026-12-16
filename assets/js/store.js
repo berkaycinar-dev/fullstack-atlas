@@ -21,10 +21,35 @@ function writeRaw(key, value) {
   try { localStorage.setItem(key, value); return true; } catch { return false; }
 }
 
+// Değer sınırları: uygulamanın ürettiği veri bunların çok altında kalır.
+const MAX_ID = 100;
+const MAX_TIME = Date.UTC(2100, 0, 1);
+const MAX_COUNT = 1000000;
+// Yalnızca içe aktarmada: bunları aşan dosya bütünüyle reddedilir.
+export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
+const IMPORT_LIMITS = { learned: 10000, srs: 10000, interview: 1000, days: 4000, items: 500 };
+
+const isObj = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
+// Object.prototype adları (__proto__, constructor, toString…) kimlik olamaz: düz nesne aramalarını bozar.
+const isId = (id) => typeof id === 'string' && id.length > 0 && id.length <= MAX_ID && id !== 'prototype' && !(id in Object.prototype);
+const isTime = (t) => Number.isFinite(t) && t >= 0 && t <= MAX_TIME;
+const isCount = (n) => Number.isFinite(n) && n >= 0 && n <= MAX_COUNT;
+
 function isSession(x) {
-  return x && typeof x.at === 'number' && Array.isArray(x.items)
-    && x.items.every((i) => i && typeof i.id === 'string' && [1, 2, 3].includes(i.s) && (i.c === undefined || (Number.isFinite(i.c) && i.c >= 0 && i.c <= 100)));
+  return isObj(x) && isTime(x.at) && Array.isArray(x.items)
+    && x.items.every((i) => i && isId(i.id) && [1, 2, 3].includes(i.s) && (i.c === undefined || (Number.isFinite(i.c) && i.c >= 0 && i.c <= 100)));
 }
+// Yalnızca bilinen alanlar kopyalanır.
+const cleanSession = (x) => ({
+  at: x.at,
+  ...(typeof x.deck === 'string' && x.deck.length <= MAX_ID ? { deck: x.deck } : {}),
+  items: x.items.map((i) => (i.c === undefined ? { id: i.id, s: i.s } : { id: i.id, s: i.s, c: i.c })),
+});
+const isDayKey = (k) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return false;
+  const d = new Date(`${k}T12:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(k);
+};
 
 // Günlük etkinlik kaydı: { 'YYYY-MM-DD': { c, ck, q, qk } }
 // c: tekrar edilen kart, ck: bunlardan "zorlandım" ya da "biliyordum" denenler,
@@ -36,30 +61,28 @@ function cleanDays(raw) {
   const out = {};
   if (!raw || typeof raw !== 'object') return out;
   for (const [k, v] of Object.entries(raw)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
+    if (!isDayKey(k) || !isObj(v)) continue;
     const day = {};
-    for (const f of DAY_FIELDS) if (Number.isFinite(v[f]) && v[f] > 0) day[f] = Math.floor(v[f]);
+    for (const f of DAY_FIELDS) if (isCount(v[f]) && v[f] > 0) day[f] = Math.floor(v[f]);
     out[k] = day;
   }
   return out;
 }
 
-const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-const isObj = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
 const emptyMemory = () => ({ learned: {}, srs: {}, interview: [], days: {} });
 
 function cleanLearned(raw) {
   const out = {};
   if (!isObj(raw)) return out;
-  for (const [id, t] of Object.entries(raw)) if (!BAD_KEYS.has(id) && Number.isFinite(t)) out[id] = t;
+  for (const [id, t] of Object.entries(raw)) if (isId(id) && isTime(t) && t > 0) out[id] = t;
   return out;
 }
 function cleanSrs(raw) {
   const out = {};
   if (!isObj(raw)) return out;
   for (const [id, s] of Object.entries(raw)) {
-    if (BAD_KEYS.has(id) || !isObj(s)) continue;
-    if (!Number.isInteger(s.box) || s.box < 0 || s.box > MAX_BOX || !Number.isFinite(s.due) || !Number.isFinite(s.seen) || s.seen < 0) continue;
+    if (!isId(id) || !isObj(s)) continue;
+    if (!Number.isInteger(s.box) || s.box < 0 || s.box > MAX_BOX || !isTime(s.due) || !isCount(s.seen)) continue;
     out[id] = { box: s.box, due: s.due, seen: Math.floor(s.seen) };
   }
   return out;
@@ -91,7 +114,7 @@ export function migrate(raw) {
     data: {
       learned: cleanLearned(d.learned),
       srs: cleanSrs(d.srs),
-      interview: (d.interview || []).filter(isSession),
+      interview: (d.interview || []).filter(isSession).map(cleanSession),
       days: cleanDays(d.days),
     },
   };
@@ -110,7 +133,7 @@ function load() {
 }
 load();
 
-function save() { writeRaw(KEY, JSON.stringify({ version: SCHEMA_VERSION, ...memory })); }
+function save() { return writeRaw(KEY, JSON.stringify({ version: SCHEMA_VERSION, ...memory })); }
 
 const listeners = new Set();
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -303,35 +326,90 @@ export function mergeData(a, b) {
   return out;
 }
 
-/** Yedek metnini ya da nesnesini doğrular (uygulamaya yazmaz). { ok, data, counts } | { ok:false, error } */
+const countsOf = (d) => ({ learned: Object.keys(d.learned).length, cards: Object.keys(d.srs).length, interview: d.interview.length, days: Object.keys(d.days).length });
+const ENVELOPE_KEYS = ['app', 'version', 'exportedAt', 'data'];
+const PAYLOAD_KEYS = ['version', 'learned', 'srs', 'interview', 'days'];
+const unknownKeys = (obj, known) => Object.keys(obj).filter((k) => !known.includes(k)).length;
+const sizeOf = (x) => (Array.isArray(x) ? x.length : isObj(x) ? Object.keys(x).length : 0);
+const fail = (error) => ({ ok: false, error });
+
+function tooMany(p) {
+  const names = { learned: 'öğrenilen terim', srs: 'kart', interview: 'mülakat oturumu', days: 'gün' };
+  for (const [k, label] of Object.entries(names)) {
+    if (sizeOf(p[k]) > IMPORT_LIMITS[k]) return `Yedekte çok fazla ${label} var (en fazla ${IMPORT_LIMITS[k]}).`;
+  }
+  if (Array.isArray(p.interview) && p.interview.some((s) => sizeOf(s && s.items) > IMPORT_LIMITS.items)) return `Bir mülakat oturumunda çok fazla soru var (en fazla ${IMPORT_LIMITS.items}).`;
+  return null;
+}
+
+/**
+ * Yedek metnini ya da nesnesini doğrular (uygulamaya yazmaz).
+ * { ok, data, counts, skipped: { entries, fields }, exportedAt } | { ok:false, error }
+ * entries: geçersiz olduğu ya da saklama sınırını aştığı için alınmayan kayıt; fields: tanınmayan alan.
+ */
 export function parseBackup(input) {
   let obj = input;
   if (typeof input === 'string') {
-    try { obj = JSON.parse(input); } catch { return { ok: false, error: 'Dosya geçerli JSON değil.' }; }
+    if (input.length > MAX_BACKUP_BYTES) return fail('Dosya çok büyük (en fazla 5 MB).');
+    const str = input.replace(/^\uFEFF/, '').trim();
+    if (!str) return fail('Dosya boş.');
+    try { obj = JSON.parse(str); } catch { return fail('Dosya geçerli JSON değil (bozuk ya da yarım inmiş olabilir).'); }
   }
-  if (!isObj(obj)) return { ok: false, error: 'Dosya bir yedek gibi görünmüyor.' };
+  if (!isObj(obj)) return fail('Dosya bir yedek gibi görünmüyor.');
   // Zarflı yedek (exportData çıktısı) ya da çıplak eski kayıt kabul edilir.
   let payload = obj;
+  let fields = 0;
   if (obj.app !== undefined || obj.data !== undefined) {
-    if (obj.app !== EXPORT_APP) return { ok: false, error: 'Bu dosya Fullstack Atlas yedeği değil.' };
-    if (!isObj(obj.data)) return { ok: false, error: 'Yedekte "data" alanı yok.' };
+    if (obj.app !== EXPORT_APP) return fail('Bu dosya Fullstack Atlas yedeği değil.');
+    if (!isObj(obj.data)) return fail('Yedekte "data" alanı yok.');
+    fields += unknownKeys(obj, ENVELOPE_KEYS);
     payload = { ...obj.data, version: obj.version };
   } else if (!('learned' in obj || 'srs' in obj || 'interview' in obj || 'days' in obj)) {
-    return { ok: false, error: 'Bu dosya Fullstack Atlas yedeği değil.' };
+    return fail('Bu dosya Fullstack Atlas yedeği değil.');
   }
+  const limit = tooMany(payload);
+  if (limit) return fail(limit);
   const res = migrate(payload);
   if (!res.ok) return res;
+  fields += unknownKeys(payload, PAYLOAD_KEYS);
   const d = res.data;
-  return { ok: true, data: d, counts: { learned: Object.keys(d.learned).length, cards: Object.keys(d.srs).length, interview: d.interview.length, days: Object.keys(d.days).length } };
+  if (d.interview.length > MAX_SESSIONS) d.interview = d.interview.sort((a, b) => a.at - b.at).slice(-MAX_SESSIONS);
+  const dk = Object.keys(d.days).sort();
+  if (dk.length > MAX_DAYS) dk.slice(0, dk.length - MAX_DAYS).forEach((x) => delete d.days[x]);
+  const counts = countsOf(d);
+  const entries = sizeOf(payload.learned) - counts.learned + sizeOf(payload.srs) - counts.cards
+    + sizeOf(payload.interview) - counts.interview + sizeOf(payload.days) - counts.days;
+  if ((entries || fields) && !Object.values(counts).some(Boolean)) return fail('Dosyada geçerli hiçbir kayıt yok.');
+  const at = typeof obj.exportedAt === 'string' ? Date.parse(obj.exportedAt) : NaN;
+  return { ok: true, data: d, counts, skipped: { entries, fields }, exportedAt: isTime(at) ? at : null };
+}
+
+const checkMode = (mode) => (mode === 'merge' || mode === 'replace' ? null : fail('Geçersiz içe aktarma modu.'));
+const resultOf = (data, mode) => (mode === 'replace' ? data : mergeData(memory, data));
+
+/** İçe aktarmanın sonucunu uygulamadan hesaplar: { ok, counts, skipped, exportedAt, current, after } */
+export function previewImport(input, mode = 'merge') {
+  const bad = checkMode(mode);
+  if (bad) return bad;
+  const res = parseBackup(input);
+  if (!res.ok) return res;
+  const { data, ...info } = res;
+  return { ...info, mode, current: countsOf(memory), after: countsOf(resultOf(data, mode)) };
 }
 
 /** mode: 'merge' (mevcutla birleştir) ya da 'replace' (üzerine yaz). */
 export function importData(input, mode = 'merge') {
-  if (mode !== 'merge' && mode !== 'replace') return { ok: false, error: 'Geçersiz içe aktarma modu.' };
+  const bad = checkMode(mode);
+  if (bad) return bad;
   const res = parseBackup(input);
   if (!res.ok) return res;
-  memory = mode === 'replace' ? res.data : mergeData(memory, res.data);
-  save();
+  const previous = memory;
+  memory = resultOf(res.data, mode);
+  // Depo okunuyor ama yazılamıyorsa (kota dolu) eski veride kal; depo hiç yoksa bellekte devam edilir.
+  if (!save() && readRaw(KEY) !== null) {
+    memory = previous;
+    return fail('Tarayıcı depolaması yazılamadı (dolu olabilir).');
+  }
   emit();
-  return { ok: true, mode, counts: res.counts };
+  return { ok: true, mode, counts: res.counts, skipped: res.skipped };
 }
