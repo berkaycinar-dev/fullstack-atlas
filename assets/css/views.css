@@ -414,6 +414,7 @@ main[data-view="home"] { padding-top: 0; }
 .route-nav-item { background: var(--surface); border-radius: var(--r-lg); border-left: 8px solid var(--c, var(--ok)); padding: 12px 18px; box-shadow: var(--shadow-card); }
 .route-nav-title { margin: 0 0 var(--s2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-size: var(--fs-sm); font-weight: 700; }
 .route-nav-tab { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 26px; padding: 0 8px; border-radius: var(--r-pill); background: var(--c, var(--ok)); color: var(--c-on, #ffffff); font-weight: 900; font-size: var(--fs-xs); }
+.route-nav-title a { padding: var(--s1) 0; }
 .route-nav-pos { color: var(--ink-2); font-weight: 500; }
 .route-nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .route-nav-links a { display: flex; flex-direction: column; gap: 2px; min-height: var(--tap); padding: var(--s2) 0; text-decoration: none; color: var(--ink); }
@@ -825,6 +826,11 @@ main[data-view="home"] { padding-top: 0; }
   .brand-name { display: inline; }
   main { padding-bottom: calc(var(--s8) + 20px + env(safe-area-inset-bottom, 0px)); }
   .colophon { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  /* Klavye odağı sabit alt menünün arkasında kalmasın: menü yüksekliği (69px) + odak çerçevesi payı */
+  html { scroll-padding-bottom: calc(77px + env(safe-area-inset-bottom, 0px)); }
+  html:has(body[data-view="cards"]), html:has(body[data-view="intro"]) { scroll-padding-bottom: 0; }
+  /* 13px harita kareleri dokunma hedefi olamaz (WCAG 2.5.8): mobilde yalnız görsel, terimlere konu kartlarından gidilir */
+  .survey-group a.cell { pointer-events: none; }
 
   .tabbar {
     display: flex; gap: 2px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
