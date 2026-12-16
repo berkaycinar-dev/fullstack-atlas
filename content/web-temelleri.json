@@ -110,7 +110,14 @@
           "answer": 2,
           "why": "Ağ bağlantısının çalışması DNS ya da HTTP katmanında bir sorun olmadığını göstermez. Sorunu doğru katmanda aramak için alan adı çözümü ve HTTP yanıtı kontrol edilmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: How the web works",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "i-stemci-sunucu-modeli",
@@ -226,7 +233,14 @@
           "answer": 1,
           "why": "Arayüzdeki gizleme kullanıcı deneyimi içindir, güvenlik sağlamaz. Asıl kontrol her isteği değerlendiren sunucuda yapılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Client-Server Overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "ip-adresi",
@@ -344,7 +358,18 @@
           "answer": 0,
           "why": "127.0.0.1 ve ::1 yalnızca cihazın kendisine açıktır. 0.0.0.0 tüm arayüzlerde dinler; DNS kaydı ise porta bağlanan bir servisi çalıştırmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 791: Internet Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc791.html"
+        },
+        {
+          "title": "RFC 8200: IPv6",
+          "url": "https://www.rfc-editor.org/rfc/rfc8200.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dns",
@@ -462,7 +487,14 @@
           "answer": 3,
           "why": "TTL, bir kaydın önbellekte ne kadar tutulacağını belirtir. Değişiklik sonrası eski kayıt bu süre boyunca bazı yerlerde kalabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 1034: Domain Names, Concepts",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tcp-ve-udp",
@@ -582,7 +614,18 @@
           "answer": 2,
           "why": "Canlı akışta eski bir paketi beklemek gecikmeyi artırır. UDP kayıp paketi beklemediği için bu senaryoya uygundur; TCP yeniden iletim nedeniyle gecikmeyi artırabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9293: TCP",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+        },
+        {
+          "title": "RFC 768: UDP",
+          "url": "https://www.rfc-editor.org/rfc/rfc768.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http",
@@ -706,7 +749,18 @@
           "answer": 1,
           "why": "Durum kodları hatanın türünü taşır. Hepsi 200 döndüğünde istemci, önbellekler ve izleme araçları başarılı ve başarısız isteği ayıramaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: HTTP Semantics",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+        },
+        {
+          "title": "MDN: HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "https-ve-tls",
@@ -826,7 +880,14 @@
           "answer": 0,
           "why": "HTTP trafiği şifrelenmez; aynı ağdaki biri gönderilen parolayı okuyabilir. Sertifika doğrulaması ve 443 portu yalnızca HTTPS ile ilgilidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 8446: TLS 1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http-metotlari",
@@ -956,7 +1017,18 @@
           "answer": 3,
           "why": "Yanıt alınamadığında sunucunun isteği işleyip işlemediği belli değildir. Idempotency anahtarı gibi bir mekanizma olmadan POST'u tekrarlamak çift kayda yol açabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: Methods",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-methods"
+        },
+        {
+          "title": "MDN: HTTP request methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http-durum-kodlari",
@@ -1078,7 +1150,18 @@
           "answer": 2,
           "why": "429 hız sınırının aşıldığını söyler. İstemci bekleyip istek hızını düşürmeli; sunucu Retry-After ile ne kadar bekleneceğini belirtebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: Status Codes",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes"
+        },
+        {
+          "title": "MDN: HTTP status codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http-header-lari",
@@ -1209,7 +1292,18 @@
           "answer": 1,
           "why": "Cache-Control, önbellek kuralını taşır; max-age saniye cinsinden süreyi verir. 86400 saniye bir gündür."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: Fields",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-fields"
+        },
+        {
+          "title": "MDN: HTTP headers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "url-yapisi",
@@ -1332,7 +1426,18 @@
           "answer": 0,
           "why": "URL'den gelen her girdi kötü niyetli olabilir. Sunucuda doğrulama ve uygun kodlama, enjeksiyon riskini azaltır; fragment ise güvenlik sağlamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 3986: URI Generic Syntax",
+          "url": "https://www.rfc-editor.org/rfc/rfc3986.html"
+        },
+        {
+          "title": "URL Standard",
+          "url": "https://url.spec.whatwg.org/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cookie",
@@ -1455,7 +1560,18 @@
           "answer": 3,
           "why": "Max-Age ve Expires yoksa cookie oturum cookie'si olur ve tarayıcı kapanınca silinir. Diğer bayraklar kalıcılık süresini değiştirmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6265: HTTP State Management",
+          "url": "https://www.rfc-editor.org/rfc/rfc6265.html"
+        },
+        {
+          "title": "MDN: HTTP cookies",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tarayici-nasil-sayfa-cizer",
@@ -1576,7 +1692,14 @@
           "answer": 2,
           "why": "transform, layout'u tetiklemeden composite aşamasında çalışır. left ve margin-top geometriyi değiştirdiği için her karede layout maliyeti doğurur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: How browsers work",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cdn",
@@ -1693,7 +1816,14 @@
           "answer": 1,
           "why": "Kişisel içerik, paylaşımlı bir önbellekte aynı adresi isteyen herkese sunulabilir. Bu yüzden kişisel sayfalar ya önbelleğe alınmaz ya da dikkatle ayarlanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: CDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http-2-ve-http-3",
@@ -1809,7 +1939,18 @@
           "answer": 0,
           "why": "QUIC akışları birbirinden bağımsız taşır. TCP'deki head-of-line blocking sorunu bu yüzden HTTP/3'te büyük ölçüde azalır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9113: HTTP/2",
+          "url": "https://www.rfc-editor.org/rfc/rfc9113.html"
+        },
+        {
+          "title": "RFC 9114: HTTP/3",
+          "url": "https://www.rfc-editor.org/rfc/rfc9114.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dns-cozumleme-sureci",
@@ -1927,7 +2068,14 @@
           "answer": 3,
           "why": "Kökte NS ve SOA gibi zorunlu kayıtlar bulunur. CNAME bu adla birlikte var olamadığı için kökte A ya da AAAA kaydı tercih edilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 1034: Resolvers",
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html#section-5"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tls-el-sikismasi",
@@ -2051,7 +2199,14 @@
           "answer": 2,
           "why": "ECDHE her oturum için geçici anahtar üretir, bu anahtarlar sunucunun uzun ömürlü özel anahtarından türetilmez. Bu yüzden geçmiş trafik sonradan çözülemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 8446: Handshake Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html#section-4"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http-keep-alive",
@@ -2170,7 +2325,14 @@
           "answer": 1,
           "why": "Kapanmış soket üzerinden gönderilen istek hataya düşebilir. Bu yüzden idempotent olmayan istekleri otomatik yeniden denemek dikkat gerektirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9112: Persistence",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112.html#name-persistence"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cors-preflight-istegi",
@@ -2287,7 +2449,14 @@
           "answer": 0,
           "why": "Kimlik bilgili isteklerde tarayıcı '*' değerini kabul etmez. Sunucu açık bir origin yazmalı ve Access-Control-Allow-Credentials: true döndürmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Preflight request",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "same-origin-policy",
@@ -2403,7 +2572,14 @@
           "answer": 3,
           "why": "SOP istek gönderimini değil okumayı kısıtlar. Bu yüzden CSRF gibi saldırılar için ayrıca CSRF token ya da SameSite cookie ayarı gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Same-origin policy",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "proxy-ve-forward-proxy",
@@ -2519,7 +2695,14 @@
           "answer": 2,
           "why": "CONNECT sonrası trafik şifrelidir ve proxy içeriği göremez. Yalnızca özel bir kurulumla (ör. kurumsal sertifika) içerik çözülebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Proxy servers and tunneling",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "websocket-yukseltme-upgrade",
@@ -2633,7 +2816,18 @@
           "answer": 1,
           "why": "Proxy Upgrade başlığını iletmezse sunucu protokol değişimini göremez ve 101 yerine normal yanıt döner. Üretimde proxy ayarı bu yüzden kontrol edilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6455: Opening Handshake",
+          "url": "https://www.rfc-editor.org/rfc/rfc6455.html#section-1.3"
+        },
+        {
+          "title": "MDN: Protocol upgrade",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Protocol_upgrade_mechanism"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "port-ve-soket",
@@ -2756,7 +2950,18 @@
           "answer": 0,
           "why": "Bir port ve adres çifti tek bir süreç tarafından dinlenebilir. Çakışan süreci bulup kapatmak ya da farklı bir port seçmek gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "IANA: Port numbers registry",
+          "url": "https://www.iana.org/assignments/service-names-port-numbers"
+        },
+        {
+          "title": "Linux man: socket(7)",
+          "url": "https://man7.org/linux/man-pages/man7/socket.7.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "nat",
@@ -2875,7 +3080,14 @@
           "answer": 3,
           "why": "NAT dışarıdan başlatılan bağlantıları varsayılan olarak engeller. Port yönlendirmesi belirli bir portu iç cihaza açar; özel IP'yi DNS'e yazmak internetten erişilebilir yapmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 3022: Traditional NAT",
+          "url": "https://www.rfc-editor.org/rfc/rfc3022.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http-onbellek-dogrulama-etag",
@@ -2997,7 +3209,18 @@
           "answer": 2,
           "why": "Eşleşen ETag, önbellekteki kopyanın hâlâ geçerli olduğunu gösterir. 304 ile istemci kendi kopyasını kullanır ve bant genişliği tasarruf edilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: ETag",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-etag"
+        },
+        {
+          "title": "MDN: ETag",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "content-negotiation",
@@ -3111,7 +3334,18 @@
           "answer": 1,
           "why": "Vary başlığı, önbelleğin hangi istek başlıklarına bakarak ayrı kopya tutacağını belirtir. Eksikse önbellek farklı tercihler için tek kopya saklar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: Content Negotiation",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-content-negotiation"
+        },
+        {
+          "title": "MDN: Content negotiation",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "redirect-301-302-307-308",
@@ -3237,7 +3471,18 @@
           "answer": 0,
           "why": "308 hem kalıcı yönlendirir hem de metodu korur. 301 kalıcıdır ama tarayıcılar POST'u GET'e çevirebilir; 307 metodu korur ama geçicidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: Redirection 3xx",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx"
+        },
+        {
+          "title": "MDN: Redirections",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

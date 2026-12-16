@@ -129,7 +129,14 @@
           "answer": 3,
           "why": "TypeScript JavaScript'in üst kümesidir; kod çalışmaya devam ederken tipler parça parça eklenebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tip-cikarimi",
@@ -256,7 +263,14 @@
           "answer": 0,
           "why": "let ile tanımlanan metin değeri string olarak genişletilir, bu yüzden sonraki atama geçerlidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Type Inference",
+          "url": "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "interface-ve-type",
@@ -386,7 +400,14 @@
           "answer": 0,
           "why": "Interface birleştirmesi sayesinde ek tanım mevcut tipi genişletir; aynı adlı type ise çakışma hatası verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Type aliases ve interfaces",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "union-ve-intersection-tipler",
@@ -515,7 +536,18 @@
           "answer": 3,
           "why": "| iki tipten birini kabul eder; string & number ise hiçbir değeri karşılamaz, [string, number] ise bir dizidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Union Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types"
+        },
+        {
+          "title": "TS: Intersection Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "generic-ler",
@@ -644,7 +676,14 @@
           "answer": 3,
           "why": "Aynı T hem girdide hem çıktıda kullanılınca bu ilişki derleyici tarafından korunur; any bu bağı koparır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Generics",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "strict-mod",
@@ -773,7 +812,14 @@
           "answer": 2,
           "why": "Sıkı mod belirsiz kodu gerçek hata olarak gösterir; any'ye dönmek bu korumayı tamamen kaldırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TSConfig: strict",
+          "url": "https://www.typescriptlang.org/tsconfig/#strict"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tip-daraltma",
@@ -900,7 +946,14 @@
           "answer": 1,
           "why": "unknown kullanılmadan önce daraltma ister; kontrol yapılmadan işlem derleme hatası verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "any-unknown-ve-never",
@@ -1029,7 +1082,14 @@
           "answer": 0,
           "why": "Tüm durumlar ele alındığında kalan tip never olur; yeni bir kol eklenince bu kontrol eksikliği yakalar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: unknown ve never",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "enum",
@@ -1158,7 +1218,14 @@
           "answer": 3,
           "why": "Tanımlı üye dışında bir değer kullanmak derleme hatası verir; düz string karşılaştırmasında yazım hatası sessiz kalabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Enums",
+          "url": "https://www.typescriptlang.org/docs/handbook/enums.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tuple",
@@ -1288,7 +1355,14 @@
           "answer": 2,
           "why": "Konumu ve tipi sabit olan tuple, iki değerin sırasını ve türünü dönüş tipinde açıkça belirtir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Tuple Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "utility-types-partial-pick-omit",
@@ -1417,7 +1491,14 @@
           "answer": 0,
           "why": "Partial, Kullanici'nin alanlarını korur ve hepsini isteğe bağlı yapar; güncelleme için tam olarak bu gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Utility Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mapped-types",
@@ -1548,7 +1629,14 @@
           "answer": 3,
           "why": "Mapped type T'nin anahtarlarını korur ve her birine string tipi verir; intersection ya da any bu yapıyı sağlamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Mapped Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "conditional-types",
@@ -1678,7 +1766,14 @@
           "answer": 2,
           "why": "Koşullu tip, Promise ise içindeki tipi çıkarıp döndürür; any ya da enum bu ayrımı tip düzeyinde yapamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Conditional Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "type-guard",
@@ -1810,7 +1905,14 @@
           "answer": 1,
           "why": "Type guard hem çalışma zamanında denetler hem de tipi daraltır; as ise yalnızca derleyiciye söz verir, kontrol yapmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Type predicates",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "declaration-dosyalari-d-ts",
@@ -1937,7 +2039,14 @@
           "answer": 1,
           "why": "Tip bilgisi olmayan bir modül için .d.ts ile tipleri tanımlamak ya da @types paketini kurmak derleyiciye gerekli bilgiyi verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Declaration Files",
+          "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tsconfig-json",
@@ -2068,7 +2177,14 @@
           "answer": 3,
           "why": "include derlenecek dosyaları, exclude ise dışarıda bırakılacakları belirler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: tsconfig.json",
+          "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "literal-tipler",
@@ -2197,7 +2313,14 @@
           "answer": 2,
           "why": "Literal birleşim geçersiz yöntemleri derleme anında reddeder; düz string ise yanlış değer sessizce geçebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Literal Types",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "discriminated-union",
@@ -2325,7 +2448,14 @@
           "answer": 1,
           "why": "Etiketli kollar her durumda yalnızca ilgili alanları içerir; geçersiz alan kombinasyonları tip düzeyinde engellenir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Discriminated unions",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "keyof-ve-typeof-operatorleri",
@@ -2453,7 +2583,18 @@
           "answer": 1,
           "why": "K, T'nin gerçek anahtarlarına kısıtlanır ve dönüş tipi T[K] olarak alan tipini korur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: keyof",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html"
+        },
+        {
+          "title": "TS: typeof",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "generic-kisitlamalar",
@@ -2582,7 +2723,14 @@
           "answer": 3,
           "why": "Kısıt, id alanını taşımayan nesnelerin derleme aşamasında reddedilmesini sağlar; any ya da unknown bu güvenceyi vermez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TS: Generic Constraints",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-constraints"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

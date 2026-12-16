@@ -128,7 +128,14 @@
           "answer": 3,
           "why": "Başlangıçta monolit düşük maliyetli ve hızlıdır; sınırları net tutarsanız ihtiyaç doğduğunda parçalamak mümkün olur. Erken mikroservis kurmak karmaşıklık ekler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Web uygulama mimarileri",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mikroservis",
@@ -262,7 +269,14 @@
           "answer": 0,
           "why": "Küçük ekip ve sıkı bağlı değişiklikler mikroservisin yönetim yükünü haklı çıkarmaz. Mikroservis, ekip ve sınır olgunluğu geldiğinde anlamlıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Microservices mimari stili",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "onbellekleme",
@@ -396,7 +410,18 @@
           "answer": 2,
           "why": "Sık değişen veri için kısa TTL ya da invalidation gerekir; kullanıcıya özel veriyi paylaşılan önbellekte tutmak veri sızıntısı riskidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9111: HTTP Caching",
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+        },
+        {
+          "title": "Azure: Caching guidance",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "yuk-dengeleme",
@@ -530,7 +555,14 @@
           "answer": 0,
           "why": "Durumu paylaşılan bir depoya taşımak ya da servisi stateless yapmak, herhangi bir sunucunun isteği işleyebilmesini sağlar. Diğerleri sorunu gizler ya da kullanıcı deneyimini bozar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NGINX: HTTP Load Balancing",
+          "url": "https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "yatay-ve-dikey-olcekleme",
@@ -660,7 +692,14 @@
           "answer": 1,
           "why": "Otomatik ölçekleme kapasiteyi talebe göre ayarlar; sabit büyük kapasite gece boşa harcanır, elle yönetim ise yavaş ve hataya açıktır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Autoscaling (yatay ve dikey)",
+          "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mesaj-kuyrugu",
@@ -796,7 +835,14 @@
           "answer": 2,
           "why": "Kuyruk, alıcı kapalıyken de mesajları saklar. Doğrudan HTTP çağrısında ise alıcı kapalıysa çağıran hata alır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RabbitMQ: Work Queues",
+          "url": "https://www.rabbitmq.com/tutorials/tutorial-two-javascript"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "event-driven-mimari",
@@ -929,7 +975,14 @@
           "answer": 0,
           "why": "Event-driven yapıda yan etkiler asenkron tüketicilerde işlenir; sistem bir süre sonra tutarlı hâle gelir. Olayların tekrar gelebileceği de hesaba katılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Event-driven mimari stili",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "stateless-servis",
@@ -1064,7 +1117,18 @@
           "answer": 3,
           "why": "Paylaşılan oturum deposu, her kopyanın aynı oturumu okumasını sağlar ve servisi stateless yapar. Sunucu sayısını düşürmek sorunu gizler, ölçeklemeyi de engeller."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "The Twelve-Factor App: Processes",
+          "url": "https://12factor.net/processes"
+        },
+        {
+          "title": "Azure: Design to scale out",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "veritabani-olcekleme",
@@ -1193,7 +1257,14 @@
           "answer": 0,
           "why": "Ölçeklemeden önce sorgu ve indeks sorunları çözülmelidir; bunlar çoğu zaman ucuz ve etkili iyileştirmelerdir. Sharding ciddi karmaşıklık getirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Data partitioning",
+          "url": "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tekil-hata-noktasi",
@@ -1324,7 +1395,14 @@
           "answer": 1,
           "why": "Failover mekanizması ve yedeğin kendisi de test edilmelidir. Kurulu ama çalışmayan bir yedek, koruma sağlamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure Well-Architected: Redundancy",
+          "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/redundancy"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sistem-tasarimi-mulakati-nasil-yapilir",
@@ -1579,7 +1657,14 @@
           "answer": 2,
           "why": "Bu senaryoda yanlış veri göstermek kabul edilemez; hizmeti geçici olarak kesmek CP tercihidir. Eventual consistency ve AP, eski veri görülebilmesine izin verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure Cosmos DB: Consistency levels",
+          "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "circuit-breaker",
@@ -1705,7 +1790,14 @@
           "answer": 0,
           "why": "Devre hata oranına bakar; timeout yoksa çağrılar hata olarak sayılmaz ve devre açılmaz. Yavaşlık için de süre sınırı (timeout) şarttır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Circuit Breaker deseni",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "retry-ve-timeout",
@@ -1834,7 +1926,14 @@
           "answer": 2,
           "why": "Yan etkisi olan işlemlerde retry, idempotency key ile birlikte kullanılmalıdır. Aksi halde ağ hatası yüzünden çift çekim olabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Retry deseni",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "saga-deseni",
@@ -1962,7 +2061,14 @@
           "answer": 1,
           "why": "Saga'da başarılı adımlar, bir sonraki adım başarısız olunca iş anlamında geri alınır. Ödeme iadesi ve stok serbest bırakma tipik telafi adımlarıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Saga deseni",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "api-gateway-ve-bff",
@@ -2088,7 +2194,18 @@
           "answer": 3,
           "why": "BFF, her istemcinin ihtiyacına göre yanıtı şekillendirir. Bu sayede mobil ve web aynı servisi kullanırken birbirinin ihtiyaçlarını bozmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Backends for Frontends",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends"
+        },
+        {
+          "title": "Azure: API gateway",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "service-discovery",
@@ -2211,7 +2328,14 @@
           "answer": 1,
           "why": "Kayıt defterindeki gecikme kaçınılmazdır; önbellekteki adres eskiyebilir. İstemcinin yeniden sorgu yapıp farklı bir örneği denemesi, hata penceresini kapatır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Service",
+          "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cqrs-ve-event-sourcing",
@@ -2343,7 +2467,18 @@
           "answer": 3,
           "why": "CQRS ile okuma modeli sorguya göre şekillenir ve ayrı bir depoda tutulur. Bu model genelde gecikmeli güncellenir; bu kabul edilmezse ayrım bir anlam taşımaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: CQRS deseni",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs"
+        },
+        {
+          "title": "Azure: Event Sourcing deseni",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "consistent-hashing",
@@ -2471,7 +2606,14 @@
           "answer": 1,
           "why": "Mod tabanlı yöntemde N değişince neredeyse her anahtarın sunucusu değişir ve önbellek topluca boşalır. Consistent hashing bu geçişi büyük ölçüde azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NGINX: consistent hash yöntemi",
+          "url": "https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/#method"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rate-limiter-tasarimi",
@@ -2599,7 +2741,14 @@
           "answer": 3,
           "why": "Limiter arızası bir politika kararıdır: geçirmek sistemi aşırı yüke açar, reddetmek meşru trafiği keser. Bu karar arıza anında değil, önceden verilmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Rate Limiting deseni",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cache-invalidation",
@@ -2728,7 +2877,14 @@
           "answer": 0,
           "why": "Bir veri birden fazla anahtarda bulunabilir ve hepsi silinmelidir. Kategori listesi için ayrı bir anahtar bağımlılığı takibi gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9111: Invalidating Stored Responses",
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html#name-invalidating-stored-respons"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "read-replica-ve-write-ayrimi",
@@ -2857,7 +3013,14 @@
           "answer": 1,
           "why": "Yazmalar yalnızca primary'ye gider; replica eklemek bu yükü değiştirmez. Yazma tarafı için bölümleme (sharding) gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Hot Standby",
+          "url": "https://www.postgresql.org/docs/current/hot-standby.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "outbox-deseni",
@@ -2984,7 +3147,14 @@
           "answer": 2,
           "why": "Outbox teslimatı en az bir kez garanti eder; tekrar gönderim beklenen bir durumdur. Tüketicinin idempotent olması bu tekrarları zararsız kılar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: Transactional Outbox",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

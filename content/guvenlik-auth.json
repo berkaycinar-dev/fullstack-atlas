@@ -132,7 +132,18 @@
           "answer": 3,
           "why": "Kimlik doğrulaması yetki kontrolünün yerini tutmaz; her kaynakta sahiplik ya da rol sunucuda denetlenmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Authentication",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "title": "OWASP: Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "parola-hash-leme",
@@ -262,7 +273,14 @@
           "answer": 0,
           "why": "MD5 hızlı bir özet fonksiyonudur ve saldırganlar için çok ucuz denemeye izin verir. Parola hash'leri için tasarlanmış algoritmalar kullanılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Password Storage",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "session-tabanli-auth",
@@ -386,7 +404,14 @@
           "answer": 2,
           "why": "Sunucu tarafındaki oturum kaydı geçersiz kılınmazsa, kopyalanmış bir cookie çıkıştan sonra da çalışmaya devam eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Session Management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "jwt",
@@ -516,7 +541,18 @@
           "answer": 1,
           "why": "İmza doğrulanmadığında payload'a güvenilir; saldırgan rol ya da kullanıcı kimliğini kendisi yazabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 7519: JSON Web Token",
+          "url": "https://www.rfc-editor.org/rfc/rfc7519.html"
+        },
+        {
+          "title": "RFC 8725: JWT Best Current Practices",
+          "url": "https://www.rfc-editor.org/rfc/rfc8725.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "access-ve-refresh-token",
@@ -647,7 +683,14 @@
           "answer": 3,
           "why": "Refresh token'ın asıl amacı, kullanıcıyı sık sık yeniden giriş yapmaya zorlamadan oturumu sürdürmektir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6749: Access ve refresh token",
+          "url": "https://www.rfc-editor.org/rfc/rfc6749.html#section-1.4"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "oauth-2-0",
@@ -777,7 +820,18 @@
           "answer": 0,
           "why": "OAuth'ta uygulama kullanıcının parolasını hiç görmez; izin scope ile sınırlanır ve token ile erişilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6749: OAuth 2.0",
+          "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+        },
+        {
+          "title": "RFC 9700: OAuth 2.0 Security BCP",
+          "url": "https://www.rfc-editor.org/rfc/rfc9700.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "openid-connect",
@@ -903,7 +957,14 @@
           "answer": 2,
           "why": "Kimlik doğrulama için OIDC'nin ID token'ı ve imza doğrulaması gerekir; access token bir yetkilendirme aracıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OpenID Connect Core 1.0",
+          "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cors",
@@ -1034,7 +1095,18 @@
           "answer": 1,
           "why": "Credentials ile birlikte '*' kullanılamaz; kesin bir origin yazılmalıdır. CORS bir güvenlik kontrolüdür, kapatılmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: CORS",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "title": "Fetch Standard: CORS protocol",
+          "url": "https://fetch.spec.whatwg.org/#http-cors-protocol"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "xss",
@@ -1166,7 +1238,18 @@
           "answer": 3,
           "why": "Kaçışlama tarayıcının metni kod olarak yorumlamasını önler. Girdi filtreleme tek başına yeterli ve güvenilir değildir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: XSS Prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "title": "MDN: XSS",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "csrf",
@@ -1296,7 +1379,14 @@
           "answer": 0,
           "why": "SameSite, çapraz site POST'larda cookie'yi engeller; yine de CSRF token'ı ek bir savunma olarak önerilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: CSRF Prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sql-injection",
@@ -1427,7 +1517,14 @@
           "answer": 2,
           "why": "Placeholder yalnızca değerler için geçerlidir; tanımlayıcılar (sütun, tablo) için izin listesi kullanılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: SQL Injection Prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "content-security-policy",
@@ -1558,7 +1655,18 @@
           "answer": 1,
           "why": "unsafe-inline, CSP'nin en önemli korumasını, yani satır içi script'lerin engellenmesini, devre dışı bırakır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: Content Security Policy Level 3",
+          "url": "https://www.w3.org/TR/CSP3/"
+        },
+        {
+          "title": "MDN: CSP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "https-zorunlulugu-ve-hsts",
@@ -1687,7 +1795,14 @@
           "answer": 3,
           "why": "İlk bağlantıdaki açığı kapatmak için HSTS preload listesi kullanılır; başlık yalnızca HTTPS yanıtında geçerlidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6797: HTTP Strict Transport Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc6797.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "owasp-top-10",
@@ -1814,7 +1929,14 @@
           "answer": 0,
           "why": "Liste kapsamlı bir güvenlik denetimi yerine geçmez; sürekli test ve güvenli geliştirme süreci gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP Top 10:2025",
+          "url": "https://top10.owasp.org/2025/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "gizli-bilgi-yonetimi",
@@ -1948,7 +2070,14 @@
           "answer": 2,
           "why": "Gizli bilgi koddan ayrılır; kodlama bir şifreleme değildir ve istemci tarafındaki değer herkese açıktır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Secrets Management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rol-tabanli-yetki",
@@ -2078,7 +2207,14 @@
           "answer": 1,
           "why": "En az yetki ilkesine göre rol yalnızca gereken izinleri içermelidir; arayüzde gizleme yetkilendirme sayılmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NIST: Role Based Access Control",
+          "url": "https://csrc.nist.gov/projects/role-based-access-control"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "salt-ve-pepper",
@@ -2207,7 +2343,14 @@
           "answer": 3,
           "why": "Salt'ın değeri, her kayıt için farklı ve rastgele olmasından gelir; sabit tuz bu faydayı büyük ölçüde ortadan kaldırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Salting ve peppering",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#salting"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "bcrypt-ve-argon2",
@@ -2333,7 +2476,18 @@
           "answer": 0,
           "why": "Argon2'de bellek maliyeti, saldırıya karşı direncin ana parçasıdır; düşürülürse iterasyon gibi parametrelerle denge kurulur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9106: Argon2",
+          "url": "https://www.rfc-editor.org/rfc/rfc9106.html"
+        },
+        {
+          "title": "OWASP: Password Storage",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cok-faktorlu-kimlik-dogrulama-mfa",
@@ -2461,7 +2615,14 @@
           "answer": 2,
           "why": "SMS, SIM swap gibi saldırılara açıktır; sahiplik kanıtı telefon numarasından bağımsız olduğunda risk azalır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Multifactor Authentication",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sso-single-sign-on",
@@ -2583,7 +2744,14 @@
           "answer": 1,
           "why": "Uygulama kendi oturumunu yönettiği için IdP'deki değişikliği fark etmez; kısa ömür ya da iptal mekanizması gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OpenID Connect Core 1.0",
+          "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cookie-guvenlik-bayraklari-httponly-secure",
@@ -2707,7 +2875,18 @@
           "answer": 3,
           "why": "Ağ dinlemeye karşı koruma Secure ile sağlanır; HttpOnly ve SameSite farklı tehditleri ele alır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: HTTP cookies",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+        },
+        {
+          "title": "MDN: Set-Cookie",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "clickjacking-ve-x-frame-options",
@@ -2832,7 +3011,18 @@
           "answer": 0,
           "why": "Sunucu tarafındaki başlık, tarayıcıya iframe'e izin vermemesini bildirir; JavaScript kontrolleri atlatılabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: X-Frame-Options",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options"
+        },
+        {
+          "title": "OWASP: Clickjacking Defense",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "ssrf",
@@ -2959,7 +3149,14 @@
           "answer": 2,
           "why": "Şema kontrolü tek başına yetersizdir; alan adı çözümlemesi ve yönlendirmeler iç adreslere yönelebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: SSRF Prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "path-traversal",
@@ -3086,7 +3283,14 @@
           "answer": 1,
           "why": "Kullanıcıdan dosya yolu yerine sabit bir kimlik almak, saldırı yüzeyini en baştan kapatır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Path Traversal",
+          "url": "https://community.owasp.org/attacks/Path_Traversal"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "guvenlik-header-lari",
@@ -3211,7 +3415,14 @@
           "answer": 3,
           "why": "Kullanıcı içeriği ayrı bir origin'de ve doğru türle sunulursa, script çalışsa bile ana sitenin verisine erişemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: HTTP Security Headers",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rate-limiting-ve-brute-force-korumasi",
@@ -3337,7 +3548,14 @@
           "answer": 0,
           "why": "Saldırı çok sayıda IP'den geldiği için IP bazlı limit yetmez; her hesabın denemeleri ayrıca sınırlanmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Blocking Brute Force Attacks",
+          "url": "https://community.owasp.org/controls/Blocking_Brute_Force_Attacks"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "input-sanitization-ve-output-encoding",
@@ -3463,7 +3681,14 @@
           "answer": 2,
           "why": "innerHTML yorumdaki HTML'i çalıştırır; metin olarak yerleştirmek ya da kodlamak bu riski kapatır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Output encoding",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "guvenlik-acigi-tarama-ve-bagimlilik-denetimi",
@@ -3592,7 +3817,14 @@
           "answer": 1,
           "why": "Risk değerlendirmesi ve geçici önlem, güvenlik açığını kapatmadan beklemek yerine riski azaltır; yükseltme de kontrollü yapılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "npm Docs: npm audit",
+          "url": "https://docs.npmjs.com/cli/v11/commands/npm-audit/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

@@ -383,6 +383,13 @@ main[data-view="home"] { padding-top: 0; }
 .related .dot { width: 12px; height: 12px; }
 .related-coord { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 700; }
 
+.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.sources li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; overflow-wrap: anywhere; }
+.sources a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 800; }
+.sources a::after { content: "\2197" / ""; margin-left: 4px; }
+.sources-host { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 700; }
+.sources-note { margin: var(--s2) 0 0; font-size: var(--fs-xs); color: var(--ink-3); }
+
 .learn {
   display: inline-flex; align-items: center; gap: 10px;
   min-height: var(--tap); padding: 6px 18px 6px 8px;

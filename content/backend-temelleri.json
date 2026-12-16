@@ -132,7 +132,14 @@
           "answer": 0,
           "why": "Frontend kontrolü atlanabilir. İş kuralı sunucuda (backend) mutlaka tekrar doğrulanmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Server-side programlamaya giriş",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "node-js",
@@ -261,7 +268,14 @@
           "answer": 3,
           "why": "Node.js'te tek ana iş parçacığı vardır. CPU'yu uzun süre kullanan senkron kod diğer istekleri bekletir; bu işler worker thread'e taşınmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Node.js: Introduction",
+          "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "express",
@@ -391,7 +405,18 @@
           "answer": 1,
           "why": "Express gövdeyi kendiliğinden çözmez; express.json() eklenmezse req.body okunamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Express resmi sitesi",
+          "url": "https://expressjs.com/"
+        },
+        {
+          "title": "Express: Installing",
+          "url": "https://expressjs.com/en/starter/installing/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "middleware",
@@ -524,7 +549,14 @@
           "answer": 2,
           "why": "Ortak işler tek bir middleware'de tutulur. app.use() sırası, middleware'in hangi rotalardan önce çalışacağını belirler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Express: Using middleware",
+          "url": "https://expressjs.com/en/guide/using-middleware/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "routing",
@@ -659,7 +691,14 @@
           "answer": 0,
           "why": "Express rotaları tanımlandıkları sırayla dener ve eşleşen ilk handler cevabı verirse durur. Özel rotalar, genel parametreli rotalardan önce tanımlanmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Express: Routing",
+          "url": "https://expressjs.com/en/guide/routing/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "katmanli-mimari",
@@ -789,7 +828,14 @@
           "answer": 3,
           "why": "İş kuralı service'te toplanırsa HTTP isteği, kuyruk işi ya da zamanlanmış görev aynı kuralı kullanabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Azure: N-tier mimari stili",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "request-response-dongusu",
@@ -921,7 +967,14 @@
           "answer": 1,
           "why": "Cevap alınamayınca istemci işlemin olup olmadığını bilemez. Yan etkili işlemlerde idempotency anahtarı aynı isteğin iki kez işlenmesini önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: HTTP messages",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dogrulama",
@@ -1051,7 +1104,14 @@
           "answer": 2,
           "why": "Frontend kontrolü, istek doğrudan gönderilerek atlanabilir. Güvenlik ve veri bütünlüğü için kurallar sunucuda uygulanmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Input Validation",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hata-yonetimi-middleware-i",
@@ -1185,7 +1245,14 @@
           "answer": 0,
           "why": "Express 4 async hataları kendiliğinden yakalamaz; try/catch ile next(err) çağrılmalıdır. Express 5 reddedilen Promise'leri otomatik iletir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Express: Error handling",
+          "url": "https://expressjs.com/en/guide/error-handling/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "loglama",
@@ -1318,7 +1385,14 @@
           "answer": 3,
           "why": "Loglar sızıntı kaynağı olabilir. Şifre, kart numarası ve token gibi hassas veriler log çıktısına girmeden maskelenmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: Logging",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dosya-yukleme",
@@ -1453,7 +1527,14 @@
           "answer": 1,
           "why": "Büyük dosyalar stream ile akıtılınca bellek kullanımı sabit kalır. Boyut ve tür kontrolü de sunucuda yapılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OWASP: File Upload",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "arka-plan-isleri",
@@ -1584,7 +1665,14 @@
           "answer": 2,
           "why": "Kuyruklar çoğu zaman en az bir kez teslim eder, yani aynı iş tekrar gelebilir. İşlemi tekrara karşı güvenli yapmak tekrarların zararsız olmasını sağlar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "BullMQ belgeleri",
+          "url": "https://docs.bullmq.io/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cron-job",
@@ -1720,7 +1808,14 @@
           "answer": 0,
           "why": "Cron yeni çalışmayı öncekinin bitip bitmediğine bakmadan başlatır. Birden çok sunucuda kilit (ör. veritabanı ya da Redis tabanlı) tek çalışmayı garanti eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Linux man: crontab(5)",
+          "url": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "event-loop-node-js",
@@ -1845,7 +1940,14 @@
           "answer": 3,
           "why": "Event loop tek iş parçacığıdır. Uzun senkron işler diğer istekleri bekletir; bu tür işler worker thread ya da ayrı süreçte çalıştırılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Node.js: Event loop",
+          "url": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "stream-ve-buffer",
@@ -1970,7 +2072,18 @@
           "answer": 1,
           "why": "createReadStream().pipe(res) yapısında veri parça parça akar ve backpressure hızı dengeler. Dosyanın tamamı belleğe alınmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Node.js API: Stream",
+          "url": "https://nodejs.org/api/stream.html"
+        },
+        {
+          "title": "Node.js API: Buffer",
+          "url": "https://nodejs.org/api/buffer.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cluster-ve-worker-threads",
@@ -2096,7 +2209,18 @@
           "answer": 2,
           "why": "async/await I/O beklemesini engeller ama CPU işini bloklamaz. CPU yoğun işler worker thread'e verilerek ana döngü serbest bırakılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Node.js API: Cluster",
+          "url": "https://nodejs.org/api/cluster.html"
+        },
+        {
+          "title": "Node.js API: Worker threads",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "environment-yapilandirmasi",
@@ -2227,7 +2351,18 @@
           "answer": 0,
           "why": "Git geçmişindeki bir sır, silinse de kopyalanmış olabilir. Anahtar iptal edilip yenilenmeli, ortam dosyaları .gitignore'da tutulmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "The Twelve-Factor App: Config",
+          "url": "https://12factor.net/config"
+        },
+        {
+          "title": "Node.js API: Environment variables",
+          "url": "https://nodejs.org/api/environment_variables.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "graceful-shutdown",
@@ -2356,7 +2491,14 @@
           "answer": 3,
           "why": "server.close() ile yeni bağlantılar durur, açık istekler bitince kaynaklar kapatılır. Zaman aşımı, kapanışın sonsuza kadar takılmasını önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Express: Health checks ve graceful shutdown",
+          "url": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "health-check-endpoint",
@@ -2484,7 +2626,14 @@
           "answer": 1,
           "why": "Canlılık (süreç çalışıyor mu) ile hazırlık (istek almaya hazır mı) ayrı kontrol edilmelidir. Kritik bağımlılık bağlantısı hazırlık kontrolünde yer almalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Liveness, readiness, startup probes",
+          "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "yapilandirilmis-loglama",
@@ -2615,7 +2764,14 @@
           "answer": 2,
           "why": "Düz metin loglar aramayı zorlaştırır. Alanlı ve tutarlı loglar filtreleme, uyarı ve olay incelemesini mümkün kılar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OpenTelemetry: Logs",
+          "url": "https://opentelemetry.io/docs/concepts/signals/logs/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hata-siniflari-ve-hata-kodlari",
@@ -2745,7 +2901,14 @@
           "answer": 0,
           "why": "Hata tipi bilindiğinde istemci doğru aksiyonu alabilir. 409 Conflict çakışmayı, 500 ise beklenmeyen sunucu hatasını anlatır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Node.js API: Errors",
+          "url": "https://nodejs.org/api/errors.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dto-ve-veri-donusturme",
@@ -3008,7 +3171,14 @@
           "answer": 1,
           "why": "Mass assignment olarak bilinen bu açık, istemcinin değiştirmemesi gereken alanlara yazmasına yol açar. Girdiyi açık bir DTO ile sınırlamak bunu önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NestJS: Controllers",
+          "url": "https://docs.nestjs.com/controllers"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "backend-framework-secimi-nestjs-fastify",
@@ -3142,7 +3312,18 @@
           "answer": 2,
           "why": "Çatı seçimi ekip büyüklüğü ve uygulamanın ömrüne göre yapılır. Mimari kuralları çatının zorlaması büyük ekipte tutarlılığı destekler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NestJS belgeleri",
+          "url": "https://docs.nestjs.com/"
+        },
+        {
+          "title": "Fastify belgeleri",
+          "url": "https://fastify.dev/docs/latest/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "multipart-form-data",
@@ -3271,7 +3452,14 @@
           "answer": 0,
           "why": "Express multipart gövdeyi kendiliğinden ayrıştırmaz. multer gibi bir middleware alanları req.body'ye, dosyaları req.file ya da req.files'a koyar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 7578: multipart/form-data",
+          "url": "https://www.rfc-editor.org/rfc/rfc7578.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

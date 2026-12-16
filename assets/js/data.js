@@ -112,6 +112,8 @@ function normalize(t) {
     questions: Array.isArray(t.questions) ? t.questions.filter((q) => q && q.q && q.a) : [],
     quiz: Array.isArray(t.quiz) ? t.quiz.filter(isValidQuiz) : [],
     related: Array.isArray(t.related) ? t.related.filter((x) => typeof x === 'string') : [],
+    sources: Array.isArray(t.sources) ? t.sources.filter((s) => s && typeof s.title === 'string' && typeof s.url === 'string' && s.url.startsWith('https://')) : [],
+    reviewed: /^\d{4}-\d{2}-\d{2}$/.test(t.reviewed) ? t.reviewed : '',
   };
 }
 

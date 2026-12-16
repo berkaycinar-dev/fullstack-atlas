@@ -129,7 +129,14 @@
           "answer": 1,
           "why": "React bir framework değil kütüphanedir. Yönlendirme ve sunucu tarafı işler için Next.js gibi framework'ler birlikte kullanılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Quick Start",
+          "url": "https://react.dev/learn"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "bilesen",
@@ -256,7 +263,14 @@
           "answer": 2,
           "why": "Bileşenin her örneğinin kendi state'i vardır. Durumu kartlar arasında paylaştırmak istersen state en yakın üst bileşene taşınır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Your First Component",
+          "url": "https://react.dev/learn/your-first-component"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "jsx",
@@ -386,7 +400,14 @@
           "answer": 1,
           "why": "JSX içinde yalnızca ifadeler yazılabilir; if deyimi yerine üçlü operatör ya da && kullanılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Writing Markup with JSX",
+          "url": "https://react.dev/learn/writing-markup-with-jsx"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "props",
@@ -516,7 +537,14 @@
           "answer": 2,
           "why": "Veri tek yönlü akar. Alt bileşen, üst bileşenin verdiği callback'i çağırarak state'in sahibine değişiklik isteği gönderir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Passing Props",
+          "url": "https://react.dev/learn/passing-props-to-a-component"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "state",
@@ -642,7 +670,14 @@
           "answer": 1,
           "why": "React değişikliği referansa bakarak anlar. Aynı dizi üzerinde push yapılırsa ekran güncellenmez; kopya ile yeni dizi verilmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: State",
+          "url": "https://react.dev/learn/state-a-components-memory"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "useeffect",
@@ -774,7 +809,14 @@
           "answer": 2,
           "why": "Bu bir stale closure sorunudur. Effect eski değeri yakalar; ESLint react-hooks kuralı bu eksikliği uyarır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: useEffect",
+          "url": "https://react.dev/reference/react/useEffect"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hook-lar",
@@ -904,7 +946,14 @@
           "answer": 3,
           "why": "Hook koşul içinde çağrılamaz. Hook üst seviyede çağrılır, koşul ise sonucu kullanırken devreye girer."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Built-in Hooks",
+          "url": "https://react.dev/reference/react/hooks"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "virtual-dom-ve-reconciliation",
@@ -1031,7 +1080,18 @@
           "answer": 0,
           "why": "Her render'da yeni bir bileşen tipi oluşur; React bunu farklı bir bileşen sayıp alt ağacı kaldırıp yeniden kurar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Preserving and Resetting State",
+          "url": "https://react.dev/learn/preserving-and-resetting-state"
+        },
+        {
+          "title": "React: Render and Commit",
+          "url": "https://react.dev/learn/render-and-commit"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "key-prop",
@@ -1158,7 +1218,14 @@
           "answer": 3,
           "why": "key değişince React bileşeni kaldırıp yeniden oluşturur ve içindeki state sıfırlanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Rendering Lists ve key",
+          "url": "https://react.dev/learn/rendering-lists"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "context-api",
@@ -1285,7 +1352,14 @@
           "answer": 1,
           "why": "Context, tema ve dil gibi nadiren değişen değerler için idealdir. Sık değişen veri ise bütün tüketicileri tetikler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Context",
+          "url": "https://react.dev/learn/passing-data-deeply-with-context"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "durum-yonetimi",
@@ -1416,7 +1490,14 @@
           "answer": 0,
           "why": "Paylaşılan veri ortak bir store'da, yalnızca tek bileşeni ilgilendiren durum yerelde tutulur. Her şeyi global yapmak gereksizdir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Managing State",
+          "url": "https://react.dev/learn/managing-state"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "client-side-routing",
@@ -1548,7 +1629,18 @@
           "answer": 3,
           "why": "History routing'de /hakkinda isteği sunucuya gider. Sunucu bilinmeyen yolları index.html'e yönlendirmezse doğrudan link ya da yenileme 404 verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React Router belgeleri",
+          "url": "https://reactrouter.com/home"
+        },
+        {
+          "title": "MDN: History API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/History_API"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "spa-ssr-ssg-csr",
@@ -1677,7 +1769,22 @@
           "answer": 2,
           "why": "Yaklaşım içeriğin değişme sıklığına, SEO ihtiyacına ve kişiselleştirmeye göre seçilir. Blog statik üretilebilir; kişiye özel canlı veri ise istekte ya da istemcide alınır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Next.js: Server and Client Components",
+          "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+        },
+        {
+          "title": "MDN: SPA",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/SPA"
+        },
+        {
+          "title": "MDN: SSR",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/SSR"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "next-js",
@@ -1805,7 +1912,14 @@
           "answer": 1,
           "why": "NEXT_PUBLIC_ önekli değişkenler istemci paketine girer. Gizli değerler önek olmadan sunucuda kalmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Next.js belgeleri",
+          "url": "https://nextjs.org/docs"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hydration",
@@ -1936,7 +2050,14 @@
           "answer": 2,
           "why": "Tarayıcıya özel değerler render sırasında okunursa sunucu ve istemci çıktısı ayrışır. Okuma useEffect içine alınırsa ilk render iki tarafta da aynı kalır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: hydrateRoot",
+          "url": "https://react.dev/reference/react-dom/client/hydrateRoot"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "kontrollu-ve-kontrolsuz-form",
@@ -2063,7 +2184,14 @@
           "answer": 1,
           "why": "Her tuşta render gerektirmeyen basit formlarda kontrolsüz input yeterlidir. Değer useRef ile gönderim anında okunur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: input bileşeni",
+          "url": "https://react.dev/reference/react-dom/components/input"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "usestate-hook-u",
@@ -2187,7 +2315,14 @@
           "answer": 2,
           "why": "React referans değişimine bakar. Yeni bir dizi verildiğinde değişiklik algılanır; aynı diziyi değiştirip vermek ekranı güncellemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: useState",
+          "url": "https://react.dev/reference/react/useState"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "usememo-ve-usecallback",
@@ -2315,7 +2450,18 @@
           "answer": 1,
           "why": "Sığ karşılaştırma nesne ve fonksiyonlarda referansa bakar. Her render'da yeni referans oluşursa memo boşa çıkar; useCallback ya da useMemo ile sabitlenmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: useMemo",
+          "url": "https://react.dev/reference/react/useMemo"
+        },
+        {
+          "title": "React: useCallback",
+          "url": "https://react.dev/reference/react/useCallback"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "useref",
@@ -2440,7 +2586,14 @@
           "answer": 3,
           "why": "Kimlik ekranda gösterilmediği için state gerekmez. useRef değeri render'lar arasında korur ve effect cleanup'ında clearInterval ile erişilebilir kılar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: useRef",
+          "url": "https://react.dev/reference/react/useRef"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "custom-hook",
@@ -2570,7 +2723,14 @@
           "answer": 3,
           "why": "Tekrar eden effect mantığı custom hook'a alınır. Effect içinde eklenen listener cleanup'ta kaldırılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Custom Hooks",
+          "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "react-memo",
@@ -2693,7 +2853,14 @@
           "answer": 3,
           "why": "Nesne literal'i her render'da yeniden oluşur. Sığ karşılaştırma referansa baktığı için memo boşa çıkar; nesneyi dışarı taşımak ya da useMemo ile sabitlemek gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: memo",
+          "url": "https://react.dev/reference/react/memo"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "error-boundary",
@@ -2815,7 +2982,14 @@
           "answer": 3,
           "why": "Error boundary render hatasını yakalar ve yalnızca kendi alt ağacını yedeğe çevirir. Böylece sayfanın geri kalanı çalışmaya devam eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Error boundary",
+          "url": "https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "suspense-ve-lazy-yukleme",
@@ -2938,7 +3112,18 @@
           "answer": 1,
           "why": "Deploy sonrası dosya adları değişir; açık sekmedeki eski kod eski chunk'ı ister. Bu nedenle chunk yükleme hatası yakalanıp sayfa yenilenmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Suspense",
+          "url": "https://react.dev/reference/react/Suspense"
+        },
+        {
+          "title": "React: lazy",
+          "url": "https://react.dev/reference/react/lazy"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "server-components",
@@ -3065,7 +3250,14 @@
           "answer": 2,
           "why": "Server Component veriyi sunucuda çeker, gizli anahtar istemciye gitmez. Tarayıcıya yalnızca sonuç ulaşır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Server Components",
+          "url": "https://react.dev/reference/rsc/server-components"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "redux",
@@ -3185,7 +3377,14 @@
           "answer": 2,
           "why": "RTK Query ve createAsyncThunk asenkron akışı ve durum yönetimini hazır sunar. Sunucu verisini elle store'a kopyalamak gereksiz kod üretir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Redux: Getting Started",
+          "url": "https://redux.js.org/introduction/getting-started"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "zustand-ve-hafif-state-kutuphaneleri",
@@ -3305,7 +3504,14 @@
           "answer": 0,
           "why": "Tüm store'u dönen seçici her alan değişiminde yeni bir değer üretir. Yalnızca gereken alanı seçmek bu gereksiz render'ı önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Zustand: Introduction",
+          "url": "https://zustand.docs.pmnd.rs/learn/getting-started/introduction"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "react-query-tanstack-query",
@@ -3430,7 +3636,14 @@
           "answer": 1,
           "why": "invalidateQueries ilgili sorguyu bayat işaretleyip yeniden çeker. Önbellek ve ekran tutarlı kalır; sayfa yenilemek ya da elle kopyalamak gereksiz iştir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TanStack Query: Overview",
+          "url": "https://tanstack.com/query/latest/docs/framework/react/overview"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "prop-drilling",
@@ -3552,7 +3765,14 @@
           "answer": 2,
           "why": "Composition ve Context, ara bileşenlerin veriyi taşımasını gereksiz kılar. Veri doğrudan kullanan bileşene ulaşır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Passing Data Deeply with Context",
+          "url": "https://react.dev/learn/passing-data-deeply-with-context"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

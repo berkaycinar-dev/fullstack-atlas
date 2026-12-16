@@ -315,6 +315,7 @@ export function termView(id) {
       <div class="qa-a">${md(q.a)}</div>
     </details>`).join('')}</div>
   </section>`);
+  if (t.sources.length) sections.push(sourcesSection(t));
   const rel = t.related.map(getTerm).filter(Boolean);
   if (rel.length) sections.push(`<section class="sec sec-related" aria-labelledby="h-rel">
     <h2 id="h-rel">İlgili terimler</h2>
@@ -333,6 +334,21 @@ export function termView(id) {
     ${routeNavFor(id)}
     ${pager}
   </article>`;
+}
+
+function sourcesSection(t) {
+  const date = t.reviewed
+    ? `<p class="sources-note">Bağlantılar <time datetime="${esc(t.reviewed)}">${esc(new Date(`${t.reviewed}T00:00:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }))}</time> tarihinde doğrulandı. Bu tarih terim metninin baştan sona denetlendiği anlamına gelmez.</p>`
+    : '';
+  return `<section class="sec sec-sources" aria-labelledby="h-src">
+    <h2 id="h-src">Resmi kaynaklar</h2>
+    <ul class="sources">${t.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}<span class="sr-only"> (yeni sekmede açılır)</span></a><span class="sources-host">${esc(hostOf(s.url))}</span></li>`).join('')}</ul>
+    ${date}
+  </section>`;
+}
+
+function hostOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
 
 function learnButton(on) {
