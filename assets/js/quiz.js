@@ -3,6 +3,7 @@ import { esc, inline } from './md.js';
 import { atlas, getCategory, readyTerms, tint } from './data.js';
 import { logActivity } from './store.js';
 import { deckOptions, isTyping, keepFocus, shuffle, LEVEL_LABEL } from './ui.js';
+import { navigate, to } from './router.js';
 
 const ROUND = 10;
 
@@ -69,7 +70,7 @@ export function mountQuiz(root, deck) {
 
   select.addEventListener('change', () => {
     keepFocus('#deck');
-    location.hash = select.value === 'hepsi' ? '#test' : `#test-${select.value}`;
+    navigate(to.quiz(select.value));
   });
 
   function start() {
@@ -104,7 +105,7 @@ export function mountQuiz(root, deck) {
   function render(focus = false) {
     live.textContent = '';
     if (!questions.length) {
-      box.innerHTML = `<div class="stage-empty card"><h2>Test için yeterli okunabilir terim yok</h2><p>Bu seçimde soru üretilecek kadar okunabilir terim yok. Başka bir konu seç ya da tüm konulardan dene.</p><div class="empty-actions"><a class="btn btn-primary" href="#test">Tüm konulardan test</a><a class="btn" href="#">Bugüne dön</a></div></div>`;
+      box.innerHTML = `<div class="stage-empty card"><h2>Test için yeterli okunabilir terim yok</h2><p>Bu seçimde soru üretilecek kadar okunabilir terim yok. Başka bir konu seç ya da tüm konulardan dene.</p><div class="empty-actions"><a class="btn btn-primary" href="/test">Tüm konulardan test</a><a class="btn" href="/">Bugüne dön</a></div></div>`;
       return;
     }
     if (at >= questions.length) {
@@ -114,8 +115,8 @@ export function mountQuiz(root, deck) {
         <h2 tabindex="-1" id="quizDone">${score} / ${questions.length} doğru</h2>
         <span class="score-dots score-dots-lg" aria-hidden="true">${dotsHtml()}</span>
         <p>${pct >= 80 ? 'Çok iyi. Bu konuları kartlarda seyrek görmen yeterli.' : pct >= 50 ? 'Fena değil. Yanlışları bir kez okuyup kartlarda tekrar et.' : 'Bu konular biraz daha tekrar istiyor; aşağıdaki terimlerden başla.'}</p>
-        ${misses.length ? `<h3>Tekrar okumaya değer</h3><ul class="misses">${misses.map((t) => `<li style="${tint(getCategory(t.category))}"><span class="dot"></span><a href="#t-${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>` : '<p><strong>Hepsi doğru.</strong></p>'}
-        <div class="empty-actions"><button type="button" class="btn btn-primary" data-act="restart">Yeni tur</button><a class="btn" href="#kartlar">Kartlara geç</a></div>
+        ${misses.length ? `<h3>Tekrar okumaya değer</h3><ul class="misses">${misses.map((t) => `<li style="${tint(getCategory(t.category))}"><span class="dot"></span><a href="/terim/${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>` : '<p><strong>Hepsi doğru.</strong></p>'}
+        <div class="empty-actions"><button type="button" class="btn btn-primary" data-act="restart">Yeni tur</button><a class="btn" href="/kartlar">Kartlara geç</a></div>
       </div>`;
       box.querySelector('#quizDone').focus();
       return;
@@ -162,7 +163,7 @@ export function mountQuiz(root, deck) {
     if (sideEl) sideEl.innerHTML = side();
     const foot = box.querySelector('.quiz-foot');
     foot.hidden = false;
-    const link = `<a href="#t-${esc(q.term.id)}">Kartı aç: ${esc(q.term.term)}</a>`;
+    const link = `<a href="/terim/${esc(q.term.id)}">Kartı aç: ${esc(q.term.term)}</a>`;
     foot.querySelector('.verdict').innerHTML = right
       ? 'Doğru.'
       : `Yanlış.${pick.of ? ` Seçtiğin tanım <strong>${esc(pick.of)}</strong> terimine ait.` : ''}`;

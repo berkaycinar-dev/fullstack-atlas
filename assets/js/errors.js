@@ -18,9 +18,9 @@ export function cleanSource(src) {
   try { return new URL(s, 'https://x.invalid').pathname; } catch { return clip(s.split(/[?#]/)[0], 120); }
 }
 
-/** Rota: yalnızca hash'in rota kısmı (ör. "#t-api"); sorgu içermez. */
+/** Rota: yalnızca sayfa yolu (ör. "/terim/api"); sorgu ve # içermez. */
 function currentRoute() {
-  try { return clip(String(location.hash || '#').split('?')[0], 80); } catch { return '#'; }
+  try { return clip(location.pathname || '/', 80); } catch { return '/'; }
 }
 
 function valid(e) {
@@ -60,7 +60,7 @@ export function clearErrors() {
 
 /** Kopyalanacak düz metin. */
 export function errorsText(list = getErrors()) {
-  return list.map((e) => `${new Date(e.at).toISOString()} | ${e.route || '#'} | ${e.source || '-'} | ${e.message}`).join('\n');
+  return list.map((e) => `${new Date(e.at).toISOString()} | ${e.route || '/'} | ${e.source || '-'} | ${e.message}`).join('\n');
 }
 
 let installed = false;

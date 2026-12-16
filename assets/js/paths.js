@@ -27,12 +27,12 @@ function strip(path, withNext = true) {
 export function pathsView() {
   if (!atlas.paths.length) {
     return `<section class="empty-state"><h1 id="pageTitle" tabindex="-1">Rotalar</h1>
-      <p>Öğrenme rotaları şu an yüklenemedi. Terimlere konular üzerinden ulaşabilirsin.</p><div class="empty-actions"><a class="btn btn-primary" href="#konular">Konulara git</a><a class="btn" href="#">Bugüne dön</a></div></section>`;
+      <p>Öğrenme rotaları şu an yüklenemedi. Terimlere konular üzerinden ulaşabilirsin.</p><div class="empty-actions"><a class="btn btn-primary" href="/konular">Konulara git</a><a class="btn" href="/">Bugüne dön</a></div></section>`;
   }
   const rows = atlas.paths.map((p) => {
     const st = stats(p);
     return `<li class="route" style="${tint(p)}">
-      <a class="route-link" href="#rota-${esc(p.id)}">
+      <a class="route-link" href="/rota/${esc(p.id)}">
         <span class="route-tab" aria-hidden="true">R${p.index}</span>
         <span class="route-main">
           <span class="route-title">${esc(p.title)}</span>
@@ -69,7 +69,7 @@ export function pathView(id) {
     return `<li class="wp${on ? ' is-learned' : ''}${isNext ? ' is-next' : ''}${t.ready ? '' : ' is-soon'}" style="${tint(c)}">
       <span class="wp-n" aria-hidden="true">${pad2(i + 1)}</span>
       <div class="wp-body">
-        <a class="wp-link" href="#t-${esc(s.id)}"${isNext ? ' aria-current="step"' : ''}>
+        <a class="wp-link" href="/terim/${esc(s.id)}"${isNext ? ' aria-current="step"' : ''}>
           <span class="wp-coord">${coord(t)}</span>
           <span class="wp-term">${esc(t.term)}</span>
           <span class="wp-meta">${isNext ? '<span class="wp-flag">Sıradaki</span>' : ''}${t.ready ? levelBadge(t.level) : '<span class="soon-label">Yakında</span>'}${learnedTick(on)}</span>
@@ -81,7 +81,7 @@ export function pathView(id) {
 
   return `
   <article class="route-page" style="${tint(p)}">
-    <p class="crumb"><a href="#rotalar">Rotalar</a> / R${p.index}</p>
+    <p class="crumb"><a href="/rotalar">Rotalar</a> / R${p.index}</p>
     <header class="cat-head">
       <div class="cat-head-top"><span class="cat-badge cat-badge-lg route-tab-lg" aria-hidden="true">R${p.index}</span><span class="chip chip-on">${st.total} adım</span></div>
       <h1 id="pageTitle" tabindex="-1">${esc(p.title)}</h1>
@@ -93,8 +93,8 @@ export function pathView(id) {
       ${strip(p)}
       <div class="cat-actions">
         ${nextTerm
-          ? `<a class="btn btn-primary" href="#t-${esc(nextTerm.id)}">${st.done ? 'Sıradaki terime git' : 'Rotaya başla'} <span class="btn-count">${esc(nextTerm.term)}</span></a>`
-          : `<p class="notice route-done">Bu rotadaki bütün terimleri öğrendin. <a href="#rotalar">Başka bir rota seç</a> ya da <a href="#mulakat">mülakat provası yap</a>.</p>`}
+          ? `<a class="btn btn-primary" href="/terim/${esc(nextTerm.id)}">${st.done ? 'Sıradaki terime git' : 'Rotaya başla'} <span class="btn-count">${esc(nextTerm.term)}</span></a>`
+          : `<p class="notice route-done">Bu rotadaki bütün terimleri öğrendin. <a href="/rotalar">Başka bir rota seç</a> ya da <a href="/mulakat">mülakat provası yap</a>.</p>`}
       </div>
     </div>
     <ol class="waypoints" aria-label="${esc(p.title)} adımları">${steps}</ol>
@@ -110,10 +110,10 @@ export function routeNavFor(termId) {
     const prev = i > 0 ? getTerm(path.steps[i - 1].id) : null;
     const next = i < path.steps.length - 1 ? getTerm(path.steps[i + 1].id) : null;
     return `<div class="route-nav-item" style="${tint(path)}">
-      <p class="route-nav-title"><span class="route-nav-tab" aria-hidden="true">R${path.index}</span><a href="#rota-${esc(path.id)}">${esc(path.title)}</a> <span class="route-nav-pos">adım ${i + 1} / ${path.steps.length}</span></p>
+      <p class="route-nav-title"><span class="route-nav-tab" aria-hidden="true">R${path.index}</span><a href="/rota/${esc(path.id)}">${esc(path.title)}</a> <span class="route-nav-pos">adım ${i + 1} / ${path.steps.length}</span></p>
       <div class="route-nav-links">
-        ${prev ? `<a class="route-nav-prev" href="#t-${esc(prev.id)}"><span class="pager-dir">Rotada önceki</span><span class="pager-name">${esc(prev.term)}</span></a>` : '<span></span>'}
-        ${next ? `<a class="route-nav-next" href="#t-${esc(next.id)}"><span class="pager-dir">Rotada sonraki</span><span class="pager-name">${esc(next.term)}</span></a>` : `<a class="route-nav-next" href="#rota-${esc(path.id)}"><span class="pager-dir">Rota sonu</span><span class="pager-name">${esc(path.title)}</span></a>`}
+        ${prev ? `<a class="route-nav-prev" href="/terim/${esc(prev.id)}"><span class="pager-dir">Rotada önceki</span><span class="pager-name">${esc(prev.term)}</span></a>` : '<span></span>'}
+        ${next ? `<a class="route-nav-next" href="/terim/${esc(next.id)}"><span class="pager-dir">Rotada sonraki</span><span class="pager-name">${esc(next.term)}</span></a>` : `<a class="route-nav-next" href="/rota/${esc(path.id)}"><span class="pager-dir">Rota sonu</span><span class="pager-name">${esc(path.title)}</span></a>`}
       </div>
     </div>`;
   }).join('');

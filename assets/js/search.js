@@ -2,6 +2,7 @@
 import { esc } from './md.js';
 import { atlas, getCategory, tint } from './data.js';
 import { fold, levelBadge, coord, tab } from './ui.js';
+import { navigate } from './router.js';
 
 let lastQuery = '';
 let index = null;
@@ -93,7 +94,7 @@ export function mountSearch(root) {
     count.textContent = hits.length ? `${hits.length} sonuç` : `"${q}" için sonuç yok. Daha kısa ya da İngilizce adını dene.`;
     list.innerHTML = hits.map((t) => {
       const c = getCategory(t.category);
-      return `<li><a class="result" href="#t-${esc(t.id)}" style="${tint(c)}">
+      return `<li><a class="result" href="/terim/${esc(t.id)}" style="${tint(c)}">
         ${tab(c)}
         <span class="result-main">
           <span class="result-term">${mark(t.term, q)}${t.aka && t.aka.length ? ` <span class="result-aka">${mark(t.aka.join(', '), q)}</span>` : ''}</span>
@@ -117,7 +118,7 @@ export function mountSearch(root) {
       if (i === 0) input.focus(); else links[i - 1].focus();
     } else if (e.key === 'Enter' && document.activeElement === input && links[0]) {
       e.preventDefault();
-      location.hash = links[0].getAttribute('href');
+      navigate(links[0].getAttribute('href'));
     } else if (e.key === 'Escape' && document.activeElement === input) {
       input.value = '';
       render();

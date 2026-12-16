@@ -1,4 +1,4 @@
-// Ayarlar (#ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı, hata kaydı, gizlilik.
+// Ayarlar (/ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı, hata kaydı, gizlilik.
 import { getTheme, setTheme, exportJSON, parseBackup, previewImport, importData, resetAll, learnedCount, SCHEMA_VERSION, MAX_BACKUP_BYTES } from './store.js';
 import { esc } from './md.js';
 import { toast, charKeysOff, KEYS_OFF } from './ui.js';
@@ -82,14 +82,14 @@ function fmtTime(t) {
 }
 function errorListHTML(list) {
   if (!list.length) return '<p class="err-empty">Kayıtlı hata yok. Bir şey ters giderse son 20 hata burada görünür.</p>';
-  return `<ol class="err-list">${list.slice().reverse().map((e) => `<li><time datetime="${new Date(e.at).toISOString()}">${esc(fmtTime(e.at))}</time> <span class="err-route">${esc(e.route || '#')}</span><span class="err-msg">${esc(e.message)}</span>${e.source ? `<span class="err-src">${esc(e.source)}</span>` : ''}</li>`).join('')}</ol>`;
+  return `<ol class="err-list">${list.slice().reverse().map((e) => `<li><time datetime="${new Date(e.at).toISOString()}">${esc(fmtTime(e.at))}</time> <span class="err-route">${esc(e.route || '/')}</span><span class="err-msg">${esc(e.message)}</span>${e.source ? `<span class="err-src">${esc(e.source)}</span>` : ''}</li>`).join('')}</ol>`;
 }
 
 export function settingsView() {
   const learned = learnedCount();
   return `<section class="settings" aria-labelledby="pageTitle">
     <header class="page-head">
-      <p class="crumb"><a href="#">← Bugün</a></p>
+      <p class="crumb"><a href="/">← Bugün</a></p>
       <h1 id="pageTitle" tabindex="-1">Ayarlar</h1>
       <p class="lede">Tema, yedek ve sıfırlama. Her şey yalnızca bu tarayıcıda saklanır.</p>
     </header>
@@ -178,14 +178,14 @@ export function settingsView() {
       <p class="hint">Leitner kartları, rotalar ve mülakat puanlaması için 3 adımlık kısa turu yeniden açar.</p>
       <div class="set-row">
         <button type="button" class="btn" id="tourBtn">Turu yeniden göster</button>
-        <a class="btn" href="#tanitim">Tanıtım sayfası</a>
+        <a class="btn" href="/tanitim">Tanıtım sayfası</a>
       </div>
     </div>
 
     <div class="set-card card">
       <h2>Gizlilik</h2>
       <p class="hint">İlerlemen ve hata kaydın bu tarayıcıda durur; uygulama kodu onları göndermez. Yayındaki sitede Vercel Web Analytics sayfa görüntüleme verisi alır.</p>
-      <p class="hint"><a href="#gizlilik">Gizlilik sayfasının tamamı</a></p>
+      <p class="hint"><a href="/gizlilik">Gizlilik sayfasının tamamı</a></p>
     </div>
   </section>`;
 }

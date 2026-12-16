@@ -1,4 +1,9 @@
 {
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/(konular|kartlar|test|mulakat|rotalar|arama|ayarlar|gizlilik|tanitim)", "destination": "/index.html" },
+    { "source": "/(konu|terim|kartlar|test|mulakat|rota)/:id", "destination": "/index.html" }
+  ],
   "headers": [
     { "source": "/sw.js", "headers": [
       { "key": "Cache-Control", "value": "no-cache" },

@@ -164,7 +164,7 @@ export function mountInterview(root, initialDeck) {
     const kpItem = (i, met) => `<li class="${met ? 'is-met' : 'is-missed'}"><span class="kp-mark" aria-hidden="true"></span><span class="kp-label">${esc(kp[i].label)}</span><span class="kp-state">${met ? 'Var' : 'Eksik'}</span></li>`;
     const kpList = [...res.met.map((i) => kpItem(i, true)), ...res.missed.map((i) => kpItem(i, false))].join('');
     box.innerHTML = `
-      <div class="stage-meta"><span>Soru <strong>${at + 1}</strong> / ${queue.length}</span><a href="#t-${esc(t.id)}" target="_blank" rel="noopener">Terim sayfası (yeni sekme)</a></div>
+      <div class="stage-meta"><span>Soru <strong>${at + 1}</strong> / ${queue.length}</span><a href="/terim/${esc(t.id)}" target="_blank" rel="noopener">Terim sayfası (yeni sekme)</a></div>
       <div class="iv-q iv-q-small" style="${tint(c)}">
         <span class="flash-tab">${pad2(c.index)} ${esc(c.title)}</span>
         <h2 class="iv-term" id="ivTerm" tabindex="-1">${esc(t.term)}</h2>
@@ -249,9 +249,9 @@ export function mountInterview(root, initialDeck) {
         <p class="iv-avg">Ortalama <strong>${avg.toFixed(1)}</strong> / 3, kapsama <strong>%${avgC}</strong> <span class="hint">(${esc(deckName(deck))})</span></p>
         <div class="iv-split" role="img" aria-label="${n(1)} zayıf, ${n(2)} idare eder, ${n(3)} iyi">${seg(1, 's1')}${seg(2, 's2')}${seg(3, 's3')}</div>
         <ul class="iv-legend"><li><b class="s1"></b>${n(1)} zayıf</li><li><b class="s2"></b>${n(2)} idare eder</li><li><b class="s3"></b>${n(3)} iyi</li></ul>
-        ${weak.length ? `<h3>Zayıf terimler</h3><ul class="misses">${weak.map((t) => `<li><a href="#t-${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>
-          <p class="hint">${fed} terim Leitner kartlarında "Bilmiyorum" olarak işaretlendi; <a href="#kartlar">kartlarda</a> bugün tekrar gelir.</p>` : '<p>Zayıf terim yok.</p>'}
-        ${mid.length ? `<h3>İdare edenler</h3><ul class="misses">${mid.map((t) => `<li><a href="#t-${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>` : ''}
+        ${weak.length ? `<h3>Zayıf terimler</h3><ul class="misses">${weak.map((t) => `<li><a href="/terim/${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>
+          <p class="hint">${fed} terim Leitner kartlarında "Bilmiyorum" olarak işaretlendi; <a href="/kartlar">kartlarda</a> bugün tekrar gelir.</p>` : '<p>Zayıf terim yok.</p>'}
+        ${mid.length ? `<h3>İdare edenler</h3><ul class="misses">${mid.map((t) => `<li><a href="/terim/${esc(t.id)}">${esc(t.term)}</a></li>`).join('')}</ul>` : ''}
         <div class="iv-actions">
           ${weak.length ? '<button type="button" class="btn btn-primary" data-act="retry">Zayıf terimleri tekrar et</button>' : ''}
           <button type="button" class="btn${weak.length ? '' : ' btn-primary'}" data-act="setup">Yeni oturum</button>

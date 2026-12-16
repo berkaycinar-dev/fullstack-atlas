@@ -5,6 +5,7 @@ import { getPath } from './data.js';
 import { GRADE_WEAK, GRADE_GOOD } from './score.js';
 import { esc } from './md.js';
 import { isTyping } from './ui.js';
+import { navigate, to } from './router.js';
 import { keymapHTML } from './settings.js';
 
 const START_PATH = 'web-temelleri';
@@ -139,7 +140,7 @@ export function startTour(opener = document.activeElement) {
     else if (act === 'skip') closeDialog({ done: true });
     else if (act === 'start') {
       closeDialog({ restore: false, done: true });
-      location.hash = `#rota-${START_PATH}`; // rota değişince sayfa başlığına odak gider
+      navigate(to.path(START_PATH)); // rota değişince sayfa başlığına odak gider
     }
   });
 }

@@ -21,23 +21,21 @@ Mobil görünüm (390 px genişlik):
 
 ## Mülakat modu ve öğrenme rotaları
 
-**Mülakat modu** (`#mulakat`): kategori (ya da tümü) ve soru sayısı seçilir, istenirse geri sayım açılır. Her soruda rastgele bir terim gelir; cevabını kutuya yazıp "Göster"e basınca (ya da `Ctrl+Enter`) terimin örnek mülakat cevabı ve teknik detayı seninkinin yanında görünür, site cevabı otomatik puanlar (zayıf, idare eder, iyi); kapsama yüzdesi ile karşılanan ve eksik anahtar kavramlar gösterilir. Oturum sonunda özet ve zayıf terimler listelenir, zayıflar hemen tekrar edilebilir. Oturum geçmişi `localStorage`'da tutulur (son 50 oturum). Zayıf puanlanan terimler Leitner flash kartlarında da "bilmiyorum" olarak işaretlenir, böylece tekrar gelir.
+**Mülakat modu** (`/mulakat`): kategori (ya da tümü) ve soru sayısı seçilir, istenirse geri sayım açılır. Her soruda rastgele bir terim gelir; cevabını kutuya yazıp "Göster"e basınca (ya da `Ctrl+Enter`) terimin örnek mülakat cevabı ve teknik detayı seninkinin yanında görünür, site cevabı otomatik puanlar (zayıf, idare eder, iyi); kapsama yüzdesi ile karşılanan ve eksik anahtar kavramlar gösterilir. Oturum sonunda özet ve zayıf terimler listelenir, zayıflar hemen tekrar edilebilir. Oturum geçmişi `localStorage`'da tutulur (son 50 oturum). Zayıf puanlanan terimler Leitner flash kartlarında da "bilmiyorum" olarak işaretlenir, böylece tekrar gelir.
 
 Puanlama yereldir ve kelime bazlıdır: her terimin 4-6 anahtar kavramı (`keyPoints`, Türkçe ve İngilizce eşanlamlılarıyla) vardır; varyantlardan biri cevapta geçiyorsa kavram karşılanmış sayılır. Türkçe ekler kök eşleşmesiyle tolere edilir. Anlama bakmaz: aynı fikri başka kelimelerle anlatan doğru bir cevap eksik sayılabilir, bir kelimeyi anmak da anladığın anlamına gelmez. Çok kısa cevaplar (8 kelimeden az) ceza alır. Eşikler: %40 altı zayıf, %40-74 idare eder, %75 ve üstü iyi. Küçük bir "Puana itiraz et / değiştir" seçeneğiyle puanı kendin değiştirebilirsin. Puanlamayı `node scripts/test-score.mjs` ile denetle.
 
-**Öğrenme rotaları** (`#rotalar`): `content/paths.json` içinde, mevcut terim id'lerinden kurulmuş sıralı yollar (web temelleri, junior frontend, junior backend, veritabanı ve veri, DevOps ve yayın, güvenlik temelleri). Rota sayfasında "öğrendim" işaretlerinden hesaplanan ilerleme, sıradaki öğrenilmemiş terime giden düğme ve adımların neden bu sırada olduğunu anlatan kısa notlar var. Bir rotada yer alan terimin sayfasında "bu rotada önceki / sonraki" bağlantıları görünür.
+**Öğrenme rotaları** (`/rotalar`): `content/paths.json` içinde, mevcut terim id'lerinden kurulmuş sıralı yollar (web temelleri, junior frontend, junior backend, veritabanı ve veri, DevOps ve yayın, güvenlik temelleri). Rota sayfasında "öğrendim" işaretlerinden hesaplanan ilerleme, sıradaki öğrenilmemiş terime giden düğme ve adımların neden bu sırada olduğunu anlatan kısa notlar var. Bir rotada yer alan terimin sayfasında "bu rotada önceki / sonraki" bağlantıları görünür.
 
 ## Çalıştırma
 
-İçerik `fetch` ile okunduğu için `index.html` dosyasını çift tıklayarak açma, bir statik sunucu kullan:
+İçerik `fetch` ile okunduğu ve sayfalar temiz adres kullandığı için `index.html` dosyasını çift tıklayarak açma. Projedeki geliştirme sunucusunu kullan (bağımlılık yok, `vercel.json` ile aynı kuralları uygular):
 
 ```sh
-python -m http.server 8000    # sonra http://localhost:8000
-# ya da
-npx serve .
+node scripts/serve.mjs        # sonra http://localhost:8000 (port vermek için: node scripts/serve.mjs 3000)
 ```
 
-Rotalar hash ile çalışır: `#k-<kategori-id>`, `#t-<terim-id>`, `#kartlar`, `#kartlar-<kategori-id>`, `#test`, `#test-<kategori-id>`, `#mulakat`, `#mulakat-<kategori-id>`, `#rotalar`, `#rota-<rota-id>`, `#arama`. Tüm yollar göreli olduğu için çok dosyalı bir artifact olarak da çalışır.
+Sayfalar History API ile temiz yollarda açılır: `/konular`, `/konu/<kategori-id>`, `/terim/<terim-id>`, `/kartlar`, `/kartlar/<kategori-id>`, `/test`, `/test/<kategori-id>`, `/mulakat`, `/mulakat/<kategori-id>`, `/rotalar`, `/rota/<rota-id>`, `/arama`, `/ayarlar`, `/gizlilik`, `/tanitim`. Eski hash bağlantıları (`/#t-<terim-id>`, `/#konular` …) açılışta yeni yola yönlenir. Derin bağlantı ve yenileme için SPA yedeği gerekir: Vercel'de `vercel.json` içindeki `rewrites` bu yollara `index.html` verir, gerçek dosyalar olduğu gibi sunulur, diğer her yol 404 durumuyla `404.html` alır. Varlık ve içerik adresleri köke göre mutlak olduğundan site alan adının kökünden sunulmalıdır (`python -m http.server` gibi düz bir sunucuda derin bağlantı ve yenileme çalışmaz).
 
 Kısayollar: `/` arama. Kartlarda `Boşluk` çevir, `1` `2` `3` bilmiyorum, zor, kolay, `←` önceki, `→` atla. Testte `1`-`4` seçer.
 
@@ -46,7 +44,7 @@ Kısayollar: `/` arama. Kartlarda `Boşluk` çevir, `1` `2` `3` bilmiyorum, zor,
 ```
 index.html
 assets/css/   tokens.css (renkler, yazı, 16 kategori rengi) · base.css · views.css
-assets/js/    app.js (yönlendirme, tema) · data.js (içerik yükleme) · md.js (Markdown + vurgu)
+assets/js/    app.js (sayfa çizimi, tema) · router.js (temiz yollar, eski hash yönlendirmesi) · data.js (içerik yükleme) · md.js (Markdown + vurgu)
               views.js (ana sayfa, bölge, terim) · cards.js · quiz.js · interview.js · paths.js · search.js · store.js · ui.js
 content/      catalog.json (bölgeler ve terim id'leri) · <kategori-id>.json · paths.json (öğrenme rotaları) · SCHEMA.md
 scripts/      validate-content.mjs · validate-paths.mjs
@@ -68,7 +66,7 @@ node scripts/validate-content.mjs --quiet            # yalnızca özet
 
 Hata varsa çıkış kodu 1 olur. Uyarılar (madde sayısı, eksik terim, backtick dışındaki HTML etiketi gibi) çıkışı bozmaz.
 
-Geliştirme için `content/_sample.json` (git'e girmez) içine örnek terimler konabilir; `index.html?dev` ile açınca yalnızca içeriği olmayan terimleri doldurur.
+Geliştirme için `content/_sample.json` (git'e girmez) içine örnek terimler konabilir; `/?dev` ile açınca yalnızca içeriği olmayan terimleri doldurur.
 
 Rotalar `content/paths.json` içinde tanımlanır: `paths` dizisi; her rotada `id`, `title`, `desc`, `category` (rengi) ve `steps` (`{ "id": "<terim-id>", "note": "isteğe bağlı" }`) var. Bütün id'lerin katalogda olduğunu denetlemek için:
 
@@ -76,7 +74,7 @@ Rotalar `content/paths.json` içinde tanımlanır: `paths` dizisi; her rotada `i
 node scripts/validate-paths.mjs
 ```
 
-Tarayıcı duman testi (headless Chrome, tüm rotalar; gerekirse `CHROME_PATH` ayarla):
+Tarayıcı duman testi (headless Chrome: tüm yollar, eski hash yönlendirmeleri, sunucu durum kodları, uygulama içi gezinme ile geri/ileri, kaydırma ve odak, ardından service worker’dan çevrimdışı derin bağlantılar; gerekirse `CHROME_PATH` ayarla, Node 22+):
 
 ```sh
 node scripts/smoke.mjs

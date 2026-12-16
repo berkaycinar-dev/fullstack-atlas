@@ -1,29 +1,18 @@
-// Tarayıcı duman testi: siteyi yerel statik sunucuda headless Chrome ile açar, her rotanın DOM'unu ve konsol çıktısını denetler.
+// Tarayıcı duman testi: siteyi yerel sunucuda (scripts/serve.mjs, Vercel kurallarıyla) headless Chrome ile açar.
+// 1) Her yolun DOM'u ve konsol çıktısı; eski # adreslerinin yeni yola çevrilmesi.
+// 2) Sunucu yanıtları: derin bağlantı 200, bilinmeyen yol ve eksik dosya 404, sondaki / yönlendirmesi.
+// 3) DevTools protokolüyle: uygulama içi gezinme, geri/ileri, kaydırma, odak, sayfa içi çapa, tanıtım turu;
+//    ardından sunucu kapatılıp çevrimdışı derin bağlantılar (service worker kabuğu).
 // Kullanım: node scripts/smoke.mjs   (Chrome: CHROME_PATH ya da yaygın yollar)
-// Bağımlılık yok; yalnız Node yerleşikleri.
-import http from 'node:http';
+// Bağımlılık yok; yalnız Node yerleşikleri (Node 22+: yerleşik WebSocket).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { ROOT, startServer } from './serve.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://fullstack-atlas.vercel.app';
 const CHROME_TIMEOUT_MS = 90000;
-
-const TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.webmanifest': 'application/manifest+json; charset=utf-8',
-  '.png': 'image/png',
-  '.woff2': 'font/woff2',
-  '.svg': 'image/svg+xml',
-  '.txt': 'text/plain; charset=utf-8',
-  '.ico': 'image/x-icon',
-};
 
 // stderr'de görülse de hata sayılmayan satırlar.
 const HARMLESS = [/beforeinstallprompt/i];
@@ -39,26 +28,6 @@ function decode(s) {
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ').trim();
-}
-
-// ---------- Sunucu ----------
-function startServer() {
-  const server = http.createServer((req, res) => {
-    let pathname;
-    try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); res.end('bad request'); return; }
-    if (pathname.endsWith('/')) pathname += 'index.html';
-    const file = path.normalize(path.join(ROOT, pathname));
-    if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.writeHead(403); res.end('forbidden'); return; }
-    fs.readFile(file, (err, buf) => {
-      if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('not found'); return; }
-      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-      res.end(buf);
-    });
-  });
-  return new Promise((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(0, '127.0.0.1', () => resolve(server));
-  });
 }
 
 // ---------- Chrome ----------
@@ -114,28 +83,49 @@ function runChrome(chrome, url) {
   });
 }
 
-// ---------- Rotalar ve beklentiler ----------
-// view: <main data-view> değeri (dizi ise biri); h1: #pageTitle metninde aranan desen.
-function buildRoutes() {
+// ---------- Yollar ve beklentiler ----------
+// view: <main data-view> değeri (dizi ise biri); h1: #pageTitle metninde aranan desen; canon: canonical bağlantının yolu.
+function fixtures() {
   const catalog = readJson('content/catalog.json');
-  const cat = catalog.categories[0];
-  const term = cat.terms[0];
-  const first = readJson('content/paths.json').paths[0];
+  const paths = readJson('content/paths.json').paths;
+  const [cat, cat2] = catalog.categories;
+  return { cat, cat2, term: cat.terms[0], term2: cat2.terms[cat2.terms.length - 1], first: paths[0], last: paths[paths.length - 1], catalog };
+}
+
+function buildRoutes() {
+  const { cat, term, first } = fixtures();
+  const T = (s) => new RegExp(escapeRe(s));
   return [
     { url: '/', view: ['home', 'intro'] },
-    { url: '/#tanitim', view: 'intro', h1: /terim/i },
-    { url: '/#ayarlar', view: 'settings', h1: /^Ayarlar$/ },
-    { url: '/#gizlilik', view: 'privacy', h1: /^Gizlilik$/ },
-    { url: '/#konular', view: 'topics', h1: /^Konular$/ },
-    { url: `/#k-${cat.id}`, view: 'cat', h1: new RegExp(escapeRe(cat.title)) },
-    { url: `/#t-${term.id}`, view: 'term', h1: new RegExp(escapeRe(term.term)) },
-    { url: '/#kartlar', view: 'cards', h1: /^Kartlar/ },
-    { url: '/#test', view: 'quiz', h1: /^Test$/ },
-    { url: '/#mulakat', view: 'interview', h1: /^Mülakat$/ },
-    { url: '/#arama', view: 'search', h1: /^Ara$/ },
-    { url: '/#rotalar', view: 'paths', h1: /^Rotalar$/ },
-    { url: `/#rota-${first.id}`, view: 'path', h1: new RegExp(escapeRe(first.title)) },
-    { url: '/#yok-boyle-bir-sayfa', view: 'missing', h1: /rafta yok/i },
+    { url: '/tanitim', view: 'intro', h1: /terim/i, canon: '/tanitim' },
+    { url: '/ayarlar', view: 'settings', h1: /^Ayarlar$/, canon: '/ayarlar' },
+    { url: '/gizlilik', view: 'privacy', h1: /^Gizlilik$/, canon: '/gizlilik' },
+    { url: '/konular', view: 'topics', h1: /^Konular$/, canon: '/konular' },
+    { url: `/konu/${cat.id}`, view: 'cat', h1: T(cat.title), canon: `/konu/${cat.id}` },
+    { url: `/terim/${term.id}`, view: 'term', h1: T(term.term), canon: `/terim/${term.id}` },
+    { url: '/kartlar', view: 'cards', h1: /^Kartlar/, canon: '/kartlar' },
+    { url: `/kartlar/${cat.id}`, view: 'cards', h1: /^Kartlar/, canon: `/kartlar/${cat.id}` },
+    { url: '/test', view: 'quiz', h1: /^Test$/, canon: '/test' },
+    { url: `/test/${cat.id}`, view: 'quiz', h1: /^Test$/, canon: `/test/${cat.id}` },
+    { url: '/mulakat', view: 'interview', h1: /^Mülakat$/, canon: '/mulakat' },
+    { url: `/mulakat/${cat.id}`, view: 'interview', h1: /^Mülakat$/, canon: `/mulakat/${cat.id}` },
+    { url: '/arama', view: 'search', h1: /^Ara$/, canon: '/arama' },
+    { url: '/rotalar', view: 'paths', h1: /^Rotalar$/, canon: '/rotalar' },
+    { url: `/rota/${first.id}`, view: 'path', h1: T(first.title), canon: `/rota/${first.id}` },
+    { url: '/terim/yok-boyle-bir-terim', view: 'missing', h1: /rafta yok/i },
+    { url: '/konular#main', view: 'topics', h1: /^Konular$/, canon: '/konular' },
+    // Eski hash adresleri yeni yola çevrilir.
+    { url: '/#konular', view: 'topics', h1: /^Konular$/, canon: '/konular' },
+    { url: `/#k-${cat.id}`, view: 'cat', h1: T(cat.title), canon: `/konu/${cat.id}` },
+    { url: `/#t-${term.id}`, view: 'term', h1: T(term.term), canon: `/terim/${term.id}` },
+    { url: `/#kartlar-${cat.id}`, view: 'cards', canon: `/kartlar/${cat.id}` },
+    { url: `/#test-${cat.id}`, view: 'quiz', canon: `/test/${cat.id}` },
+    { url: `/#mulakat-${cat.id}`, view: 'interview', canon: `/mulakat/${cat.id}` },
+    { url: `/#rota-${first.id}`, view: 'path', canon: `/rota/${first.id}` },
+    { url: '/#rotalar', view: 'paths', canon: '/rotalar' },
+    { url: '/#gizlilik', view: 'privacy', canon: '/gizlilik' },
+    { url: '/#tanitim', view: 'intro', canon: '/tanitim' },
+    { url: '/index.html#ayarlar', view: 'settings', canon: '/ayarlar' },
   ];
 }
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -171,7 +161,242 @@ function checkRoute(route, res) {
     if (text === null) problems.push('#pageTitle başlığı yok');
     else if (!route.h1.test(text)) problems.push(`başlık ${route.h1} ile eşleşmedi: "${text.slice(0, 80)}"`);
   }
+  if (route.canon) {
+    const m = dom.match(/<link rel="canonical" href="([^"]*)"/);
+    if (!m || m[1] !== SITE + route.canon) problems.push(`adres ${route.canon} olmalıydı (canonical: ${m ? m[1] : 'yok'})`);
+  }
+  // Uygulama içi bağlantılar # ile değil yol ile yazılmalı ("İçeriğe geç" çapası hariç).
+  const hashLinks = [...dom.matchAll(/<a\b[^>]*\shref="(#[^"]*)"/g)].map((x) => x[1]).filter((h) => h !== '#main');
+  if (hashLinks.length) problems.push(`# bağlantı kaldı: ${[...new Set(hashLinks)].slice(0, 5).join(', ')}`);
   return problems;
+}
+
+// ---------- Sunucu yanıtları ----------
+async function checkHttp(base) {
+  const { term } = fixtures();
+  const cases = [
+    { url: `/terim/${term.id}`, status: 200, body: /<main id="main"/ },
+    { url: '/konular', status: 200, body: /<main id="main"/ },
+    { url: '/test', status: 200, body: /<main id="main"/ },
+    { url: '/yok-boyle-bir-sayfa', status: 404, body: /rafta yok/ },
+    { url: '/konu/a/b', status: 404, body: /rafta yok/ },
+    { url: '/assets/js/yok.js', status: 404 },
+    { url: '/content/yok.json', status: 404 },
+    { url: '/konular/', status: 308, location: '/konular' },
+    { url: '/content/catalog.json', status: 200, type: /json/ },
+    { url: '/sw.js', status: 200, type: /javascript/ },
+  ];
+  const failures = [];
+  for (const c of cases) {
+    const res = await fetch(base + c.url, { redirect: 'manual' });
+    const text = await res.text();
+    const bad = [];
+    if (res.status !== c.status) bad.push(`durum ${res.status}, beklenen ${c.status}`);
+    if (c.body && !c.body.test(text)) bad.push(`gövdede ${c.body} yok`);
+    if (c.type && !c.type.test(res.headers.get('content-type') || '')) bad.push(`tür ${res.headers.get('content-type')}`);
+    if (c.location && res.headers.get('location') !== c.location) bad.push(`yönlendirme ${res.headers.get('location')}`);
+    console.log(`${bad.length ? 'FAIL' : 'ok  '} HTTP ${c.url} -> ${res.status}`);
+    for (const b of bad) console.log(`     - ${b}`);
+    if (bad.length) failures.push(c.url);
+  }
+  return failures.length;
+}
+
+// ---------- DevTools protokolü ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function launchDebugChrome(chrome) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-cdp-'));
+  const child = spawn(chrome, [
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
+    '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const wsUrl = await new Promise((resolve, reject) => {
+    let buf = '';
+    const timer = setTimeout(() => reject(new Error('DevTools adresi 30 sn içinde gelmedi')), 30000);
+    child.stderr.on('data', (d) => {
+      buf += d;
+      const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
+      if (m) { clearTimeout(timer); resolve(m[1]); }
+    });
+    child.once('exit', (code) => { clearTimeout(timer); reject(new Error(`Chrome kapandı (${code})`)); });
+  });
+  const ws = new WebSocket(wsUrl);
+  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = () => reject(new Error('DevTools bağlantısı açılamadı')); });
+  let id = 0;
+  const pending = new Map();
+  const listeners = [];
+  ws.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.id && pending.has(m.id)) {
+      const p = pending.get(m.id); pending.delete(m.id);
+      if (m.error) p.reject(new Error(m.error.message)); else p.resolve(m.result);
+    } else for (const l of listeners) l(m);
+  };
+  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    const n = ++id;
+    pending.set(n, { resolve, reject });
+    ws.send(JSON.stringify({ id: n, method, params, ...(sessionId ? { sessionId } : {}) }));
+  });
+  const close = async () => {
+    try { await send('Browser.close'); } catch { /* zaten kapalı */ }
+    try { ws.close(); } catch { /* önemsiz */ }
+    await new Promise((r) => { if (child.exitCode !== null) r(); else { child.once('exit', r); setTimeout(() => { child.kill('SIGKILL'); r(); }, 5000); } });
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); } catch { /* geçici dizin */ }
+  };
+  return { send, listeners, close };
+}
+
+async function openPage(cdp) {
+  const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+  const errors = [];
+  cdp.listeners.push((m) => {
+    if (m.sessionId !== sessionId) return;
+    if (m.method === 'Runtime.exceptionThrown') {
+      const d = m.params.exceptionDetails;
+      errors.push((d.exception && d.exception.description) || d.text);
+    } else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
+      errors.push(m.params.args.map((a) => a.value ?? a.description).join(' '));
+    }
+  });
+  await cdp.send('Runtime.enable', {}, sessionId);
+  await cdp.send('Page.enable', {}, sessionId);
+  const ev = async (expression) => {
+    const r = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
+    if (r.exceptionDetails) throw new Error((r.exceptionDetails.exception && r.exceptionDetails.exception.description) || r.exceptionDetails.text);
+    return r.result.value;
+  };
+  const waitFor = async (expression, what, ms = 15000) => {
+    const end = Date.now() + ms;
+    let last;
+    while (Date.now() < end) {
+      try { last = await ev(expression); if (last) return last; } catch (e) { last = e.message; }
+      await sleep(100);
+    }
+    throw new Error(`${what} gerçekleşmedi (son değer: ${JSON.stringify(last)})`);
+  };
+  const goto = async (url) => {
+    const r = await cdp.send('Page.navigate', { url }, sessionId);
+    if (r.errorText) throw new Error(`${url} açılamadı: ${r.errorText}`);
+    await waitFor("document.readyState === 'complete' && !!document.querySelector('main[data-view]')", `${url} yüklenmesi`);
+  };
+  const state = () => ev(`({ path: location.pathname, hash: location.hash, view: document.querySelector('main').dataset.view,
+    title: document.title, h1: (document.getElementById('pageTitle') || {}).textContent || '', active: document.activeElement && document.activeElement.id,
+    y: Math.round(scrollY), mark: window.__mark || 0, dialog: document.body.classList.contains('has-dialog'),
+    canon: document.querySelector('link[rel=canonical]').getAttribute('href') })`);
+  return { ev, waitFor, goto, state, errors };
+}
+
+/** Uygulama içi gezinme, geçmiş, kaydırma, odak, çapa, tur; ardından çevrimdışı derin bağlantılar. */
+async function interactive(chrome, base, server) {
+  const { cat, cat2, term2, last, catalog } = fixtures();
+  const version = (fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/const VERSION = '([^']+)'/) || [])[1];
+  const results = [];
+  const cdp = await launchDebugChrome(chrome);
+  const check = async (name, fn) => {
+    try { await fn(); results.push([name, null]); console.log(`ok   ${name}`); }
+    catch (e) { results.push([name, e.message]); console.log(`FAIL ${name}\n     - ${e.message}`); }
+  };
+  const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
+  try {
+    const p = await openPage(cdp);
+    const click = (sel) => p.ev(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) throw new Error('öğe yok: ' + ${JSON.stringify(sel)}); el.click(); return true; })()`);
+
+    await check('ilk ziyaret: kök adres tanıtıma gider, Başla turu açar, tur rotaya götürür', async () => {
+      await p.goto(base + '/');
+      let s = await p.state();
+      expect(s.view === 'intro' && s.path === '/tanitim', `tanıtım beklendi: ${s.view} ${s.path}`);
+      await click('[data-intro="start"]');
+      await p.waitFor("location.pathname === '/' && document.querySelector('main').dataset.view === 'home' && document.body.classList.contains('has-dialog')", 'Bugün + tur');
+      await p.waitFor("(() => { const n = document.querySelector('[data-tour=next]'); if (n) { n.click(); return false; } return !!document.querySelector('[data-tour=start]'); })()", 'turun son adımı');
+      await click('[data-tour="start"]');
+      await p.waitFor("document.querySelector('main').dataset.view === 'path'", 'rota sayfası');
+      s = await p.state();
+      expect(s.path === '/rota/web-temelleri' && !s.dialog && s.active === 'pageTitle', `rota/odak: ${JSON.stringify(s)}`);
+    });
+
+    await check('bağlantı tıklaması sayfayı yenilemeden açar; başlık, adres, odak ve kaydırma doğru', async () => {
+      await p.goto(base + '/konular');
+      await p.ev('window.__mark = 1; scrollTo(0, 400); true');
+      const y = (await p.state()).y;
+      await click(`main a[href="/konu/${cat.id}"]`);
+      await p.waitFor("document.querySelector('main').dataset.view === 'cat'", 'konu sayfası');
+      const s = await p.state();
+      expect(s.mark === 1, 'sayfa yeniden yüklendi');
+      expect(s.path === `/konu/${cat.id}`, `adres ${s.path}`);
+      expect(s.title === `${cat.title} | Fullstack Atlas`, `başlık "${s.title}"`);
+      expect(s.canon === `${SITE}/konu/${cat.id}`, `canonical ${s.canon}`);
+      expect(s.active === 'pageTitle', `odak ${s.active}`);
+      expect(s.y === 0, `kaydırma ${s.y}`);
+      await p.ev('history.back(); true');
+      await p.waitFor("document.querySelector('main').dataset.view === 'topics'", 'geri: Konular');
+      const b = await p.state();
+      expect(b.path === '/konular' && b.mark === 1 && b.title === 'Konular | Fullstack Atlas', `geri: ${JSON.stringify(b)}`);
+      expect(Math.abs(b.y - y) <= 2, `geri dönüşte kaydırma ${b.y}, beklenen ${y}`);
+      await p.ev('history.forward(); true');
+      await p.waitFor(`location.pathname === '/konu/${cat.id}' && document.querySelector('main').dataset.view === 'cat'`, 'ileri: konu');
+    });
+
+    await check('"İçeriğe geç" çapası sayfayı yeniden çizmeden ana içeriğe odaklanır', async () => {
+      await p.ev("document.getElementById('pageTitle').dataset.same = '1'; true");
+      await click('a.skip');
+      await p.waitFor("location.hash === '#main' && document.activeElement.id === 'main'", 'odak #main');
+      const s = await p.state();
+      expect(s.path === `/konu/${cat.id}` && s.mark === 1, `çapa: ${JSON.stringify(s)}`);
+      expect(await p.ev("document.getElementById('pageTitle').dataset.same === '1'"), 'sayfa yeniden çizildi');
+    });
+
+    await check('oturum içinde eski # adresi yeni yola çevrilir', async () => {
+      await p.goto(base + '/');
+      await p.ev("location.hash = '#rotalar'; true");
+      await p.waitFor("location.pathname === '/rotalar' && document.querySelector('main').dataset.view === 'paths'", '/rotalar');
+      expect((await p.state()).hash === '', 'hash kalmadı olmalı');
+    });
+
+    await check('"/" kısayolu aramayı açar; destede seçim adresi değiştirir ve odak seçim kutusunda kalır', async () => {
+      await p.ev("document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true })); true");
+      await p.waitFor("location.pathname === '/arama' && document.querySelector('main').dataset.view === 'search'", '/arama');
+      await p.goto(base + '/kartlar');
+      await p.ev(`(() => { const s = document.getElementById('deck'); s.focus(); s.value = ${JSON.stringify(cat2.id)}; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+      await p.waitFor(`location.pathname === '/kartlar/${cat2.id}' && document.activeElement.id === 'deck'`, `/kartlar/${cat2.id} + odak`);
+    });
+
+    await check(`service worker (${version}) kabuğu ve içeriği önbelleğe aldı`, async () => {
+      const need = catalog.categories.length + 2;
+      await p.waitFor(`navigator.serviceWorker.ready.then(() => !!navigator.serviceWorker.controller)`, 'service worker denetimi', 30000);
+      await p.waitFor(`caches.open('atlas-content-${version}').then((c) => c.keys()).then((k) => k.length >= ${need})`, 'içerik önbelleği', 30000);
+    });
+
+    // Sunucu kapanır: bundan sonraki her açılış yalnız service worker'dan gelir.
+    await new Promise((r) => { server.close(r); server.closeAllConnections?.(); });
+    let offline = false;
+    try { await fetch(base + '/'); } catch { offline = true; }
+
+    const offlineCases = [
+      [`/terim/${term2.id}`, 'term', term2.term, `/terim/${term2.id}`],
+      [`/konu/${cat2.id}`, 'cat', cat2.title, `/konu/${cat2.id}`],
+      [`/rota/${last.id}`, 'path', last.title, `/rota/${last.id}`],
+      [`/test/${cat2.id}`, 'quiz', 'Test', `/test/${cat2.id}`],
+      [`/#k-${cat2.id}`, 'cat', cat2.title, `/konu/${cat2.id}`],
+      ['/yok/boyle/bir/yol', 'missing', 'rafta yok', '/yok/boyle/bir/yol'],
+    ];
+    for (const [url, view, h1, finalPath] of offlineCases) {
+      await check(`çevrimdışı ${url}`, async () => {
+        expect(offline, 'sunucu hâlâ yanıt veriyor');
+        await p.goto(base + url);
+        const s = await p.state();
+        expect(s.view === view && s.path === finalPath && s.h1.includes(h1), JSON.stringify(s));
+      });
+    }
+
+    await check('tarayıcı konsolunda hata yok', async () => {
+      expect(!p.errors.length, p.errors.slice(0, 3).join(' | '));
+    });
+  } finally {
+    await cdp.close();
+  }
+  return results.filter(([, e]) => e).length;
 }
 
 // ---------- Ana akış ----------
@@ -187,6 +412,8 @@ async function main() {
   console.log(`Chrome: ${chrome}\nSunucu: ${base}\n`);
 
   let failed = 0;
+  let httpFailed = 0;
+  let cdpFailed = 0;
   try {
     for (const route of routes) {
       const res = await runChrome(chrome, base + route.url);
@@ -199,12 +426,16 @@ async function main() {
         console.log(`ok   ${route.url}`);
       }
     }
+    console.log('');
+    httpFailed = await checkHttp(base);
+    console.log('');
+    cdpFailed = await interactive(chrome, base, server); // sunucuyu çevrimdışı adımı için kendisi kapatır
   } finally {
     server.close();
     server.closeAllConnections?.();
   }
-  console.log(`\n${routes.length - failed}/${routes.length} rota geçti.`);
-  process.exit(failed ? 1 : 0);
+  console.log(`\n${routes.length - failed}/${routes.length} yol geçti; HTTP ${httpFailed ? `${httpFailed} hata` : 'tamam'}; etkileşim ve çevrimdışı ${cdpFailed ? `${cdpFailed} hata` : 'tamam'}.`);
+  process.exit(failed || httpFailed || cdpFailed ? 1 : 0);
 }
 
 main().catch((e) => { console.error('HATA:', e); process.exit(1); });
