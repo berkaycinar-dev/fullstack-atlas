@@ -136,7 +136,14 @@
           "answer": 2,
           "why": "Long polling veri geldiği anda cevap verdiği için hem gecikmeyi düşürür hem de boş istek sayısını azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6202: Long Polling and Streaming",
+          "url": "https://www.rfc-editor.org/rfc/rfc6202.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "websocket",
@@ -269,7 +276,18 @@
           "answer": 1,
           "why": "WebSocket’te yeniden bağlanma uygulamanın sorumluluğundadır; tarayıcı bunu EventSource gibi kendisi yapmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6455: The WebSocket Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc6455.html"
+        },
+        {
+          "title": "WHATWG: WebSockets Standard",
+          "url": "https://websockets.spec.whatwg.org/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "server-sent-events",
@@ -402,7 +420,18 @@
           "answer": 0,
           "why": "İhtiyaç tek yönlü olduğunda SSE, WebSocket’ten daha az karmaşıktır ve Last-Event-ID ile kopmalardan sonra veri kaybı önlenir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "HTML Standard: Server-sent events",
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+        },
+        {
+          "title": "MDN: Using server-sent events",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "stomp-ve-pub-sub",
@@ -539,7 +568,14 @@
           "answer": 3,
           "why": "Kuyruk iş dağıtımı için tasarlanmıştır; konu ise herkesin aynı mesajı görmesi gereken durumlarda kullanılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "STOMP Protocol 1.2",
+          "url": "https://stomp.github.io/stomp-specification-1.2.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "heartbeat",
@@ -671,7 +707,14 @@
           "answer": 2,
           "why": "Ölü bağlantının kaynakları bellekte kalırsa sunucu zamanla şişer; zaman aşımı bu kaynakları geri verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6455: Ping ve Pong",
+          "url": "https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5.2"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "socket-io",
@@ -798,7 +841,14 @@
           "answer": 1,
           "why": "io.to(oda) odadaki tüm soketlere gönderir; socket.to gönderen hariç yayın yapar, socket.broadcast ise odayı hedeflemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Socket.IO belgeleri",
+          "url": "https://socket.io/docs/v4/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "webrtc",
@@ -927,7 +977,18 @@
           "answer": 0,
           "why": "Doğrudan yol kurulamayınca medya TURN üzerinden akar; WebRTC şifrelemeyi zorunlu tuttuğu için şifresiz çözüm geçersizdir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: WebRTC",
+          "url": "https://www.w3.org/TR/webrtc/"
+        },
+        {
+          "title": "MDN: WebRTC API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "presence-cevrimici-durumu",
@@ -1059,7 +1120,14 @@
           "answer": 3,
           "why": "Birkaç paket kaybı çevrimdışı sanılmaya yol açmamalıdır; zaman aşımı kısa kopmaları tolere edecek kadar uzun tutulur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6121: XMPP IM and Presence",
+          "url": "https://www.rfc-editor.org/rfc/rfc6121.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "reconnect-ve-exponential-backoff",
@@ -1187,7 +1255,14 @@
           "answer": 2,
           "why": "Yalnızca geçici hatalarda (ağ kopması, 5xx, 429) tekrar denenir; 401 gibi kalıcı hatalarda döngü durdurulur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Socket.IO: reconnection seçenekleri",
+          "url": "https://socket.io/docs/v4/client-options/#reconnectiondelay"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mesaj-siralama-ve-teslim-garantisi",
@@ -1319,7 +1394,14 @@
           "answer": 1,
           "why": "Kayıp olmaması için tekrar gönderim gerekir; tekrarların tek işlem olması için de id tabanlı tekilleştirme eklenir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Socket.IO: Delivery guarantees",
+          "url": "https://socket.io/docs/v4/delivery-guarantees"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "pub-sub-ve-broker-redis",
@@ -1450,7 +1532,14 @@
           "answer": 0,
           "why": "Socket.IO’nun Redis adapter’ı olayları kanala yayınlar; diğer sunucular bunları alıp kendi bağlı istemcilerine iletir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Redis Docs: Pub/Sub",
+          "url": "https://redis.io/docs/latest/develop/pubsub/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "odalar-ve-kanallar-rooms",
@@ -1580,7 +1669,14 @@
           "answer": 3,
           "why": "Oda seçimi istemciye bırakılırsa yetkisiz istemci hedef odaya girebilir; sunucu hangi odaya katılabileceğine karar vermelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Socket.IO: Rooms",
+          "url": "https://socket.io/docs/v4/rooms/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "backpressure",
@@ -1709,7 +1805,14 @@
           "answer": 2,
           "why": "Konum gibi son değerin önemli olduğu verilerde ara güncellemeleri atmak hem belleği korur hem de istemciyi en güncel durumda tutar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Node.js: Backpressuring in Streams",
+          "url": "https://nodejs.org/learn/modules/backpressuring-in-streams"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "operational-transformation-ve-crdt",
@@ -1841,7 +1944,18 @@
           "answer": 1,
           "why": "OT’nin zor kısmı yakınsamayı sağlamaktır; hatalı bir dönüşüm sessizce farklı belgeler üretebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Yjs (CRDT) belgeleri",
+          "url": "https://docs.yjs.dev/"
+        },
+        {
+          "title": "Automerge (CRDT) belgeleri",
+          "url": "https://automerge.org/docs/hello/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "push-bildirimleri",
@@ -1974,7 +2088,18 @@
           "answer": 0,
           "why": "Geçersiz token’a gönderim boşa çalışır ve kaynak harcar; platformun döndürdüğü hata kaydın temizlenmesi için bir sinyaldir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: Push API",
+          "url": "https://www.w3.org/TR/push-api/"
+        },
+        {
+          "title": "RFC 8030: HTTP Push",
+          "url": "https://www.rfc-editor.org/rfc/rfc8030.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mqtt",
@@ -2101,7 +2226,14 @@
           "answer": 3,
           "why": "İstemci beklenmedik biçimde koptuğunda broker LWT mesajını yayınlar; cihazın çevrimdışı olduğu böyle anlaşılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OASIS: MQTT 5.0",
+          "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "websocket-olcekleme-ve-sticky-session",
@@ -2227,7 +2359,14 @@
           "answer": 2,
           "why": "Kontrollü kapanma, kopmaları ve ani bir yeniden bağlanma dalgasını azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Socket.IO: Using multiple nodes",
+          "url": "https://socket.io/docs/v4/using-multiple-nodes/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "gercek-zamanli-mimari-secimi",
@@ -2354,7 +2493,14 @@
           "answer": 1,
           "why": "Mesajlaşma sunucu üzerinden çift yönlü akar; cihazlar arası medya için WebRTC gecikmeyi ve sunucu yükünü azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6202: Long Polling and Streaming",
+          "url": "https://www.rfc-editor.org/rfc/rfc6202.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

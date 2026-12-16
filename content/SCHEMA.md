@@ -28,6 +28,8 @@ Her kategori tek dosya: `content/<kategori-id>.json`. Dosya bir JSON nesnesi:
 | `questions` | object[] | 2-3 mülakat sorusu: `{ "q": "...", "a": "..." }`, cevap 2-4 cümle |
 | `quiz` | object[] | Test modu soruları, terim başına 3 tane: `{ "q": "soru metni", "options": ["a","b","c","d"], "answer": 0, "why": "doğru cevabın kısa gerekçesi, 1-2 cümle" }`. `options` tam 4 benzersiz şık; `answer` doğru şıkkın indeksi (0-3), tek doğru. Şıklar aynı konudan, akla yatkın ve benzer uzunlukta olmalı (doğru şık uzunlukla ele vermesin); "hepsi" / "hiçbiri" şıkkı yok. Markdown inline (`**kalın**`, `` `kod` ``) kullanılabilir. Alan yoksa doğrulayıcı uyarır; uygulama o terim için `card` tabanlı yedek soru üretir |
 | `related` | string[] | Katalogdaki başka terimlerin id'leri (2-5 tane, yalnız katalogda olanlar) |
+| `sources` | object[] (isteğe bağlı) | Resmi kaynak linkleri: `{ "title": "RFC 9110: HTTP Semantics", "url": "https://..." }`. Yalnız birincil/resmi kaynak (RFC, W3C/WHATWG, MDN, resmi proje belgesi). Yalnız `https`. Her URL eklenmeden önce istenip 200 döndüğü ve sayfanın terimle ilgili olduğu kontrol edilir; tahmin URL yazılmaz. Kaynak yoksa alan hiç yazılmaz |
+| `reviewed` | string (`sources` varsa zorunlu) | `"YYYY-MM-DD"`: kaynak linklerinin doğrulandığı gün. Terim metninin denetlendiği anlamına gelmez; `sources` yoksa yazılmaz |
 
 ## keyPoints eşleştirme kuralları
 

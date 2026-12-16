@@ -125,7 +125,14 @@
           "answer": 2,
           "why": "Düz dosyada eşzamanlı erişim ve bütünlük kuralı yoktur; bir DBMS bu eşzamanlılığı kilitleme ve transaction ile yönetir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Concepts",
+          "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "i-liskisel-veritabani",
@@ -248,7 +255,14 @@
           "answer": 1,
           "why": "Sipariş tablosu müşteri id'sini foreign key olarak tutar; JOIN ile iki tablo bu anahtar üzerinden birleştirilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Relational concepts",
+          "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sql",
@@ -368,7 +382,14 @@
           "answer": 0,
           "why": "NULL bilinmeyen değerdir; NULL = NULL karşılaştırması TRUE vermez, bu yüzden IS NULL kullanılır. Boş metin ('') ise NULL değildir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: The SQL Language",
+          "url": "https://www.postgresql.org/docs/current/sql.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "primary-key-ve-foreign-key",
@@ -498,7 +519,14 @@
           "answer": 3,
           "why": "Primary key değişirse ona referans veren foreign key'lerin de güncellenmesi gerekir; bu yüzden değişmeyen bir anahtar seçmek önemlidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Constraints",
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "join",
@@ -627,7 +655,14 @@
           "answer": 2,
           "why": "LEFT JOIN soldaki tüm müşterileri korur; WHERE ile sipariş filtrelemek ise eşleşmeyenleri geri eler ve LEFT JOIN'i fiilen INNER JOIN'e çevirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Joins",
+          "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "i-ndeks",
@@ -755,7 +790,14 @@
           "answer": 1,
           "why": "Düşük seçicilikli sütunlarda bir değer çok satıra denk gelir; planlayıcı çoğu zaman indeks okumak yerine tablo taramasını seçer."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Indexes",
+          "url": "https://www.postgresql.org/docs/current/indexes-intro.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "transaction",
@@ -880,7 +922,14 @@
           "answer": 0,
           "why": "Tek transaction içindeki adımlar birlikte kalıcı olur ya da ROLLBACK ile birlikte geri alınır; bu, tutarsız stok ve ödeme durumunu önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "acid",
@@ -1003,7 +1052,18 @@
           "answer": 3,
           "why": "Atomicity, transaction'daki adımların ya hepsinin ya hiçbirinin uygulanmasını garanti eder; yarım kalan transfer ROLLBACK ile geri alınır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MySQL: InnoDB ve ACID",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-acid.html"
+        },
+        {
+          "title": "PostgreSQL Glossary: ACID",
+          "url": "https://www.postgresql.org/docs/current/glossary.html#GLOSSARY-ACID"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "i-zolasyon-seviyeleri",
@@ -1128,7 +1188,14 @@
           "answer": 2,
           "why": "Phantom read yeni satır eklenmesiyle oluşur; SERIALIZABLE, eşzamanlı çakışmaları seri çalışmaya eşdeğer hâle getirerek bunu da önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Transaction Isolation",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "normalizasyon",
@@ -1254,7 +1321,14 @@
           "answer": 1,
           "why": "Bu bir güncelleme anomalisidir; bilgi birden çok satırda tutulduğunda güncelleme hepsine uygulanmazsa tutarsızlık oluşur. Çözüm adresi müşteri tablosunda tutmaktır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Database normalization",
+          "url": "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "nosql",
@@ -1378,7 +1452,14 @@
           "answer": 0,
           "why": "Sıkı ilişki yoksa ve yatay ölçek gerekiyorsa NoSQL'in esnek şeması ve dağıtımı avantaj sağlar; ancak karar erişim desenine bağlıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MongoDB: What is NoSQL?",
+          "url": "https://www.mongodb.com/resources/basics/databases/nosql-explained"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dokuman-veritabani",
@@ -1505,7 +1586,14 @@
           "answer": 3,
           "why": "Sınırsız büyüyen dizi belge sınırına takılır; bu yüzden yorumlar ayrı koleksiyonda referanslanır, sık okunan az sayıda yorum ise gömülür."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MongoDB: Documents",
+          "url": "https://www.mongodb.com/docs/manual/core/document/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "anahtar-deger-deposu",
@@ -1632,7 +1720,14 @@
           "answer": 2,
           "why": "Redis ana veriyi bellekte tutar; kalıcılık yapılandırılmamış ya da yetersizse yeniden başlatmada veri kaybolabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Redis Docs: Data types",
+          "url": "https://redis.io/docs/latest/develop/data-types/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "orm",
@@ -1761,7 +1856,14 @@
           "answer": 1,
           "why": "ORM bazı karmaşık raporlarda iyi SQL üretemeyebilir; bu durumda ölçüp ham SQL ile düzeltmek daha doğrudur, ama parametreli kalmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Prisma ORM belgeleri",
+          "url": "https://www.prisma.io/docs/orm"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "migration",
@@ -1889,7 +1991,14 @@
           "answer": 0,
           "why": "Uygulanmış bir migration değişirse ortamlar farklı şemalara sahip olur; değişiklik her zaman yeni ve sıralı bir migration ile yapılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Prisma Migrate: Mental model",
+          "url": "https://www.prisma.io/docs/orm/v7/prisma-migrate/understanding-prisma-migrate/mental-model"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "n-1-sorgu-problemi",
@@ -2017,7 +2126,14 @@
           "answer": 3,
           "why": "Sorun sorgu sayısıdır; donanım artışı kök nedeni çözmez. JOIN ya da toplu çekme sorgu sayısını sabit tutar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Prisma: Query optimization, n+1",
+          "url": "https://www.prisma.io/docs/orm/v7/prisma-client/queries/advanced/query-optimization-performance"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "baglanti-havuzu",
@@ -2147,7 +2263,14 @@
           "answer": 2,
           "why": "Toplam bağlantı, sunucu sayısı ile havuz boyutunun çarpımıdır; bu toplam veritabanının bağlantı limitini aşmamalıdır, gerekirse PgBouncer gibi bir havuzlayıcı kullanılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PgBouncer: Features",
+          "url": "https://www.pgbouncer.org/features.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "replikasyon-ve-sharding",
@@ -2274,7 +2397,18 @@
           "answer": 1,
           "why": "Takipçiden okunan veri lidere göre bir an geride olabilir; yazılan veri kısa süre görünmeyebilir. Gerekirse okumalar lidere yönlendirilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MongoDB: Replication",
+          "url": "https://www.mongodb.com/docs/manual/replication/"
+        },
+        {
+          "title": "MongoDB: Sharding",
+          "url": "https://www.mongodb.com/docs/manual/sharding/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cap-teoremi",
@@ -2398,7 +2532,14 @@
           "answer": 0,
           "why": "Yanlış bakiye kabul edilemediği için tutarlılık önceliklidir; CAP'te bölünme olduğunda bu tercihin bedeli erişilebilirlik kaybıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: CAP teoremi",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/relational-vs-nosql-data#cap-and-pacelc-theorems"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "view-ve-materialized-view",
@@ -2529,7 +2670,14 @@
           "answer": 3,
           "why": "Materialized view kendiliğinden güncellenmez; REFRESH çalıştırılmadıkça ya da zamanlanmadıkça eski veriyi sunmaya devam eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Materialized Views",
+          "url": "https://www.postgresql.org/docs/current/rules-materializedviews.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "stored-procedure-ve-trigger",
@@ -2661,7 +2809,18 @@
           "answer": 2,
           "why": "Satır trigger'ı her satır için çalışır; ağır işi toplu biçimde yapmak ve trigger'ı sadeleştirmek, toplu işlemlerdeki yavaşlığı ciddi ölçüde azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Procedures",
+          "url": "https://www.postgresql.org/docs/current/xproc.html"
+        },
+        {
+          "title": "PostgreSQL: Triggers",
+          "url": "https://www.postgresql.org/docs/current/trigger-definition.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "soft-delete",
@@ -2920,7 +3079,14 @@
           "answer": 0,
           "why": "B-tree ve hash, başı joker olan LIKE için kullanılamaz; trigram GIN indeks metnin alt parçalarını indeksleyerek bu aramayı destekler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Index Types",
+          "url": "https://www.postgresql.org/docs/current/indexes-types.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sorgu-plani-explain",
@@ -3052,7 +3218,14 @@
           "answer": 3,
           "why": "İlk çalıştırma verileri diskten, sonrakiler önbellekten okuyabilir; tek ölçüm yanıltıcı olabilir. BUFFERS ile neyin ölçüldüğü de görülebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Using EXPLAIN",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "deadlock",
@@ -3184,7 +3357,14 @@
           "answer": 2,
           "why": "Ters sıralı kilit alma klasik döngüsel bekleme nedenidir; sıralı kilit ve 40P01 için yeniden deneme birlikte uygulanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Deadlocks",
+          "url": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "optimistic-ve-pessimistic-locking",
@@ -3314,7 +3494,18 @@
           "answer": 1,
           "why": "Çakışma sık olduğunda optimistic yaklaşım tekrar denemeleri çoğaltır; satırı kilitlemek (SELECT ... FOR UPDATE) bu durumda daha öngörülebilir sonuç verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Prisma: Optimistic concurrency control",
+          "url": "https://www.prisma.io/docs/orm/fundamentals/transactions#write-conflicts"
+        },
+        {
+          "title": "PostgreSQL: Explicit Locking",
+          "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "denormalizasyon",
@@ -3569,7 +3760,14 @@
           "answer": 3,
           "why": "PostgreSQL güncellemede eski sürümü bırakır; yoğun güncellemede autovacuum yetişemeyebilir. Ayar ve uzun transaction kontrolü şişmeyi azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL belgeleri",
+          "url": "https://www.postgresql.org/docs/current/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mongodb",
@@ -3695,7 +3893,14 @@
           "answer": 2,
           "why": "Birlikte okunan ve sınırlı boyutlu veri gömülerek tek okumada alınır; sınırsız büyüyen ya da sık değişen veri ise ayrı tutulup referanslanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MongoDB Manual",
+          "url": "https://www.mongodb.com/docs/manual/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "redis",
@@ -3824,7 +4029,14 @@
           "answer": 1,
           "why": "Aynı anda süresi dolan popüler anahtar herkesi veritabanına gönderir; TTL dağıtımı (jitter) ve tek-istek kilidi bu yükü dağıtır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Redis Docs",
+          "url": "https://redis.io/docs/latest/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "full-text-search",
@@ -3953,7 +4165,14 @@
           "answer": 0,
           "why": "Full-text indeks tsvector kolonu üzerinde çalışır; bu kolon veriyle birlikte otomatik güncellenmezse yeni kayıtlar aramada görünmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Full Text Search",
+          "url": "https://www.postgresql.org/docs/current/textsearch-intro.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

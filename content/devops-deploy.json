@@ -126,7 +126,14 @@
           "answer": 2,
           "why": "Küçük ve sık sürümler hatayı bulmayı ve geri almayı kolaylaştırır; otomasyon da tekrarlanabilirliği sağlar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: What is DevOps?",
+          "url": "https://learn.microsoft.com/en-us/devops/what-is-devops"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "git",
@@ -254,7 +261,14 @@
           "answer": 1,
           "why": "revert yeni bir commit ekleyerek geri alır, paylaşılan geçmiş değişmez; reset ve rebase geçmişi yeniden yazar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Git belgeleri",
+          "url": "https://git-scm.com/docs"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "branch-merge-ve-rebase",
@@ -378,7 +392,18 @@
           "answer": 0,
           "why": "Rebase hash'leri değiştirdiği için paylaşılan geçmişte zorla push ve çakışma sorunları doğurur; bu yüzden altın kuralı rebase'i özel dallarda kullanmaktır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Pro Git: Rebasing",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+        },
+        {
+          "title": "Pro Git: Branching and Merging",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "pull-request-ve-code-review",
@@ -506,7 +531,14 @@
           "answer": 3,
           "why": "Küçük ve tek amaçlı PR'lar daha hızlı ve daha kaliteli incelenir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GitHub Docs: About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/reference/pull-requests"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "ci-cd",
@@ -633,7 +665,14 @@
           "answer": 2,
           "why": "Aynı artifact tüm ortamlarda kullanılırsa test edilen şey canlıya çıkan şeyle birebir aynı olur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GitHub Docs: Continuous integration",
+          "url": "https://docs.github.com/en/actions/get-started/continuous-integration"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "github-actions",
@@ -763,7 +802,14 @@
           "answer": 1,
           "why": "on tetikleyicileri tanımlar; workflow_dispatch ise akışın elle başlatılmasına izin verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GitHub Docs: Understanding GitHub Actions",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "docker",
@@ -892,7 +938,14 @@
           "answer": 0,
           "why": "Değişmeyen adımlar katman önbelleğinden gelir; bağımlılık dosyasını önce kopyalamak önbelleği en verimli kullanan sıradır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Docker Docs: Docker Engine",
+          "url": "https://docs.docker.com/engine/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "container-ve-image-farki",
@@ -1024,7 +1077,18 @@
           "answer": 3,
           "why": "latest yalnızca bir etikettir ve değişebilir; sabit etiket ya da digest hangi sürümün çalıştığını kesinleştirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Docker Docs: What is a container?",
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/"
+        },
+        {
+          "title": "Docker CLI: docker image",
+          "url": "https://docs.docker.com/reference/cli/docker/image/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "docker-compose",
@@ -1156,7 +1220,14 @@
           "answer": 2,
           "why": "volumes veriyi container silinse bile korur; down -v ise volume'ları da silerek veriyi yok eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Docker Docs: Compose",
+          "url": "https://docs.docker.com/compose/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "linux-temel-komutlari",
@@ -1287,7 +1358,26 @@
           "answer": 1,
           "why": "ss -tlnp dinleyen TCP portlarını ve bunları kullanan süreçleri gösterir; df disk, free bellek kullanımına bakar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Linux man: ls(1)",
+          "url": "https://man7.org/linux/man-pages/man1/ls.1.html"
+        },
+        {
+          "title": "Linux man: grep(1)",
+          "url": "https://man7.org/linux/man-pages/man1/grep.1.html"
+        },
+        {
+          "title": "Linux man: chmod(1)",
+          "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+        },
+        {
+          "title": "GNU Coreutils el kitabı",
+          "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "reverse-proxy",
@@ -1419,7 +1509,14 @@
           "answer": 0,
           "why": "nginx -s reload ayarları yeniden yükler; nginx -t yalnızca sözdizimini kontrol eder, yeniden başlatmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NGINX: Reverse Proxy",
+          "url": "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "ortamlar-dev-staging-prod",
@@ -1552,7 +1649,14 @@
           "answer": 3,
           "why": "Test edilen artifact değişmeden taşınırsa 'staging'de çalışıyordu' tipi farklar ortadan kalkar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GitHub Docs: Deployment environments",
+          "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "bulut-saglayicilari-ve-paas",
@@ -1680,7 +1784,14 @@
           "answer": 2,
           "why": "Koda giren gizli değer geçmişte kalır; iptal edilip yenilenmeli, yeni değer ise ortam değişkeni olarak girilmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NIST SP 800-145: Cloud Computing tanımı",
+          "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "serverless",
@@ -1811,7 +1922,14 @@
           "answer": 1,
           "why": "Serverless fonksiyonlarda çalışma süresi sınırlıdır; uzun işler kuyruk ve worker ile yapılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "AWS: What is AWS Lambda?",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "domain-ve-dns-kayitlari",
@@ -1943,7 +2061,14 @@
           "answer": 0,
           "why": "TTL kaydın önbelleklerde ne kadar tutulacağını belirtir; değişiklik sonrası eski değer o süre boyunca görülebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 1035: Domain Names, Implementation",
+          "url": "https://www.rfc-editor.org/rfc/rfc1035.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "gozlemlenebilirlik",
@@ -2074,7 +2199,14 @@
           "answer": 3,
           "why": "Trace istek yolunu adım adım verir; correlation id ile loglar da aynı isteğe bağlanabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OpenTelemetry: Observability primer",
+          "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "kubernetes",
@@ -2203,7 +2335,14 @@
           "answer": 2,
           "why": "Bellek limiti aşılırsa konteyner sonlandırılır; limit uygulamanın gerçek ihtiyacına göre ayarlanmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Overview",
+          "url": "https://kubernetes.io/docs/concepts/overview/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dockerfile-ve-katmanli-build",
@@ -2332,7 +2471,18 @@
           "answer": 1,
           "why": "Her katman bir kez yazılır; sonraki katmanda silinen dosya önceki katmanda durmaya devam eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Docker Docs: Build cache",
+          "url": "https://docs.docker.com/build/cache/"
+        },
+        {
+          "title": "Dockerfile reference",
+          "url": "https://docs.docker.com/reference/dockerfile/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "infrastructure-as-code",
@@ -2462,7 +2612,14 @@
           "answer": 0,
           "why": "State kaynak kimliklerini ve bazen şifreleri düz metin tutar; bu yüzden uzak, kilitli ve kısıtlı bir backend'de saklanmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "HashiCorp: What is Terraform?",
+          "url": "https://developer.hashicorp.com/terraform/intro"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "terraform",
@@ -2592,7 +2749,14 @@
           "answer": 3,
           "why": "-/+ kaynağın silinip yeniden oluşturulacağı anlamına gelir; veritabanı gibi kaynaklarda bu veri kaybına yol açabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Terraform belgeleri",
+          "url": "https://developer.hashicorp.com/terraform/docs"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "blue-green-deployment",
@@ -2720,7 +2884,14 @@
           "answer": 2,
           "why": "Trafik geri dönse de yeni sürümün yazdığı veri eski sürüm için uyumsuz olabilir; bu yüzden şema geriye uyumlu tasarlanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "AWS: Blue/green deployments",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/welcome.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "canary-release",
@@ -2850,7 +3021,14 @@
           "answer": 1,
           "why": "Düşük trafikte birkaç olay sonucu büyük ölçüde değiştirebilir; yeterli istek toplanmadan oran artırılmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "AWS: Canary deployments",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/canary-deployments.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rolling-update",
@@ -2978,7 +3156,14 @@
           "answer": 0,
           "why": "Probe yoksa konteyner çalıştığı anda hazır sayılır ve hatalı sürüm trafiğe girer; minReadySeconds da açılışta çöken sürümleri yakalamaya yardımcı olur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Rolling update",
+          "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "feature-flag",
@@ -3109,7 +3294,14 @@
           "answer": 3,
           "why": "Varsayılan değer güvenli seçilirse servis kesintisinde yarım kalmış bir özellik yanlışlıkla açılmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OpenFeature: Introduction",
+          "url": "https://openfeature.dev/docs/reference/intro/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "nginx",
@@ -3238,7 +3430,14 @@
           "answer": 2,
           "why": "client_max_body_size varsayılan olarak 1 MB'tır ve daha büyük istekler 413 ile reddedilir; proxy_read_timeout ise 504 ile ilgilidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "nginx: Beginner's Guide",
+          "url": "https://nginx.org/en/docs/beginners_guide.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "ortam-sirlari-secrets-ve-ci",
@@ -3368,7 +3567,14 @@
           "answer": 1,
           "why": "Fork'tan gelen kod güvenilmeyen kaynaktır; sır erişimini açmak sızıntı ve kötüye kullanım riski yaratır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GitHub Docs: Secrets",
+          "url": "https://docs.github.com/en/actions/concepts/security/secrets"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "metrik-log-ve-trace",
@@ -3498,7 +3704,14 @@
           "answer": 0,
           "why": "Her alarm bir aksiyon gerektirmeli; kullanıcı etkisine dayanan alarm hem gürültüyü hem yorgunluğu azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OpenTelemetry: Signals",
+          "url": "https://opentelemetry.io/docs/concepts/signals/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rollback-stratejisi",
@@ -3627,7 +3840,14 @@
           "answer": 3,
           "why": "Eski sürüm bu veriyi okuyamıyorsa basit geri dönüş yetmez; veriyi dönüştüren bir plan ya da ileri düzeltme gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Kubernetes: Rolling back a Deployment",
+          "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

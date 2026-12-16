@@ -124,7 +124,18 @@
           "answer": 2,
           "why": "DOM üzerinden öğeler değiştirilir, fetch ile veri istenir; sayfa yeniden yüklenmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "ECMAScript Language Specification",
+          "url": "https://tc39.es/ecma262/"
+        },
+        {
+          "title": "MDN: JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "degiskenler-var-let-const",
@@ -240,7 +251,14 @@
           "answer": 1,
           "why": "let ile tanımlanan döngü değişkeni yalnızca o blokta yaşar. var olsaydı fonksiyon kapsamında kalırdı."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Grammar and types",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "veri-tipleri",
@@ -365,7 +383,14 @@
           "answer": 0,
           "why": "typeof bir dizi için 'object' döner; dizi kontrolü için Array.isArray kullanılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Data types and data structures",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "fonksiyonlar-ve-arrow-function",
@@ -493,7 +518,18 @@
           "answer": 3,
           "why": "Normal fonksiyon, nesne.metot() biçiminde çağrıldığında this o nesneyi gösterir. Arrow function bunu yapmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Functions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        },
+        {
+          "title": "MDN: Arrow functions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "scope-ve-hoisting",
@@ -617,7 +653,18 @@
           "answer": 2,
           "why": "İç kapsamdaki değişken, dış değişkeni o kapsam içinde gizler. Dış değişken değişmez ve dış kapsamda aynen durur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Scope",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+        },
+        {
+          "title": "MDN: Hoisting",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "closure",
@@ -747,7 +794,14 @@
           "answer": 1,
           "why": "let ile her iterasyonda kendi bağlamını alan closure, doğru değeri yakalar. var ile ortak değişken ise son değeri gösterir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Closures",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "this",
@@ -876,7 +930,14 @@
           "answer": 0,
           "why": "Normal function olarak bağlanan dinleyicide this, öğenin kendisidir. Arrow function yazılırsa this dış kapsamdan gelir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: this",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "prototype-ve-siniflar",
@@ -1006,7 +1067,18 @@
           "answer": 3,
           "why": "class, prototip tabanlı kalıtımın syntactic sugar'ıdır; arkasında yine prototipler çalışır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Prototype chain",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+        },
+        {
+          "title": "MDN: Classes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "event-loop",
@@ -1135,7 +1207,14 @@
           "answer": 2,
           "why": "Call stack boşalmadan event loop yeni iş almaz. Bu yüzden uzun bir senkron işlem sayfayı dondurabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: JavaScript execution model",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "callback",
@@ -1264,7 +1343,14 @@
           "answer": 1,
           "why": "Arrow function, this değerini tanımlandığı yerden alır. Global değişken ya da parametre sayısı this'i değiştirmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Callback function",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "promise",
@@ -1396,7 +1482,14 @@
           "answer": 0,
           "why": "Promise.all tüm Promise'leri birlikte bekler ve biri reddedilirse hemen reddedilir. race yalnızca ilk sonucu verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Promise",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "async-await",
@@ -1526,7 +1619,14 @@
           "answer": 3,
           "why": "Art arda await, bağımsız işleri sıraya koyar ve süreyi toplar. İkisini önce başlatmak işlerin paralel ilerlemesini sağlar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: async function",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "es-modulleri",
@@ -1656,7 +1756,14 @@
           "answer": 2,
           "why": "Import edilen değerler kopya değil canlı bağlantıdır. Kaynak modüldeki değer değişince import eden taraf da yeni değeri görür."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: JavaScript modules",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "event-ler-ve-event-delegation",
@@ -1785,7 +1892,14 @@
           "answer": 1,
           "why": "Tek dinleyici üst öğede durur, yeni satırlar da olaylara otomatik dahil olur. closest ile tıklanan butonun ait olduğu satır bulunur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Event bubbling ve delegation",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "fetch-api",
@@ -1919,7 +2033,18 @@
           "answer": 0,
           "why": "HTTP hataları reject olmadığı için response.ok kontrolü gerekir. response.json() ise ayrı bir Promise döndürür."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Fetch Standard",
+          "url": "https://fetch.spec.whatwg.org/"
+        },
+        {
+          "title": "MDN: Fetch API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "json",
@@ -2052,7 +2177,14 @@
           "answer": 3,
           "why": "Geçersiz JSON SyntaxError fırlatır. Dış veriye güvenilmeyeceği için parse bir try/catch içinde yapılmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 8259: JSON",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hata-yonetimi",
@@ -2186,7 +2318,14 @@
           "answer": 2,
           "why": "try bloğu callback çalışmadan önce kapanmıştır. Bu tür asenkron hataları ilgili yerde ayrıca yönetmek gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: try...catch",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "spread-ve-rest-operatorleri",
@@ -2318,7 +2457,18 @@
           "answer": 1,
           "why": "Nesne literalinde aynı anahtar sonra gelirse önceki değerin üzerine yazar. Bu yüzden iki ifade farklı x değeri üretir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Spread syntax",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+        },
+        {
+          "title": "MDN: Rest parameters",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "destructuring",
@@ -2451,7 +2601,14 @@
           "answer": 0,
           "why": "Nesne destructuring undefined üzerinde yapılamaz. Opsiyonel ayar nesnesi için parametreye = {} eklenmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Destructuring",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "template-literal",
@@ -2581,7 +2738,14 @@
           "answer": 3,
           "why": "Etiket fonksiyonu önce sabit metin parçalarını bir dizi olarak, sonra gömülen değerleri ayrı argümanlar olarak alır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Template literals",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "optional-chaining-ve-nullish-coalescing",
@@ -2711,7 +2875,18 @@
           "answer": 2,
           "why": "f?.() opsiyonel çağrıdır: f null ya da undefined ise çağrı yapılmaz ve undefined döner. !== null yalnızca null'ı yakalar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Optional chaining",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining"
+        },
+        {
+          "title": "MDN: Nullish coalescing",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "map-ve-set",
@@ -2842,7 +3017,18 @@
           "answer": 1,
           "why": "Set tekrarsız değerler tutar ve spread ile diziye çevrilebilir. Eklenme sırası korunduğu için sonuç [1, 2, 3] olur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Map",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+        },
+        {
+          "title": "MDN: Set",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "array-yuksek-mertebeden-fonksiyonlar",
@@ -2974,7 +3160,14 @@
           "answer": 0,
           "why": "find ilk eşleşen öğeyi döndürür. some ve every ise yalnızca boolean döndürür."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Array",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "esitlik-ve-tip-donusumu-ve",
@@ -3103,7 +3296,14 @@
           "answer": 3,
           "why": "== null karşılaştırması yalnızca null ve undefined için true döner. 0 ve '' bu kontrolden geçmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Equality comparisons",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "referans-ve-deger-tipleri",
@@ -3235,7 +3435,18 @@
           "answer": 2,
           "why": "Parametreye verilen referansın kopyasıdır. Parametreye yeni bir nesne atamak dışarıdaki değişkeni değiştirmez; ama mevcut nesnenin özelliklerini değiştirmek dışarıyı etkiler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Primitive",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Primitive"
+        },
+        {
+          "title": "MDN: Object reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Object_reference"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "garbage-collection",
@@ -3367,7 +3578,14 @@
           "answer": 1,
           "why": "Mark-and-sweep yaklaşımında ulaşılabilirlik köklerden ölçülür. Döngüsel referanslar bir kök üzerinden ulaşılamıyorsa birlikte toplanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Memory management",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "generator-ve-iterator",
@@ -3499,7 +3717,14 @@
           "answer": 0,
           "why": "Generator değerleri ihtiyaç oldukça üretir; tüm akışı bellekte tutmaz. Bu nedenle sonsuz akışlar için uygundur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Iterators and generators",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "proxy-ve-reflect",
@@ -3631,7 +3856,18 @@
           "answer": 3,
           "why": "Reflect metotları, Proxy trap'lerinin varsayılan davranışını standart bir API ile ve doğru receiver ile çalıştırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Proxy",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy"
+        },
+        {
+          "title": "MDN: Reflect",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "web-worker",
@@ -3763,7 +3999,18 @@
           "answer": 2,
           "why": "Transferable nesneler kopyalanmadan taşınır; gönderen taraf veriye artık erişemez. Bu büyük veride maliyeti düşürür."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Using Web Workers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        },
+        {
+          "title": "HTML Standard: Web workers",
+          "url": "https://html.spec.whatwg.org/multipage/workers.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

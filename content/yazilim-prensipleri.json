@@ -131,7 +131,14 @@
           "answer": 1,
           "why": "Yeni ödeme türü, arayüzü uygulayan yeni bir sınıf olarak eklenir; servis ve diğer yöntemler değişmez. Kopyalamak ise aynı kodu çoğaltıp bakım yükünü artırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Architectural principles (SOLID ilkeleri)",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dry-kiss-yagni",
@@ -263,7 +270,14 @@
           "answer": 2,
           "why": "Bilgi tek yerde olunca değişiklik de tek yerde yapılır. Kopyalar ise unutulan bir yerin hataya yol açma riskini taşır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Don't repeat yourself",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles#dont-repeat-yourself-dry"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tasarim-desenleri",
@@ -526,7 +540,18 @@
           "answer": 3,
           "why": "Bağımlılığı arayüz üzerinden dışarıdan vermek, testte sahte bir uygulama takmayı sağlar. Sınıfın içinde new ile somut sınıf üretmek ise bağımlılığı sabitler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NestJS: Providers ve dependency injection",
+          "url": "https://docs.nestjs.com/providers"
+        },
+        {
+          "title": "Microsoft: Dependency injection",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "clean-code",
@@ -791,7 +816,14 @@
           "answer": 2,
           "why": "Tekrarlanan mantığı çıkarmak hem hatayı tek yerde tutar hem de gelecekteki düzeltmeleri kolaylaştırır. Davranışı testlerle doğrulamak, refactoring'in güvenli kalmasını sağlar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Refactor code",
+          "url": "https://learn.microsoft.com/en-us/visualstudio/ide/refactoring-in-visual-studio?view=visualstudio"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "teknik-borc",
@@ -1048,7 +1080,14 @@
           "answer": 3,
           "why": "Boş bırakılan miras metodu, sınıfın sözleşmesini bozar ve çağıran kodu yanıltır. Davranışı yetenek olarak ayırmak esnek ve güvenlidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Oracle Java: OOP concepts",
+          "url": "https://docs.oracle.com/javase/tutorial/java/concepts/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "fonksiyonel-programlama-temelleri",
@@ -1178,7 +1217,14 @@
           "answer": 1,
           "why": "Girdiyi değiştirmeyen fonksiyon yan etki taşımaz ve test edilmesi kolaylaşır. Giriş listesini değiştirmek, aynı listeyi kullanan diğer kodu sessizce etkiler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Python: Functional Programming HOWTO",
+          "url": "https://docs.python.org/3/howto/functional.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "single-responsibility-principle",
@@ -1307,7 +1353,14 @@
           "answer": 2,
           "why": "Her iş farklı bir değişim nedeni taşır: doğrulama kuralı, veritabanı, bildirim biçimi. Ayrılmış parçalar bağımsız değişir ve test edilir. İsmi uzatmak sorumluluğu azaltmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Single responsibility",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles#single-responsibility"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "open-closed-principle",
@@ -1564,7 +1617,14 @@
           "answer": 3,
           "why": "Geçersiz kılınan davranış üst sınıfın sözleşmesini değiştirir. Dikdörtgen varsayımıyla yazılmış kod sürpriz yaşar; Liskov'un önlemek istediği durum tam olarak budur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: SOLID ilkeleri (Liskov)",
+          "url": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2014/may/csharp-best-practices-dangers-of-violating-solid-principles-in-csharp"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "interface-segregation-principle",
@@ -1693,7 +1753,14 @@
           "answer": 1,
           "why": "İstemci yalnızca ihtiyacı olan metotlara bağlanmalıdır. Okuma arayüzü ayrıldığında yazma değişiklikleri raporlama modülünü etkilemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: SOLID ilkeleri (Interface Segregation)",
+          "url": "https://learn.microsoft.com/en-us/archive/msdn-magazine/2014/may/csharp-best-practices-dangers-of-violating-solid-principles-in-csharp"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dependency-inversion-principle",
@@ -1824,7 +1891,14 @@
           "answer": 2,
           "why": "Bağımlılık arayüze çevrilince yeni kanal yalnızca yeni bir uygulama olarak eklenir; servis ve mevcut SMTP kodu değişmez. Somut sınıfa bağlı kalmak yeni kanalı zorlaştırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Dependency inversion",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles#dependency-inversion"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "separation-of-concerns",
@@ -1953,7 +2027,14 @@
           "answer": 0,
           "why": "Kural tek yerde olunca iki taraf da aynı davranışı gösterir. Kopyalanan kurallar zamanla ayrıştığı için tutarsızlık kaçınılmaz hâle gelir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Separation of concerns",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles#separation-of-concerns"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "composition-over-inheritance",
@@ -2343,7 +2424,14 @@
           "answer": 2,
           "why": "Kural nesnenin kendi içinde uygulanmalıdır; dış kodun bakiyeyi doğrudan değiştirmesine izin verilmemelidir. Yorum ya da test, kuralı zorunlu kılmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Encapsulation",
+          "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles#encapsulation"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "polymorphism",
@@ -2473,7 +2561,14 @@
           "answer": 0,
           "why": "Arayüz uygulamasıyla yeni tür eklenir ve çağıran kod değişmez. if dalı eklemek ise her yeni şekilde merkezi fonksiyonu değiştirmeyi gerektirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Polymorphism",
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "immutability",
@@ -2602,7 +2697,14 @@
           "answer": 3,
           "why": "Eski sepet değişmediği için diğer modül kendi görüntüsünü korur. Sorun paylaşılan durumun habersiz değişmesidir; yeni nesne üretmek bu riski ortadan kaldırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Immutable",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Immutable"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "pure-function-ve-yan-etki",
@@ -2732,7 +2834,14 @@
           "answer": 1,
           "why": "Girdiler parametreye taşınınca sonuç yalnızca argümanlara bağlı kalır. Konsola yazma gibi yan etkiyi dışarıdaki çağırana bırakmak, fonksiyonu test edilebilir kılar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: Keeping Components Pure",
+          "url": "https://react.dev/learn/keeping-components-pure"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "code-smell",

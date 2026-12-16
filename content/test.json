@@ -248,7 +248,18 @@
           "answer": 1,
           "why": "Testler deterministik olmalıdır; zamana bağlı kaynak kontrol altına alınınca sonuç tutarlı olur. Diğer seçenekler sorunu gizler ya da işlevi bozar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Node.js API: Test runner",
+          "url": "https://nodejs.org/api/test.html"
+        },
+        {
+          "title": "Vitest: unit test",
+          "url": "https://vitest.dev/guide/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "entegrasyon-testi",
@@ -371,7 +382,14 @@
           "answer": 0,
           "why": "Entegrasyon testi katmanlar arası akışın gerçekten çalıştığını gösterir. Değişken adı, sahte nesne ya da tek sayılık süre bu sınır kontrolünü sağlamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NestJS: Testing",
+          "url": "https://docs.nestjs.com/fundamentals/testing"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "uctan-uca-test",
@@ -496,7 +514,18 @@
           "answer": 3,
           "why": "Stil ve yapı değişiklikleri CSS sınıfını ve konumu sık değiştirir. Teste özel öznitelik ya da kullanıcının gördüğü rol ve metin, görünüm değişse de kararlı kalır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Playwright: Installation ve E2E",
+          "url": "https://playwright.dev/docs/intro"
+        },
+        {
+          "title": "Cypress: End-to-end test",
+          "url": "https://docs.cypress.io/app/end-to-end-testing/writing-your-first-end-to-end-test"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "test-piramidi",
@@ -621,7 +650,14 @@
           "answer": 2,
           "why": "Piramit, hızlı katmanın geniş olmasını ister. İş kuralları unit testle, yalnızca kritik akışlar E2E ile kontrol edilince CI süresi kısalır ve geri bildirim hızlanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "web.dev: Test stratejileri (piramit)",
+          "url": "https://web.dev/articles/ta-strategies"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mock-stub-spy",
@@ -744,7 +780,14 @@
           "answer": 1,
           "why": "Gerçek dış servis testi yavaşlatır ve yan etki yaratır. Spy ya da mock, dış sistemi çağırmadan çağrının yapıldığını güvenle doğrular."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Jest: Mock Functions",
+          "url": "https://jestjs.io/docs/mock-functions"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tdd",
@@ -870,7 +913,14 @@
           "answer": 0,
           "why": "Kırmızı görülmeden geçen test bir şey kanıtlamaz. Testin gerçekten yeni davranışı sınadığından emin olmak TDD disiplininin temelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Test-driven development",
+          "url": "https://learn.microsoft.com/en-us/visualstudio/test/quick-start-test-driven-development-with-test-explorer?view=visualstudio"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "kod-kapsami",
@@ -990,7 +1040,14 @@
           "answer": 3,
           "why": "Hata yakalama, beklenen sonucun assert ile kontrol edilmesine bağlıdır. Doğrulama yoksa yüksek yüzde yanıltıcı bir güven verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Vitest: Coverage",
+          "url": "https://vitest.dev/guide/coverage"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "smoke-test",
@@ -1116,7 +1173,14 @@
           "answer": 2,
           "why": "Smoke test sistemin temel olarak çalışmadığını gösterir. Sürümü açmamak ya da geri almak kullanıcıyı korur; testi atlamak ise sorunu gizler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Grafana k6: Smoke testing",
+          "url": "https://grafana.com/docs/k6/latest/testing-guides/test-types/smoke-testing/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "yuk-testi",
@@ -1240,7 +1304,14 @@
           "answer": 1,
           "why": "Bellek sızıntısı genellikle kısa testlerde görünmez; uzun süreli yük altında birikir. Spike ve stres testleri farklı sorulara cevap arar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Grafana k6: Load test types",
+          "url": "https://grafana.com/docs/k6/latest/testing-guides/test-types/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "test-double-turleri",
@@ -1363,7 +1434,14 @@
           "answer": 0,
           "why": "Çağrının yapıldığını ve argümanlarını doğrulamak mock'un işidir. Dummy kullanılmaz, fake davranışı taklit eder, stub ise çağrıyı doğrulamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Vitest: Mocking",
+          "url": "https://vitest.dev/guide/mocking"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "arrange-act-assert",
@@ -1491,7 +1569,14 @@
           "answer": 3,
           "why": "Test adı davranışı anlatmalı ki bir hata olduğunda neyin bozulduğu hemen anlaşılsın. Uygulama detayına ya da satır numarasına bağlı adlar değişince anlamını yitirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Microsoft: Unit testing best practices",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "bdd",
@@ -1619,7 +1704,14 @@
           "answer": 2,
           "why": "BDD senaryoları davranışı anlatmalıdır. Arayüz ayrıntısına bağlı adımlar, tasarım değiştiğinde bozulur ve iş ortaklarına bir şey anlatmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Cucumber: BDD",
+          "url": "https://cucumber.io/docs/bdd/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "snapshot-testi",
@@ -1751,7 +1843,14 @@
           "answer": 1,
           "why": "Snapshot güncellemesi bilinçli bir onay adımıdır; farkı incelemeden güncelleme, yanlış davranışı kabul etmek anlamına gelebilir. Diğer seçenekler testi işlevsiz bırakır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Jest: Snapshot Testing",
+          "url": "https://jestjs.io/docs/snapshot-testing"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "component-testi",
@@ -1880,7 +1979,18 @@
           "answer": 0,
           "why": "userEvent, kullanıcının bir eylemde yaptığı olay dizisini taklit eder ve daha gerçekçidir. fireEvent ise tek bir DOM olayını doğrudan gönderir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React Testing Library",
+          "url": "https://testing-library.com/docs/react-testing-library/intro/"
+        },
+        {
+          "title": "Playwright: Components",
+          "url": "https://playwright.dev/docs/test-components"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "contract-testi",
@@ -2008,7 +2118,14 @@
           "answer": 3,
           "why": "Esneklik kuralı, tüketicinin yalnızca kullandığı alanları istemesidir. Ek alan güvenlidir; silme ve tip değişikliği ise kırıcıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Pact belgeleri",
+          "url": "https://docs.pact.io/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "regresyon-testi",
@@ -2265,7 +2382,14 @@
           "answer": 1,
           "why": "Yüksek skor güçlü testleri işaret eder, fakat test edilmeyen senaryolar ve mimari sorunlar hâlâ kalabilir. Skoru kesin kanıt saymak yanıltıcıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Stryker: Mutation testing",
+          "url": "https://stryker-mutator.io/docs/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "flaky-test",
@@ -2393,7 +2517,14 @@
           "answer": 0,
           "why": "Sabit süre ya gereksiz yavaşlatır ya da yetersiz kalır. Koşula bağlı bekleme, hazır olunca devam ettiği için hem hızlı hem kararlı çalışır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Playwright: Retries ve flaky testler",
+          "url": "https://playwright.dev/docs/test-retries"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "test-fixture-ve-veri-hazirlama",
@@ -2522,7 +2653,14 @@
           "answer": 3,
           "why": "Transaction ve rollback, testin yaptığı değişiklikleri geri alır; bu hem hızlı hem izoledir. Diğer seçenekler kalıcı silme, önbellek ve sunucu başlatma yöntemleridir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Playwright: Fixtures",
+          "url": "https://playwright.dev/docs/test-fixtures"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "jest-ve-vitest",
@@ -2647,7 +2785,18 @@
           "answer": 2,
           "why": "Sahte zamanlayıcı testi hızlı ve tekrarlanabilir kılar. Gerçek bekleme yavaşlatır, kodu silmek ise test edilen davranışı yok eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Jest: Getting Started",
+          "url": "https://jestjs.io/docs/getting-started"
+        },
+        {
+          "title": "Vitest: Getting Started",
+          "url": "https://vitest.dev/guide/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "playwright-ve-cypress",
@@ -2783,7 +2932,18 @@
           "answer": 1,
           "why": "Teste özel öznitelik ve erişilebilir roller, görünüm ve yapı değişse de kararlı kalır. Sıra numarası, stil sınıfı ve koordinatlar ise sık değişir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Playwright belgeleri",
+          "url": "https://playwright.dev/docs/intro"
+        },
+        {
+          "title": "Cypress: Why Cypress",
+          "url": "https://docs.cypress.io/app/get-started/why-cypress"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

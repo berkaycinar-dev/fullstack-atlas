@@ -153,10 +153,33 @@ function validateTerm(term, i, fileCat, seen, err, warn) {
     if (new Set(term.related).size !== term.related.length) warn(`${tag}: related içinde tekrar var`);
   }
 
+  // sources + reviewed isteğe bağlı ama birlikte: reviewed "kaynak linkleri doğrulandı" tarihidir.
+  if (term.sources !== undefined || term.reviewed !== undefined) {
+    if (!Array.isArray(term.sources) || !term.sources.length) err(`${tag}: sources boş olmayan dizi olmalı (kaynak yoksa sources ve reviewed hiç yazılmaz)`);
+    else {
+      const urls = new Set();
+      term.sources.forEach((s, k) => {
+        const at = `${tag}: sources[${k}]`;
+        if (!s || typeof s !== 'object' || Array.isArray(s)) return err(`${at} nesne değil`);
+        if (!isStr(s.title)) err(`${at}.title boş`);
+        let url = null;
+        try { url = new URL(s.url); } catch { /* aşağıda raporlanır */ }
+        if (!isStr(s.url) || !url || url.protocol !== 'https:') err(`${at}.url geçerli bir https adresi olmalı`);
+        else if (urls.has(s.url)) err(`${at}.url tekrar ediyor`);
+        else urls.add(s.url);
+        const extraKeys = Object.keys(s).filter((x) => x !== 'title' && x !== 'url');
+        if (extraKeys.length) warn(`${at}: bilinmeyen alan: ${extraKeys.join(', ')}`);
+      });
+    }
+    const d = term.reviewed;
+    const valid = typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
+    if (!valid) err(`${tag}: reviewed "YYYY-MM-DD" biçiminde geçerli bir tarih olmalı`);
+  }
+
   for (const f of ['card', 'analogy', 'explain', 'interview']) checkText(tag, f, term[f], warn);
   if (Array.isArray(term.technical)) term.technical.forEach((x, k) => checkText(tag, `technical[${k}]`, x, warn));
 
-  const known = new Set(['id', 'term', 'aka', 'level', 'card', 'analogy', 'explain', 'technical', 'example', 'interview', 'keyPoints', 'questions', 'quiz', 'related']);
+  const known = new Set(['id', 'term', 'aka', 'level', 'card', 'analogy', 'explain', 'technical', 'example', 'interview', 'keyPoints', 'questions', 'quiz', 'related', 'sources', 'reviewed']);
   const extra = Object.keys(term).filter((k) => !known.has(k));
   if (extra.length) warn(`${tag}: şemada olmayan alan: ${extra.join(', ')}`);
 }

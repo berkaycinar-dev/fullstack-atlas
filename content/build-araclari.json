@@ -129,7 +129,14 @@
           "answer": 3,
           "why": "-D (--save-dev) paketi devDependencies'e yazar ve üretim kurulumunda atlanabilir; global kurulum projeye bağlı değildir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "npm Docs: package.json",
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "semantik-versiyonlama",
@@ -258,7 +265,14 @@
           "answer": 0,
           "why": "Parametre kaldırmak geriye uyumsuz bir değişikliktir; MAJOR artırılır, MINOR ve PATCH sıfırlanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "url": "https://semver.org/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "lock-dosyasi",
@@ -385,7 +399,14 @@
           "answer": 2,
           "why": "npm ci lock dosyasındaki sürümleri birebir kurar; lock dosyası repoda değilse sürümler kurulumdan kuruluma kayabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "npm Docs: package-lock.json",
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "bundler",
@@ -513,7 +534,14 @@
           "answer": 1,
           "why": "Tree shaking kullanılmayan export'ları, minify ise isim ve boşlukları kısaltır; source map hata ayıklama içindir, boyutu küçültmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "webpack: Concepts",
+          "url": "https://webpack.js.org/concepts/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "vite",
@@ -633,7 +661,14 @@
           "answer": 3,
           "why": "Vite dev modunda modülleri istek geldikçe dönüştürür; build için yine paketleme yapar, dev için değil."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Vite: Getting Started",
+          "url": "https://vite.dev/guide/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "transpiler-ve-babel",
@@ -760,7 +795,14 @@
           "answer": 0,
           "why": "Sözdizimi çevirisi transpiler (Babel) işidir; polyfill yalnızca eksik API'yi, minify ise boyutu küçültür, ikisi de sözdizimini çevirmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Babel: What is Babel?",
+          "url": "https://babeljs.io/docs/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tree-shaking",
@@ -892,7 +934,18 @@
           "answer": 2,
           "why": "Tree shaking ES modül yapısına ve sideEffects bildirimine bağlıdır; bundle analizi hangi export'ların kaldığını gösterir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "webpack: Tree Shaking",
+          "url": "https://webpack.js.org/guides/tree-shaking/"
+        },
+        {
+          "title": "MDN: Tree shaking",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "code-splitting",
@@ -1022,7 +1075,14 @@
           "answer": 1,
           "why": "Route bazlı bölme sayfanın kodunu yalnızca ziyaret edildiğinde indirir; statik import ise onu ilk pakete ekler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "webpack: Code Splitting",
+          "url": "https://webpack.js.org/guides/code-splitting/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "linter",
@@ -1148,7 +1208,14 @@
           "answer": 3,
           "why": "Hedefli devre dışı bırakma yalnızca gerçek yanlış pozitifi susturur; kuralı ya da aracı kaldırmak diğer hataların da kaçmasına yol açar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "ESLint: Core Concepts",
+          "url": "https://eslint.org/docs/latest/use/core-concepts/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "formatter",
@@ -1277,7 +1344,14 @@
           "answer": 0,
           "why": "Tek bir biçim kuralı ve otomatik çalıştırma, stil farklarının PR'ları kirletmesini önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Prettier: What is Prettier?",
+          "url": "https://prettier.io/docs/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "ortam-degiskenleri",
@@ -1407,7 +1481,18 @@
           "answer": 2,
           "why": "Git geçmişinde kalan bir sır sızmış sayılır; önce iptal edilmeli, .env gibi dosyalar da .gitignore'a eklenmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Vite: Env Variables and Modes",
+          "url": "https://vite.dev/guide/env-and-mode"
+        },
+        {
+          "title": "Node.js API: Environment variables",
+          "url": "https://nodejs.org/api/environment_variables.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "webpack",
@@ -1537,7 +1622,14 @@
           "answer": 1,
           "why": "Webpack paketleri giriş noktasından başlayan import zincirine göre kurar; zincire bağlanmayan dosya pakete dahil edilmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "webpack: Concepts",
+          "url": "https://webpack.js.org/concepts/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "esbuild-ve-swc",
@@ -1663,7 +1755,18 @@
           "answer": 3,
           "why": "esbuild her dosyayı tek başına dönüştürür ve başka dosyadaki tip bilgisini bilmez; export type bunu açıkça bildirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "esbuild resmi sitesi",
+          "url": "https://esbuild.github.io/"
+        },
+        {
+          "title": "SWC: Getting Started",
+          "url": "https://swc.rs/docs/getting-started"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "monorepo-ve-workspaces",
@@ -1792,7 +1895,14 @@
           "answer": 0,
           "why": "Workspace paketleri adlarıyla birbirine bağlanır; elle kopyalama sürüm ve bağlantı tutarlılığını bozar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "npm Docs: Workspaces",
+          "url": "https://docs.npmjs.com/cli/v11/using-npm/workspaces/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "pnpm-ve-yarn",
@@ -1920,7 +2030,18 @@
           "answer": 2,
           "why": "Birden çok yöneticinin lock dosyası aynı sürümleri farklı çözer; tek yönetici seçmek tutarlılık sağlar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "pnpm: Motivation",
+          "url": "https://pnpm.io/motivation"
+        },
+        {
+          "title": "Yarn: Getting Started",
+          "url": "https://yarnpkg.com/getting-started"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "package-json-scripts",
@@ -2048,7 +2169,14 @@
           "answer": 1,
           "why": "start ve test gibi bazı adlar run olmadan çalışır; build gibi adlar npm run ile çağrılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "npm Docs: Scripts",
+          "url": "https://docs.npmjs.com/cli/v11/using-npm/scripts/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "devdependencies-ve-dependencies",
@@ -2176,7 +2304,14 @@
           "answer": 3,
           "why": "--omit=dev devDependencies'i atlar; böylece üretim ortamında test ve build araçları kurulmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "npm Docs: dependencies ve devDependencies",
+          "url": "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "source-map",
@@ -2305,7 +2440,18 @@
           "answer": 0,
           "why": "Minify kodda iz okunamaz; source map ile hata izi orijinal kaynak satırına çevrilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "ECMA-426: Source Map",
+          "url": "https://tc39.es/ecma426/"
+        },
+        {
+          "title": "MDN: Source map",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Source_map"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hot-module-replacement",
@@ -2435,7 +2581,14 @@
           "answer": 2,
           "why": "HMR API'leri yalnızca geliştirme sunucusunda tanımlıdır; üretim derlemesi sabit paket olarak sunulur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "webpack: Hot Module Replacement",
+          "url": "https://webpack.js.org/concepts/hot-module-replacement/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "polyfill",
@@ -2562,7 +2715,14 @@
           "answer": 1,
           "why": "Eksik API polyfill ile, sözdizimi farkı ise transpiler ile çözülür; ikisi birbirinin yerine geçmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Polyfill",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Polyfill"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "minification",
@@ -2691,7 +2851,14 @@
           "answer": 3,
           "why": "Derleyici NODE_ENV değerini derleme anında sabitler; ulaşılamayan dal minify ve dead-code elimination ile çıkar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Minification",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Minification"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "bundle-boyutu-analizi",
@@ -2820,7 +2987,14 @@
           "answer": 0,
           "why": "Tree shaking budayamazsa kullanılmayan export'lar pakette kalır; içe aktarma biçimi ve sideEffects bunu doğrudan etkiler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "webpack: Bundle analysis",
+          "url": "https://webpack.js.org/guides/code-splitting/#bundle-analysis"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "turborepo-ve-nx",
@@ -2946,7 +3120,18 @@
           "answer": 2,
           "why": "outputs ile tanımlanan dosyalar önbelleğe alınır ve girdiler değişmediyse geri yüklenir; outputs tanımlı değilse çıktı önbelleğe alınmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Turborepo belgeleri",
+          "url": "https://turborepo.dev/docs"
+        },
+        {
+          "title": "Nx belgeleri",
+          "url": "https://nx.dev/docs/getting-started/intro"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

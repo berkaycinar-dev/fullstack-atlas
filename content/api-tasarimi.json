@@ -128,7 +128,14 @@
           "answer": 2,
           "why": "Kapsülleme iç yapıyı gizler; sözleşme korunduğu sürece iç değişiklik istemcileri bozmaz. Uç nokta adlarını değiştirmek ise sözleşmeyi kırar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: API",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/API"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rest",
@@ -255,7 +262,14 @@
           "answer": 1,
           "why": "GET yalnızca okur; bu yüzden güvenli sayılır. Yeni kayıt oluşturmak POST'un işidir, GET gövde taşımak için tasarlanmamıştır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Fielding tezi, Bölüm 5: REST",
+          "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "kaynak-ve-endpoint-tasarimi",
@@ -383,7 +397,14 @@
           "answer": 0,
           "why": "Tutarlı isimlendirme (çoğul koleksiyon, kimlikli tek kayıt) öğrenmeyi ve kullanımı kolaylaştırır. Performans ya da önbellek davranışı adlandırmanın doğrudan sonucu değildir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: HTTP Semantics, Resources",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-resources"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "i-dempotency",
@@ -515,7 +536,14 @@
           "answer": 3,
           "why": "Idempotency key, sunucunun tekrarlanan POST'u tanımasını sağlar. Beklemek ya da metodu değiştirmek tek başına çifte işlemi önlemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: Idempotent Methods",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sayfalama",
@@ -636,7 +664,18 @@
           "answer": 2,
           "why": "Eşit sıralama değerleri arasında sayfa sınırında kayıt atlanabilir ya da tekrarlanabilir. id gibi eşsiz bir ikinci anahtar bunu önler."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 8288: Web Linking",
+          "url": "https://www.rfc-editor.org/rfc/rfc8288.html"
+        },
+        {
+          "title": "GitHub Docs: REST API pagination",
+          "url": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "api-versiyonlama",
@@ -756,7 +795,14 @@
           "answer": 1,
           "why": "Sorgu parametreleri çoğu zaman önbellek anahtarının parçasıdır ve sürüm bilgisi yoldan ayrı taşındığı için gözden kaçabilir. Bu yüzden URL ya da header yöntemleri daha yaygındır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GitHub Docs: API versions",
+          "url": "https://docs.github.com/en/rest/about-the-rest-api/api-versions"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "openapi-swagger",
@@ -886,7 +932,18 @@
           "answer": 0,
           "why": "Swagger UI şartnameyi okuyan bir araçtır; sunucu kodu üretmez ya da performans ölçmez. Kod üretimi OpenAPI Generator gibi ayrı araçların işidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "OpenAPI Specification",
+          "url": "https://spec.openapis.org/oas/latest.html"
+        },
+        {
+          "title": "Swagger: OpenAPI Specification",
+          "url": "https://swagger.io/specification/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "graphql",
@@ -1014,7 +1071,18 @@
           "answer": 3,
           "why": "Şema hangi tiplerin ve alanların var olduğunu tanımlar. Sorgu çalışmadan önce bu şemaya göre doğrulanır; tanımsız alan hata üretir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GraphQL Specification",
+          "url": "https://spec.graphql.org/"
+        },
+        {
+          "title": "GraphQL: Learn",
+          "url": "https://graphql.org/learn/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "grpc",
@@ -1141,7 +1209,14 @@
           "answer": 2,
           "why": "Server streaming'de istemci tek istek gönderir, sunucu birden çok mesaj döner. Client streaming bunun tersidir; bidirectional'da iki taraf da akış gönderir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "gRPC: Introduction",
+          "url": "https://grpc.io/docs/what-is-grpc/introduction/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "webhook",
@@ -1269,7 +1344,14 @@
           "answer": 1,
           "why": "Webhook teslimi çoğunlukla en az bir kez garantisi verir; tekrar gelen olay çift işlem yaratabilir. Olay kimliğiyle idempotent işleme gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GitHub Docs: About webhooks",
+          "url": "https://docs.github.com/en/webhooks/about-webhooks"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rate-limiting",
@@ -1396,7 +1478,18 @@
           "answer": 0,
           "why": "Anahtar ne kadar kaba olursa bir kötü kullanıcının etkisi o kadar çok kişiye yayılır. API anahtarı ya da kullanıcı kimliği daha isabetli bir anahtar olabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 6585: 429 Too Many Requests",
+          "url": "https://www.rfc-editor.org/rfc/rfc6585.html#section-4"
+        },
+        {
+          "title": "MDN: 429 Too Many Requests",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sozlesme-oncelikli-api",
@@ -1524,7 +1617,14 @@
           "answer": 3,
           "why": "Şartname tek yerde tutulunca dokümantasyon, mock ve istemci arasındaki uyumsuzluklar azalır. Dokümantasyonun ayrı yerde tutulması ya da manuel güncelleme bu ilkeyi bozar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Swagger: API-first yaklaşımı",
+          "url": "https://swagger.io/blog/understanding-the-api-first-approach-to-building-products/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "http-durum-kodu-secimi",
@@ -1641,7 +1741,14 @@
           "answer": 2,
           "why": "5xx sunucu tarafı hatasını gösterir. 4xx kodları istemcinin isteğinde bir sorun olduğunu söyler; bu yüzden 400 ya da 404 burada yanlış bilgi verir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: Status Codes",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cursor-tabanli-sayfalama",
@@ -1768,7 +1875,14 @@
           "answer": 1,
           "why": "Keyset koşulu indeks üzerinden doğrudan ilgili yere gider; uygun indeks yoksa sorgu yine yavaşlar. Tüm tabloyu bellekte tutmak ya da her seferinde sıralamak bu avantajı bozar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GraphQL: Pagination (cursor)",
+          "url": "https://graphql.org/learn/pagination/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "filtreleme-ve-siralama-parametreleri",
@@ -1893,7 +2007,18 @@
           "answer": 0,
           "why": "Geçersiz girdi istemci hatasıdır, bu yüzden 4xx gerekir. Sessizce yok saymak ya da varsayım yapmak istemciyi yanlış verinin doğru olduğuna inandırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "JSON:API: Sorting",
+          "url": "https://jsonapi.org/format/#fetching-sorting"
+        },
+        {
+          "title": "JSON:API: Filtering",
+          "url": "https://jsonapi.org/format/#fetching-filtering"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hateoas",
@@ -2015,7 +2140,14 @@
           "answer": 3,
           "why": "Koşullu bağlantılar yanıtı durumla tutarlı tutar. Ancak sunucu her işlemde yetkiyi ayrıca kontrol etmelidir; bağlantı yalnızca bir ipucudur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Fielding tezi, Bölüm 5: Uniform Interface",
+          "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "hata-cevabi-formati-problem-details",
@@ -2145,7 +2277,14 @@
           "answer": 2,
           "why": "Gövde ve HTTP durumu birbiriyle çelişirse istemci hangi bilgiye güveneceğini bilemez. Bu yüzden iki alan aynı hatayı anlatmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9457: Problem Details for HTTP APIs",
+          "url": "https://www.rfc-editor.org/rfc/rfc9457.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "api-anahtari",
@@ -2272,7 +2411,14 @@
           "answer": 1,
           "why": "Ayrılmış anahtarlar sızıntının etkisini sınırlar ve yalnızca sızan anahtarın iptal edilmesine izin verir. Performans ya da şifreleme algoritması bu kararın gerekçesi değildir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Google Cloud: API keys",
+          "url": "https://docs.cloud.google.com/docs/authentication/api-keys"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "api-gateway",
@@ -2393,7 +2539,14 @@
           "answer": 0,
           "why": "Limit gateway'de uygulanırsa istek iş servislerine ulaşmadan reddedilir. Her servisin limitini ayrı yönetmesi ise tutarsızlık yaratır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "AWS: What is Amazon API Gateway?",
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "patch-ve-put-farki",
@@ -2515,7 +2668,18 @@
           "answer": 3,
           "why": "PATCH'in idempotent olup olmaması gövdedeki işlemin doğasına bağlıdır. 'Sayacı 1 artır' tekrarda her seferinde farklı durum üretir; 'alanı şu değere ayarla' ise idempotenttir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 5789: PATCH Method for HTTP",
+          "url": "https://www.rfc-editor.org/rfc/rfc5789.html"
+        },
+        {
+          "title": "RFC 9110: PUT",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-put"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "idempotency-key",
@@ -2640,7 +2804,14 @@
           "answer": 2,
           "why": "Saklama süresi kadar çift işlemeye karşı koruma sağlanır. Çok kısa süre tekrarı kaçırır; sonsuz saklama ise depolama ve gizlilik sorunları doğurur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Stripe API: Idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "long-running-operation-ve-async-api",
@@ -2762,7 +2933,14 @@
           "answer": 1,
           "why": "Sık sorgu sunucuyu yorar; Retry-After ve webhook yükü azaltır. Açık bağlantı ya da tahmine dayalı ilerleme ise zaman aşımı ve tutarsızlık yaratır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9110: 202 Accepted",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "graphql-sema-ve-resolver",
@@ -2887,7 +3065,18 @@
           "answer": 0,
           "why": "Varsayılan resolver parent nesnesinde aynı adlı özelliği arar ve döner. Bu nedenle parent verisi şemayla uyumlu hazırlanmalıdır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "GraphQL: Schemas and Types",
+          "url": "https://graphql.org/learn/schema/"
+        },
+        {
+          "title": "GraphQL: Execution ve resolver",
+          "url": "https://graphql.org/learn/execution/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "trpc",
@@ -3012,7 +3201,14 @@
           "answer": 3,
           "why": "tRPC'nin değeri TypeScript tiplerinin paylaşılmasından gelir. Farklı dillerdeki istemciler ya da tipleri paylaşamayan ekipler için REST, gRPC ya da GraphQL daha uygundur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "tRPC belgeleri",
+          "url": "https://trpc.io/docs"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

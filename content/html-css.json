@@ -133,7 +133,18 @@
           "answer": 2,
           "why": "Karakter kodlaması belirtilmezse tarayıcı metni yanlış yorumlayabilir; meta charset bunu çözer."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "HTML Standard",
+          "url": "https://html.spec.whatwg.org/multipage/"
+        },
+        {
+          "title": "MDN: HTML",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "semantik-html",
@@ -267,7 +278,18 @@
           "answer": 1,
           "why": "button klavyeyle odaklanır ve Enter/Space ile çalışır. Bir div bunları kendiliğinden sağlamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Semantics",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics"
+        },
+        {
+          "title": "HTML Standard: Elements",
+          "url": "https://html.spec.whatwg.org/multipage/dom.html#elements"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "dom",
@@ -399,7 +421,18 @@
           "answer": 0,
           "why": "Düz metin olarak yazılan içerik etiket olarak yorumlanmaz; innerHTML ile yazılan girdi XSS riski doğurabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "DOM Standard",
+          "url": "https://dom.spec.whatwg.org/"
+        },
+        {
+          "title": "MDN: DOM",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css",
@@ -531,7 +564,18 @@
           "answer": 3,
           "why": "Hangi kuralın kazandığı özgüllük ve kaynak sırasıyla belirlenir. Ezilmenin nedeni çoğu zaman bu ikisidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: CSS",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+        },
+        {
+          "title": "W3C: CSS Snapshot",
+          "url": "https://www.w3.org/TR/css/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css-secicileri-ve-ozgulluk",
@@ -664,7 +708,18 @@
           "answer": 2,
           "why": "Sınıf içeren seçici, yalnızca öğe içeren seçiciden daha yüksek özgüllüğe sahiptir. Bu yüzden kaynak sırasından bağımsız olarak kendini uygular."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: Selectors Level 4",
+          "url": "https://www.w3.org/TR/selectors-4/"
+        },
+        {
+          "title": "MDN: Specificity",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "kutu-modeli",
@@ -792,7 +847,14 @@
           "answer": 1,
           "why": "content-box modunda 300 + 2x20 + 2x5 = 350 piksel. Width yalnızca içeriği ölçer; padding ve border eklenir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: CSS box model",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "flexbox",
@@ -921,7 +983,18 @@
           "answer": 0,
           "why": "flex-wrap: wrap sığmayan öğeleri alt satıra geçirir. Varsayılan nowrap ise öğeleri küçültmeye çalışır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: CSS Flexible Box Layout",
+          "url": "https://www.w3.org/TR/css-flexbox-1/"
+        },
+        {
+          "title": "MDN: Flexbox",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css-grid",
@@ -1048,7 +1121,18 @@
           "answer": 3,
           "why": "grid-template-areas, satır ve sütunları isimli alanlarla okunaklı biçimde tanımlar. Tek eksenli çözümler iki boyutu yönetemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: CSS Grid Layout",
+          "url": "https://www.w3.org/TR/css-grid-2/"
+        },
+        {
+          "title": "MDN: Grid layout",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "responsive-tasarim",
@@ -1178,7 +1262,18 @@
           "answer": 2,
           "why": "max-width: 100% görseli kapsayıcının genişliğiyle sınırlar; height: auto oranı korur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Responsive design",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+        },
+        {
+          "title": "web.dev: Learn Responsive Design",
+          "url": "https://web.dev/learn/design"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "media-query",
@@ -1309,7 +1404,18 @@
           "answer": 1,
           "why": "prefers-reduced-motion kullanıcının hareket azaltma tercihini okur. Diğer koşullar başka amaçlara yöneliktir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: Media Queries Level 5",
+          "url": "https://www.w3.org/TR/mediaqueries-5/"
+        },
+        {
+          "title": "MDN: Media queries",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css-degiskenleri",
@@ -1442,7 +1548,18 @@
           "answer": 0,
           "why": "Değişken bir kez tanımlanır, tema değiştiğinde yalnızca değişkenin değeri güncellenir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Using CSS custom properties",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+        },
+        {
+          "title": "W3C: CSS Custom Properties",
+          "url": "https://www.w3.org/TR/css-variables-1/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "erisilebilirlik",
@@ -1574,7 +1691,22 @@
           "answer": 3,
           "why": "label ile id eşlemesi, alanın adını erişilebilir ad olarak sunar. Placeholder ise etiketin yerine geçmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: WCAG 2.2",
+          "url": "https://www.w3.org/TR/WCAG22/"
+        },
+        {
+          "title": "MDN: Accessibility",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+        },
+        {
+          "title": "W3C WAI: Introduction to Web Accessibility",
+          "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "aria",
@@ -1706,7 +1838,18 @@
           "answer": 2,
           "why": "aria-label görünmeyen ya da simge olan öğeye erişilebilir ad verir. aria-hidden öğeyi tamamen gizler, aria-expanded ise yalnızca açık/kapalı durumunu bildirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: WAI-ARIA 1.2",
+          "url": "https://www.w3.org/TR/wai-aria-1.2/"
+        },
+        {
+          "title": "MDN: ARIA",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "formlar-ve-dogrulama",
@@ -1840,7 +1983,14 @@
           "answer": 1,
           "why": "type=\"email\" tarayıcıya e-posta biçimini bildirir ve mobilde uygun klavyeyi açar. Diğer tipler e-posta biçimini denetlemez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Form validation",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "block-ve-inline-elemanlar",
@@ -1964,7 +2114,14 @@
           "answer": 0,
           "why": "p yalnızca metin içeriğine izin verir. Geçersiz iç içe yapı tarayıcıda beklenmeyen ayrıştırmalara yol açabilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Block and inline layout",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Block_and_inline_layout"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css-position",
@@ -2091,7 +2248,14 @@
           "answer": 3,
           "why": "fixed elemanı viewport'a göre sabitler. absolute ise konumlu bir ata yoksa sayfayla birlikte kayar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: position",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "z-index-ve-stacking-context",
@@ -2219,7 +2383,14 @@
           "answer": 2,
           "why": "Bağlam dışarıdan tek bir eleman gibi davrandığı için, menünün z-index değeri bu bağlam dışına çıkamaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Stacking context",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "pseudo-class-ve-pseudo-element",
@@ -2349,7 +2520,18 @@
           "answer": 1,
           "why": ":focus-visible çoğunlukla yalnızca klavye odağında tetiklenir. :focus ise her odaklanmada tetiklenir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Pseudo-classes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes"
+        },
+        {
+          "title": "MDN: Pseudo-elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css-cascade-ve-miras",
@@ -2476,7 +2658,18 @@
           "answer": 0,
           "why": "inherit üst elemanın değerini açıkça alır. initial ise özelliğin başlangıç değerini kullanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: CSS Cascading and Inheritance",
+          "url": "https://www.w3.org/TR/css-cascade-5/"
+        },
+        {
+          "title": "MDN: Inheritance",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "rem-ve-em-birimleri",
@@ -2603,7 +2796,18 @@
           "answer": 3,
           "why": "rem, kullanıcının yazı boyutu tercihine uyar. px sabit kaldığı için kullanıcının tercihini yok sayar."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: length birimleri",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length"
+        },
+        {
+          "title": "W3C: CSS Values and Units",
+          "url": "https://www.w3.org/TR/css-values-4/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "mobile-first-yaklasim",
@@ -2729,7 +2933,14 @@
           "answer": 2,
           "why": "min-width ile yazılan kural tablet ve daha geniş ekranlarda uygulanır. max-width olsaydı telefonlarda da iki sütun olurdu."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Mobile First",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Mobile_First"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css-custom-properties-ile-tema",
@@ -2856,7 +3067,14 @@
           "answer": 1,
           "why": "Media query koşulları var() kabul etmez. Kırılma noktaları bu yüzden sabit değerlerle yazılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: CSS Custom Properties",
+          "url": "https://www.w3.org/TR/css-variables-1/"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "css-animasyon-ve-transition",
@@ -2983,7 +3201,18 @@
           "answer": 0,
           "why": "Yalnızca ilgili özelliği yazmak beklenmeyen geçişleri önler. all tüm özellikleri izler, animation ise bu iş için gerekli değildir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: CSS animations",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations"
+        },
+        {
+          "title": "MDN: CSS transitions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "viewport-meta-etiketi",
@@ -3109,7 +3338,14 @@
           "answer": 3,
           "why": "Viewport etiketi mobil tarayıcının genişliği cihaza göre ayarlamasını sağlar. Diğer etiketler başka amaçlara hizmet eder."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: viewport meta",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "picture-ve-srcset",
@@ -3232,7 +3468,18 @@
           "answer": 2,
           "why": "source öğeleri sırayla değerlendirilir ve ilk uyan kazanır. Bu yüzden modern format en üste, JPG yedeği img içinde yer alır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: picture elemanı",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture"
+        },
+        {
+          "title": "MDN: Responsive images",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "html-form-elemanlari",
@@ -3354,7 +3601,14 @@
           "answer": 1,
           "why": "Checkbox birden çok seçime izin verir. Aynı name'li radio gruplarında yalnızca bir seçenek seçilebilir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "HTML Standard: Forms",
+          "url": "https://html.spec.whatwg.org/multipage/forms.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }

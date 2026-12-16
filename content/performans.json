@@ -128,7 +128,14 @@
           "answer": 2,
           "why": "Tıklamadan sonra ekranın güncellenmesine kadar geçen süre INP ile ölçülür. LCP ilk içeriğin görünme hızını, CLS sayfadaki kaymayı gösterir. Burada sorun etkileşim sonrası gecikme olduğu için INP'ye bakılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "web.dev: Web Vitals",
+          "url": "https://web.dev/articles/vitals"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "lazy-loading",
@@ -256,7 +263,14 @@
           "answer": 1,
           "why": "İlk ekranda görünen büyük görsel çoğu zaman LCP öğesidir. Ona lazy loading uygulamak yüklemeyi geciktirir ve LCP'yi kötüleştirir. Bu görseli öncelikli yüklemek ya da preload etmek daha doğrudur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Lazy loading",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "gorsel-optimizasyonu",
@@ -383,7 +397,14 @@
           "answer": 0,
           "why": "Mobilde 375 px genişlikte gösterilen bir görsel için 2 MB indirmek gereksizdir. Boyut ve sıkıştırmayı ayarlamak veri ve süre kazandırır. Önbellek ilk ziyareti hızlandırmaz; base64 ise dosyayı yaklaşık üçte bir oranında büyütür."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "web.dev: Learn Images",
+          "url": "https://web.dev/learn/images"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "tarayici-onbellegi-ve-cache-control",
@@ -511,7 +532,18 @@
           "answer": 3,
           "why": "no-cache, önbellekteki kopyayı kullanmadan önce sunucuda doğrulama ister. İçerik değişmemişse 304 Not Modified dönerek gövde yeniden indirilmez. Hiç saklanmaması için no-store kullanılır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 9111: HTTP Caching",
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html"
+        },
+        {
+          "title": "MDN: Cache-Control",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "debounce-ve-throttle",
@@ -638,7 +670,18 @@
           "answer": 2,
           "why": "İlerleme çubuğunun kaydırma sürerken de güncellenmesi gerekir; bu yüzden periyodik çalışan throttle uygundur. Debounce kaydırma bitene kadar bekler ve çubuk donuk kalır. Dinleyiciyi kapatmak ise ilerlemeyi hiç göstermez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Debounce",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce"
+        },
+        {
+          "title": "MDN: Throttle",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Throttle"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "big-o-notasyonu",
@@ -767,7 +810,14 @@
           "answer": 1,
           "why": "n² karmaşıklık, 10.000 eleman için yaklaşık 100 milyon karşılaştırma demektir. Map ya da Set ile arama yapmak her kontrolü yaklaşık sabit süreye indirir. Minify ve donanım değişikliği büyüme eğrisini değiştirmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NIST: big-O notation",
+          "url": "https://xlinux.nist.gov/dads/HTML/bigOnotation.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "memoization",
@@ -896,7 +946,14 @@
           "answer": 0,
           "why": "useMemo, belirtilen bağımlılıklar değişmediği sürece önceki sonucu döndürür. Boş bağımlılık dizisi ise değişen girdileri görmezden gelir ve eski sonuçla kalırsınız. Doğru kullanım, bağımlılıkları gerçek girdilerle eşleştirmektir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "NIST: memoization",
+          "url": "https://xlinux.nist.gov/dads/HTML/memoize.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sikistirma",
@@ -1022,7 +1079,14 @@
           "answer": 3,
           "why": "JPEG, PNG ve WebP gibi formatlar kendi sıkıştırmalarını zaten yapar; gzip bu veriyi belirgin biçimde küçültemez. Asıl kazanç, görselin boyutunu, formatını ve kalitesini ayarlayarak sağlanır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Compression in HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "critical-rendering-path",
@@ -1150,7 +1214,14 @@
           "answer": 2,
           "why": "İlk ekranı etkileyen küçük stil satır içi yazılırsa render engeli kalkar. Büyük CSS, ilk ziyarette önbellekte olmadığı için ilk boyamayı geciktirir; kritik olmayan kısmı ertelemek bu gecikmeyi kaldırır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Critical rendering path",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "render-blocking-kaynaklar",
@@ -1276,7 +1347,14 @@
           "answer": 1,
           "why": "Senkron script indirilip çalışana kadar HTML ayrıştırmasını durdurur. Sayfanın ilk render'ı ona bağlı değilse async ile yüklemek engeli kaldırır. Önbellek ilk yüklemeyi hızlandırmaz; sıra değişikliği de engeli kaldırmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Render-blocking",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Render_blocking"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "preload-ve-prefetch",
@@ -1404,7 +1482,18 @@
           "answer": 0,
           "why": "Font, metin çizilmeden önce gerektiğinden preload ile erken istemek uygundur. Font istekleri CORS kapsamında olduğu için crossorigin eklenmelidir. Prefetch düşük öncelikli olduğu için bu kritik iş için yanlış araçtır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: rel=preload",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload"
+        },
+        {
+          "title": "MDN: rel=prefetch",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/prefetch"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "resource-hints-preconnect",
@@ -1534,7 +1623,14 @@
           "answer": 3,
           "why": "Kritik üçüncü taraf kaynakların alan adı için preconnect, bağlantı gecikmesini azaltır. Ama fazla preconnect gereksiz bağlantı ve kaynak israfına yol açar. Stylesheet'i geciktirmek render'ı kötüleştirir; TTL değeri bağlantı kurulumunu hızlandırmaz."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: rel=preconnect",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preconnect"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "service-worker-ve-pwa-onbellegi",
@@ -1663,7 +1759,18 @@
           "answer": 2,
           "why": "Statik kabuk önbellekten hızlı açılır. API için network-first, ağ varsa taze veriyi alır, yoksa son kaydedilen veriye düşer. Her şeyi cache-first yapmak güncel verinin görünmesini engeller."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "W3C: Service Workers",
+          "url": "https://www.w3.org/TR/service-workers/"
+        },
+        {
+          "title": "MDN: PWA caching",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "gzip-ve-brotli",
@@ -1788,7 +1895,18 @@
           "answer": 1,
           "why": "İstemci Accept-Encoding ile desteklediği algoritmaları bildirir; sunucu bunlardan birini seçip Content-Encoding ile belirtir. Content-Type dosyanın türünü anlatır, sıkıştırma yöntemini değil."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "RFC 1952: GZIP",
+          "url": "https://www.rfc-editor.org/rfc/rfc1952.html"
+        },
+        {
+          "title": "RFC 7932: Brotli",
+          "url": "https://www.rfc-editor.org/rfc/rfc7932.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "image-formatlari-webp-avif",
@@ -1915,7 +2033,14 @@
           "answer": 0,
           "why": "AVIF desteği tarayıcıdan tarayıcıya değişir. picture ile sıralı kaynaklar sunup sona JPEG ya da PNG yedeği eklemek, desteklemeyen kullanıcıların boş görsel görmesini önler. AVIF ve WebP kayıplı ve kayıpsız modlarla çalışır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Image file types",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "layout-shift-ve-reflow",
@@ -2046,7 +2171,18 @@
           "answer": 3,
           "why": "Reklam büyüdüğünde altındaki içerik itilir. Reklamın alabileceği boyuta göre önceden yer ayırmak (min-height ya da aspect-ratio) kaymayı önler. Animasyon, yazı tipi ya da renk değişikliği bu sorunu çözmez."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "web.dev: Cumulative Layout Shift",
+          "url": "https://web.dev/articles/cls"
+        },
+        {
+          "title": "MDN: Reflow",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Reflow"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "virtualized-list",
@@ -2176,7 +2312,14 @@
           "answer": 2,
           "why": "Sanal listeler çoğu zaman öğe yüksekliklerini tahmin eder. Resim gibi sonradan büyüyen içerik gerçek yüksekliği değiştirir ve kaydırma konumu bozulur. ResizeObserver ile gerçek ölçüm ya da resimlere sabit boyut ayırmak bu sorunu azaltır."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "TanStack Virtual: Introduction",
+          "url": "https://tanstack.com/virtual/latest/docs/introduction"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "sanal-dom-ve-gereksiz-render-lari-azaltma",
@@ -2304,7 +2447,14 @@
           "answer": 1,
           "why": "Yalnızca değişen satırın bileşeni render olursa diğer öğeler atlanır. Listeyi elle DOM'a yazmak React'in avantajını ortadan kaldırır ve hem bakımı hem performansı kötüleştirir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "React: memo",
+          "url": "https://react.dev/reference/react/memo"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "veritabani-sorgu-optimizasyonu",
@@ -2435,7 +2585,14 @@
           "answer": 0,
           "why": "Full table scan, eşleşme bulmak için tüm satırların okunduğunu gösterir. Eşitlik araması yapılan sütuna index eklemek bunu çok daha hızlı bir aramaya çevirebilir. Değişikliğin gerçekten işe yaradığını EXPLAIN ile doğrulamak gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL: Performance Tips",
+          "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "cdn-ve-edge-onbellek",
@@ -2560,7 +2717,14 @@
           "answer": 3,
           "why": "Kişisel içerik paylaşımlı bir önbellekte saklanırsa farklı kullanıcılara sızabilir. Bu tür yanıtlarda Cache-Control: private ya da no-store kullanmak, dinamik olsa da kişisel içeriği korur."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: CDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "web-workers-ile-agir-isleri-tasimak",
@@ -2688,7 +2852,14 @@
           "answer": 2,
           "why": "setTimeout işi yalnızca sıraya alır; ana thread yine üç saniye meşgul kalır. Worker ise işi ayrı thread'e taşır ve arayüz tepkisini korur. Worker'a giden veri aktarımının maliyeti de ölçülmelidir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "MDN: Using Web Workers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        }
+      ],
+      "reviewed": "2026-12-16"
     },
     {
       "id": "profiling-ve-olcum-araclari",
@@ -2818,7 +2989,18 @@
           "answer": 1,
           "why": "Laboratuvar ölçümü kontrollü ve genelde daha güçlü bir cihazda yapılır. Saha verisi ise gerçek kullanıcıların cihaz ve ağ çeşitliliğini yansıtır. Sorunu bu koşulları taklit ederek yeniden üretip düzeltmek gerekir."
         }
-      ]
+      ],
+      "sources": [
+        {
+          "title": "Chrome DevTools: Performance",
+          "url": "https://developer.chrome.com/docs/devtools/performance"
+        },
+        {
+          "title": "Chrome: Lighthouse",
+          "url": "https://developer.chrome.com/docs/lighthouse/overview"
+        }
+      ],
+      "reviewed": "2026-12-16"
     }
   ]
 }
