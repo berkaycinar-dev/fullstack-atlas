@@ -1,6 +1,6 @@
 // Test modu: terimlere özel quiz soruları (yoksa card tabanlı yedek); soru sayısı ve zorluk seçilebilir.
 import { esc, inline } from './md.js';
-import { atlas, getCategory, readyTerms, tint } from './data.js';
+import { atlas, getCategory, loadAtlas, loadCategory, readyTerms, tint } from './data.js';
 import { logActivity } from './store.js';
 import { deckOptions, isTyping, keepFocus, shuffle, LEVEL_LABEL } from './ui.js';
 import { navigate, to } from './router.js';
@@ -81,6 +81,9 @@ export function mountQuiz(root, deck) {
   let answered = false;
   const misses = [];
   const marks = []; // her soru için true/false
+  let alive = true;
+  let turn = 0; // beklerken yeni tur seçildiyse eski yükleme sonucu yok sayılır
+  const loading = '<div class="stage-empty card stage-loading"><p class="boot">Sorular yükleniyor…</p></div>';
 
   const live = root.querySelector('#quizLive');
 
@@ -89,11 +92,23 @@ export function mountQuiz(root, deck) {
     navigate(to.quiz(select.value));
   });
 
-  function start() {
-    questions = makeRound(byLevel(all, chosen.level), chosen.count, all);
-    avail.textContent = questions.length && questions.length < chosen.count ? `Bu seçimde yalnız ${questions.length} soru var.` : '';
+  function start(then) {
+    const mine = ++turn;
     at = 0; score = 0; answered = false; misses.length = 0; marks.length = 0;
+    const partial = all.some((t) => t.pending);
+    // Zorluk bilgisi konu dosyalarındadır: süzmek için hepsi gerekir.
+    if (partial && chosen.level !== 'tumu') {
+      questions = [];
+      avail.textContent = '';
+      box.innerHTML = loading;
+      loadAtlas().then(() => { if (alive && mine === turn) start(then); });
+      return;
+    }
+    // Dosyalar henüz gelmediyse terimler seçilir, her soru sırası gelince kendi dosyasından üretilir.
+    questions = partial ? shuffle(all).slice(0, chosen.count).map((term) => ({ term })) : makeRound(byLevel(all, chosen.level), chosen.count, all);
+    avail.textContent = questions.length && questions.length < chosen.count ? `Bu seçimde yalnız ${questions.length} soru var.` : '';
     render();
+    then?.();
   }
 
   const LETTERS = 'ABCD';
@@ -139,6 +154,17 @@ export function mountQuiz(root, deck) {
       return;
     }
     const q = questions[at];
+    if (!q.options) {
+      if (q.term.pending) {
+        const mine = turn;
+        box.innerHTML = loading;
+        loadCategory(q.term.category).then(() => { if (alive && mine === turn && questions[at] === q) render(focus); });
+        return;
+      }
+      const made = q.term.ready && makeQuestion(q.term, all);
+      if (!made) { questions.splice(at, 1); render(focus); return; }
+      Object.assign(q, made);
+    }
     const c = getCategory(q.term.category);
     const run = runOf();
     box.innerHTML = `
@@ -162,7 +188,7 @@ export function mountQuiz(root, deck) {
   }
 
   function choose(k) {
-    if (answered || at >= questions.length) return;
+    if (answered || !questions[at]?.options) return;
     const q = questions[at];
     const pick = q.options[k];
     if (!pick) return;
@@ -209,15 +235,17 @@ export function mountQuiz(root, deck) {
     if (e.target.name === 'qCount') chosen.count = Number(e.target.value);
     else if (e.target.name === 'qLevel') chosen.level = e.target.value;
     else return;
-    start();
-    const level = LEVELS.find(([v]) => v === chosen.level)[1];
-    live.textContent = questions.length ? `Yeni tur: ${questions.length} soru, zorluk ${level}.` : `Zorluk ${level}: bu seçimde soru yok.`;
+    start(() => {
+      const level = LEVELS.find(([v]) => v === chosen.level)[1];
+      live.textContent = questions.length ? `Yeni tur: ${questions.length} soru, zorluk ${level}.` : `Zorluk ${level}: bu seçimde soru yok.`;
+    });
   };
   opts.addEventListener('change', onPick);
   box.addEventListener('click', onClick);
   document.addEventListener('keydown', onKey);
   start();
   return () => {
+    alive = false;
     opts.removeEventListener('change', onPick);
     box.removeEventListener('click', onClick);
     document.removeEventListener('keydown', onKey);

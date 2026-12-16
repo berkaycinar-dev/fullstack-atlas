@@ -373,11 +373,13 @@ async function interactive(chrome, base, server) {
 
     await check('testte soru sayısı ve zorluk seçilir; odak seçimde kalır, ok tuşu soru atlatmaz', async () => {
       await p.goto(base + '/test');
+      await p.waitFor("!!document.querySelector('.option')", 'ilk soru');
       const count = () => p.ev("(document.querySelector('.quiz-count') || {}).textContent || ''");
       expect((await count()).trim().endsWith('/ 10'), `varsayılan: ${await count()}`);
       await p.ev("(() => { const i = document.querySelector('input[name=qCount][value=\"5\"]'); i.focus(); i.click(); return true; })()");
       expect((await count()).trim().endsWith('/ 5'), `5 soru: ${await count()}`);
       await click('input[name=qLevel][value="ileri"]');
+      await p.waitFor("!!document.querySelector('.option')", 'ileri seviye soru');
       expect(await p.ev("document.querySelector('.quiz-chips').textContent.includes('· ileri')"), 'soru ileri seviye değil');
       expect(await p.ev("document.getElementById('quizLive').textContent.includes('zorluk İleri')"), 'duyuru yok');
       await click('[data-opt="0"]');
@@ -388,6 +390,7 @@ async function interactive(chrome, base, server) {
     await check('mülakat puanı eşleşen ve kaçırılan kavramları ayrı listeler', async () => {
       await p.goto(base + '/mulakat');
       await click('#ivForm [type="submit"]');
+      await p.waitFor("!!document.getElementById('ivText')", 'mülakat sorusu');
       await p.ev("document.getElementById('ivText').value = 'kısa bir cevap'; document.getElementById('ivAnswer').requestSubmit(); true");
       const text = await p.ev("document.querySelector('.iv-result').textContent");
       expect(/Eşleşen kavramlar/.test(text) && /Kaçırılan kavramlar/.test(text), text.slice(0, 200));

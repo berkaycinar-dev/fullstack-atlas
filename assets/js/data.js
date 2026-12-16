@@ -73,6 +73,9 @@ export function loadCategory(catId) {
   return categoryLoads.get(catId);
 }
 
+/** İstenmiş konu dosyaları inince çözülür: toplu indirme ekrandaki sayfanın dosyasıyla yarışmasın. */
+export const pendingLoads = () => Promise.all(categoryLoads.values());
+
 let allLoad = null;
 let allDone = false;
 export const atlasLoaded = () => allDone;
