@@ -15,7 +15,13 @@ function isValidTerm(t) {
   return t && typeof t.id === 'string' && typeof t.term === 'string' && typeof t.card === 'string';
 }
 
-export async function loadAtlas() {
+/**
+ * Aşamalı yükleme: katalog gelince Bugün/Konular gibi sayfalar çizilebilir (LCP); konu dosyaları sonra dolar.
+ * Dosyası henüz gelmemiş terim "okunabilir" sayılır; dosya gelmezse ya da terim dosyada yoksa işaret kalkar.
+ */
+export async function loadCatalog() {
+  // Rotalar katalogla aynı anda istenir (ek gidiş-dönüş olmasın).
+  const pathsRequest = getJSON(CONTENT + 'paths.json').catch(() => null);
   const catalog = await getJSON(CONTENT + 'catalog.json');
   atlas.categories = catalog.categories.map((c, i) => ({
     id: c.id,
@@ -25,43 +31,69 @@ export async function loadAtlas() {
     color: `var(--c${(i % 16) + 1})`,
     on: `var(--c${(i % 16) + 1}-on)`,
     termIds: c.terms.map((t) => t.id),
-    available: false,
+    readyCount: c.terms.length,
+    available: c.terms.length > 0,
   }));
 
   // Katalogdaki her terim bir iskelet olarak yer alır; içerik gelince doldurulur.
   for (const cat of atlas.categories) {
     const src = catalog.categories[cat.index - 1].terms;
     src.forEach((t, j) => {
-      atlas.terms.set(t.id, { id: t.id, term: t.term, category: cat.id, pos: j + 1, ready: false });
+      atlas.terms.set(t.id, { id: t.id, term: t.term, category: cat.id, pos: j + 1, ready: true, pending: true });
       atlas.order.push(t.id);
     });
   }
 
-  const results = await Promise.allSettled(
-    atlas.categories.map((c) => getJSON(`${CONTENT}${c.id}.json`))
-  );
-  results.forEach((r, i) => {
-    if (r.status !== 'fulfilled' || !r.value || !Array.isArray(r.value.terms)) return;
-    const merged = mergeTerms(r.value.terms);
-    if (merged > 0) atlas.categories[i].available = true;
-  });
-
   // Öğrenme rotaları isteğe bağlıdır: dosya yoksa ya da bozuksa site rotasız çalışır.
-  try { atlas.paths = normalizePaths(await getJSON(CONTENT + 'paths.json')); } catch { atlas.paths = []; }
+  try { atlas.paths = normalizePaths(await pathsRequest); } catch { atlas.paths = []; }
 
-  // Yalnızca geliştirme: index.html?dev ile content/_sample.json da yüklenir.
-  if (/[?&]dev\b/.test(location.search)) {
-    try {
-      const sample = await getJSON(CONTENT + '_sample.json');
-      mergeTerms(sample.terms || [], true);
-    } catch { /* örnek dosya yok */ }
-  }
-
-  for (const cat of atlas.categories) {
-    cat.readyCount = cat.termIds.filter((id) => atlas.terms.get(id).ready).length;
-    cat.available = cat.readyCount > 0;
-  }
   return atlas;
+}
+
+const categoryLoads = new Map();
+
+/** Tek konunun içeriğini (bir kez) yükler; hata atmaz. */
+export function loadCategory(catId) {
+  if (!categoryLoads.has(catId)) {
+    categoryLoads.set(catId, getJSON(`${CONTENT}${catId}.json`)
+      .then((v) => { if (v && Array.isArray(v.terms)) mergeTerms(v.terms); })
+      .catch(() => null)
+      .then(() => {
+        const cat = getCategory(catId);
+        for (const id of cat.termIds) {
+          const t = atlas.terms.get(id);
+          if (t.pending) { t.pending = false; t.ready = false; }
+        }
+        countReady(cat);
+      }));
+  }
+  return categoryLoads.get(catId);
+}
+
+let allLoad = null;
+let allDone = false;
+export const atlasLoaded = () => allDone;
+
+/** Bütün konular (katalog yüklendikten sonra çağrılır). */
+export function loadAtlas() {
+  allLoad ||= Promise.all(atlas.categories.map((c) => loadCategory(c.id))).then(async () => {
+    // Yalnızca geliştirme: index.html?dev ile content/_sample.json da yüklenir.
+    if (/[?&]dev\b/.test(location.search)) {
+      try {
+        const sample = await getJSON(CONTENT + '_sample.json');
+        mergeTerms(sample.terms || [], true);
+        atlas.categories.forEach(countReady);
+      } catch { /* örnek dosya yok */ }
+    }
+    allDone = true;
+    return atlas;
+  });
+  return allLoad;
+}
+
+function countReady(cat) {
+  cat.readyCount = cat.termIds.filter((id) => atlas.terms.get(id).ready).length;
+  cat.available = cat.readyCount > 0;
 }
 
 /** Katalogda olmayan terimleri ayıklar; boş kalan rotayı düşürür. */
@@ -83,8 +115,8 @@ function mergeTerms(list, onlyMissing = false) {
     if (!isValidTerm(t)) continue;
     const base = atlas.terms.get(t.id);
     if (!base) continue; // katalogda olmayan terim gösterilmez
-    if (onlyMissing && base.ready) continue;
-    Object.assign(base, normalize(t), { ready: true });
+    if (onlyMissing && base.ready && !base.pending) continue;
+    Object.assign(base, normalize(t), { ready: true, pending: false });
     n++;
   }
   return n;

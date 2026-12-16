@@ -48,6 +48,10 @@
   <script type="module" src="/assets/js/app.js"></script>
 </head>
 <body>
+  <script>
+    // İlk ziyarette tanıtım açılacaksa üst bant baştan sade çizilir; app.js sonradan daraltınca sayfa kaymasın (CLS).
+    try { if (location.pathname === '/tanitim' || (location.pathname === '/' && !location.hash && !localStorage.getItem('atlas.intro') && !localStorage.getItem('atlas.tour'))) document.body.dataset.view = 'intro'; } catch (e) {}
+  </script>
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="masthead">
     <div class="masthead-in">
@@ -64,7 +68,8 @@
         <a href="/mulakat" data-nav="mulakat">Mülakat</a>
       </nav>
       <div class="mast-tools">
-        <span class="streak-pill is-cold" id="streakPill"></span>
+        <!-- Başlangıç içeriği app.js çizimiyle aynı ölçüdedir: üst bant sonradan büyüyüp sayfayı kaydırmasın (CLS). -->
+        <span class="streak-pill is-cold" id="streakPill"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffc53d"/><path d="M15 6c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.3 3.3C13 12 13.5 9 15 6z" fill="#ff6a4d"/></svg><span>Seri yok</span></span>
         <a href="/arama" data-nav="arama" class="mast-btn nav-search" aria-label="Ara">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
           <span class="nav-search-label">Ara</span>

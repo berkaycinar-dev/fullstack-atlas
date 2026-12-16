@@ -1,6 +1,6 @@
 // Giriş noktası: yönlendirme (temiz yollar, bkz. router.js), tema, sekme dizini.
 import { installErrorCapture, recordError } from './errors.js';
-import { atlas, loadAtlas, getCategory, getTerm, getPath, tint } from './data.js';
+import { atlas, loadCatalog, loadCategory, loadAtlas, atlasLoaded, getCategory, getTerm, getPath, tint } from './data.js';
 import { getTheme, setTheme, onChange, streakInfo } from './store.js';
 import { homeView, topicsView, categoryView, termView, mountTerm, notFoundView } from './views.js';
 import { cardsView, mountCards } from './cards.js';
@@ -14,7 +14,7 @@ import { initTour, maybeAutoTour } from './tour.js';
 import { introView, mountIntro, shouldShowIntro } from './intro.js';
 import { esc } from './md.js';
 import { privacyView } from './privacy.js';
-import { parsePath, legacyPath, isAppPath, navigate, setRouteHandler, ROUTE_EVENT, to } from './router.js';
+import { parsePath, legacyPath, isAppPath, navigate, setRouteHandler, afterNextRoute, ROUTE_EVENT, to } from './router.js';
 
 installErrorCapture();
 initInstall();
@@ -105,9 +105,29 @@ function setCanonical() {
   document.querySelector('meta[property="og:url"]')?.setAttribute('content', href);
 }
 
+/** Sayfanın çizilebilmesi için beklenmesi gereken içerik; katalog yetiyorsa null. */
+function contentFor(r) {
+  if (atlasLoaded()) return null;
+  if (['home', 'topics', 'intro', 'privacy', 'missing'].includes(r.name)) return null;
+  const cat = r.name === 'cat' ? getCategory(r.id) : r.name === 'term' ? getCategory(getTerm(r.id)?.category) : null;
+  if (cat) return loadedCats.has(cat.id) ? null : loadCategory(cat.id).then(() => { loadedCats.add(cat.id); });
+  return r.name === 'cat' || r.name === 'term' ? null : loadAtlas();
+}
+const loadedCats = new Set();
+let routeSeq = 0;
+
 function route({ pop = false } = {}) {
   if (!ready) return;
   const r = parsePath(location.pathname);
+  const seq = ++routeSeq;
+  const wait = contentFor(r);
+  if (wait) {
+    main.setAttribute('aria-busy', 'true');
+    // Beklerken başka sayfaya geçildiyse bu çizim düşer.
+    wait.then(() => { if (seq === routeSeq) route({ pop }); });
+    return;
+  }
+  main.removeAttribute('aria-busy');
   if (cleanup) { cleanup(); cleanup = null; }
 
   let html;
@@ -229,7 +249,7 @@ document.addEventListener('keydown', (e) => {
 // Öğrenilen sayısı değişince ana sayfa yeniden çizilir (başka sekmede değil, bu sekmede).
 onChange(() => { if (main.dataset.view === 'home') route(); else renderStreak(); });
 
-loadAtlas()
+const contentSettled = loadCatalog()
   .then(() => {
     renderThumb();
     ready = true;
@@ -239,10 +259,16 @@ loadAtlas()
     if (showIntro) history.replaceState(null, '', '/tanitim');
     route();
     initTour();
-    if (!showIntro && location.pathname !== '/' && parsePath(location.pathname).name !== 'intro') maybeAutoTour();
+    if (!showIntro && location.pathname !== '/' && parsePath(location.pathname).name !== 'intro') {
+      // Tur, sayfa çizildikten sonra açılır.
+      if (main.dataset.view) maybeAutoTour(); else afterNextRoute(() => maybeAutoTour());
+    }
+    // Kalan konular ilk çizimden sonra istenir: o sayfanın dosyasıyla bant genişliği için yarışmasın.
+    return (contentFor(parsePath(location.pathname)) || Promise.resolve()).then(loadAtlas);
   })
   .catch((err) => {
     console.error(err);
+    delete document.body.dataset.view; // tanıtım için sadeleştirilen üst bant geri gelsin
     main.innerHTML = `<section class="empty-state"><h1 id="pageTitle">Atlas yüklenemedi</h1>
       <p>${navigator.onLine === false ? 'Çevrimdışısın ve içerik bu cihazda henüz önbelleğe alınmadı. İnternete bağlanıp sayfayı bir kez aç; sonrasında çevrimdışı da çalışır.' : 'İçerik dosyaları okunamadı. Sayfayı bir statik sunucu üzerinden açtığından emin ol (README’de nasıl yapılacağı yazıyor); dosyayı doğrudan çift tıklayarak açmak tarayıcıda içerik okumayı engeller.'}</p></section>`;
   });
@@ -272,12 +298,15 @@ const INSTALL_OFF = 'atlas.install.off';
 const strip = document.getElementById('installStrip');
 let installOff = false;
 try { installOff = localStorage.getItem(INSTALL_OFF) === '1'; } catch { /* özel mod */ }
+// Öneri ilk sayfanın ortasında belirip içeriği itmesin (CLS): bir sonraki sayfa çiziminde görünür.
+let routeCount = 0;
 function syncStrip() {
-  const show = !installOff && canInstall();
+  const show = !installOff && canInstall() && routeCount > 1;
   if (!show && strip.contains(document.activeElement)) main.focus({ preventScroll: true });
   strip.hidden = !show;
 }
 window.addEventListener(INSTALL_EVENT, syncStrip);
+window.addEventListener(ROUTE_EVENT, () => { routeCount++; syncStrip(); });
 document.getElementById('installGo').addEventListener('click', promptInstall);
 document.getElementById('installClose').addEventListener('click', () => {
   installOff = true;
@@ -306,7 +335,9 @@ function showUpdateBar(reg) {
 }
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', () => {
+  // İçerik de beklenir: service worker'ın ön belleğe alışı ilk ziyaretteki indirmelerle yarışmasın, aynı dosyalar iki kez inmesin.
+  const pageLoaded = new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+  Promise.all([pageLoaded, contentSettled]).then(() => {
     const hadController = !!navigator.serviceWorker.controller;
     let reloading = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
