@@ -24,10 +24,42 @@ export const tokenize = (text) => { const n = normalize(text); return n ? n.spli
 // ç->c, ğ->g katlamayla zaten aynı sayılır.
 const SOFT = { k: 'g', p: 'b', t: 'd' };
 
+// Eş anlamlılar (TR/EN). Varyantta soldaki ifadelerden biri geçiyorsa aynı gruptakilerle de aranır.
+// Yalnız tek anlamlı teknik çiftler: "durum/state" gibi gündelik kelimeler yanlış pozitif verdiği için yok.
+const SYNONYMS = [
+  ['onbellek', 'cache'],
+  ['gecikme', 'latency'],
+  ['sunucu', 'server'],
+  ['istemci', 'client'],
+  ['tarayici', 'browser'],
+  ['veritabani', 'veri tabani', 'database'],
+  ['sifreleme', 'encryption'],
+  ['kimlik dogrulama', 'authentication'],
+  ['yetkilendirme', 'authorization'],
+  ['bagimlilik', 'dependency'],
+  ['olceklenebilirlik', 'scalability'],
+  ['kuyruk', 'queue'],
+  ['bilesen', 'component'],
+];
+
+// Ünlü düşmesi: ek alınca kök daralır (şekil -> şekle, metin -> metni). Kurala bağlanamadığı için liste.
+const DROPPED = { sekil: 'sekl', metin: 'metn', fikir: 'fikr', isim: 'ism', emir: 'emr', devir: 'devr', nakil: 'nakl' };
+
+// "et" yardımcı fiili: "kontrol et" -> "kontrol eder / ediyor / edilen / etmek".
+const AUX_ET = /^(et(|me|mek|meyi|mesi|meli|mez|ti|tik|tim|tigi|se|sin)|ed(er|erek|erim|eriz|erken|ip|en|ince|ecek|il[a-z]*|iyor[a-z]*))$/;
+
+// Olumsuzluk eki anlamı tersine çevirir: "durum" varyantı "durumsuz"u, "state" varyantı "stateless"ı tutmaz.
+const PRIVATIVE = /^(siz|suz|less)/;
+
 function stemsOf(tok, last) {
   const out = [tok];
+  if (!last) return out;
   const end = tok[tok.length - 1];
-  if (last && tok.length >= 5 && SOFT[end]) out.push(tok.slice(0, -1) + SOFT[end]);
+  if (tok.length >= 5 && SOFT[end]) out.push(tok.slice(0, -1) + SOFT[end]);
+  // Şimdiki zamanda ünlü daralması: sakla -> saklıyor, yenile -> yeniliyor.
+  // -ma/-me ile biten kökte daralmış biçim olumsuzdur (eşleşmiyor), o yüzden hariç.
+  if (tok.length >= 5 && (end === 'a' || end === 'e') && !/m[ae]$/.test(tok)) out.push(`${tok.slice(0, -1)}iyor`, `${tok.slice(0, -1)}uyor`);
+  if (DROPPED[tok]) out.push(...['i', 'e', 'u'].map((v) => DROPPED[tok] + v));
   return out;
 }
 
@@ -35,54 +67,107 @@ function stemsOf(tok, last) {
 function maxExtra(len) { return len <= 2 ? 0 : len <= 4 ? 3 : Infinity; }
 
 function tokenMatches(textTok, stems) {
+  if (stems[0] === 'et') return AUX_ET.test(textTok);
   for (const s of stems) {
-    if (textTok.startsWith(s) && textTok.length - s.length <= maxExtra(s.length)) return true;
+    if (!textTok.startsWith(s)) continue;
+    const rest = textTok.slice(s.length);
+    if (rest.length <= maxExtra(s.length) && !PRIVATIVE.test(rest)) return true;
   }
   return false;
 }
+
+/** Varyantı eş anlamlılarıyla çoğaltır (kelime sınırında, grup başına bir yer değiştirme). */
+function expand(variant) {
+  const out = new Set([variant]);
+  for (const group of SYNONYMS) {
+    for (const v of [...out]) {
+      const from = group.find((w) => ` ${v} `.includes(` ${w} `));
+      if (from) for (const to of group) out.add(` ${v} `.replace(` ${from} `, ` ${to} `).trim());
+    }
+  }
+  return [...out];
+}
+
+const toStems = (toks) => toks.map((t, i) => stemsOf(t, i === toks.length - 1));
+const JOIN_MIN = 8; // bitişik/ayrı yazım toleransı yalnız bundan uzun ifadelerde ("veri tabanı" ~ "veritabanı")
 
 const compiled = new WeakMap();
 function compile(keyPoints) {
   let c = compiled.get(keyPoints);
   if (c) return c;
-  c = keyPoints.map((kp) => (kp.match || [])
-    .map((v) => tokenize(v))
-    .filter((toks) => toks.length)
-    .map((toks) => toks.map((t, i) => stemsOf(t, i === toks.length - 1))));
+  c = keyPoints.map((kp) => {
+    const phrases = [];
+    for (const v of (kp.match || []).map(normalize).filter(Boolean).flatMap(expand)) {
+      const toks = v.split(' ');
+      phrases.push({ stems: toStems(toks), split: toks.length === 1 && v.length >= JOIN_MIN });
+      // Bitişik yazım: son kelime kısaysa ("test süre") ek toleransı gevşeyeceği için yapılmaz.
+      const joined = toks.join('');
+      if (toks.length > 1 && joined.length >= JOIN_MIN && toks.at(-1).length >= 5) phrases.push({ stems: toStems([joined]), split: false });
+    }
+    return phrases;
+  });
   compiled.set(keyPoints, c);
   return c;
 }
 
-function hasPhrase(tokens, phrase) {
+/** İfadenin geçtiği [ilk, son] kelime indeksi; yoksa null. */
+function findPhrase(tokens, { stems: phrase, split }) {
   for (let i = 0; i + phrase.length <= tokens.length; i++) {
     let ok = true;
     for (let j = 0; j < phrase.length; j++) {
       if (!tokenMatches(tokens[i + j], phrase[j])) { ok = false; break; }
     }
-    if (ok) return true;
+    if (ok) return [i, i + phrase.length - 1];
   }
-  return false;
+  // Uzun tek kelime ayrı yazılmış olabilir: "onbellek" ~ "ön bellek". İkinci parça kökten en az 4 harf
+  // taşımalı; yoksa "güvenli kılar" "güvenlik" sayılır.
+  if (split) {
+    const [stems] = phrase;
+    for (let i = 0; i + 1 < tokens.length; i++) {
+      if (tokens[i].length >= 2 && stems[0].length - tokens[i].length >= 4 && tokenMatches(tokens[i] + tokens[i + 1], stems)) return [i, i + 1];
+    }
+  }
+  return null;
 }
 
 export function gradeOf(coverage) {
   return coverage >= GRADE_GOOD ? 3 : coverage >= GRADE_WEAK ? 2 : 1;
 }
 
+// Kelimeler ve cevaptaki konumları; normalize() ile aynı ayırma kuralı.
+function words(text) {
+  return [...text.matchAll(/[a-z0-9çğıİöşüâîû]+/giu)]
+    .map((m) => ({ t: normalize(m[0]), start: m.index, end: m.index + m[0].length }))
+    .filter((w) => w.t);
+}
+
 /**
  * @param {string} answer kullanıcının cevabı
  * @param {{label: string, match: string[]}[]} keyPoints terimin anahtar kavramları
- * @returns {{words:number, short:boolean, met:number[], missed:number[], raw:number, coverage:number, grade:1|2|3}}
- *   met/missed: keyPoints indeksleri; raw: ceza öncesi %; coverage: ceza sonrası %
+ * @returns {{words:number, short:boolean, met:number[], missed:number[], hits:Object<number,string>, raw:number, coverage:number, grade:1|2|3}}
+ *   met/missed: keyPoints indeksleri; hits: karşılanan maddede cevaptaki eşleşen parça;
+ *   raw: ceza öncesi %; coverage: ceza sonrası %
  */
 export function scoreAnswer(answer, keyPoints) {
-  const tokens = tokenize(answer);
+  const text = String(answer ?? '').normalize('NFC');
+  const found = words(text);
+  const tokens = found.map((w) => w.t);
   const points = Array.isArray(keyPoints) ? keyPoints : [];
-  const phrases = compile(points);
   const met = [];
   const missed = [];
-  phrases.forEach((variants, i) => (variants.some((p) => hasPhrase(tokens, p)) ? met : missed).push(i));
+  const hits = {};
+  compile(points).forEach((phrases, i) => {
+    for (const p of phrases) {
+      const at = findPhrase(tokens, p);
+      if (!at) continue;
+      met.push(i);
+      hits[i] = text.slice(found[at[0]].start, found[at[1]].end);
+      return;
+    }
+    missed.push(i);
+  });
   const raw = points.length ? Math.round((met.length / points.length) * 100) : 0;
   const short = tokens.length < MIN_WORDS;
   const coverage = short ? Math.round((raw * tokens.length) / MIN_WORDS) : raw;
-  return { words: tokens.length, short, met, missed, raw, coverage, grade: gradeOf(coverage) };
+  return { words: tokens.length, short, met, missed, hits, raw, coverage, grade: gradeOf(coverage) };
 }

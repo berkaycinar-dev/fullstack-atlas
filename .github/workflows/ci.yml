@@ -21,6 +21,8 @@ jobs:
         run: node scripts/validate-paths.mjs
       - name: Test scoring
         run: node scripts/test-score.mjs
+      - name: Test quiz selection
+        run: node scripts/test-quiz.mjs
       - name: Test store
         run: node scripts/test-store.mjs
       - name: Test backup import

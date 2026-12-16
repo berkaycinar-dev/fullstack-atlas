@@ -1,11 +1,19 @@
-// Test modu: terimlere özel quiz soruları (yoksa card tabanlı yedek), 10 soruluk tur.
+// Test modu: terimlere özel quiz soruları (yoksa card tabanlı yedek); soru sayısı ve zorluk seçilebilir.
 import { esc, inline } from './md.js';
 import { atlas, getCategory, readyTerms, tint } from './data.js';
 import { logActivity } from './store.js';
 import { deckOptions, isTyping, keepFocus, shuffle, LEVEL_LABEL } from './ui.js';
 import { navigate, to } from './router.js';
 
-const ROUND = 10;
+export const COUNTS = [5, 10, 15, 20];
+export const LEVELS = [['tumu', 'Tümü'], ...Object.entries(LEVEL_LABEL)];
+// Seçim sayfa yenilenene kadar hatırlanır (konu değiştirince korunur); cihaza yazılmaz.
+const chosen = { count: 10, level: 'tumu' };
+
+export const byLevel = (terms, level) => (level === 'tumu' ? terms : terms.filter((t) => t.level === level));
+
+const pills = (name, legend, list, current) => `<fieldset class="pills"><legend>${legend}</legend><div class="pills-row">${list.map(([v, l]) =>
+  `<label class="pill"><input type="radio" name="${name}" value="${v}"${v === current ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>`;
 
 export function quizView(deck) {
   const cat = deck === 'hepsi' ? null : getCategory(deck);
@@ -18,6 +26,11 @@ export function quizView(deck) {
         <select id="deck">${deckOptions(atlas.categories, deck)}</select>
       </label>
     </header>
+    <div class="quiz-opts">
+      ${pills('qCount', 'Soru sayısı', COUNTS.map((n) => [n, n]), chosen.count)}
+      ${pills('qLevel', 'Zorluk', LEVELS, chosen.level)}
+    </div>
+    <p class="hint quiz-avail" id="quizAvail"></p>
     <div id="quiz" class="quiz"></div>
     <p class="sr-only" role="status" id="quizLive"></p>
   </section>`;
@@ -45,10 +58,11 @@ export function makeQuestion(t, pool) {
   };
 }
 
-export function makeRound(pool, n = ROUND) {
+/** `pool` soru sorulacak terimler; `all` yedek sorunun yanlış şıkları için (zorluk süzgecinden bağımsız). */
+export function makeRound(pool, n = 10, all = pool) {
   const out = [];
   for (const t of shuffle(pool)) {
-    const q = makeQuestion(t, pool);
+    const q = makeQuestion(t, all);
     if (q) out.push(q);
     if (out.length >= n) break;
   }
@@ -58,7 +72,9 @@ export function makeRound(pool, n = ROUND) {
 export function mountQuiz(root, deck) {
   const box = root.querySelector('#quiz');
   const select = root.querySelector('#deck');
-  const pool = readyTerms(deck === 'hepsi' ? null : deck);
+  const all = readyTerms(deck === 'hepsi' ? null : deck);
+  const opts = root.querySelector('.quiz-opts');
+  const avail = root.querySelector('#quizAvail');
   let questions = [];
   let at = 0;
   let score = 0;
@@ -74,7 +90,8 @@ export function mountQuiz(root, deck) {
   });
 
   function start() {
-    questions = makeRound(pool);
+    questions = makeRound(byLevel(all, chosen.level), chosen.count, all);
+    avail.textContent = questions.length && questions.length < chosen.count ? `Bu seçimde yalnız ${questions.length} soru var.` : '';
     at = 0; score = 0; answered = false; misses.length = 0; marks.length = 0;
     render();
   }
@@ -105,7 +122,7 @@ export function mountQuiz(root, deck) {
   function render(focus = false) {
     live.textContent = '';
     if (!questions.length) {
-      box.innerHTML = `<div class="stage-empty card"><h2>Test için yeterli okunabilir terim yok</h2><p>Bu seçimde soru üretilecek kadar okunabilir terim yok. Başka bir konu seç ya da tüm konulardan dene.</p><div class="empty-actions"><a class="btn btn-primary" href="/test">Tüm konulardan test</a><a class="btn" href="/">Bugüne dön</a></div></div>`;
+      box.innerHTML = `<div class="stage-empty card"><h2>Test için yeterli okunabilir terim yok</h2><p>Bu seçimde soru üretilecek kadar okunabilir terim yok. Başka bir zorluk ya da konu seç.</p><div class="empty-actions"><a class="btn btn-primary" href="/test">Tüm konulardan test</a><a class="btn" href="/">Bugüne dön</a></div></div>`;
       return;
     }
     if (at >= questions.length) {
@@ -187,10 +204,21 @@ export function mountQuiz(root, deck) {
     if (/^[1-4]$/.test(e.key)) { e.preventDefault(); choose(Number(e.key) - 1); }
     else if (e.key === 'ArrowRight' && answered) { e.preventDefault(); next(); }
   };
+  // Seçim değişince yeni tur; odak seçili düğmede kalır (ok tuşlarıyla gezilebilsin).
+  const onPick = (e) => {
+    if (e.target.name === 'qCount') chosen.count = Number(e.target.value);
+    else if (e.target.name === 'qLevel') chosen.level = e.target.value;
+    else return;
+    start();
+    const level = LEVELS.find(([v]) => v === chosen.level)[1];
+    live.textContent = questions.length ? `Yeni tur: ${questions.length} soru, zorluk ${level}.` : `Zorluk ${level}: bu seçimde soru yok.`;
+  };
+  opts.addEventListener('change', onPick);
   box.addEventListener('click', onClick);
   document.addEventListener('keydown', onKey);
   start();
   return () => {
+    opts.removeEventListener('change', onPick);
     box.removeEventListener('click', onClick);
     document.removeEventListener('keydown', onKey);
   };

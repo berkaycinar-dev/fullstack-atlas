@@ -362,6 +362,29 @@ async function interactive(chrome, base, server) {
       await p.waitFor(`location.pathname === '/kartlar/${cat2.id}' && document.activeElement.id === 'deck'`, `/kartlar/${cat2.id} + odak`);
     });
 
+    await check('testte soru sayısı ve zorluk seçilir; odak seçimde kalır, ok tuşu soru atlatmaz', async () => {
+      await p.goto(base + '/test');
+      const count = () => p.ev("(document.querySelector('.quiz-count') || {}).textContent || ''");
+      expect((await count()).trim().endsWith('/ 10'), `varsayılan: ${await count()}`);
+      await p.ev("(() => { const i = document.querySelector('input[name=qCount][value=\"5\"]'); i.focus(); i.click(); return true; })()");
+      expect((await count()).trim().endsWith('/ 5'), `5 soru: ${await count()}`);
+      await click('input[name=qLevel][value="ileri"]');
+      expect(await p.ev("document.querySelector('.quiz-chips').textContent.includes('· ileri')"), 'soru ileri seviye değil');
+      expect(await p.ev("document.getElementById('quizLive').textContent.includes('zorluk İleri')"), 'duyuru yok');
+      await click('[data-opt="0"]');
+      await p.ev("(() => { const i = document.querySelector('input[name=qLevel]:checked'); i.focus(); i.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); return true; })()");
+      expect((await count()).includes('1 / 5'), `ok tuşu soru atlattı: ${await count()}`);
+    });
+
+    await check('mülakat puanı eşleşen ve kaçırılan kavramları ayrı listeler', async () => {
+      await p.goto(base + '/mulakat');
+      await click('#ivForm [type="submit"]');
+      await p.ev("document.getElementById('ivText').value = 'kısa bir cevap'; document.getElementById('ivAnswer').requestSubmit(); true");
+      const text = await p.ev("document.querySelector('.iv-result').textContent");
+      expect(/Eşleşen kavramlar/.test(text) && /Kaçırılan kavramlar/.test(text), text.slice(0, 200));
+      expect(await p.ev("document.getElementById('ivLive').textContent.includes('Kaçırılan kavramlar:')"), 'duyuruda kaçırılanlar yok');
+    });
+
     await check(`service worker (${version}) kabuğu ve içeriği önbelleğe aldı`, async () => {
       const need = catalog.categories.length + 2;
       await p.waitFor(`navigator.serviceWorker.ready.then(() => !!navigator.serviceWorker.controller)`, 'service worker denetimi', 30000);
