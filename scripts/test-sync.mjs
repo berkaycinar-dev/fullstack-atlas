@@ -1,6 +1,6 @@
 // Senkron birleştirme kuralları (progress-core.js → mergeProgress). Bağımlılıksız: node scripts/test-sync.mjs
 import assert from 'node:assert/strict';
-import { mergeProgress, migrate, emptyProgress, canonical, SCHEMA_VERSION, MAX_TOMBSTONES } from '../assets/js/progress-core.js';
+import { mergeProgress, migrate, emptyProgress, canonical, bumpDay, SCHEMA_VERSION, MAX_TOMBSTONES, MAX_DEVICES } from '../assets/js/progress-core.js';
 
 let passed = 0;
 const test = (name, fn) => { try { fn(); passed++; console.log('  ok  ' + name); } catch (e) { console.error('  HATA ' + name + '\n' + e.message); process.exitCode = 1; } };
@@ -79,7 +79,7 @@ test('ilk giriş: boş sunucu ile birleşen yerel veri olduğu gibi kalır', () 
   same(mergeProgress(emptyProgress(), local), local);
 });
 
-test('günlük sayılar: alan başına büyük olan (toplam değil), zaman en yeni', () => {
+test('eski (cihazsız) günlük sayılar: alan başına büyük olan, zaman en yeni', () => {
   const m = mergeProgress(P({ days: { '2026-01-01': { c: 3, ck: 1, t: 10 } } }), P({ days: { '2026-01-01': { c: 2, q: 4, t: 20 } } }));
   assert.deepEqual(m.days['2026-01-01'], { c: 3, ck: 1, q: 4, t: 20 });
 });
@@ -93,7 +93,7 @@ test('mülakat oturumları çoğalmaz ve son 50 ile sınırlıdır', () => {
   assert.equal(m.interview[0].at, 11);
 });
 
-test('v2 kaydı v3e göçer: kart ts 0, gün zamanı günün başı, boş mezar taşları', () => {
+test('v2 kaydı göçer: kart ts 0, gün zamanı günün başı, boş mezar taşları', () => {
   const r = migrate({ version: 2, srs: { a: { box: 1, due: 2, seen: 1 } }, days: { '2026-05-05': { c: 1 } } });
   assert.equal(r.ok, true);
   assert.equal(r.from, 2);
@@ -121,6 +121,71 @@ test('çevrimdışı iki cihaz: her biri kendi değişikliğini korur, sonuç ay
   assert.deepEqual(Object.keys(server.learned), ['b']);
   assert.equal(server.srs.k.box, 2);
   assert.ok(server.srs.j);
+});
+
+// ---------- Günlük sayılar: cihaz başına sayaç ----------
+const K = '2026-06-01';
+const dayOf = (c, n, t = 10, extra = {}) => P({ days: { [K]: { c, t, ...(n ? { n } : {}), ...extra } } });
+
+test('iki cihaz aynı gün: sayılar toplanır', () => {
+  const m = mergeProgress(dayOf(3, { telefon0001: { c: 3 } }), dayOf(5, { bilgisayar01: { c: 5 } }, 20));
+  assert.equal(m.days[K].c, 8);
+  assert.equal(m.days[K].t, 20);
+});
+
+test('aynı cihazın eski ve yeni kopyası: büyük olan alınır, çift sayılmaz', () => {
+  const old = dayOf(2, { telefon0001: { c: 2 } });
+  const now = dayOf(4, { telefon0001: { c: 4 } });
+  assert.equal(mergeProgress(old, now).days[K].c, 4);
+  // Sunucu döngüsü: telefon gönderir, sonucu alır, tekrar gönderir
+  const server = mergeProgress(mergeProgress(old, dayOf(5, { bilgisayar01: { c: 5 } })), now);
+  assert.equal(mergeProgress(server, now).days[K].c, 9);
+  assert.equal(mergeProgress(mergeProgress(server, server), now).days[K].c, 9);
+});
+
+test('eski pay (v3, cihazsız) + cihaz payları: eski pay büyük olan, cihazlar toplanır', () => {
+  // Telefon: eski 4 + kendi 3; bilgisayar: aynı eski 4'ü görmüş, kendi 2
+  const phone = dayOf(7, { telefon0001: { c: 3 } });
+  const laptop = dayOf(6, { bilgisayar01: { c: 2 } });
+  const legacyOnly = P({ version: 3, days: { [K]: { c: 4, t: 1 } } });
+  const m = mergeProgress(mergeProgress(phone, laptop), legacyOnly);
+  assert.equal(m.days[K].c, 4 + 3 + 2);
+});
+
+test('günlük sayı birleştirmesi değişmeli, birleşmeli ve tekrar uygulanabilir', () => {
+  const a = dayOf(7, { telefon0001: { c: 3, ck: 1 } }, 10, { q: 2 });
+  const b = dayOf(6, { bilgisayar01: { c: 2 } }, 20);
+  const c = dayOf(9, { telefon0001: { c: 5 }, tablet000001: { c: 1 } }, 30, { ck: 4 });
+  same(mergeProgress(a, b), mergeProgress(b, a));
+  same(mergeProgress(mergeProgress(a, b), c), mergeProgress(a, mergeProgress(b, c)));
+  const abc = mergeProgress(mergeProgress(a, b), c);
+  same(mergeProgress(abc, abc), abc);
+  same(mergeProgress(abc, a), abc);
+});
+
+test('v3 kaydı v4e göçer: günlük sayılar aynen kalır (eski pay), cihaz sayacı yok', () => {
+  const r = migrate({ version: 3, days: { [K]: { c: 4, ck: 1, t: 5 } } });
+  assert.equal(r.ok, true);
+  assert.equal(r.from, 3);
+  assert.deepEqual(r.data.days[K], { c: 4, ck: 1, t: 5 });
+});
+
+test('bozuk cihaz kaydı: geçersiz kimlik atılır, toplam cihaz paylarından küçük olamaz, 32 cihaz sınırı toplamı korur', () => {
+  const r = migrate({ version: SCHEMA_VERSION, days: { [K]: { c: 1, t: 5, n: { 'x': { c: 9 }, telefon0001: { c: 3, zz: 5 } } } } });
+  assert.deepEqual(r.data.days[K], { c: 3, t: 5, n: { telefon0001: { c: 3 } } });
+  const many = Object.fromEntries(Array.from({ length: MAX_DEVICES + 3 }, (_, i) => [`cihaz${String(i).padStart(5, '0')}`, { c: 1 }]));
+  const r2 = migrate({ version: SCHEMA_VERSION, days: { [K]: { c: MAX_DEVICES + 3, t: 5, n: many } } });
+  assert.equal(Object.keys(r2.data.days[K].n).length, MAX_DEVICES);
+  assert.equal(r2.data.days[K].c, MAX_DEVICES + 3);
+});
+
+test('bumpDay: toplam ve cihaz payı birlikte artar, eski pay değişmez', () => {
+  const day = { c: 4, t: 1 };
+  bumpDay(day, 'telefon0001', { c: 1, ck: 1 }, 50);
+  assert.deepEqual(day, { c: 5, ck: 1, t: 50, n: { telefon0001: { c: 1, ck: 1 } } });
+  bumpDay(day, 'geçersiz', { c: 1 }, 40); // kimlik geçersizse yalnız toplam artar
+  assert.equal(day.c, 6);
+  assert.equal(day.t, 50);
 });
 
 console.log(`\n${passed} test geçti.`);

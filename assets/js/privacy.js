@@ -9,7 +9,8 @@ const DOC_QUICKSTART = 'https://vercel.com/docs/analytics/quickstart';
 const NOTICE = 'https://vercel.com/legal/privacy-notice';
 
 const KEYS = [
-  ['atlas.v1', 'İlerleme: “öğrendim” işaretleri, kart kutuları, mülakat geçmişi (terim, puan, zaman; yazdığın cevap metni değil), günlük etkinlik sayıları ve işaretlediğin proje aşamaları'],
+  ['atlas.v1', 'İlerleme: “öğrendim” işaretleri, kart kutuları, mülakat geçmişi (terim, puan, zaman; yazdığın cevap metni değil), günlük etkinlik sayıları (cihaz başına) ve işaretlediğin proje aşamaları'],
+  ['atlas.device', 'Bu tarayıcı için üretilen rastgele bir kimlik (adın, hesabın ya da cihaz bilgisi değil). Günlük etkinlik sayıları bu kimlikle cihaz başına tutulur ki iki cihazda aynı gün çalışınca sayılar toplanabilsin. Kimlik bu yüzden ilerlemenin (ve yedeğin) içinde de görünür; sıfırlamada değişmez'],
   ['atlas.theme', 'Tema seçimi'],
   ['atlas.errors', 'Hata kaydı (aşağıda)'],
   ['atlas.intro', 'Tanıtım sayfasının görüldüğü bilgisi'],
@@ -41,9 +42,10 @@ export function privacyView() {
       <ul>
         <li><strong>Hesap:</strong> rastgele bir hesap numarası, görünen ad (GitHub kullanıcı adı ya da Google profilindeki ad) ve oluşturulma zamanı.</li>
         <li><strong>Giriş kimliği:</strong> sağlayıcının adı ve o sağlayıcıdaki kullanıcı numaran (GitHub kullanıcı no, Google <code>sub</code>). E-posta adresi istenmez ve saklanmaz; hesaplar e-postaya bakılarak birleştirilmez. İki yöntemi aynı hesaba ancak giriş yapmışken “bağla” ile sen eklersin.</li>
-        <li><strong>İlerleme:</strong> <code>atlas.v1</code> içeriğinin birleştirilmiş kopyası (öğrendim işaretleri ve kaldırılma zamanları, kart kutuları, mülakat geçmişi: terim, puan, zaman; yazdığın cevap metni değil; günlük etkinlik sayıları, proje aşamaları, son sıfırlama zamanı).</li>
+        <li><strong>İlerleme:</strong> <code>atlas.v1</code> içeriğinin birleştirilmiş kopyası (öğrendim işaretleri ve kaldırılma zamanları, kart kutuları, mülakat geçmişi: terim, puan, zaman; yazdığın cevap metni değil; günlük etkinlik sayıları ve bunların hangi rastgele cihaz kimliğinden geldiği, proje aşamaları, son sıfırlama zamanı).</li>
         <li><strong>Oturum:</strong> oturum belirtecinin özeti (SHA-256), açılış ve bitiş zamanı. Belirtecin kendisi yalnız tarayıcındaki çerezde durur.</li>
         <li><strong>Giriş sırasında:</strong> tek kullanımlık doğrulama kaydı (state özeti ve PKCE doğrulayıcısı) en fazla 10 dakika; giriş bitince silinir.</li>
+        <li><strong>Hız sınırı:</strong> kötüye kullanımı sınırlamak için kısa süreli istek sayaçları. Girişte IP adresinin, senkron ve hesap silmede hesap numarasının SHA-256 özeti ile istek sayısı tutulur (IP adresinin kendisi yazılmaz; yine de özet, olası adresler denenerek geri bulunabileceği için kişisel veri sayılmalıdır). Her sayaç kendi süresi (giriş 10 dakika, senkron 1 dakika, hesap silme 1 saat) bitince geçersiz olur ve sonraki bir istekte silinir. Sınır aşılırsa bir süre beklemen istenir.</li>
       </ul>
       <p>Sağlayıcının verdiği erişim belirteci yalnız kimliğini okumak için bir kez kullanılır, saklanmaz. Uygulama GitHub ya da Google hesabında hiçbir şeye erişmez (GitHub’da ek izin istenmez; Google’da yalnız <code>openid profile</code>).</p>
       <p><strong>Çerezler</strong> (yalnız giriş yapınca): <code>__Host-atlas_session</code> oturum çerezi (HttpOnly, Secure, SameSite=Lax, 30 gün; kullandıkça uzar) ve giriş sırasında <code>__Host-atlas_oauth</code> (10 dakika). İzleme ya da reklam çerezi yoktur.</p>

@@ -35,8 +35,9 @@ Giriş hiçbir zaman zorunlu değildir. Hesapsız kullanımda ilerleme eskisi gi
 
 - **Arka uç:** `api/` altında Vercel Functions, katmanlı yapı (`routes` → `services` → `db`, Zod şemaları) ve Neon Postgres.
 - **Güvenlik:** tarayıcıya bağlı, tek kullanımlık OAuth `state`; PKCE (S256); `__Host-` oturum çerezi (HttpOnly, Secure, SameSite=Lax), sunucuda yalnız SHA-256 özeti; durum değiştiren her istekte CSRF denetimi (Origin + belirteç); 1 MB gövde sınırı ve şema doğrulaması. Hesaplar e-postayla asla birleştirilmez; ikinci sağlayıcı yalnız giriş yapmışken açık istekle bağlanır. Kullanıcı hesabını ve sunucudaki bütün verisini Ayarlar'dan silebilir.
-- **Senkron:** tarayıcı ve sunucunun ortak kullandığı `atlas.v1` alan bazlı birleştirmesi (`assets/js/progress-core.js`): kart başına en yeni tekrar kazanır, işaret kaldırma ve ilerleme sıfırlama zaman damgasıyla saklanır (başka cihaz onları geri diriltmez), çevrimdışı değişiklikler bağlantı gelince gider, ilk girişte yerel veri silinmez, birleştirilir.
-- **Varsayılan kapalı:** ortam değişkenleri tanımlanana kadar `/api/me` `enabled: false` döner, giriş arayüzü gizlenir ve site tamamen statik bir site gibi çalışır. Kurulum (ortam değişkenleri, dönüş adresleri, migration, Neon ve OAuth uygulamaları): [docs/hesap-kurulum.md](docs/hesap-kurulum.md).
+- **Senkron:** tarayıcı ve sunucunun ortak kullandığı `atlas.v1` alan bazlı birleştirmesi (`assets/js/progress-core.js`): kart başına en yeni tekrar kazanır, işaret kaldırma ve ilerleme sıfırlama zaman damgasıyla saklanır (başka cihaz onları geri diriltmez), çevrimdışı değişiklikler bağlantı gelince gider, ilk girişte yerel veri silinmez, birleştirilir. Günlük etkinlik sayıları cihaz başına (tarayıcı başına rastgele bir kimlikle) tutulur; iki cihaz aynı gün çalışınca sayılar çift sayılmadan toplanır.
+- **Hız sınırı ve şema:** Postgres'te sabit pencereli sınırlar (giriş IP başına, senkron ve hesap silme hesap başına; anahtarların yalnız özeti saklanır) aşılınca `429` + `Retry-After` döner. API'nin ilk isteği bekleyen migration'ları işlem düzeyinde danışma kilidiyle uygular; elle migration gerekmez (`npm run db:migrate` yine çalışır).
+- **Varsayılan kapalı:** ortam değişkenleri tanımlanana kadar `/api/me` `enabled: false` döner, giriş arayüzü gizlenir ve site tamamen statik bir site gibi çalışır. Kurulum (ortam değişkenleri, dönüş adresleri, Neon ve OAuth uygulamaları): [docs/hesap-kurulum.md](docs/hesap-kurulum.md).
 
 ## Çalıştırma
 
@@ -108,6 +109,6 @@ Hesap ve senkron testleri bellek içi Postgres (PGlite) ve sahte OAuth sağlayı
 ```sh
 npm ci
 node scripts/test-sync.mjs       # birleştirme kuralları
-node scripts/test-api.mjs        # API: state, PKCE, çerez, CSRF, doğrulama, bağlama, senkron, çıkış, hesap silme
+node scripts/test-api.mjs        # API: state, PKCE, çerez, CSRF, doğrulama, bağlama, senkron, çıkış, hesap silme, hız sınırı, otomatik migration
 node scripts/e2e-accounts.mjs    # headless Chrome: iki cihaz, çevrimdışı, service worker, çıkış, hesap silme
 ```

@@ -93,3 +93,19 @@ export async function lockProgress(q, userId, emptyData) {
 export async function writeProgress(q, userId, data, rev, now) {
   await q.query('UPDATE progress SET data = $2, rev = $3, updated_at = $4 WHERE user_id = $1', [userId, JSON.stringify(data), rev, now]);
 }
+
+// ---------- Hız sınırı ----------
+/** Penceredeki sayacı tek deyimde artırır (eşzamanlı isteklerde de doğru) ve yeni değeri döndürür. */
+export async function hitRateLimit(q, { bucket, keyHash, windowStart, expiresAt }) {
+  const rows = await q.query(
+    `INSERT INTO rate_limits (bucket, key_hash, window_start, hits, expires_at) VALUES ($1, $2, $3, 1, $4)
+     ON CONFLICT (bucket, key_hash, window_start) DO UPDATE SET hits = rate_limits.hits + 1
+     RETURNING hits`,
+    [bucket, keyHash, windowStart, expiresAt],
+  );
+  return Number(rows[0].hits);
+}
+
+export async function deleteExpiredRateLimits(q, now) {
+  await q.query('DELETE FROM rate_limits WHERE expires_at <= $1', [now]);
+}

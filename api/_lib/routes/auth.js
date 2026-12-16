@@ -5,11 +5,23 @@
 import { HttpError, redirect, noContent, parseCookies } from '../http.js';
 import { csrfFor, safeEqual } from '../crypto.js';
 import { AuthFailure, STATE_COOKIE } from '../services/auth.js';
+import { RateLimited, clientIp } from '../services/ratelimit.js';
 import { clearSessionCookie } from '../services/session.js';
 import { providerSchema } from '../schemas.js';
 import { checkOrigin } from '../guards.js';
 
 const back = (returnTo, code) => `${returnTo}?hesap=${encodeURIComponent(code)}`;
+
+// Giriş adımları sayfa geçişidir: sınır aşılınca JSON yerine Ayarlar'a açıklamayla dönülür.
+async function limitAuth(ctx, request) {
+  try {
+    await ctx.limits.hit('auth', clientIp(request));
+    return null;
+  } catch (err) {
+    if (err instanceof RateLimited) return back('/ayarlar', 'yavas');
+    throw err;
+  }
+}
 
 export function authRoutes(ctx) {
   const provider = (params) => {
@@ -21,6 +33,8 @@ export function authRoutes(ctx) {
   return [
     ['GET', '/api/auth/:provider/start', async (request, params) => {
       const id = provider(params);
+      const limited = await limitAuth(ctx, request);
+      if (limited) return redirect(limited);
       const url = new URL(request.url);
       let linkUserId = null;
       if (url.searchParams.get('link') === '1') {
@@ -38,6 +52,8 @@ export function authRoutes(ctx) {
       const url = new URL(request.url);
       const q = (k) => url.searchParams.get(k);
       const clearState = ctx.auth.clearStateCookie();
+      const limited = await limitAuth(ctx, request);
+      if (limited) return redirect(limited, { cookies: [clearState] });
       try {
         const current = await ctx.sessions.resolve(request);
         const out = await ctx.auth.finish({

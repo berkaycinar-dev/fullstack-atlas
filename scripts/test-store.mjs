@@ -192,4 +192,38 @@ test('proje aşamaları: işaretlenir, yedeğe girer, birleşir, sıfırlanır',
   assert.equal(store.isStageDone('p1', 's1'), false);
 });
 
+test('günlük etkinlik cihaz sayacına da yazılır; cihaz kimliği kalıcıdır ve sıfırlamadan etkilenmez', () => {
+  const at = Date.UTC(2026, 11, 20, 12);
+  const k = store.dayKey(at);
+  const dev = store.deviceId();
+  assert.match(dev, /^[0-9a-f]{24}$/);
+  assert.equal(mem.get('atlas.device'), dev);
+  store.logActivity('card', true, at);
+  store.logActivity('quiz', false, at + 1);
+  const day = store.exportData().data.days[k];
+  assert.equal(day.c, 1); assert.equal(day.ck, 1); assert.equal(day.q, 1); assert.equal(day.qk, undefined);
+  assert.deepEqual(day.n, { [dev]: { c: 1, ck: 1, q: 1 } });
+  // Başka cihazdan aynı gün gelen kayıt toplanır; aynısı tekrar gelince değişmez
+  const other = { version: store.SCHEMA_VERSION, days: { [k]: { c: 2, t: at + 5, n: { baskacihaz01: { c: 2 } } } } };
+  store.applyRemote(other);
+  store.applyRemote(other);
+  assert.equal(store.activity()[k].cards, 3);
+  store.resetAll(at + 10);
+  assert.equal(store.deviceId(), dev);
+  assert.equal(mem.get('atlas.device'), dev);
+});
+
+test('eski (v3) gün kaydına yerel artış: eski sayı korunur, yalnız yeni artış cihaza yazılır', () => {
+  const at = Date.UTC(2026, 11, 21, 12);
+  const k = store.dayKey(at);
+  store.importData({ app: 'fullstack-atlas', version: 3, data: { days: { [k]: { c: 5, t: at } } } }, 'merge');
+  store.logActivity('card', false, at + 1);
+  const day = store.exportData().data.days[k];
+  assert.equal(day.c, 6);
+  assert.deepEqual(day.n, { [store.deviceId()]: { c: 1 } });
+  // Aynı eski kayıt (başka cihazdan, cihazsız) tekrar gelse de 6 kalır
+  store.applyRemote({ version: 3, days: { [k]: { c: 5, t: at } } });
+  assert.equal(store.exportData().data.days[k].c, 6);
+});
+
 console.log(`\n${passed} test geçti.`);

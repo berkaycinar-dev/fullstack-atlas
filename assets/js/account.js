@@ -22,6 +22,7 @@ let inflight = null;
 let again = false;
 let timer = null;
 let notice = null;
+let retryAt = 0; // sunucu 429 dediyse bu andan önce yeniden denenmez
 
 const emit = () => window.dispatchEvent(new Event(ACCOUNT_EVENT));
 export const accountState = () => ({ ...state });
@@ -57,6 +58,7 @@ const NOTICES = {
   oturum: ['Bu işlem için önce giriş yapmalısın.', true],
   'baska-hesap': ['Bu kimlik başka bir Atlas hesabına bağlı; otomatik birleştirilmez. O hesapla giriş yapıp kullanabilir ya da silebilirsin.', true],
   'zaten-bagli': ['Hesabında bu sağlayıcıdan zaten bir kimlik var.', true],
+  yavas: ['Kısa sürede çok fazla giriş denemesi yapıldı. Birkaç dakika sonra tekrar dene.', true],
 };
 function takeNotice() {
   const params = new URLSearchParams(location.search);
@@ -115,7 +117,7 @@ async function refresh() {
 function schedule(ms) {
   if (!state.user) return;
   clearTimeout(timer);
-  timer = setTimeout(syncNow, ms);
+  timer = setTimeout(syncNow, Math.max(ms, retryAt - Date.now()));
 }
 
 /** Yerel veriyi gönderir, birleşik sonucu yerelle birleştirir. Aynı anda tek istek; arada gelen değişiklik bir sonrakine kalır. */
@@ -131,6 +133,12 @@ export function syncNow() {
     try {
       const res = await api('/api/sync', { method: 'POST', body: JSON.stringify({ data: progressSnapshot() }) });
       if (res.status === 401) { signedOut('Oturumun sona erdi. İlerlemen bu cihazda duruyor; eşitlemek için yeniden giriş yap.'); return false; }
+      if (res.status === 429) {
+        // Hız sınırı: sunucunun söylediği süre kadar bekle (en az RETRY_MS).
+        const wait = Math.min(Number(res.headers.get('retry-after')) || 0, 3600) * 1000;
+        retryAt = Date.now() + Math.max(RETRY_MS, wait);
+        throw new Error('HTTP 429');
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const body = await res.json();
       const applied = applyRemote(body.data);
@@ -147,7 +155,7 @@ export function syncNow() {
       emit();
     }
     if (again || (ok && localRevision() !== syncedRev)) { again = false; schedule(DEBOUNCE_MS); }
-    else if (!ok && state.status === 'error') schedule(RETRY_MS);
+    else if (!ok && state.status === 'error') schedule(Math.max(RETRY_MS, retryAt - Date.now()));
     return ok;
   })();
   return inflight;

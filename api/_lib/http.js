@@ -35,7 +35,7 @@ export function redirect(location, { cookies = [] } = {}) {
 }
 
 export function errorResponse(err) {
-  if (err instanceof HttpError) return json({ error: err.code, message: err.message }, { status: err.status });
+  if (err instanceof HttpError) return json({ error: err.code, message: err.message }, { status: err.status, headers: err.headers || {} });
   return json({ error: 'server', message: 'Sunucu hatası.' }, { status: 500 });
 }
 

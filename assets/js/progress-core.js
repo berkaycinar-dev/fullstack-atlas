@@ -1,11 +1,14 @@
 // İlerleme verisinin (atlas.v1) saf çekirdeği: şema, temizleme, sürüm göçü ve birleştirme.
 // Tarayıcıya (store.js) ve sunucuya (api/_lib) ortaktır; localStorage, DOM ya da ağ kullanmaz.
 //
-// Biçim (sürüm 3):
+// Biçim (sürüm 4):
 //   learned:  { terimId: zaman }                   "öğrendim" işaretinin konduğu an
 //   srs:      { terimId: { box, due, seen, ts } }  Leitner kutusu; ts: son puanlama anı (eski kayıtta 0)
 //   interview:[ { at, deck, items:[{ id, s, c? }] } ]
-//   days:     { 'YYYY-MM-DD': { c, ck, q, qk, t } } t: o günün son etkinlik anı
+//   days:     { 'YYYY-MM-DD': { c, ck, q, qk, t, n? } } c..qk: o günün toplamı, t: o günün son etkinlik anı,
+//             n: { cihazId: { c, ck, q, qk } } her cihazın o gün kendi saydığı (yalnız artar). Toplamın n'ye düşmeyen
+//             kısmı eski sürümlerden kalan sayımdır ("eski pay"); birleştirmede eski pay büyük olan, cihaz payları
+//             cihaz başına büyük olan alınıp toplanır: iki cihaz aynı gün çalışınca sayılar toplanır, çift sayılmaz.
 //   projects: { projeId: { aşamaId: zaman } }
 //   removed:  { learned: { terimId: zaman }, projects: { projeId: { aşamaId: zaman } } }
 //             kaldırılan işaretlerin silinme anı (mezar taşı): başka cihazdaki eski işaret geri dirilmesin
@@ -14,8 +17,9 @@
 export const DAY = 86400000;
 export const BOX_DAYS = [0, 1, 3, 7, 16, 35];
 export const MAX_BOX = BOX_DAYS.length - 1;
-// 1: sürüm alanı yok, 2: `version` alanı, 3: srs.ts, days.t, removed, resetAt (senkron için).
-export const SCHEMA_VERSION = 3;
+// 1: sürüm alanı yok, 2: `version` alanı, 3: srs.ts, days.t, removed, resetAt (senkron için),
+// 4: days.n (cihaz başına günlük sayaç). v3 okuyan eski kod v4'ü reddeder: n'yi atıp toplamı geri gönderemez.
+export const SCHEMA_VERSION = 4;
 
 export const MAX_ID = 100;
 export const MAX_TIME = Date.UTC(2100, 0, 1);
@@ -25,6 +29,10 @@ export const MAX_DAYS = 400;
 // Mezar taşı sınırı: en eskileri atılır (çok eski bir silmenin geri dirilmesi kabul edilebilir).
 export const MAX_TOMBSTONES = 5000;
 export const DAY_FIELDS = ['c', 'ck', 'q', 'qk'];
+// Bir günde sayacı tutulan en fazla cihaz. Aşılırsa fazlası eski paya katlanır (toplam değişmez).
+export const MAX_DEVICES = 32;
+// Cihaz kimliği: tarayıcının ürettiği rastgele, kişisel olmayan dize (store.js → atlas.device).
+export const isDeviceId = (x) => typeof x === 'string' && /^[A-Za-z0-9_-]{8,40}$/.test(x);
 
 export const isObj = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
 // Object.prototype adları (__proto__, constructor, toString…) kimlik olamaz: düz nesne aramalarını bozar.
@@ -53,15 +61,59 @@ export const cleanSession = (x) => ({
   items: x.items.map((i) => (i.c === undefined ? { id: i.id, s: i.s } : { id: i.id, s: i.s, c: i.c })),
 });
 
+/** { c, ck, q, qk } sayaçları: yalnız pozitif tamsayılar kalır. */
+function cleanCounts(v) {
+  const out = {};
+  if (!isObj(v)) return out;
+  for (const f of DAY_FIELDS) if (isCount(v[f]) && v[f] > 0) out[f] = Math.floor(v[f]);
+  return out;
+}
+/** Cihaz sayaçlarının alan başına toplamı. */
+const sumDevices = (n) => {
+  const s = {};
+  for (const f of DAY_FIELDS) s[f] = 0;
+  if (n) for (const row of Object.values(n)) for (const f of DAY_FIELDS) s[f] += row[f] || 0;
+  return s;
+};
+/** Toplamın cihazlara düşmeyen kısmı (eski sürümlerden kalan sayım). */
+const legacyOf = (day) => {
+  const s = sumDevices(day.n);
+  const out = {};
+  for (const f of DAY_FIELDS) out[f] = Math.max(0, (day[f] || 0) - s[f]);
+  return out;
+};
+/** Eski pay + cihaz payları -> gün kaydı (yalnız pozitif alanlar; n boşsa yazılmaz). */
+function buildDay(legacy, n, t) {
+  const day = {};
+  const s = sumDevices(n);
+  for (const f of DAY_FIELDS) { const v = (legacy[f] || 0) + s[f]; if (v > 0) day[f] = v; }
+  day.t = t;
+  if (Object.keys(n).length) day.n = n;
+  return day;
+}
+
 function cleanDays(raw) {
   const out = {};
   if (!isObj(raw)) return out;
   for (const [k, v] of Object.entries(raw)) {
     if (!isDayKey(k) || !isObj(v)) continue;
-    const day = {};
-    for (const f of DAY_FIELDS) if (isCount(v[f]) && v[f] > 0) day[f] = Math.floor(v[f]);
-    day.t = isTime(v.t) && v.t > 0 ? v.t : dayStart(k);
-    out[k] = day;
+    const total = cleanCounts(v);
+    const n = {};
+    if (isObj(v.n)) {
+      for (const [dev, row] of Object.entries(v.n)) {
+        if (!isDeviceId(dev)) continue;
+        const c = cleanCounts(row);
+        if (Object.keys(c).length) n[dev] = c;
+      }
+    }
+    // Cihaz sınırını aşan sayaçlar eski paya katlanır: toplam korunur.
+    const devs = Object.keys(n).sort();
+    devs.slice(MAX_DEVICES).forEach((dev) => delete n[dev]);
+    // Toplam cihaz paylarından küçük olamaz (bozuk/elle yazılmış kayıt).
+    const s = sumDevices(n);
+    const legacy = {};
+    for (const f of DAY_FIELDS) legacy[f] = Math.max(0, Math.max(total[f] || 0, s[f]) - s[f]);
+    out[k] = buildDay(legacy, n, isTime(v.t) && v.t > 0 ? v.t : dayStart(k));
   }
   return out;
 }
@@ -102,6 +154,8 @@ const MIGRATIONS = {
   1: (d) => d,
   // 2 -> 3: yeni alanlar boş başlar; srs.ts ve days.t temizlemede varsayılanını alır.
   2: (d) => ({ ...d, removed: { learned: {}, projects: {} }, resetAt: 0 }),
+  // 3 -> 4: günlük sayılar olduğu gibi kalır ve tamamı "eski pay" sayılır (cihaz sayacı yok).
+  3: (d) => d,
 };
 
 /**
@@ -186,7 +240,9 @@ const sessionKey = (s) => `${s.at}|${s.deck}`;
  * - Sıfırlama: en yeni resetAt geçerlidir; onu görmemiş taraftan yalnız sonradan üretilen kayıtlar alınır.
  * - "Öğrendim" ve proje aşamaları: kimlik başına en son olay (işaret ya da kaldırma) kazanır.
  * - Kartlar: kart başına en yeni puanlama (ts); eşitlikte daha çok görülen, sonra daha yüksek kutu.
- * - Mülakat: oturumlar birleşir (aynı an + deste bir kez). Günlük sayılar: alan başına büyük olan (toplam değil).
+ * - Mülakat: oturumlar birleşir (aynı an + deste bir kez).
+ * - Günlük sayılar: cihaz başına sayaçların büyüğü alınıp cihazlar toplanır (iki cihazın aynı günü toplanır,
+ *   aynı kayıt iki kez gelse de bir kez sayılır); cihazı bilinmeyen eski pay için büyük olan alınır.
  */
 export function mergeProgress(a, b) {
   const R = Math.max(a.resetAt || 0, b.resetAt || 0);
@@ -217,14 +273,45 @@ export function mergeProgress(a, b) {
   for (const d of srcs) for (const s of d.interview) if (!seen.has(sessionKey(s))) seen.set(sessionKey(s), s);
   out.interview = [...seen.values()].sort((x, y) => x.at - y.at || sessionKey(x).localeCompare(sessionKey(y))).map((s) => JSON.parse(JSON.stringify(s)));
 
+  const acc = {};
   for (const d of srcs) {
     for (const [k, day] of Object.entries(d.days)) {
-      const cur = out.days[k] || (out.days[k] = { t: 0 });
-      for (const f of DAY_FIELDS) if (day[f]) cur[f] = Math.max(cur[f] || 0, day[f]);
+      const cur = acc[k] || (acc[k] = { legacy: {}, n: {}, t: 0 });
+      const legacy = legacyOf(day);
+      for (const f of DAY_FIELDS) cur.legacy[f] = Math.max(cur.legacy[f] || 0, legacy[f]);
+      for (const [dev, row] of Object.entries(day.n || {})) {
+        const c = cur.n[dev] || (cur.n[dev] = {});
+        for (const f of DAY_FIELDS) if (row[f]) c[f] = Math.max(c[f] || 0, row[f]);
+      }
       cur.t = Math.max(cur.t, day.t || 0);
     }
   }
+  for (const [k, x] of Object.entries(acc)) {
+    // Sıralı anahtar: sonuç kaynak sırasından bağımsız aynı nesne olsun.
+    const n = {};
+    for (const dev of Object.keys(x.n).sort().slice(0, MAX_DEVICES)) n[dev] = x.n[dev];
+    // Sınır dışına düşen cihazlar eski paya katlanır.
+    for (const dev of Object.keys(x.n).sort().slice(MAX_DEVICES)) for (const f of DAY_FIELDS) x.legacy[f] = (x.legacy[f] || 0) + (x.n[dev][f] || 0);
+    out.days[k] = buildDay(x.legacy, n, x.t);
+  }
   return trim(out);
+}
+
+/**
+ * Bir günün sayacını bu cihaz adına artırır (yerinde). Toplam ve cihaz payı birlikte artar; eski pay değişmez.
+ * day: gün kaydı (yoksa boş nesne), fields: { c: 1, ck: 1 } gibi artışlar.
+ */
+export function bumpDay(day, device, fields, at) {
+  if (isDeviceId(device)) {
+    const n = day.n || (day.n = {});
+    if (n[device] || Object.keys(n).length < MAX_DEVICES) {
+      const row = n[device] || (n[device] = {});
+      for (const [f, v] of Object.entries(fields)) row[f] = (row[f] || 0) + v;
+    }
+  }
+  for (const [f, v] of Object.entries(fields)) day[f] = (day[f] || 0) + v;
+  day.t = Math.max(day.t || 0, at);
+  return day;
 }
 
 /** Kayıt sayıları (önizleme ve özetler için). */
