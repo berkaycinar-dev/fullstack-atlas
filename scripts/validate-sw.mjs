@@ -13,6 +13,11 @@ const shell = [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]);
 if (!/const VERSION = '[^']+';/.test(sw)) errors.push("sw.js: tek 'const VERSION' sabiti yok");
 if ((sw.match(/VERSION\s*=/g) || []).length !== 1) errors.push('sw.js: VERSION birden çok yerde tanımlı');
 
+// Hesap/senkron API'si önbelleğe alınmamalı ve sayfa geçişi gibi kabuğa çevrilmemeli.
+if (!sw.includes("url.pathname.startsWith('/api/')")) errors.push('sw.js: /api istekleri service worker dışında bırakılmıyor');
+if (!/\(assets\|content\|docs\|api\|_vercel\)/.test(sw)) errors.push('sw.js: isAppPath /api yolunu dışlamıyor');
+if (shell.some((p) => p.startsWith('api/'))) errors.push('sw.js: SHELL listesinde api/ dosyası olmamalı');
+
 const dup = shell.filter((p, i) => shell.indexOf(p) !== i);
 for (const d of dup) errors.push(`SHELL'de tekrar: ${d}`);
 for (const p of shell) if (p !== './' && !existsSync(join(root, p))) errors.push(`SHELL'de olan dosya yok: ${p}`);

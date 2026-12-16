@@ -16,9 +16,12 @@ import { introView, mountIntro, shouldShowIntro } from './intro.js';
 import { esc } from './md.js';
 import { privacyView } from './privacy.js';
 import { parsePath, legacyPath, isAppPath, navigate, setRouteHandler, afterNextRoute, ROUTE_EVENT, to } from './router.js';
+import { initAccount } from './account.js';
 
 installErrorCapture();
 initInstall();
+// İsteğe bağlı hesap: sunucu desteklemiyorsa (env yok, statik sunucu, çevrimdışı) hiçbir şey göstermez.
+initAccount().catch((err) => recordError({ message: `Hesap: ${err && err.message ? err.message : err}`, source: 'account.js' }));
 
 const main = document.getElementById('main');
 const thumb = document.getElementById('thumbIndex');

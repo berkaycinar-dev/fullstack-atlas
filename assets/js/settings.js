@@ -1,8 +1,10 @@
-// Ayarlar (/ayarlar): tema, veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama, kısayol yardımı, hata kaydı, gizlilik.
+// Ayarlar (/ayarlar): tema, isteğe bağlı hesap (account.js), veri yedeği (dışa/içe aktarma), ilerlemeyi sıfırlama,
+// kısayol yardımı, hata kaydı, gizlilik.
 import { getTheme, setTheme, exportJSON, parseBackup, previewImport, importData, resetAll, learnedCount, SCHEMA_VERSION, MAX_BACKUP_BYTES } from './store.js';
 import { esc } from './md.js';
 import { toast, charKeysOff, KEYS_OFF } from './ui.js';
 import { getErrors, clearErrors, errorsText } from './errors.js';
+import { accountSection, mountAccount } from './account.js';
 
 const THEME_EVENT = 'atlas:theme';
 export { THEME_EVENT };
@@ -91,8 +93,10 @@ export function settingsView() {
     <header class="page-head">
       <p class="crumb"><a href="/">← Bugün</a></p>
       <h1 id="pageTitle" tabindex="-1">Ayarlar</h1>
-      <p class="lede">Tema, yedek ve sıfırlama. Her şey yalnızca bu tarayıcıda saklanır.</p>
+      <p class="lede">Tema, yedek ve sıfırlama. Giriş yapmadıkça her şey yalnızca bu tarayıcıda saklanır.</p>
     </header>
+
+    ${accountSection()}
 
     <div class="set-card card">
       <h2>Tema</h2>
@@ -122,7 +126,7 @@ export function settingsView() {
       </div>
       <fieldset class="mode">
         <legend>Mevcut verinle nasıl birleşsin?</legend>
-        <label class="radio"><input type="radio" name="importMode" value="merge" checked><span><strong>Birleştir</strong> (önerilen): ikisinde de olan kartta daha ilerideki kayıt kalır, hiçbir şey silinmez.</span></label>
+        <label class="radio"><input type="radio" name="importMode" value="merge" checked><span><strong>Birleştir</strong> (önerilen): yedekteki kayıtlar eklenir, ikisinde de olan kartta en son çalışılan kalır; bu cihazda sonradan kaldırdığın işaretler kaldırılmış kalır.</span></label>
         <label class="radio"><input type="radio" name="importMode" value="replace"><span><strong>Üzerine yaz</strong>: şimdiki ilerlemen silinir, yalnızca dosyadaki kalır.</span></label>
       </fieldset>
       <div class="set-row">
@@ -184,7 +188,7 @@ export function settingsView() {
 
     <div class="set-card card">
       <h2>Gizlilik</h2>
-      <p class="hint">İlerlemen ve hata kaydın bu tarayıcıda durur; uygulama kodu onları göndermez. Yayındaki sitede Vercel Web Analytics sayfa görüntüleme verisi alır.</p>
+      <p class="hint">İlerlemen ve hata kaydın bu tarayıcıda durur; giriş yapmadıkça uygulama kodu onları göndermez. Giriş yaparsan yalnız ilerlemen hesabınla eşitlenmek üzere sunucuya gider. Yayındaki sitede Vercel Web Analytics sayfa görüntüleme verisi alır.</p>
       <p class="hint"><a href="/gizlilik">Gizlilik sayfasının tamamı</a></p>
     </div>
   </section>`;
@@ -336,7 +340,9 @@ export function mountSettings(root) {
 
   root.addEventListener('click', onClick);
   root.addEventListener('change', onChange);
+  const unmountAccount = mountAccount(root);
   return () => {
+    unmountAccount();
     window.removeEventListener(THEME_EVENT, onTheme);
     window.removeEventListener('atlas:errors', onErrors);
     window.removeEventListener(INSTALL_EVENT, syncInstall);

@@ -49,9 +49,9 @@ export function legacyPath(hash) {
   return null;
 }
 
-/** Uygulamanın kendi sayfası mı (gerçek dosya değil)? Uzantılı yollar ve varlık klasörleri sunucuya bırakılır. */
+/** Uygulamanın kendi sayfası mı (gerçek dosya değil)? Uzantılı yollar, varlık klasörleri ve /api sunucuya bırakılır. */
 export function isAppPath(pathname) {
-  if (/^\/(assets|content|docs|_vercel)\//.test(pathname)) return false;
+  if (/^\/(assets|content|docs|api|_vercel)(\/|$)/.test(pathname)) return false;
   return !/\.[a-z0-9]+$/i.test(pathname) || pathname === '/index.html';
 }
 

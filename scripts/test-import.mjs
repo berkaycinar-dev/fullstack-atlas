@@ -30,7 +30,7 @@ const REJECTED = {
   'yabancı nesne': ['{"name":"x"}', /yedeği değil/],
   'yabancı uygulama': ['{"app":"baska","data":{}}', /yedeği değil/],
   'data dizi': ['{"app":"fullstack-atlas","data":[]}', /data/],
-  'gelecek sürüm': [wrap({}, { version: 3 }), /daha yeni/],
+  'gelecek sürüm': [wrap({}, { version: store.SCHEMA_VERSION + 1 }), /daha yeni/],
   'metin sürüm': [wrap({}, { version: '2' }), /sürüm/],
   'kesirli sürüm': [wrap({}, { version: 1.5 }), /sürüm/],
   'sıfır sürüm': [wrap({}, { version: 0 }), /sürüm/],
@@ -86,7 +86,7 @@ test('aralık ve uzunluk dışı kayıtlar atılır ve sayılır', () => {
   }));
   assert.equal(r.ok, true);
   assert.deepEqual(r.counts, { learned: 1, cards: 1, interview: 1, days: 1, stages: 0 });
-  assert.deepEqual(r.data.days['2026-02-28'], { c: 1 });
+  assert.deepEqual(r.data.days['2026-02-28'], { c: 1, t: Date.parse('2026-02-28T00:00:00Z') }); // eski gün kaydına günün başı zaman olarak verilir
   assert.equal(r.skipped.entries, 5 + 5 + 3 + 3);
 });
 

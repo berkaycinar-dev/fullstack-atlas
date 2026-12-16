@@ -1,0 +1,18 @@
+{
+  "name": "fullstack-atlas",
+  "private": true,
+  "description": "Full stack learning atlas: static site plus optional account sync (Vercel Functions + Postgres).",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "test": "node scripts/test-store.mjs && node scripts/test-import.mjs && node scripts/test-sync.mjs && node scripts/test-api.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}
