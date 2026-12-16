@@ -1,7 +1,7 @@
 // Fullstack Atlas service worker: kabuk önbellekte, içerik stale-while-revalidate.
 // Kabuktaki herhangi bir dosya değişince VERSION'ı artır (tek yer); eski önbellekler activate'te silinir.
 // /api istekleri (hesap, senkron, giriş yönlendirmeleri) hiçbir zaman önbelleğe alınmaz ve service worker'dan geçmez.
-const VERSION = 'v20';
+const VERSION = 'v21';
 const SHELL_CACHE = `atlas-shell-${VERSION}`;
 const CONTENT_CACHE = `atlas-content-${VERSION}`;
 

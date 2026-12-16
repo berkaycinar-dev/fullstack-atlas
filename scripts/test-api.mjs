@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { createApp } from '../api/_lib/app.js';
 import { readConfig } from '../api/_lib/config.js';
-import { runMigrations } from '../api/_lib/db/migrate.js';
+import { runMigrations, listMigrations } from '../api/_lib/db/migrate.js';
+import { DEFAULT_LIMITS } from '../api/_lib/services/ratelimit.js';
 import { sha256, csrfFor } from '../api/_lib/crypto.js';
 import { SESSION_COOKIE } from '../api/_lib/services/session.js';
 import { MAX_SYNC_BYTES } from '../api/_lib/schemas.js';
@@ -27,7 +28,9 @@ const config = readConfig({
   GOOGLE_CLIENT_ID: CLIENTS.google.clientId, GOOGLE_CLIENT_SECRET: CLIENTS.google.clientSecret,
 });
 const quiet = { error: () => {} };
-const app = createApp({ config, db, providerOverrides: fake.overrides, now: () => new Date(clock), log: quiet });
+// Ana testler aynı "IP"den çok sayıda giriş yapar: sınırlar geniş tutulur (yol yine çalışır). Sınırların kendisi ayrı testte.
+const RELAXED = Object.fromEntries(Object.entries(DEFAULT_LIMITS).map(([k, v]) => [k, { ...v, max: 100000 }]));
+const app = createApp({ config, db, providerOverrides: fake.overrides, now: () => new Date(clock), log: quiet, limits: RELAXED });
 
 // ---------- Yardımcılar ----------
 /** Basit çerez kavanozu: Set-Cookie satırlarını uygular (Max-Age=0 siler). */
@@ -46,28 +49,28 @@ class Jar {
   get(name) { return this.map.get(name); }
 }
 
-async function call(jar, method, path, { body, headers = {}, origin = ORIGIN, csrf } = {}) {
+async function call(jar, method, path, { body, headers = {}, origin = ORIGIN, csrf, via = app } = {}) {
   const h = { ...headers };
   if (jar && jar.header()) h.cookie = jar.header();
   if (origin && method !== 'GET') h.origin = origin;
   if (csrf) h['x-csrf-token'] = csrf;
   if (body !== undefined && typeof body !== 'string') { h['content-type'] = 'application/json'; body = JSON.stringify(body); }
-  const res = await app(new Request(ORIGIN + path, { method, headers: h, body }));
+  const res = await via(new Request(ORIGIN + path, { method, headers: h, body }));
   return jar ? jar.take(res) : res;
 }
 
 /** Tam giriş akışı: start -> sahte sağlayıcı -> callback. Callback'in Location'ını döndürür. */
-async function login(jar, provider, { ret = '/ayarlar', link = false, csrf, tamper } = {}) {
+async function login(jar, provider, { ret = '/ayarlar', link = false, csrf, tamper, via = app, headers = {} } = {}) {
   const qs = new URLSearchParams({ return: ret });
   if (link) { qs.set('link', '1'); if (csrf) qs.set('csrf', csrf); }
-  const start = await call(jar, 'GET', `/api/auth/${provider}/start?${qs}`);
+  const start = await call(jar, 'GET', `/api/auth/${provider}/start?${qs}`, { via, headers });
   assert.equal(start.status, 302);
   const auth = new URL(start.headers.get('location'), ORIGIN);
   if (auth.origin === ORIGIN) return auth.pathname + auth.search; // akış başlamadan reddedildi
   const fromProvider = await fetch(auth, { redirect: 'manual' });
   let back = new URL(fromProvider.headers.get('location'));
   if (tamper) back = tamper(back);
-  const cb = await call(jar, 'GET', back.pathname + back.search);
+  const cb = await call(jar, 'GET', back.pathname + back.search, { via, headers });
   assert.equal(cb.status, 302);
   return cb.headers.get('location');
 }
@@ -90,7 +93,7 @@ test('env yokken hesap kapalı: /api/me enabled:false, diğer uçlar 404, verita
 
 test('migration bir kez uygulanır, ikinci çalıştırma bir şey yapmaz', async () => {
   assert.deepEqual(await runMigrations(db), []); // kurulumda uygulandı
-  assert.equal(await count('schema_migrations'), 1);
+  assert.equal(await count('schema_migrations'), listMigrations().length);
 });
 
 test('yetkilendirme adresi: state, PKCE S256, doğru redirect_uri, e-posta kapsamı yok', async () => {
@@ -359,6 +362,127 @@ test('yönlendirme: bilinmeyen yol 404, yanlış yöntem 405, kapalı sağlayıc
   assert.deepEqual((await (await onlyGh(new Request(`${ORIGIN}/api/me`))).json()).providers, [{ id: 'github', label: 'GitHub' }]);
   // Her API yanıtı önbelleğe alınmaz
   assert.equal((await call(null, 'GET', '/api/me')).headers.get('cache-control'), 'no-store');
+});
+
+
+test('hız sınırı: giriş IP başına, aşınca Ayarlar açıklamayla döner; başka IP ve yeni pencere etkilenmez; IP saklanmaz', async () => {
+  const limited = createApp({ config, db, providerOverrides: fake.overrides, now: () => new Date(clock), log: quiet,
+    limits: { auth: { max: 4, windowMs: 10 * 60000 } } });
+  const ip = { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' };
+  clock = Math.ceil(clock / (10 * 60000)) * 10 * 60000 + 1000; // pencere başı: test pencere sınırına denk gelmesin
+  // Bir giriş = start + callback = 2 istek; 4 istek hakkı iki girişe yeter.
+  assert.equal(await login(new Jar(), 'github', { via: limited, headers: ip }), '/ayarlar?hesap=giris');
+  assert.equal(await login(new Jar(), 'github', { via: limited, headers: ip }), '/ayarlar?hesap=giris');
+  const blocked = await call(new Jar(), 'GET', '/api/auth/github/start', { via: limited, headers: ip });
+  assert.equal(blocked.status, 302);
+  assert.equal(blocked.headers.get('location'), '/ayarlar?hesap=yavas');
+  // Başka IP etkilenmez
+  assert.equal(await login(new Jar(), 'github', { via: limited, headers: { 'x-forwarded-for': '198.51.100.2' } }), '/ayarlar?hesap=giris');
+  // Veritabanında IP'nin kendisi yok, yalnız özet
+  const rows = await db.query('SELECT key_hash FROM rate_limits');
+  assert.ok(rows.length > 0);
+  assert.equal(rows.some((r) => r.key_hash.includes('203.0.113.7')), false);
+  // Pencere geçince yeniden açılır; eski pencere satırları temizlenir
+  clock += 10 * 60000;
+  assert.equal(await login(new Jar(), 'github', { via: limited, headers: ip }), '/ayarlar?hesap=giris');
+  assert.equal(await count('rate_limits', 'WHERE expires_at <= $1', [new Date(clock)]), 0);
+});
+
+test('hız sınırı: senkron ve hesap silme hesap başına, 429 + Retry-After; başka hesap etkilenmez', async () => {
+  const limited = createApp({ config, db, providerOverrides: fake.overrides, now: () => new Date(clock), log: quiet,
+    limits: { sync: { max: 3, windowMs: 60000 }, account: { max: 1, windowMs: 3600000 } } });
+  clock = Math.ceil(clock / 3600000) * 3600000 + 1000;
+  const jar = new Jar(); await login(jar, 'github');
+  const { csrf } = await me(jar);
+  const body = { data: progress({ learned: { hiz: clock } }) };
+  assert.equal((await call(jar, 'GET', '/api/sync', { via: limited })).status, 200);
+  assert.equal((await call(jar, 'POST', '/api/sync', { body, csrf, via: limited })).status, 200);
+  assert.equal((await call(jar, 'POST', '/api/sync', { body, csrf, via: limited })).status, 200);
+  const r = await call(jar, 'POST', '/api/sync', { body, csrf, via: limited });
+  assert.equal(r.status, 429);
+  assert.equal((await r.json()).error, 'rate_limited');
+  const ra = Number(r.headers.get('retry-after'));
+  assert.ok(ra >= 1 && ra <= 60, `Retry-After: ${ra}`);
+  // Başka hesap kendi kotasını kullanır
+  fake.state.as.github = { id: 6006, login: 'ece' };
+  const other = new Jar(); await login(other, 'github');
+  assert.equal((await call(other, 'GET', '/api/sync', { via: limited })).status, 200);
+  fake.state.as.github = { id: 1001, login: 'alice', email: 'ayni@ornek.com' };
+  // Hesap silme: sınır CSRF denetiminden önce sayılır (yanlış belirteçle deneme de kotadan düşer)
+  assert.equal((await call(other, 'DELETE', '/api/account', { csrf: 'yanlis', via: limited })).status, 403);
+  assert.equal((await call(other, 'DELETE', '/api/account', { csrf: (await me(other)).csrf, via: limited })).status, 429);
+  assert.ok((await me(other)).user, 'hesap silinmemeli');
+  // Pencere geçince açılır
+  clock += 3600000;
+  assert.equal((await call(other, 'DELETE', '/api/account', { csrf: (await me(other)).csrf, via: limited })).status, 204);
+});
+
+test('günlük sayılar: iki cihaz aynı gün toplanır, aynı veri tekrar gelince çift sayılmaz, eski (v3) sayı korunur', async () => {
+  fake.state.as.github = { id: 7007, login: 'fatma' };
+  const jar = new Jar(); await login(jar, 'github');
+  fake.state.as.github = { id: 1001, login: 'alice', email: 'ayni@ornek.com' };
+  const { csrf } = await me(jar);
+  const push = async (data) => (await (await call(jar, 'POST', '/api/sync', { body: { data }, csrf })).json()).data;
+  const k = '2026-12-20';
+  // Eski sürümden kalan kayıt: cihazı belli değil (v3), 4 kart
+  await push({ version: 3, days: { [k]: { c: 4, ck: 2, t: clock } } });
+  // Telefon: eski 4 karta ek 3 kart; bilgisayar: 5 kart (eski veriyi görmemiş)
+  const phone = progress({ days: { [k]: { c: 7, ck: 3, t: clock + 10, n: { telefon0001: { c: 3, ck: 1 } } } } });
+  const laptop = progress({ days: { [k]: { c: 5, q: 2, qk: 1, t: clock + 20, n: { bilgisayar01: { c: 5, q: 2, qk: 1 } } } } });
+  await push(phone);
+  let d = (await push(laptop)).days[k];
+  assert.equal(d.c, 4 + 3 + 5);
+  assert.equal(d.ck, 2 + 1);
+  assert.equal(d.q, 2);
+  // Aynı veriler tekrar: değişmez
+  await push(phone); await push(laptop);
+  d = (await push(phone)).days[k];
+  assert.equal(d.c, 12);
+  assert.deepEqual(Object.keys(d.n).sort(), ['bilgisayar01', 'telefon0001']);
+  // Telefon aynı gün 1 kart daha: yalnız 1 artar
+  d = (await push(progress({ days: { [k]: { c: 8, ck: 3, t: clock + 30, n: { telefon0001: { c: 4, ck: 1 } } } } }))).days[k];
+  assert.equal(d.c, 13);
+  // Bozuk cihaz kimliği ve çok fazla cihaz reddedilir
+  for (const bad of [{ [k]: { c: 1, n: { 'kısa': { c: 1 } } } }, { [k]: { n: Object.fromEntries(Array.from({ length: 33 }, (_, i) => [`cihaz${String(i).padStart(5, '0')}`, { c: 1 }])) } }]) {
+    assert.equal((await call(jar, 'POST', '/api/sync', { body: { data: progress({ days: bad }) }, csrf })).status, 400);
+  }
+});
+
+test('otomatik migration: env açıkken ilk istek şemayı kurar, eşzamanlı istekler tek kez uygular, sonraki istek atlar', async () => {
+  const fresh = await createMemoryDb();
+  let queries = 0;
+  const counted = { ...fresh, query: (t, p) => { queries++; return fresh.query(t, p); } };
+  const a1 = createApp({ config, db: counted, log: quiet, autoMigrate: true });
+  const a2 = createApp({ config, db: counted, log: quiet, autoMigrate: true });
+  const reqs = [a1, a2, a1, a2].map((h) => h(new Request(`${ORIGIN}/api/me`)));
+  const res = await Promise.all(reqs);
+  for (const r of res) assert.equal(r.status, 200);
+  const names = (await fresh.query('SELECT name FROM schema_migrations ORDER BY name')).map((r) => r.name);
+  assert.deepEqual(names, listMigrations().map((m) => m.name));
+  // İkinci örnek ve elle çalıştırma da bir şey yapmaz
+  assert.deepEqual(await Promise.all([runMigrations(fresh), runMigrations(fresh)]), [[], []]);
+  // Sıcak örnek: sonraki istekte migration sorgusu yok
+  const before = queries;
+  await a1(new Request(`${ORIGIN}/api/me`));
+  assert.equal(queries - before, 0, `ek sorgu: ${queries - before}`); // çerezsiz /api/me veritabanına gitmez; migration da gitmemeli
+  await fresh.end();
+});
+
+test('otomatik migration hatası: 503 + Retry-After, sonraki istek yeniden dener; env yokken hiç çalışmaz', async () => {
+  const fresh = await createMemoryDb();
+  let fail = true;
+  const flaky = { ...fresh, tx: (fn) => (fail ? Promise.reject(new Error('bağlantı yok')) : fresh.tx(fn)) };
+  const h = createApp({ config, db: flaky, log: quiet, autoMigrate: true });
+  const r1 = await h(new Request(`${ORIGIN}/api/me`));
+  assert.equal(r1.status, 503);
+  assert.equal(r1.headers.get('retry-after'), '5');
+  fail = false;
+  assert.equal((await h(new Request(`${ORIGIN}/api/me`))).status, 200);
+  assert.equal(Number((await fresh.query('SELECT count(*)::int AS n FROM schema_migrations'))[0].n), listMigrations().length);
+  await fresh.end();
+  // Env yok: veritabanı verilmez, migration denenmez, davranış aynı
+  const off = createApp({ config: readConfig({}), autoMigrate: true });
+  assert.deepEqual(await (await off(new Request(`${ORIGIN}/api/me`))).json(), { enabled: false });
 });
 
 // ---------- Çalıştır ----------

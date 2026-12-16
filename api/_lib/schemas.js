@@ -1,7 +1,7 @@
 // Zod şemaları: sunucuya gelen her verinin biçimi ve boyut sınırları burada.
 // Biçimi geçen ilerleme verisi ayrıca progress-core.js → migrate ile temizlenir (aynı kurallar tarayıcıda da geçerli).
 import { z } from 'zod';
-import { isId, isDayKey, MAX_ID, MAX_TIME, MAX_BOX, SCHEMA_VERSION } from '../../assets/js/progress-core.js';
+import { isId, isDayKey, isDeviceId, MAX_ID, MAX_TIME, MAX_BOX, MAX_DEVICES, SCHEMA_VERSION } from '../../assets/js/progress-core.js';
 import { PROVIDER_IDS } from './config.js';
 
 // Senkron isteğinin en büyük gövdesi. Gerçek veri (397 terim) bunun çok altında kalır.
@@ -27,7 +27,13 @@ const session = z.object({
   deck: z.string().max(MAX_ID).optional(),
   items: z.array(z.object({ id, s: z.union([z.literal(1), z.literal(2), z.literal(3)]), c: z.number().min(0).max(100).optional() })).max(LIMITS.items),
 });
-const day = z.object({ c: count.optional(), ck: count.optional(), q: count.optional(), qk: count.optional(), t: time.optional() });
+const counts = { c: count.optional(), ck: count.optional(), q: count.optional(), qk: count.optional() };
+const deviceId = z.string().refine(isDeviceId, 'geçersiz cihaz kimliği');
+const day = z.object({
+  ...counts,
+  t: time.optional(),
+  n: z.record(deviceId, z.object(counts)).refine(maxKeys(MAX_DEVICES), `günde en fazla ${MAX_DEVICES} cihaz`).optional(),
+});
 const dayKey = z.string().refine(isDayKey, 'geçersiz gün');
 
 export const progressSchema = z.object({

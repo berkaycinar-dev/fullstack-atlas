@@ -4,22 +4,40 @@
 
 import {
   DAY, BOX_DAYS, MAX_BOX, SCHEMA_VERSION, MAX_SESSIONS, MAX_DAYS, MAX_TIME,
-  isObj, isId, migrate, mergeProgress, emptyProgress, countsOf, stageTotal, canonical,
+  isObj, isId, isDeviceId, migrate, mergeProgress, emptyProgress, countsOf, stageTotal, canonical, bumpDay,
 } from './progress-core.js';
 
 export { BOX_DAYS, MAX_BOX, SCHEMA_VERSION, migrate };
 
 const KEY = 'atlas.v1';
 const THEME_KEY = 'atlas.theme';
+// Bu tarayıcının rastgele kimliği: günlük sayaçlar cihaz başına tutulur ki senkronda toplansın (progress-core.js).
+// Ayrı anahtar: sıfırlamadan etkilenmez, yedeğe girmez; kişisel bilgi içermez.
+const DEVICE_KEY = 'atlas.device';
 const EXPORT_APP = 'fullstack-atlas';
 
 let memory = emptyProgress();
+let device = null;
 
 function readRaw(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 function writeRaw(key, value) {
   try { localStorage.setItem(key, value); return true; } catch { return false; }
+}
+
+function newDeviceId() {
+  const bytes = new Uint8Array(12);
+  globalThis.crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+/** Bu cihazın kimliği; ilk çağrıda üretilir. Depo yoksa oturum boyunca bellekte kalır. */
+export function deviceId() {
+  if (device) return device;
+  const saved = readRaw(DEVICE_KEY);
+  device = isDeviceId(saved) ? saved : newDeviceId();
+  if (saved !== device) writeRaw(DEVICE_KEY, device);
+  return device;
 }
 
 // Yalnızca içe aktarmada: bunları aşan dosya bütünüyle reddedilir.
@@ -138,7 +156,7 @@ export function dayKeyAgo(n, now = Date.now()) {
   return dayKey(d.getTime());
 }
 
-// Günlük etkinlik kaydı: { 'YYYY-MM-DD': { c, ck, q, qk, t } }
+// Günlük etkinlik kaydı: { 'YYYY-MM-DD': { c, ck, q, qk, t, n } } (n: cihaz başına sayaç, bkz. progress-core.js)
 // c: tekrar edilen kart, ck: bunlardan "zorlandım" ya da "biliyordum" denenler,
 // q: cevaplanan test sorusu, qk: doğru cevaplanan, t: o günün son etkinlik anı (senkron için).
 // Mülakat ve "öğrendim" işaretleri kendi kayıtlarından okunur, burada tekrar tutulmaz.
@@ -147,9 +165,7 @@ export function logActivity(kind, ok, at = Date.now()) {
   const k = dayKey(at);
   const day = memory.days[k] || (memory.days[k] = {});
   const [n, nk] = kind === 'quiz' ? ['q', 'qk'] : ['c', 'ck'];
-  day[n] = (day[n] || 0) + 1;
-  if (ok) day[nk] = (day[nk] || 0) + 1;
-  day.t = Math.max(day.t || 0, at);
+  bumpDay(day, deviceId(), ok ? { [n]: 1, [nk]: 1 } : { [n]: 1 }, at);
   const keys = Object.keys(memory.days);
   if (keys.length > MAX_DAYS) keys.sort().slice(0, keys.length - MAX_DAYS).forEach((x) => delete memory.days[x]);
   save();
