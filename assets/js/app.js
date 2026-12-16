@@ -9,7 +9,7 @@ import { quizView, mountQuiz } from './quiz.js';
 import { searchView, mountSearch } from './search.js';
 import { interviewView, mountInterview } from './interview.js';
 import { pathsView, pathView } from './paths.js';
-import { settingsView, mountSettings, initInstall, THEME_EVENT } from './settings.js';
+import { settingsView, mountSettings, initInstall, canInstall, promptInstall, INSTALL_EVENT, THEME_EVENT } from './settings.js';
 import { pad2, isTyping, toast } from './ui.js';
 import { initTour, maybeAutoTour } from './tour.js';
 import { introView, mountIntro, shouldShowIntro } from './intro.js';
@@ -232,7 +232,29 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('#practiceSheet, #practiceBtn')) setPractice(false);
 });
 
+// ---------- PWA: Ayarlar dışındaki "Yükle" önerisi ----------
+// Akış içinde durur (sabit değil): alt menüyü ve klavye odağını örtmez. Tanıtım, Ayarlar ve Kartlar'da CSS gizler.
+const INSTALL_OFF = 'atlas.install.off';
+const strip = document.getElementById('installStrip');
+let installOff = false;
+try { installOff = localStorage.getItem(INSTALL_OFF) === '1'; } catch { /* özel mod */ }
+function syncStrip() {
+  const show = !installOff && canInstall();
+  if (!show && strip.contains(document.activeElement)) main.focus({ preventScroll: true });
+  strip.hidden = !show;
+}
+window.addEventListener(INSTALL_EVENT, syncStrip);
+document.getElementById('installGo').addEventListener('click', promptInstall);
+document.getElementById('installClose').addEventListener('click', () => {
+  installOff = true;
+  try { localStorage.setItem(INSTALL_OFF, '1'); } catch { /* özel mod */ }
+  syncStrip();
+  toast('Öneri kapatıldı. Yükleme Ayarlar’da duruyor.');
+});
+syncStrip();
+
 // ---------- PWA: service worker ve "yeni sürüm" bildirimi ----------
+let updateAsked = false; // "Yenile"ye basıldı: ilk ziyarette de sayfa yenilenmeli
 function showUpdateBar(reg) {
   if (document.getElementById('updateBar')) return;
   const bar = document.createElement('div');
@@ -241,6 +263,7 @@ function showUpdateBar(reg) {
   bar.setAttribute('role', 'status');
   bar.innerHTML = '<span>Yeni sürüm hazır.</span><button type="button" class="update-btn">Yenile</button><button type="button" class="update-x" aria-label="Kapat">\u00d7</button>';
   bar.querySelector('.update-btn').addEventListener('click', () => {
+    updateAsked = true;
     if (reg.waiting) reg.waiting.postMessage('SKIP_WAITING'); else location.reload();
   });
   bar.querySelector('.update-x').addEventListener('click', () => bar.remove());
@@ -253,19 +276,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const hadController = !!navigator.serviceWorker.controller;
     let reloading = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloading) return; // ilk kurulumda yenileme yok
+      if (reloading || (!hadController && !updateAsked)) return; // ilk kurulumda kendiliğinden yenileme yok
       reloading = true;
       location.reload();
     });
     navigator.serviceWorker.register('sw.js').then((reg) => {
       if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg);
-      reg.addEventListener('updatefound', () => {
-        const nw = reg.installing;
+      const watch = (nw) => {
         if (!nw) return;
         nw.addEventListener('statechange', () => {
           if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBar(reg);
         });
-      });
+      };
+      watch(reg.installing); // updatefound, kayıt çözülmeden tetiklenmiş olabilir
+      reg.addEventListener('updatefound', () => watch(reg.installing));
     }).catch((err) => recordError({ message: `Service worker kaydı: ${err && err.message ? err.message : err}`, source: 'sw.js' }));
   });
 }

@@ -11,7 +11,7 @@ const themeNow = () => getTheme() || 'light';
 
 // ---------- Uygulamayı yükle (PWA) ----------
 // beforeinstallprompt sayfa yüklenirken tetiklenir; Ayarlar daha geç açılır, bu yüzden olay app.js'ten erken yakalanıp burada saklanır.
-const INSTALL_EVENT = 'atlas:install';
+export const INSTALL_EVENT = 'atlas:install';
 let deferredPrompt = null;
 let installed = false;
 const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
@@ -29,6 +29,20 @@ export function initInstall() {
     deferredPrompt = null;
     window.dispatchEvent(new Event(INSTALL_EVENT));
   });
+}
+
+export const canInstall = () => !!deferredPrompt && !installed && !isStandalone();
+
+/** Tarayıcının yükleme penceresini açar. Olay tek kullanımlıktır: sonuçtan bağımsız olarak öneri kapanır. */
+export function promptInstall() {
+  const ev = deferredPrompt;
+  if (!ev) return;
+  deferredPrompt = null;
+  ev.prompt();
+  Promise.resolve(ev.userChoice).then((c) => {
+    if (c && c.outcome === 'accepted') { installed = true; toast('Uygulama yükleniyor'); }
+    else toast('Yükleme iptal edildi. İstersen daha sonra tekrar dene.');
+  }).catch(() => null).then(() => window.dispatchEvent(new Event(INSTALL_EVENT)));
 }
 
 function installState() {
@@ -234,15 +248,8 @@ export function mountSettings(root) {
     if (t.dataset.themeSet) {
       setTheme(t.dataset.themeSet === 'dark' ? 'dark' : null);
       window.dispatchEvent(new Event(THEME_EVENT));
-    } else if (t.id === 'installBtn' && deferredPrompt) {
-      const ev = deferredPrompt;
-      deferredPrompt = null;
-      ev.prompt();
-      Promise.resolve(ev.userChoice).then((c) => {
-        if (c && c.outcome === 'accepted') { installed = true; toast('Uygulama yükleniyor'); }
-        else toast('Yükleme iptal edildi. İstersen daha sonra tekrar dene.');
-        syncInstall();
-      }).catch(syncInstall);
+    } else if (t.id === 'installBtn') {
+      promptInstall();
     } else if (t.id === 'exportBtn') {
       const d = new Date();
       const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
