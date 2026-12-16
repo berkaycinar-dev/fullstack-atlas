@@ -87,6 +87,45 @@ const full = 'Önbellek sık okunan veriyi hızlı katmanda tutar, gecikmeyi aza
 r = scoreAnswer(full, CACHE);
 check('tam cevap: %100 iyi', r.coverage === 100 && r.grade === 3 && r.missed.length === 0, JSON.stringify(r));
 
+// cevaptaki eşleşen parça
+r = scoreAnswer('Veriyi önbelleğe alıp TEKRAR okumayı önlüyoruz, gayet basit bir fikir', CACHE);
+check('hits: cevaptaki özgün yazım döner', r.hits[0] === 'önbelleğe' && r.hits[1] === undefined, JSON.stringify(r.hits));
+check('hits: ayrık (NFD) yazım', scoreAnswer('önbellek'.normalize('NFD'), CACHE).hits[0] === 'önbellek');
+
+// tolerans: her satır [ad, varyant, cevap, eşleşmeli mi]
+const CASES = [
+  ['daralma: sakla -> saklıyor', 'sakla', 'veriyi burada saklıyor', true],
+  ['daralma: yenile -> yeniliyor', 'yenile', 'ekran kendini yeniliyor', true],
+  ['daralma kısa kökte yok', 'veri', 'viyor bir şey', false],
+  ['et: ediyor', 'kontrol et', 'sunucu kontrol ediyor', true],
+  ['et: edilmeli', 'kontrol et', 'girdi kontrol edilmeli', true],
+  ['et: etmek', 'kontrol et', 'kontrol etmek gerekir', true],
+  ['et: etiket tutmaz', 'kontrol et', 'kontrol etiketi ekledik', false],
+  ['et: edebiyat tutmaz', 'kontrol et', 'kontrol edebiyatı', false],
+  ['ünlü düşmesi: metin -> metni', 'metin', 'metni okur', true],
+  ['bitişik: veri tabanı -> veritabanı', 'veri tabanı', 'veritabanına yazar', true],
+  ['ayrı: önbellek -> ön bellek', 'önbellek', 'ön belleğe alır', true],
+  ['ayrı: kısa varyant birleşmez', 'nesne', 'nes ne oldu', false],
+  ['eş anlamlı: sunucu -> server', 'sunucu', 'server tarafında çalışır', true],
+  ['eş anlamlı: latency -> gecikme', 'latency', 'gecikmeyi düşürür', true],
+  ['eş anlamlı ifade içinde', 'istemci state', 'client state tutulur', true],
+  ['eş anlamlı: database -> veri tabanı', 'database', 'veri tabanında durur', true],
+  ['olumsuz: durumsuz tutmaz', 'durum', 'protokol durumsuz çalışır', false],
+  ['olumsuz: stateless tutmaz', 'state', 'stateless bir yapı', false],
+  ['olumsuz: güvensiz tutmaz', 'güven', 'güvensiz bir kanal', false],
+  ['olumsuz hâl varyantsa tutar', 'sunucusuz', 'sunucusuz mimari', true],
+  ['büyük İ ile başlayan kelime', 'istemci', 'İstemci bunu yapar', true],
+  ['ayrı: ek yeni kelime sayılmaz', 'güvenlik', 'güvenli kılar', false],
+  ['ayrı: dondurma külahı', 'dondurmak', 'dondurma külahı', false],
+  ['daralma: olumsuz -miyor tutmaz', 'eşleşme', 'hiçbir kural eşleşmiyor', false],
+  ['bitişik: kısa son kelime gevşemez', 'test süre', 'test sürecinde', false],
+  ['çoğul hâlâ tutar', 'durum', 'durumlar değişir', true],
+];
+for (const [name, variant, answer, expected] of CASES) {
+  const got = scoreAnswer(answer, [kp('x', variant)]).met.length === 1;
+  check(name, got === expected, `(beklenen ${expected}: "${variant}" / "${answer}")`);
+}
+
 console.log(`Birim testler: ${pass} geçti, ${fail} kaldı.`);
 
 // ---------- Tüm terimlerde örnek cevap kontrolü ----------

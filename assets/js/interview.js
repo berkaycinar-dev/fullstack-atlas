@@ -161,8 +161,16 @@ export function mountInterview(root, initialDeck) {
     const res = scoreAnswer(answer, t.keyPoints);
     cur = { res, grade: res.grade };
     const kp = t.keyPoints;
-    const kpItem = (i, met) => `<li class="${met ? 'is-met' : 'is-missed'}"><span class="kp-mark" aria-hidden="true"></span><span class="kp-label">${esc(kp[i].label)}</span><span class="kp-state">${met ? 'Var' : 'Eksik'}</span></li>`;
-    const kpList = [...res.met.map((i) => kpItem(i, true)), ...res.missed.map((i) => kpItem(i, false))].join('');
+    const kpItem = (i, met) => {
+      // Kaçırılanda yalnız etiket: match varyantlarının bir kısmı Türkçe karaktersiz yazılı, gösterilmez.
+      const detail = met ? `<span class="kp-detail">Cevabında: “${esc(res.hits[i])}”</span>` : '';
+      return `<li class="${met ? 'is-met' : 'is-missed'}"><span class="kp-mark" aria-hidden="true"></span><span class="kp-label">${esc(kp[i].label)}${detail}</span><span class="kp-state">${met ? 'Var' : 'Eksik'}</span></li>`;
+    };
+    const kpGroup = (id, title, list, met, empty) => `<h4 id="${id}">${title} <span class="kp-n">(${list.length})</span></h4>${list.length
+      ? `<ul class="iv-kp" aria-labelledby="${id}">${list.map((i) => kpItem(i, met)).join('')}</ul>`
+      : `<p class="hint">${empty}</p>`}`;
+    const kpList = kpGroup('ivMet', 'Eşleşen kavramlar', res.met, true, 'Eşleşen kavram yok.')
+      + kpGroup('ivMissed', 'Kaçırılan kavramlar', res.missed, false, 'Kaçırılan kavram yok.');
     box.innerHTML = `
       <div class="stage-meta"><span>Soru <strong>${at + 1}</strong> / ${queue.length}</span><a href="/terim/${esc(t.id)}" target="_blank" rel="noopener">Terim sayfası (yeni sekme)</a></div>
       <div class="iv-q iv-q-small" style="${tint(c)}">
@@ -179,7 +187,7 @@ export function mountInterview(root, initialDeck) {
           <span style="width:${res.coverage}%"></span><i style="left:${GRADE_WEAK}%"></i><i style="left:${GRADE_GOOD}%"></i>
         </div>
         <p class="hint iv-res-note">${res.met.length} / ${kp.length} kavram karşılandı.${res.short ? ` Cevap çok kısa (${res.words} kelime, en az 8 beklenir); kapsama kelime sayısına göre düşürüldü.` : ''}</p>
-        <ul class="iv-kp" aria-label="Anahtar kavramlar">${kpList}</ul>
+        ${kpList}
       </section>
       <div class="iv-compare">
         <section class="iv-col" aria-labelledby="ivMineT">
@@ -205,7 +213,8 @@ export function mountInterview(root, initialDeck) {
         <button type="button" class="btn btn-primary" id="ivNext" data-act="next">${at + 1 < queue.length ? 'Sonraki soru' : 'Özeti gör'}</button>
         <span class="hint iv-keyhint"><kbd>N</kbd> ile de geçebilirsin.</span>
       </div>`;
-    live.textContent = `Otomatik puan: ${GRADE_LABELS[res.grade]}, kapsama yüzde ${res.coverage}.`;
+    const names = (list) => list.map((i) => kp[i].label).join(', ') || 'yok';
+    live.textContent = `Otomatik puan: ${GRADE_LABELS[res.grade]}, kapsama yüzde ${res.coverage}. Eşleşen kavramlar: ${names(res.met)}. Kaçırılan kavramlar: ${names(res.missed)}.`;
     box.querySelector('#ivTerm').focus({ preventScroll: false });
   }
 
